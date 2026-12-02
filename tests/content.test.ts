@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_GRAMMAR_EXERCISES, BUILTIN_CARDS, DECKS, MODULES, TOPICS, TOPIC_BY_ID, VOCAB_SETS } from '../src/lib/content';
-import { checkAnswer, type UserAnswer } from '../src/lib/check';
-import { kindsFor, makeVocabExercise } from '../src/lib/vocabEx';
-import { buildWeeklyTest, FIRST_TEST_TOPICS } from '../src/lib/weekly';
-import { seeded } from '../src/lib/drills';
-import type { Exercise } from '../src/lib/types';
+import { ALL_GRAMMAR_EXERCISES, BUILTIN_CARDS, DECKS, MODULES, TOPICS, TOPIC_BY_ID, VOCAB_SETS } from '../app/src/lib/content';
+import { checkAnswer, type UserAnswer } from '../app/src/lib/check';
+import { kindsFor, makeVocabExercise } from '../app/src/lib/vocabEx';
+import { buildWeeklyTest, FIRST_TEST_TOPICS } from '../app/src/lib/weekly';
+import { seeded } from '../app/src/lib/drills';
+import type { Exercise } from '../app/src/lib/types';
 
 /** La réponse modèle de chaque exercice doit être jugée juste. */
 function modelAnswer(ex: Exercise): UserAnswer {
@@ -20,7 +20,7 @@ function modelAnswer(ex: Exercise): UserAnswer {
 
 function validate(ex: Exercise, where: string) {
   const ctx = `${where} › ${ex.id}`;
-  expect(['B1', 'B2', 'C1'], ctx).toContain(ex.level);
+  expect(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], ctx).toContain(ex.level);
   switch (ex.type) {
     case 'gap':
       expect(ex.q.split('___').length - 1, ctx).toBe(ex.a.length);

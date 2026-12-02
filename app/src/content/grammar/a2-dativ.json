@@ -1,0 +1,31 @@
+{
+  "id": "a2-dativ",
+  "module": "bases",
+  "title": "Le datif : les bases",
+  "summary": "mit dem Bus, bei meiner Oma, Das gefällt mir.",
+  "rule": [
+    {"p": "Le **datif** répond à **wem?** (à qui ?). On l'utilise pour le complément indirect, après certaines **prépositions** et certains **verbes**."},
+    {"table": {"head": ["", "m", "f", "n", "pl"], "rows": [
+      ["Datif", "dem / einem", "der / einer", "dem / einem", "den / — (+ -n)"],
+      ["Possessif", "meinem", "meiner", "meinem", "meinen"]
+    ]}},
+    {"p": "**Prépositions toujours + datif** : aus, bei, mit, nach, seit, von, zu (+ gegenüber)."},
+    {"table": {"head": ["Pronom", "ich", "du", "er", "sie", "es", "wir", "ihr", "sie/Sie"], "rows": [
+      ["Datif", "mir", "dir", "ihm", "ihr", "ihm", "uns", "euch", "ihnen/Ihnen"]
+    ]}},
+    {"p": "Verbes + datif fréquents : **helfen, danken, gefallen, gehören, antworten, schmecken** : Das Buch gefällt **mir**. Ich helfe **dem** Lehrer."},
+    {"ex": ["Ich fahre **mit dem** Bus **zu meiner** Oma.", "Er wohnt **bei seinen** Eltern.", "Wie geht es **dir**? — Danke, **mir** geht es gut."]}
+  ],
+  "exercises": [
+    {"id":"a2dt-01","type":"gap","level":"A2","q":"Ich fahre mit ___ Zug nach Zürich. (der)","a":[["dem"]],"why":"mit + datif → dem Zug."},
+    {"id":"a2dt-02","type":"gap","level":"A2","q":"Nach ___ Schule gehe ich zu ___ Freundin. (die / meine)","a":[["der"],["meiner"]],"why":"nach, zu + datif : der Schule, meiner Freundin."},
+    {"id":"a2dt-03","type":"gap","level":"A2","q":"Wie geht es ___? (toi) — Danke, ___ (moi) geht es gut.","a":[["dir"],["mir"]],"why":"es geht + datif : dir, mir."},
+    {"id":"a2dt-04","type":"mcq","level":"A2","q":"„Das Buch gefällt ___.“ (à lui)","options":["er","ihn","ihm","sein"],"a":2,"why":"gefallen + datif ; er → ihm."},
+    {"id":"a2dt-05","type":"gap","level":"A2","q":"Ich helfe ___ Vater und ___ Kindern. (mein / die)","a":[["meinem"],["den"]],"why":"helfen + datif ; pluriel : den Kindern (+ -n)."},
+    {"id":"a2dt-06","type":"gap","level":"A2","q":"Er kommt aus ___ Türkei und wohnt seit ___ Jahr in Bern. (die / ein)","a":[["der"],["einem"]],"why":"aus, seit + datif."},
+    {"id":"a2dt-07","type":"error","level":"A2","q":"Ich gehe mit meine Freunde ins Kino.","a":["Ich gehe mit meinen Freunden ins Kino."],"why":"mit + datif pluriel : meinen Freunden (-n)."},
+    {"id":"a2dt-08","type":"classify","level":"A2","q":"Accusatif ou datif après la préposition ?","cats":["Akkusativ","Dativ"],"items":[["mit","Dativ"],["für","Akkusativ"],["bei","Dativ"],["ohne","Akkusativ"],["zu","Dativ"],["gegen","Akkusativ"]],"why":"für, ohne, gegen + Akk. ; mit, bei, zu + Dat."},
+    {"id":"a2dt-09","type":"gap","level":"A2","q":"Wem gehört das Handy? — Es gehört ___. (à elle)","a":[["ihr"]],"why":"gehören + datif ; sie → ihr."},
+    {"id":"a2dt-10","type":"order","level":"A2","words":["Ich","schenke","meiner","Mutter","Blumen"],"why":"COI (datif) avant le COD : meiner Mutter Blumen."}
+  ]
+}

@@ -5,3 +5,7 @@ dev-dist
 .env
 .env.*
 !.env.example
+api/config.php
+*.sqlite
+*.sqlite-*
+kleos-hostinger.zip

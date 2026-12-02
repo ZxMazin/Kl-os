@@ -1,0 +1,30 @@
+{
+  "id": "c2-partizipialattribut",
+  "module": "stil",
+  "title": "Participes étendus (Partizipialattribute)",
+  "summary": "der vom Kaiser verratene Staat ↔ der Staat, der vom Kaiser verraten wurde.",
+  "rule": [
+    {"p": "Le style soutenu (presse, essais, analyses) place souvent une **relative entière devant le nom**, sous forme de participe décliné comme un adjectif. Il faut savoir la lire et la produire."},
+    {"table": {"head": ["Participe", "Sens", "Exemple"], "rows": [
+      ["Partizip I (-end)", "action **en cours**, sens **actif**", "die **schlafende** Stadt = die Stadt, die schläft"],
+      ["Partizip II", "action **accomplie**, souvent **passive**", "das **verratene** Reich = das Reich, das verraten wurde"],
+      ["zu + Partizip I", "**nécessité / possibilité** (passif)", "die **zu lösende** Aufgabe = die Aufgabe, die gelöst werden muss"]
+    ]}},
+    {"h": "Méthode de lecture"},
+    {"list": ["1. Repère l'**article** (der, ein…) puis saute jusqu'au **nom** qu'il annonce.", "2. Le **participe** juste devant le nom donne le verbe.", "3. Tout ce qui est entre l'article et le participe = compléments de la relative."]},
+    {"ex": ["**der seit Jahren von allen verachtete** Kaiser → der Kaiser, **der seit Jahren von allen verachtet wird**", "**die in der Villa wartenden** Germanen → die Germanen, **die in der Villa warten**", "**eine nicht zu unterschätzende** Gefahr → eine Gefahr, **die man nicht unterschätzen darf**"]},
+    {"tip": "Le participe se décline comme un adjectif : ein verraten**es** Reich, mit dem verraten**en** Reich."}
+  ],
+  "exercises": [
+    {"id":"c2pa-01","type":"mcq","level":"C2","q":"„die lachenden Zuschauer“ =","options":["die Zuschauer, die gelacht wurden","die Zuschauer, die lachen","die Zuschauer, über die man lacht","die Zuschauer, die lachen müssen"],"a":1,"why":"Partizip I = action en cours, sens actif."},
+    {"id":"c2pa-02","type":"mcq","level":"C2","q":"„das längst verlorene Reich“ =","options":["das Reich, das längst verloren wurde/ist","das Reich, das längst verliert","das Reich, das man verlieren muss","das Reich, das alles verliert"],"a":0,"why":"Partizip II = accompli, passif."},
+    {"id":"c2pa-03","type":"transform","level":"C2","task":"Transforme le participe étendu en relative.","q":"Der von seiner Familie verlassene Kaiser frühstückt weiter.","a":["Der Kaiser, der von seiner Familie verlassen wurde, frühstückt weiter.","Der Kaiser, der von seiner Familie verlassen worden ist, frühstückt weiter.","Der Kaiser, den seine Familie verlassen hat, frühstückt weiter."],"why":"verlassene (P II, passif) → der … verlassen wurde."},
+    {"id":"c2pa-04","type":"transform","level":"C2","task":"Transforme la relative en participe étendu.","q":"Die Germanen, die vor den Toren Roms stehen, warten.","a":["Die vor den Toren Roms stehenden Germanen warten."],"why":"Actif, en cours → Partizip I décliné : stehenden."},
+    {"id":"c2pa-05","type":"transform","level":"C2","task":"Transforme la relative en participe étendu (zu + Partizip I).","q":"Das ist ein Problem, das man nicht lösen kann.","a":["Das ist ein nicht zu lösendes Problem."],"why":"kann nicht gelöst werden → nicht zu lösend- ; neutre après ein → -es."},
+    {"id":"c2pa-06","type":"gap","level":"C2","q":"Die im ersten Akt angedeutet___ Katastrophe tritt im letzten Akt ein.","a":[["e"]],"why":"die … Katastrophe (Nom. f, après die) → -e."},
+    {"id":"c2pa-07","type":"gap","level":"C2","q":"Mit dem von allen erwartet___ Ende ist niemand zufrieden.","a":[["en"]],"why":"mit dem … Ende (Dat.) → -en."},
+    {"id":"c2pa-08","type":"order","level":"C2","words":["Der","seit","Wochen","erwartete","Angriff","bleibt","aus"],"why":"Article … compléments … participe … nom."},
+    {"id":"c2pa-09","type":"mcq","level":"C2","q":"„die zu treffende Entscheidung“ =","options":["la décision prise","la décision qui doit être prise","la décision qui prend","la décision presque prise"],"a":1,"why":"zu + Partizip I = nécessité (passif)."},
+    {"id":"c2pa-10","type":"error","level":"C2","q":"Die gestern veröffentlichten Bericht sorgt für Aufsehen.","a":["Der gestern veröffentlichte Bericht sorgt für Aufsehen."],"why":"der Bericht (Nom. m) → der … veröffentlichte Bericht."}
+  ]
+}

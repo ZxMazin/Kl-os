@@ -1,0 +1,38 @@
+{
+  "id": "c2-funktionsverbgefuege",
+  "module": "stil",
+  "title": "Funktionsverbgefüge",
+  "summary": "zur Sprache bringen, in Frage stellen, Abschied nehmen…",
+  "rule": [
+    {"p": "Un **Funktionsverbgefüge** associe un verbe « vide » (bringen, kommen, nehmen, stellen, stehen, treffen, ziehen…) et un **nom d'action** qui porte le sens. Typique du style écrit et administratif ; il permet de nuancer (début, passif, durée)."},
+    {"table": {"head": ["Funktionsverbgefüge", "Verbe simple", "Sens"], "rows": [
+      ["etwas zur Sprache bringen", "ansprechen", "aborder un sujet"],
+      ["zur Sprache kommen", "angesprochen werden", "être abordé (passif)"],
+      ["etwas in Frage stellen", "bezweifeln", "remettre en question"],
+      ["in Frage kommen", "möglich sein", "entrer en ligne de compte"],
+      ["eine Entscheidung treffen", "entscheiden", "prendre une décision"],
+      ["Abschied nehmen von", "sich verabschieden", "prendre congé"],
+      ["etwas in Kauf nehmen", "akzeptieren (un inconvénient)", "accepter, s'accommoder de"],
+      ["Rücksicht nehmen auf", "berücksichtigen", "tenir compte de"],
+      ["zum Ausdruck bringen", "ausdrücken", "exprimer"],
+      ["in Erfüllung gehen", "sich erfüllen", "se réaliser"],
+      ["zur Verfügung stehen / stellen", "verfügbar sein / bereitstellen", "être / mettre à disposition"],
+      ["Kritik üben an", "kritisieren", "critiquer"],
+      ["in Kraft treten", "gültig werden", "entrer en vigueur"],
+      ["zu Ende gehen", "enden", "toucher à sa fin"]
+    ]}},
+    {"tip": "Souvent : **bringen / stellen** = actif (on fait quelque chose), **kommen / stehen** = passif ou état (zur Diskussion stellen ↔ zur Diskussion stehen)."}
+  ],
+  "exercises": [
+    {"id":"c2fv-01","type":"gap","level":"C2","q":"Der Autor bringt seine Kritik deutlich zum ___.","a":[["Ausdruck"]],"why":"zum Ausdruck bringen = exprimer."},
+    {"id":"c2fv-02","type":"gap","level":"C2","q":"Romulus stellt den Sinn des Reiches grundsätzlich in ___.","a":[["Frage"]],"why":"in Frage stellen = remettre en question."},
+    {"id":"c2fv-03","type":"mcq","level":"C2","q":"„Dieses Thema ___ in der Sitzung nicht zur Sprache.“","options":["brachte","kam","stellte","nahm"],"a":1,"why":"zur Sprache kommen = être abordé (sens passif)."},
+    {"id":"c2fv-04","type":"mcq","level":"C2","q":"„Er nimmt den Untergang seines Reiches bewusst in ___.“","options":["Kauf","Frage","Kraft","Betracht"],"a":0,"why":"in Kauf nehmen = accepter un inconvénient."},
+    {"id":"c2fv-05","type":"transform","level":"C2","task":"Remplace le Funktionsverbgefüge par un verbe simple.","q":"Die Regierung trifft morgen eine Entscheidung.","a":["Die Regierung entscheidet morgen.","Die Regierung entscheidet sich morgen."],"why":"eine Entscheidung treffen = entscheiden."},
+    {"id":"c2fv-06","type":"transform","level":"C2","task":"Remplace le verbe par un Funktionsverbgefüge avec « Rücksicht ».","q":"Er berücksichtigt die Gefühle seiner Tochter nicht.","a":["Er nimmt keine Rücksicht auf die Gefühle seiner Tochter.","Er nimmt auf die Gefühle seiner Tochter keine Rücksicht."],"why":"berücksichtigen = Rücksicht nehmen auf + Akk."},
+    {"id":"c2fv-07","type":"gap","level":"C2","q":"Das neue Gesetz tritt im Januar in ___.","a":[["Kraft"]],"why":"in Kraft treten."},
+    {"id":"c2fv-08","type":"gap","level":"C2","q":"Sein Wunsch ist endlich in ___ gegangen.","a":[["Erfüllung"]],"why":"in Erfüllung gehen = se réaliser."},
+    {"id":"c2fv-09","type":"classify","level":"C2","q":"Sens actif ou passif/état ?","cats":["actif","passif / état"],"items":[["zur Diskussion stellen","actif"],["zur Diskussion stehen","passif / état"],["zur Sprache bringen","actif"],["zur Sprache kommen","passif / état"],["zur Verfügung stellen","actif"],["zur Verfügung stehen","passif / état"]],"why":"stellen/bringen = on agit ; stehen/kommen = état ou passif."},
+    {"id":"c2fv-10","type":"gap","level":"C2","q":"Die Ferien gehen leider bald zu ___.","a":[["Ende"]],"why":"zu Ende gehen."}
+  ]
+}

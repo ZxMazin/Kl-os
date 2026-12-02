@@ -1,0 +1,322 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/lib.php';
+
+// API Kléos — routes appelées par l'app : api/index.php?r=auth/login
+$cfg = config();
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($cfg['dev_origin'] && $origin === $cfg['dev_origin']) {
+    header("Access-Control-Allow-Origin: $origin");
+    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Kleos-Token');
+    header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+}
+header('X-Content-Type-Options: nosniff');
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if ($method === 'OPTIONS') { http_response_code(204); exit; }
+
+$route = trim((string)($_GET['r'] ?? ''), '/');
+
+try {
+    $out = route($method, $route);
+    send(200, $out);
+} catch (HttpError $e) {
+    send($e->status, ['error' => $e->getMessage()]);
+} catch (Throwable $e) {
+    error_log('[kleos] ' . $e);
+    send(500, ['error' => 'Erreur du serveur.']);
+}
+
+function route(string $m, string $r): array {
+    switch ("$m $r") {
+        case 'GET health':
+            db();
+            return ['ok' => true, 'time' => time(), 'week' => week_id()];
+
+        // ---------- Comptes ----------
+        case 'POST auth/register': return register();
+        case 'POST auth/login': return login();
+        case 'POST auth/logout':
+            $t = bearer();
+            if ($t) db()->prepare('DELETE FROM sessions WHERE token_hash = ?')->execute([hash('sha256', $t)]);
+            return ['ok' => true];
+        case 'GET me':
+            $u = current_user();
+            return ['user' => public_user($u)];
+        case 'PUT me': return update_me();
+        case 'DELETE me':
+            $u = current_user();
+            $b = body();
+            if (!password_verify((string)($b['password'] ?? ''), $u['pass_hash'])) fail(403, 'Mot de passe incorrect.');
+            delete_user((int)$u['id']);
+            return ['ok' => true];
+
+        // ---------- Progression ----------
+        case 'GET progress':
+            $u = current_user();
+            $q = db()->prepare('SELECT data, updated_at FROM progress WHERE user_id = ?');
+            $q->execute([$u['id']]);
+            $p = $q->fetch();
+            return $p ? ['data' => $p['data'], 'updatedAt' => (int)$p['updated_at']] : ['data' => null, 'updatedAt' => 0];
+        case 'PUT progress': return save_progress();
+        case 'PUT stats':
+            $u = current_user();
+            save_stats((int)$u['id'], body()['stats'] ?? []);
+            return ['ok' => true];
+
+        // ---------- Classement ----------
+        case 'GET leaderboard': return leaderboard();
+
+        // ---------- Annonces / notifications ----------
+        case 'GET announcements':
+            current_user();
+            $since = (int)($_GET['since'] ?? 0);
+            $q = db()->prepare('SELECT id, title, body, created_at FROM announcements WHERE created_at > ? ORDER BY created_at DESC LIMIT 20');
+            $q->execute([intdiv($since, 1000)]);
+            return ['items' => array_map(fn($a) => [
+                'id' => (int)$a['id'], 'title' => $a['title'], 'body' => $a['body'], 'createdAt' => (int)$a['created_at'] * 1000,
+            ], $q->fetchAll())];
+
+        // ---------- Administration ----------
+        case 'GET admin/stats': return admin_stats();
+        case 'GET admin/users': return admin_users();
+        case 'POST admin/user': return admin_user_action();
+        case 'POST admin/announce':
+            $a = require_admin();
+            $b = body();
+            $title = str_in($b, 'title', 120);
+            $text = str_in($b, 'body', 2000);
+            if ($title === '') fail(400, 'Titre requis.');
+            db()->prepare('INSERT INTO announcements (title, body, created_at, created_by) VALUES (?, ?, ?, ?)')
+                ->execute([$title, $text, time(), $a['id']]);
+            return ['ok' => true];
+        case 'POST admin/announce-delete':
+            require_admin();
+            db()->prepare('DELETE FROM announcements WHERE id = ?')->execute([(int)(body()['id'] ?? 0)]);
+            return ['ok' => true];
+        case 'GET admin/announcements':
+            require_admin();
+            $rows = db()->query('SELECT id, title, body, created_at FROM announcements ORDER BY created_at DESC LIMIT 50')->fetchAll();
+            return ['items' => array_map(fn($a) => ['id' => (int)$a['id'], 'title' => $a['title'], 'body' => $a['body'], 'createdAt' => (int)$a['created_at'] * 1000], $rows)];
+    }
+    fail(404, 'Route inconnue.');
+}
+
+function register(): array {
+    $cfg = config();
+    $b = body();
+    rate_limit('reg:' . client_ip(), 10, 3600);
+    $username = strtolower(str_in($b, 'username', 32));
+    $display = str_in($b, 'displayName', 60) ?: $username;
+    $email = str_in($b, 'email', 190);
+    $pass = (string)($b['password'] ?? '');
+    $count = (int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
+    $first = $count === 0;
+    if (!$first) {
+        if (!$cfg['open_registration']) fail(403, 'Les inscriptions sont fermées. Demande un compte à l’administrateur.');
+        if ($cfg['invite_code'] !== '' && !hash_equals($cfg['invite_code'], (string)($b['invite'] ?? ''))) fail(403, 'Code d’invitation incorrect.');
+    }
+    if (!preg_match('/^[a-z0-9_.-]{3,24}$/', $username)) fail(400, 'Nom d’utilisateur : 3 à 24 caractères (lettres, chiffres, . _ -).');
+    if (strlen($pass) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(400, 'Adresse e-mail invalide.');
+    $q = db()->prepare('SELECT 1 FROM users WHERE username = ?');
+    $q->execute([$username]);
+    if ($q->fetch()) fail(409, 'Ce nom d’utilisateur est déjà pris.');
+    $avatars = ['🦊', '🦉', '🐻', '🐼', '🦁', '🐯', '🐸', '🐧', '🦄', '🐙', '🐝', '🐳'];
+    db()->prepare('INSERT INTO users (username, email, display_name, pass_hash, role, avatar, created_at, last_seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$username, $email ?: null, $display, password_hash($pass, PASSWORD_DEFAULT), $first ? 'admin' : 'user', $avatars[random_int(0, count($avatars) - 1)], time(), time()]);
+    $id = (int)db()->lastInsertId();
+    $u = db()->query("SELECT * FROM users WHERE id = $id")->fetch();
+    return ['token' => new_session($id), 'user' => public_user($u), 'firstAdmin' => $first];
+}
+
+function login(): array {
+    $b = body();
+    $login = strtolower(str_in($b, 'username', 190));
+    $pass = (string)($b['password'] ?? '');
+    rate_limit('login:' . client_ip() . ':' . $login, 8, 600);
+    $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
+    $q->execute([$login, $login]);
+    $u = $q->fetch();
+    if (!$u || !password_verify($pass, $u['pass_hash'])) fail(401, 'Identifiant ou mot de passe incorrect.');
+    if ((int)$u['disabled']) fail(403, 'Ce compte est désactivé. Contacte l’administrateur.');
+    if (password_needs_rehash($u['pass_hash'], PASSWORD_DEFAULT))
+        db()->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
+    db()->prepare('DELETE FROM sessions WHERE expires_at < ?')->execute([time()]);
+    return ['token' => new_session((int)$u['id']), 'user' => public_user($u)];
+}
+
+function update_me(): array {
+    $u = current_user();
+    $b = body();
+    $fields = [];
+    $vals = [];
+    if (isset($b['displayName'])) {
+        $d = str_in($b, 'displayName', 60);
+        if ($d === '') fail(400, 'Nom affiché requis.');
+        $fields[] = 'display_name = ?';
+        $vals[] = $d;
+    }
+    if (isset($b['avatar'])) {
+        $fields[] = 'avatar = ?';
+        $vals[] = mb_substr(str_in($b, 'avatar', 16), 0, 4);
+    }
+    if (isset($b['email'])) {
+        $e = str_in($b, 'email', 190);
+        if ($e !== '' && !filter_var($e, FILTER_VALIDATE_EMAIL)) fail(400, 'Adresse e-mail invalide.');
+        $fields[] = 'email = ?';
+        $vals[] = $e ?: null;
+    }
+    if (isset($b['newPassword'])) {
+        if (!password_verify((string)($b['oldPassword'] ?? ''), $u['pass_hash'])) fail(403, 'Ancien mot de passe incorrect.');
+        if (strlen((string)$b['newPassword']) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');
+        $fields[] = 'pass_hash = ?';
+        $vals[] = password_hash((string)$b['newPassword'], PASSWORD_DEFAULT);
+    }
+    if ($fields) {
+        $vals[] = $u['id'];
+        db()->prepare('UPDATE users SET ' . implode(', ', $fields) . ' WHERE id = ?')->execute($vals);
+    }
+    $q = db()->prepare('SELECT * FROM users WHERE id = ?');
+    $q->execute([$u['id']]);
+    return ['user' => public_user($q->fetch())];
+}
+
+function save_progress(): array {
+    $u = current_user();
+    $b = body();
+    $data = $b['data'] ?? null;
+    if (!is_string($data) || strlen($data) > 7_000_000) fail(400, 'Progression invalide.');
+    $d = json_decode($data, true);
+    if (!is_array($d) || ($d['app'] ?? '') !== 'kleos') fail(400, 'Progression invalide.');
+    $now = (int)round(microtime(true) * 1000);
+    $pdo = db();
+    $pdo->prepare('DELETE FROM progress WHERE user_id = ?')->execute([$u['id']]);
+    $pdo->prepare('INSERT INTO progress (user_id, data, updated_at) VALUES (?, ?, ?)')->execute([$u['id'], $data, $now]);
+    if (isset($b['stats'])) save_stats((int)$u['id'], $b['stats']);
+    return ['ok' => true, 'updatedAt' => $now];
+}
+
+function save_stats(int $uid, $s): void {
+    if (!is_array($s)) return;
+    $levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    $cefr = in_array($s['cefr'] ?? '', $levels, true) ? $s['cefr'] : 'A1';
+    $week = preg_match('/^\d{4}-W\d{2}$/', (string)($s['weekId'] ?? '')) ? $s['weekId'] : week_id();
+    $clamp = fn($v, $max) => max(0, min($max, (int)$v));
+    $pdo = db();
+    $pdo->prepare('DELETE FROM stats WHERE user_id = ?')->execute([$uid]);
+    $pdo->prepare('INSERT INTO stats (user_id, xp_total, xp_week, week_id, cefr, cefr_pct, streak, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$uid, $clamp($s['xpTotal'] ?? 0, 100_000_000), $clamp($s['xpWeek'] ?? 0, 10_000_000), $week, $cefr, $clamp($s['cefrPct'] ?? 0, 100), $clamp($s['streak'] ?? 0, 100_000), time()]);
+}
+
+function leaderboard(): array {
+    $me = current_user();
+    $scope = ($_GET['scope'] ?? 'week') === 'all' ? 'all' : 'week';
+    $week = week_id();
+    $xp = $scope === 'week' ? "CASE WHEN s.week_id = ? THEN s.xp_week ELSE 0 END" : 's.xp_total';
+    $sql = "SELECT u.id, u.display_name, u.username, u.avatar, COALESCE(s.cefr,'A1') AS cefr, COALESCE(s.cefr_pct,0) AS cefr_pct,
+                   COALESCE(s.streak,0) AS streak, COALESCE($xp, 0) AS xp
+            FROM users u LEFT JOIN stats s ON s.user_id = u.id
+            WHERE u.disabled = 0
+            ORDER BY xp DESC, u.display_name ASC";
+    $q = db()->prepare($sql);
+    $q->execute($scope === 'week' ? [$week] : []);
+    $rows = $q->fetchAll();
+    $list = [];
+    $myRank = null;
+    foreach ($rows as $i => $r) {
+        $item = [
+            'rank' => $i + 1, 'id' => (int)$r['id'], 'name' => $r['display_name'], 'username' => $r['username'],
+            'avatar' => $r['avatar'], 'xp' => (int)$r['xp'], 'cefr' => $r['cefr'], 'cefrPct' => (int)$r['cefr_pct'], 'streak' => (int)$r['streak'],
+        ];
+        if ((int)$r['id'] === (int)$me['id']) $myRank = $item;
+        if ($i < 50) $list[] = $item;
+    }
+    return ['scope' => $scope, 'week' => $week, 'items' => $list, 'me' => $myRank, 'total' => count($rows)];
+}
+
+function admin_stats(): array {
+    require_admin();
+    $pdo = db();
+    $now = time();
+    $n = fn(string $sql, array $p = []) => (function () use ($pdo, $sql, $p) { $q = $pdo->prepare($sql); $q->execute($p); return (int)$q->fetchColumn(); })();
+    $levels = $pdo->query('SELECT cefr, COUNT(*) AS n FROM stats GROUP BY cefr')->fetchAll();
+    return [
+        'users' => $n('SELECT COUNT(*) FROM users'),
+        'active7' => $n('SELECT COUNT(*) FROM users WHERE last_seen > ?', [$now - 7 * 86400]),
+        'active1' => $n('SELECT COUNT(*) FROM users WHERE last_seen > ?', [$now - 86400]),
+        'xpWeek' => $n('SELECT COALESCE(SUM(xp_week),0) FROM stats WHERE week_id = ?', [week_id()]),
+        'xpTotal' => $n('SELECT COALESCE(SUM(xp_total),0) FROM stats'),
+        'levels' => array_map(fn($l) => ['cefr' => $l['cefr'], 'n' => (int)$l['n']], $levels),
+    ];
+}
+
+function admin_users(): array {
+    require_admin();
+    $search = '%' . strtolower(trim((string)($_GET['q'] ?? ''))) . '%';
+    $q = db()->prepare("SELECT u.*, COALESCE(s.xp_total,0) AS xp_total, COALESCE(s.cefr,'A1') AS cefr, COALESCE(s.cefr_pct,0) AS cefr_pct,
+                               COALESCE(s.streak,0) AS streak, COALESCE(p.updated_at,0) AS synced_at
+                        FROM users u LEFT JOIN stats s ON s.user_id = u.id LEFT JOIN progress p ON p.user_id = u.id
+                        WHERE LOWER(u.username) LIKE ? OR LOWER(u.display_name) LIKE ? OR LOWER(COALESCE(u.email,'')) LIKE ?
+                        ORDER BY u.created_at DESC LIMIT 500");
+    $q->execute([$search, $search, $search]);
+    return ['items' => array_map(fn($u) => public_user($u) + [
+        'disabled' => (bool)(int)$u['disabled'],
+        'lastSeen' => (int)$u['last_seen'] * 1000,
+        'xpTotal' => (int)$u['xp_total'],
+        'cefr' => $u['cefr'],
+        'cefrPct' => (int)$u['cefr_pct'],
+        'streak' => (int)$u['streak'],
+        'syncedAt' => (int)$u['synced_at'],
+    ], $q->fetchAll())];
+}
+
+function admin_user_action(): array {
+    $admin = require_admin();
+    $b = body();
+    $id = (int)($b['id'] ?? 0);
+    $action = (string)($b['action'] ?? '');
+    $q = db()->prepare('SELECT * FROM users WHERE id = ?');
+    $q->execute([$id]);
+    $u = $q->fetch();
+    if (!$u) fail(404, 'Utilisateur introuvable.');
+    $self = $id === (int)$admin['id'];
+    switch ($action) {
+        case 'make_admin':
+            db()->prepare("UPDATE users SET role = 'admin' WHERE id = ?")->execute([$id]);
+            return ['ok' => true];
+        case 'make_user':
+            if ($self) fail(400, 'Tu ne peux pas retirer tes propres droits.');
+            db()->prepare("UPDATE users SET role = 'user' WHERE id = ?")->execute([$id]);
+            return ['ok' => true];
+        case 'disable':
+            if ($self) fail(400, 'Tu ne peux pas désactiver ton propre compte.');
+            db()->prepare('UPDATE users SET disabled = 1 WHERE id = ?')->execute([$id]);
+            db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$id]);
+            return ['ok' => true];
+        case 'enable':
+            db()->prepare('UPDATE users SET disabled = 0 WHERE id = ?')->execute([$id]);
+            return ['ok' => true];
+        case 'reset_password':
+            $alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+            $pw = '';
+            for ($i = 0; $i < 10; $i++) $pw .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+            db()->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash($pw, PASSWORD_DEFAULT), $id]);
+            db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$id]);
+            return ['ok' => true, 'password' => $pw];
+        case 'reset_progress':
+            db()->prepare('DELETE FROM progress WHERE user_id = ?')->execute([$id]);
+            db()->prepare('DELETE FROM stats WHERE user_id = ?')->execute([$id]);
+            return ['ok' => true];
+        case 'delete':
+            if ($self) fail(400, 'Tu ne peux pas supprimer ton propre compte ici.');
+            delete_user($id);
+            return ['ok' => true];
+    }
+    fail(400, 'Action inconnue.');
+}
+
+function delete_user(int $id): void {
+    $pdo = db();
+    foreach (['sessions', 'progress', 'stats'] as $t) $pdo->prepare("DELETE FROM $t WHERE user_id = ?")->execute([$id]);
+    $pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
+}

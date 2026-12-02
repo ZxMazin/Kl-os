@@ -1,0 +1,77 @@
+import { useEffect, type ReactNode } from 'react';
+import { sfx } from '../lib/sfx';
+
+/** Cadre plein écran des leçons (sans navigation), comme dans une app de jeu. */
+export function LessonFrame({ children, onClose, progress }: { children: ReactNode; onClose: () => void; progress?: number }) {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+  return (
+    <div className="lesson-screen">
+      <div className="lesson-top">
+        <button className="close" aria-label="Quitter" onClick={onClose}>✕</button>
+        {progress !== undefined && (
+          <div className="bar">
+            <span style={{ width: `${Math.max(0, Math.min(1, progress)) * 100}%` }} />
+          </div>
+        )}
+      </div>
+      <div className="lesson-body">{children}</div>
+    </div>
+  );
+}
+
+export interface LessonOutcome {
+  score: number; // 0..1
+  xp: number;
+  ms: number;
+  passed: boolean;
+  /** détail facultatif (ex. nombre de bonnes réponses) */
+  detail?: string;
+}
+
+/** Écran de fin de leçon. */
+export function ResultScreen({ o, title, onContinue, onRetry, levelUp }: { o: LessonOutcome; title?: string; onContinue: () => void; onRetry?: () => void; levelUp?: string | null }) {
+  useEffect(() => {
+    if (o.passed) sfx.win();
+  }, [o.passed]);
+  const pct = Math.round(o.score * 100);
+  const min = Math.floor(o.ms / 60000);
+  const sec = Math.round((o.ms % 60000) / 1000);
+  return (
+    <div className="lesson-screen">
+      <div className="lesson-body" style={{ paddingBottom: 140 }}>
+        <div className="result">
+          <div className="big">{levelUp ? '🏆' : o.passed ? (pct === 100 ? '🌟' : '🎉') : '💪'}</div>
+          <h1>{levelUp ? `Niveau ${levelUp} validé !` : o.passed ? (pct === 100 ? 'Parfait !' : 'Leçon terminée !') : 'Encore un effort'}</h1>
+          <p className="muted" style={{ fontWeight: 700 }}>
+            {title ? `${title} · ` : ''}
+            {o.passed ? 'La suite du parcours est débloquée.' : 'Il faut 80 % pour valider. Réessaie : les erreurs sont dans ton carnet.'}
+          </p>
+          <div className="result-tiles">
+            <div className="result-tile" style={{ borderColor: 'var(--gold)' }}>
+              <div className="h" style={{ background: 'var(--gold)' }}>XP</div>
+              <div className="v" style={{ color: 'var(--gold)' }}>⚡ {o.xp}</div>
+            </div>
+            <div className="result-tile" style={{ borderColor: pct >= 80 ? 'var(--primary)' : 'var(--bad)' }}>
+              <div className="h" style={{ background: pct >= 80 ? 'var(--primary)' : 'var(--bad)' }}>Précision</div>
+              <div className="v" style={{ color: pct >= 80 ? 'var(--primary)' : 'var(--bad)' }}>🎯 {pct}%</div>
+            </div>
+            <div className="result-tile" style={{ borderColor: 'var(--blue)' }}>
+              <div className="h" style={{ background: 'var(--blue)' }}>Temps</div>
+              <div className="v" style={{ color: 'var(--blue)' }}>⏱ {min}:{String(sec).padStart(2, '0')}</div>
+            </div>
+          </div>
+          {o.detail && <p className="muted">{o.detail}</p>}
+        </div>
+      </div>
+      <div className="check-bar row" style={{ justifyContent: 'flex-end' }}>
+        {onRetry && !o.passed && <button className="btn lg" onClick={onRetry}>Réessayer</button>}
+        <button className="btn primary lg" autoFocus onClick={onContinue}>Continuer</button>
+      </div>
+    </div>
+  );
+}

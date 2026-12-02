@@ -1,0 +1,124 @@
+{
+  "pronunciation": [
+    {"id":"p-vokale","title":"Voyelles longues et courtes","level":"A1","blocks":[
+      {"p":"En allemand, la **longueur** de la voyelle change le sens. Une voyelle est **longue** devant une seule consonne, devant **h** (Sohn) ou quand elle est doublée (Meer) ; elle est **courte** devant deux consonnes (Bett, Kamm)."},
+      {"tip":"Pour un francophone : allonge franchement les voyelles longues (« Staaat »), et rends les courtes très brèves et plus ouvertes."}
+    ],"items":[
+      {"de":"Staat – Stadt","tip":"a long / a court"},
+      {"de":"Miete – Mitte","tip":"i long / i court"},
+      {"de":"Ofen – offen","tip":"o long fermé / o court ouvert"},
+      {"de":"Ich wohne in der Stadt.","tip":"wohne : o long (h muet)"},
+      {"de":"Das Bett ist im Zimmer.","tip":"e court ouvert dans Bett"},
+      {"de":"Wir fahren mit dem Zug nach Bern.","tip":"fahren : a long"}
+    ]},
+    {"id":"p-umlaute","title":"ä, ö, ü","level":"A1","blocks":[
+      {"p":"**ü** = le « u » français (lune). **ö** = le « eu » français (peu / peur). **ä** = « è » (mère)."},
+      {"tip":"Erreur typique : prononcer « ü » comme « ou ». Arrondis les lèvres comme pour « ou » mais dis « i »."}
+    ],"items":[
+      {"de":"Tür – Tour","tip":"ü comme dans « tu »"},
+      {"de":"schön – Schon","tip":"ö comme dans « peu »"},
+      {"de":"Mädchen","tip":"ä comme « è »"},
+      {"de":"Die Bücher sind schön.","tip":"ü long, ö long"},
+      {"de":"Ich möchte fünf Brötchen.","tip":"ö court, ü court, ö long"},
+      {"de":"Er fährt über die Brücke.","tip":"ä long, ü long, ü court"}
+    ]},
+    {"id":"p-ch","title":"ich-Laut et ach-Laut","level":"A2","blocks":[
+      {"p":"Le **ch** a deux prononciations. Après **a, o, u, au** : son guttural rauque, comme la « jota » espagnole (**ach-Laut** : Bach, Buch, auch). Après **e, i, ä, ö, ü, ei, eu**, après une consonne et dans **-chen** : son doux, chuinté, comme un « ch » français prononcé avec la langue en position de « i » (**ich-Laut** : ich, Milch, Mädchen)."},
+      {"tip":"Ne dis jamais « ich » comme « ich » à la française (« iche ») ni comme « ik ». Souris en disant « hi » sans voix : c'est le ich-Laut. La terminaison -ig se dit souvent comme -ich : wichtig, König."}
+    ],"items":[
+      {"de":"ich – ach","tip":"doux / rauque"},
+      {"de":"Buch – Bücher","tip":"ach-Laut / ich-Laut"},
+      {"de":"Nacht – nicht","tip":"rauque / doux"},
+      {"de":"Ich mache auch Kuchen.","tip":"ich doux, mache/auch/Kuchen rauques"},
+      {"de":"Das Mädchen ist wichtig.","tip":"-chen et -ig : ich-Laut"},
+      {"de":"Möchtest du noch etwas Milch?","tip":"möchtest doux, noch rauque, Milch doux"}
+    ]},
+    {"id":"p-r","title":"Le r allemand","level":"B1","blocks":[
+      {"p":"En début de syllabe, le **r** est guttural, proche du r français mais plus léger (Rom, rot). En **fin de syllabe** et dans **-er**, il se **vocalise** : il devient une sorte de « a » bref (Mutter → « Mutta », der → « dea », Wort → « Woat »)."},
+      {"tip":"Les francophones prononcent souvent trop le r final. Dis « Lehrer » comme « Léra » et « vier » comme « fia »."}
+    ],"items":[
+      {"de":"Rom – rot – Reich","tip":"r guttural en début de mot"},
+      {"de":"Mutter – Vater – Kaiser","tip":"-er vocalisé"},
+      {"de":"Der Kaiser wartet hier.","tip":"der, Kaiser, hier : r vocalisé"},
+      {"de":"Am Ende hat Odoaker die Macht übernommen.","tip":"Odoaker, übernommen"},
+      {"de":"Romulus verrät das Römische Reich.","tip":"r guttural en début de syllabe"}
+    ]},
+    {"id":"p-sch-st","title":"sch, st, sp, z, w, v","level":"B1","blocks":[
+      {"p":"**st** et **sp** en début de mot ou de radical se disent « **scht** », « **schp** » : Straße, Stück, spielen, verstehen. **z** = « ts » (Zeit, Zug). **w** = « v » (Wort, wann). **v** = « f » dans les mots allemands (Vater, viel, verraten), « v » dans les mots étrangers (Vase, Universität)."},
+      {"tip":"Piège : « Zug » ne se dit pas « zug » mais « tsouk »."}
+    ],"items":[
+      {"de":"Stück – Stadt – Stunde","tip":"scht"},
+      {"de":"spielen – Sprache – verstehen","tip":"schp / scht"},
+      {"de":"Zeit – Zug – zwanzig","tip":"ts"},
+      {"de":"Was will der Vater?","tip":"w = v, v = f"},
+      {"de":"Der Schnellzug kommt um zwei Uhr.","tip":"sch, z = ts"},
+      {"de":"Wir sprechen über das Stück.","tip":"schp, scht"}
+    ]},
+    {"id":"p-auslaut","title":"Finales dures (Auslautverhärtung) et -ig","level":"B2","blocks":[
+      {"p":"En **fin de mot ou de syllabe**, **b, d, g** se prononcent **p, t, k** : Tag → « Tak », Kind → « Kint », gelb → « gelp », Abend → « Abent ». La terminaison **-ig** se prononce « ich » (standard) : König, wichtig, zwanzig."},
+      {"tip":"Au pluriel, la consonne redevient douce : Tag [k] → Tage [g], Kind [t] → Kinder [d]."}
+    ],"items":[
+      {"de":"Tag – Tage","tip":"k / g"},
+      {"de":"Kind – Kinder","tip":"t / d"},
+      {"de":"Der Abend war lustig.","tip":"Abend : t ; lustig : -ich"},
+      {"de":"Am Freitag ist es wichtig.","tip":"Freitag : k ; wichtig : -ich"},
+      {"de":"Der König gibt dem Kind ein gelbes Band.","tip":"König -ich, Kind t, Band t"}
+    ]},
+    {"id":"p-melodie","title":"Mélodie et accent de phrase","level":"C1","blocks":[
+      {"p":"L'allemand accentue la **première syllabe** du radical (**Ar**beit, **Lö**sung) et les **particules séparables** (**an**kommen, **auf**geben), mais pas les préfixes inséparables (ver**ste**hen). Dans la phrase, l'information nouvelle porte l'accent principal. La voix **descend** à la fin d'une affirmation et d'une question ouverte, **monte** dans une question fermée."},
+      {"tip":"Le français accentue la fin du groupe : en allemand, appuie plutôt sur le début des mots importants."}
+    ],"items":[
+      {"de":"Wann kommst du an?","tip":"question ouverte : voix qui descend, accent sur « an »"},
+      {"de":"Kommst du morgen mit?","tip":"question fermée : voix qui monte"},
+      {"de":"Ich verstehe die Aufgabe nicht.","tip":"ver-STE-hen, AUF-gabe"},
+      {"de":"Romulus gibt das Reich freiwillig auf.","tip":"FREI-willig, AUF"},
+      {"de":"Nicht Romulus, sondern Odoaker wird König.","tip":"contraste : accent sur les deux noms"}
+    ]},
+    {"id":"p-ei-ie","title":"ei, ie, eu, äu","level":"A2","blocks":[
+      {"p":"**ei** = « aï » (mein, Zeit). **ie** = « i » long (Liebe, wie). **eu / äu** = « oï » (heute, Häuser)."},
+      {"tip":"Moyen mnémotechnique : dans **ie** on entend un « i » long (Liebe) ; **ei** se lit comme la lettre « i » en anglais, « aï » (mein)."}
+    ],"items":[
+      {"de":"Wein – wie – Wien","tip":"aï / i / i"},
+      {"de":"Ich liebe meine Freunde.","tip":"ie = i, ei = aï, eu = oï"},
+      {"de":"Heute bleiben wir zu Hause.","tip":"eu = oï, ei = aï, au = ao"},
+      {"de":"Die Häuser sind teuer.","tip":"äu, eu = oï"}
+    ]}
+  ],
+  "scenarios": [
+    {"id":"d-vorstellen","title":"Se présenter","level":"A1","intro":"Réponds à voix haute par des phrases complètes.","questions":[
+      {"q":"Wie heißt du und wie alt bist du?","fr":"Comment t'appelles-tu et quel âge as-tu ?","minWords":6,"keywords":["heiße","bin","Jahre"],"model":"Ich heiße Léa und ich bin sechzehn Jahre alt."},
+      {"q":"Woher kommst du und wo wohnst du?","fr":"D'où viens-tu et où habites-tu ?","minWords":6,"keywords":["komme","wohne"],"model":"Ich komme aus der Schweiz und ich wohne in Lausanne."},
+      {"q":"Was machst du gern in deiner Freizeit?","fr":"Que fais-tu volontiers pendant ton temps libre ?","minWords":6,"keywords":["gern"],"model":"In meiner Freizeit spiele ich gern Fussball und ich lese gern Bücher."}
+    ]},
+    {"id":"d-alltag","title":"Raconter son week-end","level":"A2","intro":"Utilise le Perfekt et au moins un « weil ».","questions":[
+      {"q":"Was hast du am Wochenende gemacht?","fr":"Qu'as-tu fait le week-end ?","minWords":8,"keywords":["habe","bin"],"connectors":["und","dann","danach"],"model":"Am Samstag habe ich meine Grossmutter besucht und am Sonntag bin ich ins Kino gegangen."},
+      {"q":"Wie war das Wetter und wie hast du dich gefühlt?","fr":"Quel temps faisait-il et comment t'es-tu senti ?","minWords":8,"keywords":["war"],"connectors":["weil","aber"],"model":"Das Wetter war schön, aber ich war müde, weil ich zu spät geschlafen habe."},
+      {"q":"Was machst du nächstes Wochenende?","fr":"Que fais-tu le week-end prochain ?","minWords":7,"connectors":["wenn","weil"],"model":"Wenn es nicht regnet, gehe ich mit meinen Freunden wandern."}
+    ]},
+    {"id":"d-romulus","title":"Discuter de « Romulus der Große »","level":"B1","intro":"Donne ton avis et justifie avec weil, denn ou deshalb.","questions":[
+      {"q":"Wer ist Romulus und was macht er den ganzen Tag?","fr":"Qui est Romulus et que fait-il toute la journée ?","minWords":12,"keywords":["Kaiser","Hühner"],"model":"Romulus ist der letzte Kaiser von Westrom. Statt zu regieren, züchtet er Hühner und frühstückt in aller Ruhe."},
+      {"q":"Warum will Romulus das Reich nicht retten?","fr":"Pourquoi Romulus ne veut-il pas sauver l'empire ?","minWords":12,"connectors":["weil","denn","deshalb"],"keywords":["Reich"],"model":"Er will das Reich nicht retten, weil er Rom für ungerecht hält. Deshalb will er als Richter Roms dessen Untergang."},
+      {"q":"Ist Romulus ein Held oder ein Verräter? Was denkst du?","fr":"Romulus est-il un héros ou un traître ?","minWords":15,"connectors":["einerseits","andererseits","weil","aber","meiner Meinung nach"],"model":"Einerseits verrät er sein Reich, andererseits handelt er aus Überzeugung. Meiner Meinung nach ist er ein mutiger Held, weil er die Wahrheit zeigt."}
+    ]},
+    {"id":"d-bahnwaerter","title":"Discuter de « Bahnwärter Thiel »","level":"B2","intro":"Utilise le vocabulaire de la fiche de lecture.","questions":[
+      {"q":"Beschreibe Thiel. Was für ein Mensch ist er?","fr":"Décris Thiel.","minWords":15,"keywords":["Bahnwärter","pflichtbewusst"],"model":"Thiel ist ein pflichtbewusster, frommer Bahnwärter. Er wirkt stark, ist aber innerlich abhängig von seiner zweiten Frau Lene."},
+      {"q":"Vergleiche Minna und Lene.","fr":"Compare Minna et Lene.","minWords":15,"connectors":["während","im Gegensatz zu","dagegen","wohingegen"],"keywords":["Minna","Lene"],"model":"Während Minna zart und sanft ist, ist Lene kräftig und herrschsüchtig. Im Gegensatz zu Minna misshandelt Lene den kleinen Tobias."},
+      {"q":"Was symbolisiert der Zug in der Novelle?","fr":"Que symbolise le train ?","minWords":12,"keywords":["Zug","Technik"],"connectors":["weil","denn","deshalb"],"model":"Der Zug symbolisiert die zerstörerische Kraft der modernen Technik, denn er tötet am Ende Tobias."},
+      {"q":"Ist Thiel schuldig? Nimm Stellung.","fr":"Thiel est-il coupable ?","minWords":20,"connectors":["einerseits","andererseits","obwohl","trotzdem","meiner Meinung nach"],"model":"Einerseits hat Thiel zwei Menschen getötet, andererseits ist er durch Trieb und Milieu bestimmt. Obwohl er schuldig ist, verdient er meiner Meinung nach auch Mitleid."}
+    ]},
+    {"id":"d-handy","title":"Débat : le portable à l'école","level":"B2","intro":"Argumente : thèse, argument, exemple, conclusion.","questions":[
+      {"q":"Sollten Handys in der Schule verboten werden? Was ist deine Meinung?","fr":"Faut-il interdire les portables à l'école ?","minWords":20,"connectors":["meiner Meinung nach","weil","deshalb","zum Beispiel"],"model":"Meiner Meinung nach sollten Handys im Unterricht verboten werden, weil sie stark ablenken. Zum Beispiel schauen viele Schüler ständig auf ihre Nachrichten."},
+      {"q":"Nenne ein Gegenargument und widerlege es.","fr":"Donne un contre-argument et réfute-le.","minWords":20,"connectors":["zwar","aber","einerseits","andererseits","trotzdem"],"model":"Zwar kann man mit dem Handy schnell Informationen suchen, aber dafür gibt es Computer in der Schule. Trotzdem sollte man den Umgang mit Medien lernen."},
+      {"q":"Formuliere ein Fazit.","fr":"Formule une conclusion.","minWords":15,"connectors":["zusammenfassend","insgesamt","deshalb","folglich"],"model":"Zusammenfassend lässt sich sagen, dass ein Handyverbot im Unterricht sinnvoll ist, in den Pausen jedoch nicht."}
+    ]},
+    {"id":"d-ki","title":"Débat : l'intelligence artificielle à l'école","level":"C1","intro":"Utilise des connecteurs soutenus et au moins une nominalisation.","questions":[
+      {"q":"Welche Chancen bietet künstliche Intelligenz für das Lernen?","fr":"Quelles chances offre l'IA pour apprendre ?","minWords":25,"connectors":["zudem","darüber hinaus","indem","sodass"],"keywords":["künstliche Intelligenz","lernen"],"model":"Künstliche Intelligenz kann das Lernen individualisieren, indem sie Übungen an das Niveau der Schüler anpasst. Darüber hinaus erhält man sofort Rückmeldungen, sodass man Fehler schneller korrigiert."},
+      {"q":"Welche Risiken siehst du?","fr":"Quels risques vois-tu ?","minWords":25,"connectors":["allerdings","jedoch","infolgedessen","zumal"],"model":"Allerdings besteht die Gefahr, dass Schüler nicht mehr selbst denken, zumal die Antworten der KI nicht immer stimmen. Infolgedessen müssen sie lernen, Quellen kritisch zu prüfen."},
+      {"q":"Wie sollte die Schule darauf reagieren?","fr":"Comment l'école devrait-elle réagir ?","minWords":20,"connectors":["deshalb","folglich","sofern","es sei denn"],"model":"Die Schule sollte KI deshalb nicht verbieten, sondern ihren verantwortungsvollen Gebrauch unterrichten, sofern der Datenschutz gewährleistet ist."}
+    ]},
+    {"id":"d-kunst","title":"Débat : à quoi sert la littérature ?","level":"C2","intro":"Registre soutenu : Funktionsverbgefüge, participes étendus, connecteurs C2.","questions":[
+      {"q":"Welche Aufgabe hat Literatur in einer Gesellschaft?","fr":"Quel rôle la littérature joue-t-elle dans une société ?","minWords":30,"connectors":["insofern als","zumal","indem"],"keywords":["Literatur","Gesellschaft"],"model":"Literatur erfüllt insofern eine gesellschaftliche Aufgabe, als sie Missstände zur Sprache bringt und Gewissheiten in Frage stellt."},
+      {"q":"Kann ein Theaterstück wie Romulus der Große heute noch etwas bewirken?","fr":"Une pièce comme Romulus peut-elle encore avoir un effet aujourd'hui ?","minWords":30,"connectors":["wenngleich","geschweige denn","angesichts","ungeachtet"],"model":"Wenngleich das Stück vor über siebzig Jahren entstand, bleibt es angesichts heutiger Machtspiele aktuell, da es den Mythos des Heldentums entlarvt."}
+    ]}
+  ]
+}

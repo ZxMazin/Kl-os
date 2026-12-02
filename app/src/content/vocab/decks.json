@@ -1,0 +1,10 @@
+[
+  {"id": "literatur", "title": "Analyse littéraire", "description": "Oxymoron, Anagnorisis, Exposition, Peripetie… les termes pour analyser un texte ou une pièce.", "focus": true},
+  {"id": "gehoben", "title": "Vocabulaire soutenu (lectures)", "description": "geschändet, vermählt… mots soutenus tirés des lectures, notamment Romulus der Große.", "focus": true},
+  {"id": "bahnwaerter", "title": "Bahnwärter Thiel", "description": "Le vocabulaire de la novelle de Hauptmann et du naturalisme.", "focus": true},
+  {"id": "konnektoren", "title": "Connecteurs", "description": "Sens et catégorie des connecteurs : zumal, sofern, infolgedessen, stattdessen…", "focus": true},
+  {"id": "argumentation", "title": "Argumentation & société", "description": "Vocabulaire abstrait : Gesellschaft, Technologie, Umwelt, Politik ; formules pour argumenter."},
+  {"id": "verben", "title": "Verbes B2–C1", "description": "Verbes avec formes principales et préposition / cas régis."},
+  {"id": "allgemein", "title": "Vocabulaire général B1–C1", "description": "Noms, adjectifs et adverbes fréquents à l'écrit."},
+  {"id": "grundwortschatz", "title": "Vocabulaire de base A1–A2", "description": "Les mots essentiels du quotidien."}
+]

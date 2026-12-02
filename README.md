@@ -1,68 +1,92 @@
-# Kléos — Deutsch B1 → C1
+# Kléos — Deutsch A1 → C2
 
-Web app (PWA) pour progresser en allemand du B1 au C1 : grammaire pure, vocabulaire en répétition espacée,
-carnet d'erreurs, test hebdomadaire et suivi. Explications en français, exercices en allemand.
-Fonctionne sur ordinateur et téléphone, s'installe comme une app et marche hors ligne.
+Application web (PWA) pour apprendre l'allemand comme un jeu : **parcours guidé A1 → C2** (style Duolingo),
+grammaire, vocabulaire en répétition espacée, **oral** (prononciation et discussion avec reconnaissance vocale),
+**jeux**, fiche de lecture **Bahnwärter Thiel**, **comptes**, **classement** entre élèves, **espace admin** et
+**notifications**. Interface sombre, en français ; exercices en allemand. Fonctionne sur ordinateur et téléphone,
+s'installe comme une application et marche hors ligne.
 
-## Lancer
+---
+
+## Mettre le site en ligne sur Hostinger
+
+La **racine de ce dépôt est directement le site compilé** (`index.html`, `assets/`, `sw.js`…) plus l'API PHP (`api/`).
+Il n'y a **aucune étape de compilation à faire sur Hostinger**.
+
+### Option A — Déploiement Git (recommandé)
+1. hPanel → **Sites web → Gérer → Avancé → Git**.
+2. Dépôt : ce dépôt GitHub. **Branche : celle qui contient la dernière version** (actuellement `claude/hopeful-johnson-7137jr`,
+   ou `main` après fusion). Répertoire d'installation : laisser vide (= `public_html`).
+3. Cliquer **Déployer**. Active le **déploiement automatique** (webhook) pour que chaque push mette le site à jour.
+
+### Option B — Envoi manuel
+Envoyer dans `public_html` : `index.html`, `sw.js`, `manifest.webmanifest`, `icon*`, `assets/`, `api/` et `.htaccess`
+(par le Gestionnaire de fichiers ou FTP).
+
+### Puis, une seule fois
+1. **SSL** : hPanel → Sécurité → SSL → activer le certificat gratuit. (HTTPS est obligatoire pour le micro,
+   les notifications et l'installation de l'app. Le `.htaccess` redirige automatiquement vers HTTPS.)
+2. **PHP 8.1 ou plus** : hPanel → Avancé → Configuration PHP.
+3. **Base de données** — deux possibilités :
+   - **Rien à faire** : sans configuration, l'API crée une base SQLite dans `api/data/` (protégée par `.htaccess`).
+     Pratique pour démarrer.
+   - **MySQL (conseillé pour durer)** : hPanel → Bases de données → MySQL → créer une base et un utilisateur, puis
+     copier `api/config.sample.php` en `api/config.php` (Gestionnaire de fichiers) et y mettre les identifiants.
+     `config.php` n'est jamais dans Git et n'est jamais servi au navigateur. Les tables se créent toutes seules.
+4. Ouvrir le site et **créer le premier compte : il devient automatiquement administrateur** (menu « Admin »).
+
+Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration => false`) ou exiger un
+**code d'invitation** pour ta classe (`invite_code => 'gymnase-4B'`).
+
+---
+
+## Fonctionnalités
+
+| | |
+|---|---|
+| **Parcours** | 6 sections (A1, A2, B1, B2, C1, C2), 88 leçons en chemin, déverrouillage progressif, contrôle de fin de niveau, bouton « Sauter ici » (test d'accès à 80 %). Les erreurs reviennent en fin de leçon. |
+| **Niveau A1 → C2** | Échelle CECR visible partout ; un niveau est validé quand toutes ses leçons sont réussies. |
+| **XP, série, quêtes** | XP pour chaque réponse, leçon, jeu et exercice oral ; série de jours (objectif quotidien) ; 3 quêtes du jour. |
+| **Grammaire** | 30 fiches (règle + exercices A1 → C2), 6 types d'exercices, correction immédiate qui rappelle la règle, paliers à 80 %, drills chronométrés. |
+| **Vocabulaire** | ~270 cartes (dont Bahnwärter Thiel et vocabulaire de base), répétition espacée, exercices générés, mots personnels en listes. |
+| **Oral** | 8 leçons de prononciation pour francophones (ü/ö, ich/ach-Laut, r, st/sp, finales…) : écoute du modèle (normal/lent), reconnaissance vocale mot à mot, enregistrement pour se réécouter. 7 discussions guidées (A1 → C2) avec analyse de la réponse et réponse modèle. |
+| **Jeux** | Artikel-Blitz, Memory, Konnektor-Sprint, Buchstabensalat, Satzbau-Turbo. |
+| **Lectures** | Bahnwärter Thiel : repères, résumés des 3 chapitres, personnages, motifs, naturalisme, phrases d'analyse, quiz, discussion orale. |
+| **Comptes** | Inscription / connexion, profil et avatar, synchronisation automatique entre appareils, mode sans compte possible. |
+| **Classement** | Ligue de la semaine (remise à zéro le lundi) et classement général. |
+| **Admin** | Statistiques, liste des élèves (niveau, XP, série, dernière activité), rôles, désactivation, nouveau mot de passe, suppression, annonces. |
+| **Notifications** | Centre de notifications (objectif, cartes, erreurs, test, niveau validé, dépassement au classement, annonces) et rappel quotidien du navigateur. |
+| **App de bureau** | Installable depuis Chrome/Edge (bouton Installer), Safari (Ajouter au Dock) et sur téléphone. Fonctionne hors ligne. |
+
+Limites connues : la reconnaissance vocale fonctionne dans Chrome, Edge et Safari (pas Firefox) ; les rappels
+arrivent quand l'app est ouverte ou installée (Chrome/Edge peuvent aussi les afficher en arrière-plan) — de vraies
+notifications « push » serveur demanderaient un service supplémentaire.
+
+---
+
+## Développer
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm test           # tests + validation de tout le contenu JSON
-npm run build      # version de production dans dist/ (à héberger sur n'importe quel serveur statique)
+npm run api      # API PHP locale (SQLite) sur http://127.0.0.1:8000
+npm run dev      # app sur http://localhost:5173 (l'API est relayée)
+npm test         # tests du contenu, de la logique et de l'API PHP
+npm run build    # recompile le site à la racine du dépôt — à committer avant de pousser
 ```
 
-Pour l'installer sur le téléphone : ouvrir la version hébergée dans le navigateur → « Ajouter à l'écran d'accueil ».
+Le code source est dans `app/` (React + TypeScript + Vite), l'API dans `api/` (PHP 8.1+, PDO MySQL/SQLite).
 
-## Ce que contient le MVP
-
-- **Grammaire** (24 fiches, ~300 exercices) : modules Verbes, Cas/noms/adjectifs, Ordre des mots,
-  Connecteurs & phrases complexes. Chaque fiche = règle (tableaux, exemples) + exercices par palier B1/B2/C1
-  (le palier suivant s'ouvre à 80 %). Types : texte à trous, QCM, transformation, mots à remettre dans l'ordre,
-  erreur à corriger, classement. Correction immédiate avec rappel de la règle.
-- **Drills chronométrés** : présent, formes principales, terminaisons d'adjectifs, cas après préposition (générés à l'infini).
-- **Vocabulaire** : ~210 cartes (analyse littéraire, vocabulaire soutenu des lectures, connecteurs, argumentation,
-  verbes avec formes et rection, général), répétition espacée type Anki, exercices générés (article, pluriel, sens,
-  traduction, contexte, formes) et séries ciblées (collocations, Wortbildung, synonymes, définitions).
-  Ajout de **mots personnels** rangés en listes.
-- **Carnet d'erreurs** : chaque erreur revient à 1, 3 puis 7 jours, jusqu'à 3 réussites de suite.
-- **Test hebdomadaire** (20 questions) : le premier porte sur les points faibles des deux dernières évaluations,
-  les suivants visent les fiches au score le plus bas. Niveau estimé B1/B2/C1.
-- **Tableau de bord** : objectif quotidien en minutes, série de jours, scores par fiche et par thème, courbes.
-- **Sauvegarde** : tout est stocké localement (IndexedDB) ; export/import JSON dans Réglages.
-
-## Ajouter du contenu
-
-Tout est en JSON dans `src/content/` :
+### Ajouter du contenu
+Tout est en JSON dans `app/src/content/` :
 
 | Fichier | Contenu |
 |---|---|
-| `grammar/<id>.json` | une fiche : `rule` (blocs `h`, `p`, `table`, `ex`, `tip`, `list`) + `exercises` |
-| `vocab/<deck>.json` | cartes d'un paquet (`de`, `art`, `pl`, `pos`, `fr`, `ex`, `forms`, `rek`, `syn`, `ant`, `lvl`) |
-| `vocab/decks.json`, `vocab/sets.json` | paquets et séries d'exercices de vocabulaire |
-| `verbs.json` | verbes des drills (6 formes du présent, Präteritum, Partizip II, auxiliaire) |
+| `curriculum.json` | le parcours : sections → unités → leçons (`grammar`, `vocab`, `set`, `drill`, `game`, `speak`, `discuss`, `book`, `bookquiz`, `checkpoint`) |
+| `grammar/<id>.json` | une fiche : `rule` (blocs `h`, `p`, `table`, `ex`, `tip`, `list`) + `exercises` (niveaux A1 → C2) |
+| `vocab/<deck>.json`, `vocab/decks.json`, `vocab/sets.json` | cartes, paquets et séries d'exercices |
+| `speech.json` | leçons de prononciation et scénarios de discussion |
+| `books/<id>.json` | fiches de lecture |
+| `verbs.json` | verbes des drills |
 
-Un nouveau fichier dans `grammar/` apparaît automatiquement. Lancer `npm test` après une modification :
-le test vérifie que chaque exercice est bien formé et que sa réponse modèle est acceptée.
-
-Formats d'exercices (voir `src/lib/types.ts`) :
-
-```json
-{"id":"x-01","type":"gap","level":"B1","q":"Er ___ (finden) das gut.","a":[["findet"]],"why":"…"}
-{"id":"x-02","type":"mcq","level":"B1","q":"…","options":["A","B"],"a":1}
-{"id":"x-03","type":"transform","level":"B2","task":"Mets au passif.","q":"…","a":["réponse modèle","variante"]}
-{"id":"x-04","type":"order","level":"B1","words":["Am","Ende","hat","Odoaker","gesiegt"],"a":["autre ordre accepté"]}
-{"id":"x-05","type":"error","level":"B1","q":"phrase fautive","a":["phrase corrigée"]}
-{"id":"x-06","type":"classify","level":"B2","cats":["kausal","konsekutiv"],"items":[["denn","kausal"]]}
-```
-
-La correction ignore espaces et ponctuation finale, accepte `ss` pour `ß`, mais signale les erreurs de majuscule.
-Pour les transformations libres, l'élève peut valider lui-même une formulation équivalente.
-
-## Suite prévue
-
-- **Atelier d'écriture** (phrases puis paragraphes, correction par un modèle de langage séparant grammaire,
-  vocabulaire et contenu). La clé d'API ne doit jamais être dans le code du navigateur : il faudra une petite
-  fonction serveur (proxy) qui lit la clé dans une variable d'environnement.
-- Synchronisation entre appareils (aujourd'hui : export/import manuel).
+`npm test` vérifie que chaque exercice est bien formé, que sa réponse modèle est acceptée et que chaque leçon du
+parcours pointe vers un contenu existant.

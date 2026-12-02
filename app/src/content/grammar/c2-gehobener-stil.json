@@ -1,0 +1,33 @@
+{
+  "id": "c2-gehobener-stil",
+  "module": "stil",
+  "title": "Connecteurs et tournures du registre soutenu",
+  "summary": "insofern als, geschweige denn, es sei denn, wenngleich, ungeachtet, angesichts.",
+  "rule": [
+    {"table": {"head": ["Connecteur", "Catégorie", "Sens", "Exemple"], "rows": [
+      ["**insofern / insoweit, als**", "kausal / restrictif", "dans la mesure où", "Das Stück ist modern, **insofern als** es Heldentum entlarvt."],
+      ["**geschweige denn**", "additif (négatif)", "encore moins", "Er kann das Reich nicht verwalten, **geschweige denn** retten."],
+      ["**es sei denn, (dass)**", "konditional (restrictif)", "à moins que", "Rom fällt, **es sei denn**, ein Wunder geschieht."],
+      ["**wenngleich / wiewohl**", "konzessiv", "bien que (soutenu)", "**Wenngleich** er faul wirkt, handelt er konsequent."],
+      ["**zumal (da)**", "kausal", "d'autant plus que", "…, **zumal** niemand ihn ernst nimmt."],
+      ["**ungeachtet** + Gen.", "konzessiv", "en dépit de", "**Ungeachtet** aller Warnungen …"],
+      ["**angesichts** + Gen.", "kausal", "face à, vu", "**Angesichts** der Lage …"],
+      ["**sofern nicht**", "konditional", "sauf si", "**Sofern nicht** anders angegeben …"],
+      ["**als dass** + Konj. II", "konsekutiv (négatif)", "pour que (après zu …)", "Er ist zu klug, **als dass** er kämpfen **würde**."],
+      ["**ohne dass** + Konj. II", "modal (irréel)", "sans que", "Er sprach, **ohne dass** jemand zugehört **hätte**."]
+    ]}},
+    {"tip": "« **es sei denn** » est suivi d'une principale (verbe en 2e position) ou de « dass » + verbe à la fin : …, es sei denn, ein Wunder **geschieht** / …, es sei denn, dass ein Wunder **geschieht**."}
+  ],
+  "exercises": [
+    {"id":"c2gs-01","type":"mcq","level":"C2","q":"„Er kann kaum gehen, ___ laufen.“","options":["geschweige denn","es sei denn","insofern als","zumal"],"a":0,"why":"geschweige denn = encore moins (après une négation)."},
+    {"id":"c2gs-02","type":"mcq","level":"C2","q":"„Wir fahren morgen los, ___ es schneit.“","options":["es sei denn","geschweige denn","wenngleich","angesichts"],"a":0,"why":"es sei denn = à moins que."},
+    {"id":"c2gs-03","type":"gap","level":"C2","q":"Der Kaiser ist ein Held, ___ ___ er die Lüge des Heldentums entlarvt. (dans la mesure où)","a":[["insofern","insoweit"],["als"]],"why":"insofern, als …"},
+    {"id":"c2gs-04","type":"gap","level":"C2","q":"___ der drohenden Katastrophe bleibt der Hof erstaunlich ruhig. (face à)","a":[["Angesichts"]],"why":"angesichts + génitif."},
+    {"id":"c2gs-05","type":"gap","level":"C2","q":"___ aller Einwände hielt er an seinem Plan fest. (en dépit de)","a":[["Ungeachtet","Trotz"]],"why":"ungeachtet + génitif (soutenu)."},
+    {"id":"c2gs-06","type":"transform","level":"C2","task":"Réécris avec « zu …, als dass » (Konjunktiv II).","q":"Er ist sehr stolz. Er bittet nicht um Hilfe.","a":["Er ist zu stolz, als dass er um Hilfe bitten würde.","Er ist zu stolz, als dass er um Hilfe bäte."],"why":"zu + adjectif, als dass + Konj. II."},
+    {"id":"c2gs-07","type":"transform","level":"C2","task":"Réécris avec « wenngleich ».","q":"Obwohl das Stück komisch ist, hat es einen ernsten Kern.","a":["Wenngleich das Stück komisch ist, hat es einen ernsten Kern."],"why":"wenngleich = obwohl (soutenu), verbe à la fin."},
+    {"id":"c2gs-08","type":"error","level":"C2","q":"Er verließ den Saal, ohne dass jemand es bemerkt hat.","a":["Er verließ den Saal, ohne dass jemand es bemerkt hätte.","Er verliess den Saal, ohne dass jemand es bemerkt hätte.","Er verließ den Saal, ohne dass es jemand bemerkt hätte."],"why":"Registre soutenu : ohne dass + Konjunktiv II (l'action n'a pas eu lieu)."},
+    {"id":"c2gs-09","type":"classify","level":"C2","q":"Catégorie ?","cats":["kausal","konzessiv","konditional"],"items":[["angesichts","kausal"],["ungeachtet","konzessiv"],["es sei denn","konditional"],["wenngleich","konzessiv"],["zumal","kausal"],["sofern nicht","konditional"]],"why":"Voir le tableau de la fiche."},
+    {"id":"c2gs-10","type":"mcq","level":"C2","q":"„Die These überzeugt, ___ sie auf genauer Textarbeit beruht.“","options":["insofern als","geschweige denn","es sei denn","ungeachtet"],"a":0,"why":"insofern als = dans la mesure où."}
+  ]
+}

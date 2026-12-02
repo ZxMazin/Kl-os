@@ -1,0 +1,38 @@
+{
+  "id": "a1-praesens-fragen",
+  "module": "bases",
+  "title": "Présent régulier et questions",
+  "summary": "ich wohne, du spielst ; Wo wohnst du? Kommst du mit?",
+  "rule": [
+    {"table": {"head": ["", "wohnen", "spielen", "terminaison"], "rows": [
+      ["ich", "wohne", "spiele", "-e"],
+      ["du", "wohnst", "spielst", "-st"],
+      ["er/sie/es", "wohnt", "spielt", "-t"],
+      ["wir", "wohnen", "spielen", "-en"],
+      ["ihr", "wohnt", "spielt", "-t"],
+      ["sie/Sie", "wohnen", "spielen", "-en"]
+    ]}},
+    {"h": "Les questions"},
+    {"list": ["**Question ouverte** : mot interrogatif + verbe + sujet — **Wo wohnst du?**", "**Question fermée** (oui/non) : verbe en 1re position — **Wohnst du in Bern?**"]},
+    {"table": {"head": ["Mot", "Sens", "Mot", "Sens"], "rows": [
+      ["wer?", "qui ?", "was?", "quoi ?"],
+      ["wo?", "où ?", "woher?", "d'où ?"],
+      ["wohin?", "vers où ?", "wann?", "quand ?"],
+      ["wie?", "comment ?", "warum?", "pourquoi ?"],
+      ["wie viel?", "combien ?", "welcher/-e/-es?", "quel ?"]
+    ]}},
+    {"ex": ["Woher **kommst** du? — Ich **komme** aus Neuenburg.", "**Spielst** du Fussball? — Ja, ich **spiele** jeden Mittwoch."]}
+  ],
+  "exercises": [
+    {"id":"a1pf-01","type":"gap","level":"A1","q":"Wo ___ (wohnen) du? — Ich ___ (wohnen) in Freiburg.","a":[["wohnst"],["wohne"]],"why":"du -st, ich -e."},
+    {"id":"a1pf-02","type":"gap","level":"A1","q":"Er ___ (spielen) Gitarre und sie ___ (lernen) Deutsch.","a":[["spielt"],["lernt"]],"why":"er/sie -t."},
+    {"id":"a1pf-03","type":"gap","level":"A1","q":"Wir ___ (machen) Hausaufgaben. Was ___ (machen) ihr?","a":[["machen"],["macht"]],"why":"wir -en, ihr -t."},
+    {"id":"a1pf-04","type":"mcq","level":"A1","q":"___ kommst du? — Aus Genf.","options":["Wo","Woher","Wohin","Wann"],"a":1,"why":"Origine → woher."},
+    {"id":"a1pf-05","type":"mcq","level":"A1","q":"___ heisst du? — Ich heisse Paul.","options":["Was","Wer","Wie","Wo"],"a":2,"why":"Wie heisst du? = Comment t'appelles-tu ?"},
+    {"id":"a1pf-06","type":"order","level":"A1","words":["Wann","beginnt","der","Unterricht"],"end":"?","why":"Mot interrogatif + verbe + sujet."},
+    {"id":"a1pf-07","type":"order","level":"A1","words":["Kommst","du","morgen","mit"],"end":"?","why":"Question fermée : verbe en tête, particule (mit) à la fin."},
+    {"id":"a1pf-08","type":"transform","level":"A1","task":"Pose la question fermée (oui/non).","q":"Du spielst Tennis.","a":["Spielst du Tennis?"],"why":"Verbe en 1re position."},
+    {"id":"a1pf-09","type":"error","level":"A1","q":"Wo du wohnst?","a":["Wo wohnst du?"],"why":"Question : mot interrogatif puis verbe puis sujet."},
+    {"id":"a1pf-10","type":"gap","level":"A1","q":"___ ist das? — Das ist mein Lehrer. ___ machst du am Wochenende?","a":[["Wer"],["Was"]],"why":"Personne → wer ; chose → was."}
+  ]
+}

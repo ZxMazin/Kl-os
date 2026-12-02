@@ -1,0 +1,28 @@
+{
+  "id": "a2-saetze",
+  "module": "bases",
+  "title": "Premières subordonnées et Perfekt",
+  "summary": "weil, dass, wenn ; ich habe gespielt, ich bin gegangen.",
+  "rule": [
+    {"h": "weil, dass, wenn : le verbe va à la fin"},
+    {"ex": ["Ich bleibe zu Hause, **weil** ich krank **bin**.", "Ich glaube, **dass** er heute **kommt**.", "**Wenn** es regnet, **lese** ich. (subordonnée en tête → verbe de la principale juste après la virgule)"]},
+    {"h": "Le Perfekt (passé composé)"},
+    {"p": "**haben / sein** (position 2) + **Partizip II** (à la fin). sein pour les verbes de déplacement et de changement d'état : ich **bin** gefahren, er **ist** gekommen. Sinon haben : ich **habe** gespielt."},
+    {"table": {"head": ["Verbe", "Partizip II"], "rows": [
+      ["spielen, machen, kaufen (réguliers)", "**ge**spiel**t**, **ge**mach**t**, **ge**kauf**t**"],
+      ["gehen, kommen, sehen, essen (irréguliers)", "**ge**gang**en**, **ge**komm**en**, **ge**seh**en**, **ge**gess**en**"]
+    ]}}
+  ],
+  "exercises": [
+    {"id":"a2sz-01","type":"order","level":"A2","words":["Ich","komme","nicht,","weil","ich","krank","bin"],"why":"weil → verbe à la fin."},
+    {"id":"a2sz-02","type":"transform","level":"A2","task":"Relie avec « weil ».","q":"Ich lerne Deutsch. Ich will in Berlin studieren.","a":["Ich lerne Deutsch, weil ich in Berlin studieren will."],"why":"Le verbe conjugué (will) va tout à la fin."},
+    {"id":"a2sz-03","type":"gap","level":"A2","q":"Ich hoffe, dass du morgen ___. (kommen)","a":[["kommst"]],"why":"dass → verbe à la fin."},
+    {"id":"a2sz-04","type":"error","level":"A2","q":"Ich bleibe zu Hause, weil ich bin müde.","a":["Ich bleibe zu Hause, weil ich müde bin."],"why":"weil → verbe à la fin."},
+    {"id":"a2sz-05","type":"gap","level":"A2","q":"Gestern ___ ich Fussball ___ (spielen).","a":[["habe"],["gespielt"]],"why":"Perfekt : habe + gespielt."},
+    {"id":"a2sz-06","type":"gap","level":"A2","q":"Am Wochenende ___ wir nach Luzern ___ (fahren).","a":[["sind"],["gefahren"]],"why":"Déplacement → sein : sind gefahren."},
+    {"id":"a2sz-07","type":"mcq","level":"A2","q":"„Was ___ du gestern gemacht?“","options":["bist","hast","hat","haben"],"a":1,"why":"machen → haben : du hast gemacht."},
+    {"id":"a2sz-08","type":"gap","level":"A2","q":"Wenn es morgen regnet, ___ wir ins Museum. (gehen)","a":[["gehen"]],"why":"Subordonnée en tête : verbe de la principale tout de suite après la virgule."},
+    {"id":"a2sz-09","type":"classify","level":"A2","q":"haben ou sein au Perfekt ?","cats":["haben","sein"],"items":[["spielen","haben"],["gehen","sein"],["essen","haben"],["kommen","sein"],["kaufen","haben"],["fahren (nach Bern)","sein"]],"why":"Déplacement → sein ; le reste → haben."},
+    {"id":"a2sz-10","type":"error","level":"A2","q":"Ich habe gestern ins Kino gegangen.","a":["Ich bin gestern ins Kino gegangen."],"why":"gehen (déplacement) → sein."}
+  ]
+}

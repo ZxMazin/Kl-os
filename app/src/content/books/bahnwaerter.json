@@ -1,0 +1,91 @@
+{
+  "id": "bahnwaerter",
+  "title": "Bahnwärter Thiel",
+  "author": "Gerhart Hauptmann",
+  "year": 1888,
+  "genre": "Novellistische Studie (Novelle)",
+  "epoch": "Naturalismus",
+  "deck": "bahnwaerter",
+  "intro": [
+    {"p": "**Gerhart Hauptmann** (1862–1946, prix Nobel de littérature 1912) publie *Bahnwärter Thiel* en 1888 avec le sous-titre **« novellistische Studie »**. C'est l'un des textes fondateurs du **naturalisme** allemand : l'histoire d'un garde-barrière de la Mark Brandenburg, pris entre le souvenir de sa première femme et la domination de la seconde, qui finit dans la folie et le meurtre."},
+    {"table": {"head": ["Repère", ""], "rows": [
+      ["Auteur", "Gerhart Hauptmann (1862–1946)"],
+      ["Parution", "1888"],
+      ["Genre", "Novelle (« novellistische Studie »), 3 chapitres"],
+      ["Époque", "Naturalisme (avec des éléments symbolistes : visions, couleurs)"],
+      ["Lieu", "la forêt de pins de la Mark Brandenburg, le long d'une ligne de chemin de fer ; l'église de Neu-Zittau"],
+      ["Narrateur", "Er-Erzähler, souvent proche des perceptions de Thiel"]
+    ]}},
+    {"ex": ["Début du texte : « Allsonntäglich saß der Bahnwärter Thiel in der Kirche zu Neu-Zittau, ausgenommen die Tage, an denen er Dienst hatte oder krank war und zu Bett lag. »"]}
+  ],
+  "chapters": [
+    {"n": 1, "title": "Kapitel 1 — Zwei Frauen", "blocks": [
+      {"p": "Thiel est **garde-barrière** (Bahnwärter) depuis des années ; homme pieux, fiable et silencieux, il va chaque dimanche à l'église. Sa première femme, **Minna**, frêle et délicate, **meurt en couches** en donnant naissance à leur fils **Tobias**."},
+      {"p": "Pour que l'enfant ait une mère, Thiel épouse rapidement **Lene**, une ancienne vachère (*Kuhmagd*), robuste, dure et dominatrice. Elle prend le contrôle du ménage — et de Thiel, qui lui est soumis physiquement. Un an plus tard, Lene a elle-même un enfant."},
+      {"p": "Thiel mène une **double vie** : à la maison, il subit Lene ; dans sa **cabane de garde** (*Wärterbude*) au milieu de la forêt, il entretient le **culte de Minna** (photo, Bible, recueil de cantiques) et « converse » avec la morte pendant ses services de nuit. La cabane est un lieu presque sacré où Lene n'a pas sa place."}
+    ], "keywords": ["der Bahnwärter", "die Wärterbude", "die Kuhmagd", "die Andacht", "das Doppelleben"]},
+    {"n": 2, "title": "Kapitel 2 — Der Acker", "blocks": [
+      {"p": "Lene **maltraite Tobias**, enfant chétif, et favorise son propre fils. Un jour, Thiel est témoin de ces mauvais traitements, se met en colère… puis **se soumet de nouveau** à Lene sans rien faire : sa dépendance (*Hörigkeit*) est plus forte que sa volonté."},
+      {"p": "La compagnie de chemin de fer attribue à Thiel un **champ** (*Acker*) près de sa cabane. Lene veut le cultiver : elle va donc venir près de la Bude — les deux mondes que Thiel séparait vont se toucher."},
+      {"p": "La nuit, pendant son service, Thiel a une **vision** inquiétante de Minna, qui s'éloigne le long des voies en portant quelque chose. Le passage du **train** est décrit comme celui d'un monstre menaçant ; la nature, les couleurs (le **rouge**) et le bruit créent une atmosphère d'angoisse qui annonce la catastrophe."}
+    ], "keywords": ["der Acker", "misshandeln", "die Hörigkeit", "die Vision", "der Schnellzug"]},
+    {"n": 3, "title": "Kapitel 3 — Die Katastrophe", "blocks": [
+      {"p": "Lene vient travailler le champ avec les enfants. Faute de surveillance, **Tobias est happé par le train rapide**. Il est gravement blessé et **meurt**."},
+      {"p": "Thiel s'effondre : chocs, hallucinations, il se reproche de ne pas avoir protégé l'enfant et voit en Lene la coupable. Les visions de Minna et ses pulsions meurtrières se mêlent."},
+      {"p": "Le lendemain, on découvre **Lene et le bébé assassinés**. Thiel est retrouvé **sur la voie**, à l'endroit de l'accident, serrant le **bonnet de Tobias** (*Pudelmütze*). Il est interné dans le **service psychiatrique de la Charité** à Berlin."}
+    ], "keywords": ["das Unglück", "überfahren", "der Wahnsinn", "die Pudelmütze", "die Irrenanstalt"]}
+  ],
+  "characters": [
+    {"name": "Thiel", "desc": "Garde-barrière consciencieux, pieux, taiseux, physiquement fort mais **psychiquement dépendant**. Partagé entre l'amour spirituel pour Minna et l'attirance physique pour Lene ; son refoulement mène à l'explosion finale."},
+    {"name": "Minna", "desc": "Première femme, **frêle et douce**, morte en couches. Elle représente l'amour spirituel, la pureté ; après sa mort elle reste présente dans la Bude et dans les visions de Thiel."},
+    {"name": "Lene", "desc": "Seconde femme, ancienne vachère, **robuste, autoritaire, sensuelle**. Elle domine Thiel, maltraite Tobias. Elle incarne l'instinct, la matière, la force brute."},
+    {"name": "Tobias", "desc": "Fils de Thiel et Minna, enfant **chétif**, souffre-douleur de Lene. Sa mort déclenche la folie de Thiel."},
+    {"name": "Le bébé de Lene", "desc": "Fils de Thiel et Lene, préféré par sa mère ; il est tué avec elle à la fin."}
+  ],
+  "motifs": [
+    {"name": "Die Eisenbahn / der Zug", "desc": "Symbole de la **technique moderne** et d'une force **aveugle et destructrice** (le train est décrit comme un monstre). Il rythme la vie de Thiel et devient l'instrument du destin."},
+    {"name": "Die Wärterbude", "desc": "Espace **sacré** de Thiel, lieu du souvenir de Minna (« lieu consacré »). Quand Lene s'en approche avec le champ, l'équilibre se brise."},
+    {"name": "Die Farben (rot)", "desc": "Le **rouge** (soleil couchant, lumière des signaux) annonce le sang et la catastrophe ; les couleurs reflètent l'état psychique de Thiel."},
+    {"name": "Die Natur / der Wald", "desc": "La forêt de pins est tantôt paisible, tantôt menaçante ; la nature participe aux émotions (orage, vent)."},
+    {"name": "Die Pudelmütze", "desc": "Le bonnet brun de Tobias : dernier lien de Thiel avec l'enfant, image finale de sa folie."},
+    {"name": "Doppelleben", "desc": "Deux mondes séparés : **Minna / la Bude / l'esprit** contre **Lene / la maison / le corps**. Le roman montre l'effondrement de cette séparation."}
+  ],
+  "context": [
+    {"h": "Le naturalisme (env. 1880–1900)"},
+    {"list": ["Montrer la réalité **sans l'embellir**, y compris la pauvreté, la maladie, la folie.", "**Déterminisme** : l'être humain est déterminé par l'**hérédité**, le **milieu** et ses **pulsions** (Trieb) — Thiel ne choisit pas librement.", "Personnages issus des **classes populaires**.", "Description **minutieuse**, presque scientifique (« Studie ») ; intérêt pour la psychologie et la pathologie.", "Formule d'Arno Holz : « Kunst = Natur − x »."]},
+    {"tip": "*Bahnwärter Thiel* dépasse le naturalisme pur : les **visions**, les **couleurs symboliques** et la description du train ont une dimension **symboliste**."}
+  ],
+  "bausteine": [
+    "Die Novelle „Bahnwärter Thiel“ von Gerhart Hauptmann erschien 1888 und gehört zur Epoche des Naturalismus.",
+    "Im Mittelpunkt der Handlung steht der Bahnwärter Thiel, der zwischen zwei Frauen hin- und hergerissen ist.",
+    "Thiel führt ein Doppelleben: Während er zu Hause Lene unterworfen ist, widmet er sich in der Wärterbude der Erinnerung an Minna.",
+    "Der Zug symbolisiert die zerstörerische Kraft der modernen Technik.",
+    "Die Farbe Rot kündigt bereits früh die Katastrophe an.",
+    "Dies wird besonders deutlich, als Thiel zusieht, wie Lene Tobias misshandelt, ohne einzugreifen.",
+    "Typisch naturalistisch ist, dass Thiels Handeln durch Trieb und Milieu bestimmt wird.",
+    "Am Ende verliert Thiel den Verstand und wird in die Psychiatrie der Charité eingeliefert."
+  ],
+  "quiz": [
+    {"id":"bt-01","type":"mcq","level":"B1","q":"Wer ist Thiels erste Frau?","options":["Lene","Minna","Julia","Rea"],"a":1,"why":"Minna, frêle, meurt en couches."},
+    {"id":"bt-02","type":"mcq","level":"B1","q":"Welchen Beruf hat Thiel?","options":["Lokführer","Bahnwärter","Bauer","Pfarrer"],"a":1,"why":"Bahnwärter = garde-barrière."},
+    {"id":"bt-03","type":"mcq","level":"B1","q":"Warum heiratet Thiel ein zweites Mal?","options":["aus Liebe zu Lene","damit sich jemand um Tobias kümmert","weil er Geld braucht","weil Minna es wollte"],"a":1,"why":"Il veut une mère pour le petit Tobias."},
+    {"id":"bt-04","type":"mcq","level":"B1","q":"Wo erinnert sich Thiel an Minna?","options":["in der Kirche","in der Wärterbude","auf dem Acker","im Zug"],"a":1,"why":"La Wärterbude est le lieu du culte de Minna."},
+    {"id":"bt-05","type":"classify","level":"B2","q":"Dans quel chapitre ?","cats":["Kapitel 1","Kapitel 2","Kapitel 3"],"items":[["Minna stirbt bei der Geburt von Tobias.","Kapitel 1"],["Thiel heiratet Lene.","Kapitel 1"],["Thiel bekommt einen Acker bei der Bude.","Kapitel 2"],["Thiel sieht, wie Lene Tobias misshandelt.","Kapitel 2"],["Tobias wird vom Zug erfasst.","Kapitel 3"],["Thiel wird in die Charité gebracht.","Kapitel 3"]],"why":"Voir les résumés des chapitres."},
+    {"id":"bt-06","type":"mcq","level":"B2","q":"Was symbolisiert der Zug vor allem?","options":["die Freiheit","die zerstörerische Kraft der Technik","die Liebe zu Minna","die Religion"],"a":1,"why":"Le train : technique moderne, force aveugle et destructrice."},
+    {"id":"bt-07","type":"mcq","level":"B2","q":"Zu welcher Epoche gehört die Novelle?","options":["Romantik","Realismus","Naturalismus","Expressionismus"],"a":2,"why":"1888, naturalisme (avec des éléments symbolistes)."},
+    {"id":"bt-08","type":"mcq","level":"B2","q":"Was ist typisch naturalistisch an Thiel?","options":["Er handelt völlig frei.","Er wird von Trieb und Milieu bestimmt.","Er ist ein adliger Held.","Er lebt in einer Märchenwelt."],"a":1,"why":"Déterminisme : pulsions, milieu, hérédité."},
+    {"id":"bt-09","type":"gap","level":"B2","q":"Thiel führt ein ___: zu Hause Lene, in der Bude Minna.","a":[["Doppelleben"]],"why":"das Doppelleben."},
+    {"id":"bt-10","type":"gap","level":"B2","q":"Lene ___ (misshandeln) Tobias, aber Thiel greift nicht ein.","a":[["misshandelt"]],"why":"misshandeln (inséparable) → sie misshandelt."},
+    {"id":"bt-11","type":"mcq","level":"C1","q":"Welche Farbe kündigt in der Novelle die Katastrophe an?","options":["Blau","Grün","Rot","Weiß"],"a":2,"why":"Le rouge (soleil, signaux) annonce le sang."},
+    {"id":"bt-12","type":"transform","level":"C1","task":"Relie avec « während » (adversativ).","q":"Minna verkörpert die geistige Liebe. Lene steht für Trieb und Körperlichkeit.","a":["Während Minna die geistige Liebe verkörpert, steht Lene für Trieb und Körperlichkeit.","Minna verkörpert die geistige Liebe, während Lene für Trieb und Körperlichkeit steht."],"why":"während adversativ : opposition entre les deux femmes ; verbe à la fin."},
+    {"id":"bt-13","type":"transform","level":"C1","task":"Transforme la Nomengruppe en Nebensatz.","q":"Nach dem Tod seines Sohnes verliert Thiel den Verstand.","a":["Nachdem sein Sohn gestorben ist, verliert Thiel den Verstand.","Nachdem sein Sohn gestorben war, verliert Thiel den Verstand."],"why":"nach dem Tod → nachdem … gestorben ist."},
+    {"id":"bt-14","type":"error","level":"C1","q":"Am Ende Thiel wird in die Charité gebracht, weil er hat seine Frau getötet.","a":["Am Ende wird Thiel in die Charité gebracht, weil er seine Frau getötet hat."],"why":"Inversion après « Am Ende » ; weil → verbe à la fin."}
+  ],
+  "prompts": [
+    "Beschreibe Thiel in drei Sätzen. Welche Eigenschaften hat er?",
+    "Vergleiche Minna und Lene. Benutze „während“ oder „im Gegensatz zu“.",
+    "Was bedeutet der Zug in der Novelle? Begründe deine Meinung.",
+    "Ist Thiel schuldig? Nimm Stellung und verwende „einerseits … andererseits“.",
+    "Warum gehört der Text zum Naturalismus? Nenne zwei Merkmale."
+  ]
+}

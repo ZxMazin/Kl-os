@@ -1,0 +1,8 @@
+[
+  {"id":"bases","title":"Les bases (A1–A2)","description":"sein et haben, articles, présent régulier, questions, datif, premières subordonnées."},
+  {"id":"verbes","title":"Verbes","description":"Présent, temps du passé, futur, modaux, Konjunktiv I et II, passif, particules, verbes à préposition."},
+  {"id":"cas","title":"Cas, noms & adjectifs","description":"Articles et pronoms aux 4 cas, prépositions, déclinaison des adjectifs, comparaison, pluriel et genre des noms."},
+  {"id":"wortstellung","title":"Ordre des mots","description":"Verbe en 2e position, verbe à la fin, inversion, TeKaMoLo, place de nicht."},
+  {"id":"saetze","title":"Connecteurs & phrases complexes","description":"HS-HS / HS-NS, catégories de connecteurs, Konsekutivsätze, nominalisation, relatives, infinitives, connecteurs doubles."},
+  {"id":"stil","title":"Style & perfectionnement (C2)","description":"Participes étendus, Funktionsverbgefüge, connecteurs et tournures du registre soutenu."}
+]

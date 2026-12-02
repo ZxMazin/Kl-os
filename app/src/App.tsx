@@ -1,0 +1,236 @@
+import { useEffect, useState } from 'react';
+import { useRoute, useStore, useStudyTimer, type Store } from './lib/hooks';
+import { guestAccepted, refreshMe, useAuth } from './lib/auth';
+import { api } from './lib/api';
+import { pull, push, startSync } from './lib/sync';
+import { setSfx } from './lib/sfx';
+import { logNotif, maybeRemind, syncReminderConfig } from './lib/notify';
+import { getKv, setKv } from './lib/db';
+import { DrillRun, GrammarIndex, GrammarPractice, NotFound, TopicPage } from './pages/Grammar';
+import { MyWords, VocabIndex, VocabPractice, VocabReview, VocabSet } from './pages/Vocab';
+import { ErrorReview, ErrorsPage } from './pages/Errors';
+import { TestPage } from './pages/Test';
+import { ProgressPage } from './pages/Progress';
+import { SettingsPage } from './pages/Settings';
+import { Learn } from './pages/Learn';
+import { JumpTest, LessonRunner } from './pages/Lesson';
+import { PracticePage } from './pages/Practice';
+import { GamePage, GamesIndex } from './pages/Games';
+import { OralIndex, OralPage } from './pages/Oral';
+import { BookPage, BooksIndex } from './pages/Book';
+import { LeaguePage, ProfilePage, Welcome } from './pages/Account';
+import { AdminPage } from './pages/Admin';
+import { CefrLadder, DailyCard, StatPills, TodayLinks, useSummary } from './components/Widgets';
+import { NotifPanel, useNotifs } from './components/Notifications';
+import { Session } from './components/Session';
+import { bookQuizItems } from './lib/lessons';
+import type { Level } from './lib/types';
+
+const NAV = [
+  { path: '', label: 'Apprendre', ico: '🏠', tab: true },
+  { path: 'pratique', label: 'Pratique', ico: '🏋️', tab: true },
+  { path: 'oral', label: 'Oral', ico: '🎙️', tab: true },
+  { path: 'jeux', label: 'Jeux', ico: '🎮', tab: true },
+  { path: 'lectures', label: 'Lectures', ico: '📖', tab: false },
+  { path: 'ligue', label: 'Ligue', ico: '🏆', tab: true },
+  { path: 'profil', label: 'Profil', ico: '👤', tab: false },
+];
+
+/** Section active de la navigation pour une route. */
+function sectionOf(r: string[]): string {
+  const a = r[0] ?? '';
+  if (['grammaire', 'vocabulaire', 'erreurs', 'test', 'drill'].includes(a)) return 'pratique';
+  if (a === 'progres') return 'profil';
+  return a;
+}
+
+export default function App() {
+  const r = useRoute();
+  const store = useStore();
+  const auth = useAuth();
+  const [guest, setGuest] = useState(guestAccepted());
+  const [bell, setBell] = useState(false);
+  const sum = useSummary(store);
+  const notifs = useNotifs(store);
+  useStudyTimer();
+
+  // Synchronisation du compte
+  useEffect(() => {
+    startSync();
+    refreshMe();
+  }, []);
+  useEffect(() => {
+    if (!auth) return;
+    pull()
+      .then(() => push())
+      .catch(() => undefined);
+  }, [auth?.user.id]);
+
+  // Réglages : sons, rappels
+  useEffect(() => setSfx(store.settings.sfx), [store.settings.sfx]);
+  useEffect(() => {
+    if (store.loaded) syncReminderConfig(store.settings);
+  }, [store.loaded, store.settings]);
+  useEffect(() => {
+    if (!store.loaded) return;
+    const check = () => maybeRemind(store.settings, sum.goalMet, sum.streak);
+    check();
+    const t = setInterval(check, 60_000);
+    return () => clearInterval(t);
+  }, [store.loaded, store.settings, sum.goalMet, sum.streak]);
+
+  // Annonces de l'administration → notifications
+  useEffect(() => {
+    if (!auth) return;
+    const poll = async () => {
+      try {
+        const since = (await getKv<number>('annSince')) ?? 0;
+        const res = await api<{ items: { id: number; title: string; body: string; createdAt: number }[] }>('announcements', { query: { since: String(since) } });
+        for (const a of res.items.reverse())
+          await logNotif({ id: `ann-${a.id}`, icon: '📣', title: a.title, body: a.body, href: '#/', ts: a.createdAt }, since > 0);
+        if (res.items.length) await setKv('annSince', Math.max(...res.items.map((a) => a.createdAt)));
+      } catch {
+        /* hors ligne */
+      }
+    };
+    poll();
+    const t = setInterval(poll, 5 * 60_000);
+    return () => clearInterval(t);
+  }, [auth?.user.id]);
+
+  if (!auth && !guest) return <Welcome onGuest={() => setGuest(true)} />;
+
+  const section = sectionOf(r);
+  const isAdmin = auth?.user.role === 'admin';
+  const page = renderPage(r, store);
+
+  return (
+    <div className="app">
+      <nav className="sidebar" aria-label="Navigation principale">
+        <a className="brand" href="#/">
+          <img src="./icon.svg" alt="" /> kléos
+        </a>
+        {NAV.map((n) => (
+          <a key={n.path} href={`#/${n.path}`} className={`nav-link ${section === n.path ? 'active' : ''}`}>
+            <span className="ico">{n.ico}</span>
+            {n.label}
+          </a>
+        ))}
+        {isAdmin && (
+          <a href="#/admin" className={`nav-link ${r[0] === 'admin' ? 'active' : ''}`}>
+            <span className="ico">🛡️</span>Admin
+          </a>
+        )}
+        <div className="nav-spacer" />
+        <a href="#/reglages" className={`nav-link ${r[0] === 'reglages' ? 'active' : ''}`}>
+          <span className="ico">⚙️</span>Réglages
+        </a>
+      </nav>
+
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <header className="topbar">
+          <a href="#/profil" aria-label="Profil" className="avatar">{auth?.user.avatar || '🙂'}</a>
+          <StatPills store={store} onBell={() => setBell((b) => !b)} unread={notifs.unread} />
+        </header>
+        <main className="main">{page}</main>
+      </div>
+
+      <aside className="rail">
+        <div className="row between" style={{ marginBottom: 14 }}>
+          <StatPills store={store} onBell={() => setBell((b) => !b)} unread={notifs.unread} />
+          <a href="#/profil" aria-label="Profil" className="avatar">{auth?.user.avatar || '🙂'}</a>
+        </div>
+        <RailCards store={store} />
+      </aside>
+
+      {bell && <NotifPanel store={store} onClose={() => setBell(false)} />}
+
+      <nav className="tabbar" aria-label="Navigation">
+        {NAV.filter((n) => n.tab).map((n) => (
+          <a key={n.path} href={`#/${n.path}`} className={section === n.path ? 'active' : ''}>
+            <span className="ico">{n.ico}</span>
+            {n.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+function RailCards({ store }: { store: Store }) {
+  const auth = useAuth();
+  const s = useSummary(store);
+  return (
+    <>
+      <div className="card">
+        <div className="row between" style={{ marginBottom: 10 }}>
+          <h3 style={{ margin: 0 }}>Niveau {s.cefr.level}</h3>
+          <span className="badge lvl">{s.cefr.pct} %</span>
+        </div>
+        <CefrLadder map={store.lessons} />
+      </div>
+      <DailyCard store={store} />
+      <TodayLinks store={store} />
+      {!auth && (
+        <div className="card">
+          <h3>Crée ton profil</h3>
+          <p className="muted" style={{ fontWeight: 700, fontSize: '0.9rem' }}>Sauvegarde en ligne, plusieurs appareils et classement avec tes amis.</p>
+          <a className="btn primary block" href="#/profil">Créer un compte</a>
+        </div>
+      )}
+    </>
+  );
+}
+
+function renderPage(r: string[], store: Store) {
+  switch (r[0]) {
+    case undefined:
+      return <Learn store={store} />;
+    case 'lecon':
+      return <LessonRunner key={r[1]} id={r[1]} store={store} />;
+    case 'saut':
+      return <JumpTest key={r[1]} level={r[1] as Level} store={store} />;
+    case 'pratique':
+      return <PracticePage store={store} />;
+    case 'grammaire':
+      return r[2] ? <GrammarPractice id={r[1]} level={r[2] as Level} /> : r[1] ? <TopicPage id={r[1]} store={store} /> : <GrammarIndex store={store} />;
+    case 'drill':
+      return store.loaded ? <DrillRun key={r[1]} id={r[1]} seconds={store.settings.drillSeconds} /> : null;
+    case 'vocabulaire':
+      if (r[1] === 'revision') return <VocabReview key={r[2]} filter={r[2]} store={store} />;
+      if (r[1] === 'exercices') return <VocabPractice key={r[2]} filter={r[2]} store={store} />;
+      if (r[1] === 'serie') return <VocabSet key={r[2]} id={r[2]} />;
+      if (r[1] === 'mots') return <MyWords store={store} />;
+      return <VocabIndex store={store} />;
+    case 'erreurs':
+      return r[1] === 'revision' ? <ErrorReview key={r[2] ?? 'due'} store={store} all={r[2] === 'tout'} /> : <ErrorsPage store={store} />;
+    case 'test':
+      return <TestPage store={store} />;
+    case 'progres':
+      return <ProgressPage store={store} />;
+    case 'reglages':
+      return <SettingsPage store={store} />;
+    case 'oral':
+      return r[2] ? <OralPage key={r[2]} kind={r[1] as 'p' | 'd'} id={r[2]} /> : <OralIndex />;
+    case 'jeux':
+      return r[1] ? <GamePage key={r[1]} id={r[1]} store={store} /> : <GamesIndex />;
+    case 'lectures':
+      if (r[1] && r[2] === 'quiz')
+        return (
+          <div>
+            <a className="back" href={`#/lectures/${r[1]}`}>← Fiche de lecture</a>
+            <div className="page-head"><h1>Quiz</h1></div>
+            <Session items={bookQuizItems(r[1])} actions={<a className="btn primary" href={`#/lectures/${r[1]}`}>Retour</a>} />
+          </div>
+        );
+      return r[1] ? <BookPage key={r[1]} id={r[1]} /> : <BooksIndex />;
+    case 'ligue':
+      return <LeaguePage store={store} />;
+    case 'profil':
+      return <ProfilePage store={store} />;
+    case 'admin':
+      return <AdminPage />;
+    default:
+      return <NotFound />;
+  }
+}

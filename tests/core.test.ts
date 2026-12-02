@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { checkAnswer, matchAny, normalize } from '../src/lib/check';
-import { newSrs, review, errorMissed, errorSucceeded, DAY } from '../src/lib/srs';
-import { declineAdj, DRILLS, seeded, VERBS } from '../src/lib/drills';
-import { estimateLevel, isTierUnlocked, streak } from '../src/lib/stats';
-import type { ErrorEntry, GapEx, TierProgress } from '../src/lib/types';
+import { checkAnswer, matchAny, normalize } from '../app/src/lib/check';
+import { newSrs, review, errorMissed, errorSucceeded, DAY } from '../app/src/lib/srs';
+import { declineAdj, DRILLS, seeded, VERBS } from '../app/src/lib/drills';
+import { estimateLevel, isTierUnlocked, streak } from '../app/src/lib/stats';
+import type { ErrorEntry, GapEx, TierProgress } from '../app/src/lib/types';
 
 describe('correction des réponses', () => {
   it('ignore espaces et ponctuation finale, garde la casse', () => {
@@ -99,9 +99,10 @@ describe('suivi', () => {
     expect(isTierUnlocked('a', ['B1', 'B2'], 'B2', tiers)).toBe(true);
   });
   it('estime le niveau', () => {
-    expect(estimateLevel({ B1: { ok: 9, n: 10 }, B2: { ok: 3, n: 10 }, C1: { ok: 0, n: 0 } })).toBe('B1+');
+    expect(estimateLevel({ B1: { ok: 9, n: 10 }, B2: { ok: 3, n: 10 } })).toBe('B1');
     expect(estimateLevel({ B1: { ok: 9, n: 10 }, B2: { ok: 8, n: 10 }, C1: { ok: 7, n: 10 } })).toBe('C1');
-    expect(estimateLevel({ B1: { ok: 0, n: 2 }, B2: { ok: 0, n: 0 }, C1: { ok: 0, n: 0 } })).toBe('—');
+    expect(estimateLevel({ B1: { ok: 2, n: 10 } })).toBe('B1 (en cours)');
+    expect(estimateLevel({ B1: { ok: 0, n: 2 } })).toBe('—');
   });
   it('compte la série de jours', () => {
     const now = new Date('2026-03-10T12:00:00').getTime();

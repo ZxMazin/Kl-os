@@ -1,0 +1,392 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { sfx } from '../lib/sfx';
+import type { Exercise } from '../lib/types';
+import { checkAnswer, shuffle, type CheckResult, type UserAnswer, type Verdict } from '../lib/check';
+import { Rich } from './Rich';
+
+const DEFAULT_TASK: Record<Exercise['type'], string> = {
+  gap: 'Complète.',
+  mcq: 'Choisis la bonne réponse.',
+  transform: 'Transforme la phrase.',
+  order: 'Remets les mots dans l’ordre.',
+  error: 'Trouve l’erreur et réécris la phrase corrigée.',
+  classify: 'Classe chaque élément.',
+};
+
+export interface Outcome {
+  correct: boolean;
+  given: string;
+  /** l'élève a validé lui-même une formulation différente */
+  selfValidated?: boolean;
+}
+
+interface Props {
+  ex: Exercise;
+  /** Appelé quand l'élève passe à la suite, avec le verdict définitif. */
+  onDone: (o: Outcome) => void;
+  /** Lien vers la fiche de règle (affiché dans la correction). */
+  ruleHref?: string;
+  /** Mode drill : passe automatiquement à la suite si c'est juste. */
+  autoAdvance?: boolean;
+}
+
+export function ExerciseView({ ex, onDone, ruleHref, autoAdvance }: Props) {
+  const [res, setRes] = useState<CheckResult | null>(null);
+  const [selfOk, setSelfOk] = useState(false);
+  const doneRef = useRef(false);
+
+  useEffect(() => {
+    setRes(null);
+    setSelfOk(false);
+    doneRef.current = false;
+  }, [ex]);
+
+  const finish = (override?: boolean) => {
+    if (!res || doneRef.current) return;
+    doneRef.current = true;
+    const correct = override ?? (res.verdict === 'ok' || selfOk);
+    onDone({ correct, given: res.given, selfValidated: override ?? selfOk });
+  };
+
+  const submit = (ans: UserAnswer) => {
+    if (res) return;
+    const r = checkAnswer(ex, ans);
+    setRes(r);
+    if (r.verdict === 'ok') sfx.ok();
+    else sfx.bad();
+    if (autoAdvance && r.verdict === 'ok') {
+      setTimeout(() => {
+        if (doneRef.current) return;
+        doneRef.current = true;
+        onDone({ correct: true, given: r.given });
+      }, 450);
+    }
+  };
+
+  // Entrée = continuer, une fois la réponse corrigée
+  useEffect(() => {
+    if (!res) return;
+    const on = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' && !(e.target instanceof HTMLTextAreaElement)) {
+        e.preventDefault();
+        finish();
+      }
+    };
+    const t = setTimeout(() => window.addEventListener('keydown', on), 50);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('keydown', on);
+    };
+  });
+
+  return (
+    <div>
+      <div className="ex-task">{ex.task ?? DEFAULT_TASK[ex.type]}</div>
+      <Body ex={ex} res={res} onSubmit={submit} />
+      {res && (
+        <Feedback ex={ex} res={res} selfOk={selfOk} ruleHref={ruleHref}>
+          {!(autoAdvance && res.verdict === 'ok') && (
+            <div className="ex-actions">
+              <button className="btn primary lg" autoFocus onClick={() => finish()}>
+                Continuer
+              </button>
+              {res.verdict !== 'ok' && ex.type === 'transform' && !selfOk && (
+                <button className="btn" onClick={() => setSelfOk(true)} title="Ta formulation est différente mais correcte">
+                  Ma réponse est juste aussi
+                </button>
+              )}
+            </div>
+          )}
+        </Feedback>
+      )}
+    </div>
+  );
+}
+
+function Feedback({ ex, res, selfOk, ruleHref, children }: { ex: Exercise; res: CheckResult; selfOk: boolean; ruleHref?: string; children?: ReactNode }) {
+  const v: Verdict = selfOk ? 'ok' : res.verdict;
+  const title =
+    v === 'ok'
+      ? selfOk
+        ? 'Validé par toi — compare avec la réponse modèle.'
+        : PRAISE[Math.floor(Math.random() * PRAISE.length)]
+      : v === 'case'
+        ? 'Presque ! Attention aux majuscules.'
+        : 'Pas tout à fait…';
+  return (
+    <div className={`sheet ${v === 'ok' ? 'ok' : v === 'case' ? 'case' : 'bad'}`} role="status">
+      <div className="verdict">{v === 'ok' ? '✓ ' : '✗ '}{title}</div>
+      {(v !== 'ok' || selfOk) && (
+        <div>
+          <small style={{ color: 'inherit', fontWeight: 800 }}>Réponse attendue :</small>
+          <div className="expected">{res.expected}</div>
+          {ex.type === 'transform' && ex.a.length > 1 && (
+            <small>Autres formulations acceptées : {ex.a.slice(1).join(' / ')}</small>
+          )}
+        </div>
+      )}
+      {ex.why && (
+        <p className="why">
+          <Rich text={ex.why} />
+        </p>
+      )}
+      {ruleHref && v !== 'ok' && (
+        <a href={ruleHref} target="_blank" rel="noreferrer">
+          Revoir la fiche de règle →
+        </a>
+      )}
+      {children}
+    </div>
+  );
+}
+
+const PRAISE = ['Richtig !', 'Super !', 'Genau !', 'Sehr gut !', 'Perfekt !', 'Toll !', 'Klasse !'];
+
+function Body({ ex, res, onSubmit }: { ex: Exercise; res: CheckResult | null; onSubmit: (a: UserAnswer) => void }) {
+  switch (ex.type) {
+    case 'gap':
+      return <GapBody ex={ex} res={res} onSubmit={onSubmit} />;
+    case 'mcq':
+      return <McqBody ex={ex} res={res} onSubmit={onSubmit} />;
+    case 'transform':
+    case 'error':
+      return <TextBody ex={ex} res={res} onSubmit={onSubmit} />;
+    case 'order':
+      return <OrderBody ex={ex} res={res} onSubmit={onSubmit} />;
+    case 'classify':
+      return <ClassifyBody ex={ex} res={res} onSubmit={onSubmit} />;
+  }
+}
+
+type BodyProps<T> = { ex: T; res: CheckResult | null; onSubmit: (a: UserAnswer) => void };
+
+function GapBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'gap' }>>) {
+  const parts = ex.q.split('___');
+  const [vals, setVals] = useState<string[]>(() => ex.a.map(() => ''));
+  const refs = useRef<(HTMLInputElement | null)[]>([]);
+  useEffect(() => {
+    refs.current[0]?.focus();
+  }, []);
+  const submit = () => onSubmit({ kind: 'gaps', values: vals });
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <div className="ex-q">
+        {parts.map((p, i) => (
+          <span key={i}>
+            {p}
+            {i < parts.length - 1 && (
+              <input
+                ref={(el) => (refs.current[i] = el)}
+                type="text"
+                className={`gap-input ${res?.parts ? (res.parts[i] === 'ok' ? 'ok' : res.parts[i] === 'case' ? 'case' : 'bad') : ''}`}
+                style={{ width: `${Math.max(5.5, (ex.a[i]?.[0]?.length ?? 6) * 0.62 + 2)}em` }}
+                value={vals[i]}
+                disabled={!!res}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="off"
+                spellCheck={false}
+                aria-label={`trou ${i + 1}`}
+                onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? e.target.value : x)))}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && i < parts.length - 2 && !vals[i + 1]) {
+                    e.preventDefault();
+                    refs.current[i + 1]?.focus();
+                  }
+                }}
+              />
+            )}
+          </span>
+        ))}
+      </div>
+      {!res && (
+        <div className="ex-actions check-actions">
+          <button className="btn primary" type="submit">Vérifier</button>
+        </div>
+      )}
+    </form>
+  );
+}
+
+function McqBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'mcq' }>>) {
+  const [chosen, setChosen] = useState<number | null>(null);
+  useEffect(() => {
+    if (res) return;
+    const on = (e: KeyboardEvent) => {
+      const n = Number(e.key) - 1;
+      if (n >= 0 && n < ex.options.length) {
+        setChosen(n);
+        onSubmit({ kind: 'choice', index: n });
+      }
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [res, ex, onSubmit]);
+  return (
+    <div>
+      <div className="ex-q"><Rich text={ex.q} /></div>
+      <div className="options">
+        {ex.options.map((o, i) => {
+          let cls = 'btn option';
+          if (res) {
+            if (i === ex.a) cls += ' ok';
+            else if (i === chosen) cls += ' bad';
+          }
+          return (
+            <button
+              key={i}
+              className={cls}
+              disabled={!!res && i !== ex.a && i !== chosen}
+              onClick={() => {
+                if (res) return;
+                setChosen(i);
+                onSubmit({ kind: 'choice', index: i });
+              }}
+            >
+              <span className="key">{i + 1}</span> {o}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function TextBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'transform' | 'error' }>>) {
+  const [v, setV] = useState(ex.type === 'error' ? ex.q : '');
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    ref.current?.focus();
+  }, []);
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit({ kind: 'text', value: v });
+      }}
+    >
+      {ex.type === 'transform' && <div className="ex-q" style={{ marginBottom: 8 }}>{ex.q}</div>}
+      <textarea
+        ref={ref}
+        value={v}
+        disabled={!!res}
+        rows={2}
+        autoCapitalize="sentences"
+        autoCorrect="off"
+        spellCheck={false}
+        onChange={(e) => setV(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            if (!res) onSubmit({ kind: 'text', value: v });
+          }
+        }}
+      />
+      {!res && (
+        <div className="ex-actions check-actions">
+          <button className="btn primary" type="submit">Vérifier</button>
+          {ex.type === 'error' && (
+            <button type="button" className="btn ghost" onClick={() => setV(ex.q)}>Rétablir la phrase</button>
+          )}
+        </div>
+      )}
+    </form>
+  );
+}
+
+function OrderBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'order' }>>) {
+  // on mélange jusqu'à obtenir un ordre différent de la solution
+  const initial = useMemo(() => {
+    const idx = ex.words.map((_, i) => i);
+    for (let k = 0; k < 10; k++) {
+      const s = shuffle(idx);
+      if (s.some((v, i) => v !== i)) return s;
+    }
+    return idx.reverse();
+  }, [ex]);
+  const [picked, setPicked] = useState<number[]>([]);
+  const pool = initial.filter((i) => !picked.includes(i));
+  return (
+    <div>
+      <div className="tokens target" aria-label="ta phrase">
+        {picked.length === 0 && <span className="muted">Touche les mots dans le bon ordre…</span>}
+        {picked.map((i) => (
+          <button key={i} className="token" disabled={!!res} onClick={() => setPicked((p) => p.filter((x) => x !== i))}>
+            {ex.words[i]}
+          </button>
+        ))}
+        {picked.length > 0 && <span className="muted">{ex.end ?? '.'}</span>}
+      </div>
+      <div className="tokens" aria-label="mots disponibles">
+        {pool.map((i) => (
+          <button key={i} className="token" disabled={!!res} onClick={() => setPicked((p) => [...p, i])}>
+            {ex.words[i]}
+          </button>
+        ))}
+      </div>
+      {!res && (
+        <div className="ex-actions check-actions">
+          <button
+            className="btn primary"
+            disabled={pool.length > 0}
+            onClick={() => onSubmit({ kind: 'order', tokens: picked.map((i) => ex.words[i]) })}
+          >
+            Vérifier
+          </button>
+          <button className="btn ghost" onClick={() => setPicked([])} disabled={!picked.length}>
+            Recommencer
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ClassifyBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'classify' }>>) {
+  const items = useMemo(() => shuffle(ex.items.map((it, i) => ({ it, i }))), [ex]);
+  const [picks, setPicks] = useState<(string | undefined)[]>(() => ex.items.map(() => undefined));
+  const all = picks.every(Boolean);
+  return (
+    <div>
+      {ex.q && <div className="ex-q" style={{ lineHeight: 1.5, marginBottom: 8 }}><Rich text={ex.q} /></div>}
+      <div>
+        {items.map(({ it, i }) => (
+          <div className="classify-row" key={i}>
+            <div className="item">{it[0]}</div>
+            <div className="chips">
+              {ex.cats.map((c) => {
+                let cls = 'chip';
+                if (res) {
+                  if (c === it[1]) cls += ' ok';
+                  else if (picks[i] === c) cls += ' bad';
+                } else if (picks[i] === c) cls += ' on';
+                return (
+                  <button
+                    key={c}
+                    className={cls}
+                    disabled={!!res}
+                    onClick={() => setPicks((p) => p.map((x, j) => (j === i ? c : x)))}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+      {!res && (
+        <div className="ex-actions check-actions">
+          <button className="btn primary" disabled={!all} onClick={() => onSubmit({ kind: 'classify', picks: picks as string[] })}>
+            Vérifier
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

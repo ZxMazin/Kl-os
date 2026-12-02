@@ -1,0 +1,140 @@
+[
+  {"id":"A1","title":"Premiers pas","subtitle":"Se présenter, articles, présent","color":"#58cc6a","units":[
+    {"id":"a1u1","title":"Se présenter","desc":"sein, haben, pronoms et premières phrases.","lessons":[
+      {"id":"a1u1-1","kind":"grammar","topic":"a1-sein-haben","level":"A1","title":"sein et haben"},
+      {"id":"a1u1-2","kind":"vocab","deck":"grundwortschatz","level":"A1","title":"Mots de base"},
+      {"id":"a1u1-3","kind":"speak","speak":"p-vokale","title":"Prononcer les voyelles"},
+      {"id":"a1u1-4","kind":"discuss","scenario":"d-vorstellen","title":"Se présenter à l'oral"}
+    ]},
+    {"id":"a1u2","title":"Articles et présent","desc":"der/die/das, ein/kein, conjugaison régulière, questions.","lessons":[
+      {"id":"a1u2-1","kind":"grammar","topic":"a1-artikel","level":"A1","title":"Articles et accusatif"},
+      {"id":"a1u2-2","kind":"game","game":"artikel","title":"Jeu : Artikel-Blitz"},
+      {"id":"a1u2-3","kind":"grammar","topic":"a1-praesens-fragen","level":"A1","title":"Présent et questions"},
+      {"id":"a1u2-4","kind":"speak","speak":"p-umlaute","title":"ä, ö, ü"},
+      {"id":"a1u2-5","kind":"checkpoint","section":"A1","title":"Contrôle A1"}
+    ]}
+  ]},
+  {"id":"A2","title":"Fondations","subtitle":"Datif, passé, subordonnées","color":"#3fb6f0","units":[
+    {"id":"a2u1","title":"Le datif","desc":"mit dem Bus, Das gefällt mir.","lessons":[
+      {"id":"a2u1-1","kind":"grammar","topic":"a2-dativ","level":"A2","title":"Datif : les bases"},
+      {"id":"a2u1-2","kind":"grammar","topic":"kasus","level":"B1","title":"Les 4 cas"},
+      {"id":"a2u1-3","kind":"drill","drill":"kasus","title":"Drill : cas après préposition"},
+      {"id":"a2u1-4","kind":"speak","speak":"p-ch","title":"ich-Laut et ach-Laut"}
+    ]},
+    {"id":"a2u2","title":"Raconter et relier","desc":"Perfekt, weil, dass, wenn.","lessons":[
+      {"id":"a2u2-1","kind":"grammar","topic":"a2-saetze","level":"A2","title":"weil, dass et Perfekt"},
+      {"id":"a2u2-2","kind":"grammar","topic":"perfekt","level":"B1","title":"Perfekt : haben ou sein"},
+      {"id":"a2u2-3","kind":"game","game":"memory","title":"Jeu : Memory"},
+      {"id":"a2u2-4","kind":"discuss","scenario":"d-alltag","title":"Raconter son week-end"},
+      {"id":"a2u2-5","kind":"checkpoint","section":"A2","title":"Contrôle A2"}
+    ]}
+  ]},
+  {"id":"B1","title":"Autonomie","subtitle":"Tes points faibles d'abord","color":"#ffb020","units":[
+    {"id":"b1u1","title":"Le verbe sans faute","desc":"er denkt, er findet, das bedeutet ; modaux et particules.","lessons":[
+      {"id":"b1u1-1","kind":"grammar","topic":"praesens","level":"B1","title":"Présent irrégulier"},
+      {"id":"b1u1-2","kind":"drill","drill":"praesens","title":"Drill : présent"},
+      {"id":"b1u1-3","kind":"grammar","topic":"praeteritum","level":"B1","title":"Präteritum"},
+      {"id":"b1u1-4","kind":"grammar","topic":"trennbare-verben","level":"B1","title":"Particules séparables"},
+      {"id":"b1u1-5","kind":"grammar","topic":"futur-modalverben","level":"B1","title":"Futur et modaux"}
+    ]},
+    {"id":"b1u2","title":"L'ordre des mots","desc":"Am Ende hat Odoaker… / …, weil er nichts tut.","lessons":[
+      {"id":"b1u2-1","kind":"grammar","topic":"verbzweit","level":"B1","title":"Verbe en 2e position"},
+      {"id":"b1u2-2","kind":"grammar","topic":"verbletzt","level":"B1","title":"Verbe à la fin"},
+      {"id":"b1u2-3","kind":"game","game":"satzbau","title":"Jeu : Satzbau-Turbo"},
+      {"id":"b1u2-4","kind":"grammar","topic":"mittelfeld","level":"B1","title":"TeKaMoLo et nicht"},
+      {"id":"b1u2-5","kind":"speak","speak":"p-r","title":"Le r allemand"}
+    ]},
+    {"id":"b1u3","title":"Cas, adjectifs, pluriels","desc":"mit dem Ende, ein anderes Bild, die Wörter.","lessons":[
+      {"id":"b1u3-1","kind":"grammar","topic":"praepositionen","level":"B1","title":"Prépositions et cas"},
+      {"id":"b1u3-2","kind":"grammar","topic":"adjektivdeklination","level":"B1","title":"Terminaisons d'adjectifs"},
+      {"id":"b1u3-3","kind":"drill","drill":"adjektive","title":"Drill : adjectifs"},
+      {"id":"b1u3-4","kind":"grammar","topic":"nomen","level":"B1","title":"Pluriel et majuscules"},
+      {"id":"b1u3-5","kind":"game","game":"anagramm","title":"Jeu : Buchstabensalat"}
+    ]},
+    {"id":"b1u4","title":"Connecteurs I","desc":"denn / deshalb / weil ; catégories ; Konsekutivsatz.","lessons":[
+      {"id":"b1u4-1","kind":"grammar","topic":"hs-ns","level":"B1","title":"HS-HS ou HS-NS"},
+      {"id":"b1u4-2","kind":"grammar","topic":"konnektoren","level":"B1","title":"Catégories de connecteurs"},
+      {"id":"b1u4-3","kind":"game","game":"konnektor","title":"Jeu : Konnektor-Sprint"},
+      {"id":"b1u4-4","kind":"grammar","topic":"konsekutiv","level":"B1","title":"Konsekutivsatz"},
+      {"id":"b1u4-5","kind":"vocab","deck":"konnektoren","title":"Cartes : connecteurs"}
+    ]},
+    {"id":"b1u5","title":"Romulus der Große","desc":"Vocabulaire soutenu et discussion.","lessons":[
+      {"id":"b1u5-1","kind":"vocab","deck":"gehoben","title":"Vocabulaire soutenu"},
+      {"id":"b1u5-2","kind":"speak","speak":"p-sch-st","title":"sch, st, sp"},
+      {"id":"b1u5-3","kind":"discuss","scenario":"d-romulus","title":"Discuter de Romulus"},
+      {"id":"b1u5-4","kind":"checkpoint","section":"B1","title":"Contrôle B1"}
+    ]}
+  ]},
+  {"id":"B2","title":"Aisance","subtitle":"Phrases complexes et lecture","color":"#ff7a59","units":[
+    {"id":"b2u1","title":"Connecteurs II","desc":"Nominalisation et conséquence.","lessons":[
+      {"id":"b2u1-1","kind":"grammar","topic":"hs-ns","level":"B2","title":"HS-HS / HS-NS (B2)"},
+      {"id":"b2u1-2","kind":"grammar","topic":"konnektoren","level":"B2","title":"Connecteurs (B2)"},
+      {"id":"b2u1-3","kind":"grammar","topic":"nominalisierung","level":"B2","title":"Nomengruppe ↔ Nebensatz"},
+      {"id":"b2u1-4","kind":"grammar","topic":"konsekutiv","level":"B2","title":"Konsekutivsatz (B2)"}
+    ]},
+    {"id":"b2u2","title":"Verbes avancés","desc":"Verbes à préposition, Konjunktiv, passif.","lessons":[
+      {"id":"b2u2-1","kind":"grammar","topic":"verben-praepositionen","level":"B2","title":"Verbes + préposition"},
+      {"id":"b2u2-2","kind":"grammar","topic":"konjunktiv-2","level":"B2","title":"Konjunktiv II"},
+      {"id":"b2u2-3","kind":"grammar","topic":"passiv","level":"B2","title":"Passif"},
+      {"id":"b2u2-4","kind":"grammar","topic":"konjunktiv-1","level":"B2","title":"Konjunktiv I"},
+      {"id":"b2u2-5","kind":"drill","drill":"stammformen","title":"Drill : formes principales"}
+    ]},
+    {"id":"b2u3","title":"Bahnwärter Thiel","desc":"Lire, comprendre et discuter la novelle de Hauptmann.","lessons":[
+      {"id":"b2u3-1","kind":"book","book":"bahnwaerter","title":"Lire la fiche de lecture"},
+      {"id":"b2u3-2","kind":"vocab","deck":"bahnwaerter","title":"Vocabulaire de la novelle"},
+      {"id":"b2u3-3","kind":"bookquiz","book":"bahnwaerter","title":"Quiz : Bahnwärter Thiel"},
+      {"id":"b2u3-4","kind":"discuss","scenario":"d-bahnwaerter","title":"Discuter de Thiel"}
+    ]},
+    {"id":"b2u4","title":"Phrases complexes","desc":"Relatives, infinitives, connecteurs doubles, comparaison.","lessons":[
+      {"id":"b2u4-1","kind":"grammar","topic":"relativsaetze","level":"B2","title":"Relatives"},
+      {"id":"b2u4-2","kind":"grammar","topic":"infinitivsaetze","level":"B2","title":"Infinitives"},
+      {"id":"b2u4-3","kind":"grammar","topic":"doppelkonnektoren","level":"B2","title":"Connecteurs doubles"},
+      {"id":"b2u4-4","kind":"grammar","topic":"komparation","level":"B2","title":"Comparaison"},
+      {"id":"b2u4-5","kind":"speak","speak":"p-auslaut","title":"Finales dures et -ig"}
+    ]},
+    {"id":"b2u5","title":"Argumenter","desc":"Vocabulaire de la société, collocations.","lessons":[
+      {"id":"b2u5-1","kind":"vocab","deck":"argumentation","title":"Argumentation & société"},
+      {"id":"b2u5-2","kind":"set","set":"kollokationen","title":"Collocations"},
+      {"id":"b2u5-3","kind":"set","set":"synonyme","title":"Synonymes et antonymes"},
+      {"id":"b2u5-4","kind":"discuss","scenario":"d-handy","title":"Débat : le portable à l'école"},
+      {"id":"b2u5-5","kind":"checkpoint","section":"B2","title":"Contrôle B2"}
+    ]}
+  ]},
+  {"id":"C1","title":"Maîtrise","subtitle":"Style écrit et analyse","color":"#c27cff","units":[
+    {"id":"c1u1","title":"Style écrit","desc":"Nominalstil, connecteurs soutenus.","lessons":[
+      {"id":"c1u1-1","kind":"grammar","topic":"nominalisierung","level":"C1","title":"Nominalisation (C1)"},
+      {"id":"c1u1-2","kind":"grammar","topic":"konnektoren","level":"C1","title":"Connecteurs (C1)"},
+      {"id":"c1u1-3","kind":"grammar","topic":"konsekutiv","level":"C1","title":"Conséquence (C1)"},
+      {"id":"c1u1-4","kind":"grammar","topic":"hs-ns","level":"C1","title":"Structures (C1)"}
+    ]},
+    {"id":"c1u2","title":"Nuances verbales","desc":"Discours indirect, irréel, passif.","lessons":[
+      {"id":"c1u2-1","kind":"grammar","topic":"konjunktiv-1","level":"C1","title":"Konjunktiv I (C1)"},
+      {"id":"c1u2-2","kind":"grammar","topic":"konjunktiv-2","level":"C1","title":"Konjunktiv II (C1)"},
+      {"id":"c1u2-3","kind":"grammar","topic":"passiv","level":"C1","title":"Passif (C1)"},
+      {"id":"c1u2-4","kind":"grammar","topic":"futur-modalverben","level":"C1","title":"Modaux subjectifs"},
+      {"id":"c1u2-5","kind":"speak","speak":"p-melodie","title":"Mélodie et accent de phrase"}
+    ]},
+    {"id":"c1u3","title":"Analyse littéraire","desc":"Termes d'analyse, Wortbildung.","lessons":[
+      {"id":"c1u3-1","kind":"vocab","deck":"literatur","title":"Termes d'analyse"},
+      {"id":"c1u3-2","kind":"set","set":"begriffe","title":"Définitions"},
+      {"id":"c1u3-3","kind":"set","set":"wortbildung","title":"Familles de mots"},
+      {"id":"c1u3-4","kind":"discuss","scenario":"d-ki","title":"Débat : l'IA à l'école"}
+    ]},
+    {"id":"c1u4","title":"Précision","desc":"Cas, adjectifs et relatives au niveau C1.","lessons":[
+      {"id":"c1u4-1","kind":"grammar","topic":"praepositionen","level":"C1","title":"Prépositions (C1)"},
+      {"id":"c1u4-2","kind":"grammar","topic":"adjektivdeklination","level":"C1","title":"Adjectifs (C1)"},
+      {"id":"c1u4-3","kind":"grammar","topic":"verben-praepositionen","level":"C1","title":"Verbes + prép. (C1)"},
+      {"id":"c1u4-4","kind":"grammar","topic":"relativsaetze","level":"C1","title":"Relatives (C1)"},
+      {"id":"c1u4-5","kind":"checkpoint","section":"C1","title":"Contrôle C1"}
+    ]}
+  ]},
+  {"id":"C2","title":"Excellence","subtitle":"Le registre soutenu","color":"#ff5c8a","units":[
+    {"id":"c2u1","title":"Style soutenu","desc":"Participes étendus, Funktionsverbgefüge.","lessons":[
+      {"id":"c2u1-1","kind":"grammar","topic":"c2-partizipialattribut","level":"C2","title":"Participes étendus"},
+      {"id":"c2u1-2","kind":"grammar","topic":"c2-funktionsverbgefuege","level":"C2","title":"Funktionsverbgefüge"},
+      {"id":"c2u1-3","kind":"grammar","topic":"c2-gehobener-stil","level":"C2","title":"Connecteurs soutenus"},
+      {"id":"c2u1-4","kind":"discuss","scenario":"d-kunst","title":"Débat : à quoi sert la littérature ?"},
+      {"id":"c2u1-5","kind":"checkpoint","section":"C2","title":"Contrôle final C2"}
+    ]}
+  ]}
+]

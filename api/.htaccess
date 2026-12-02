@@ -1,0 +1,16 @@
+# API Kléos
+Options -Indexes
+# Transmettre l'en-tête Authorization à PHP (souvent supprimé sur l'hébergement mutualisé)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+# Ne jamais servir la configuration, les données ni les fichiers internes
+<FilesMatch "^(config\.php|config\.sample\.php|lib\.php|.*\.sqlite.*|.*\.md)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store"
+</IfModule>
