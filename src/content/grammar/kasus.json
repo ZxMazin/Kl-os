@@ -1,0 +1,39 @@
+{
+  "id": "kasus",
+  "module": "cas",
+  "title": "Les 4 cas : articles et pronoms",
+  "summary": "Nominatif, accusatif, datif, génitif — articles, pronoms personnels et possessifs.",
+  "rule": [
+    {"table": {"head": ["Cas", "Rôle / question", "m", "f", "n", "pluriel"], "rows": [
+      ["Nominatif", "sujet — wer? was?", "der / ein", "die / eine", "das / ein", "die / —"],
+      ["Accusatif", "COD — wen? was?", "**den / einen**", "die / eine", "das / ein", "die / —"],
+      ["Datif", "COI — wem?", "**dem / einem**", "**der / einer**", "**dem / einem**", "**den** / — (+ **-n** au nom)"],
+      ["Génitif", "complément du nom — wessen?", "**des / eines** (+ -s/-es)", "der / einer", "des / eines (+ -s/-es)", "der / —"]
+    ]}},
+    {"p": "Seul le **masculin** change à l'accusatif. Au **datif pluriel**, le nom prend un **-n** (mit den Kinder**n**), sauf s'il finit déjà par -n ou -s (den Autos)."},
+    {"h": "Pronoms personnels"},
+    {"table": {"head": ["Nom.", "ich", "du", "er", "sie", "es", "wir", "ihr", "sie/Sie"], "rows": [
+      ["Akk.", "mich", "dich", "**ihn**", "sie", "es", "uns", "euch", "sie/Sie"],
+      ["Dat.", "mir", "dir", "**ihm**", "**ihr**", "ihm", "uns", "euch", "**ihnen**/Ihnen"]
+    ]}},
+    {"h": "Verbes + datif à connaître"},
+    {"p": "helfen, danken, gefallen, gehören, folgen, antworten, glauben (jdm), gratulieren, vertrauen, widersprechen, sich unterwerfen (jdm) : Er hilft **dem** Kaiser. Odoaker will sich **ihm** unterwerfen."},
+    {"h": "N-Deklination (masculins faibles)"},
+    {"p": "Certains masculins prennent **-(e)n** à tous les cas sauf au nominatif singulier : der Mensch → den/dem/des Mensch**en** ; der Junge, der Kollege, der Student, der Präsident, der Held, der Herr (dem Herr**n**), der Name (des Namens)."},
+    {"ex": ["Der Kaiser gibt **dem Präfekten** (Dat.) **einen Befehl** (Akk.). — Le Kaiser donne un ordre au préfet.", "Das ist die Tochter **des Kaisers** (Gen.). — C'est la fille du Kaiser."]}
+  ],
+  "exercises": [
+    {"id":"ks-01","type":"gap","level":"B1","q":"Ich sehe ___ Kaiser. (der)","a":[["den"]],"why":"COD masculin → accusatif : den."},
+    {"id":"ks-02","type":"gap","level":"B1","q":"Wir helfen ___ Frau. (die)","a":[["der"]],"why":"helfen + datif ; féminin datif : der."},
+    {"id":"ks-03","type":"gap","level":"B1","q":"Das Ende ___ Stücks ist überraschend. (das)","a":[["des"]],"why":"Génitif neutre : des Stück(e)s."},
+    {"id":"ks-04","type":"gap","level":"B1","q":"Er gibt ___ Kindern ___ Buch. (die / ein)","a":[["den"],["ein"]],"why":"Datif pluriel : den Kindern ; COD neutre : ein Buch."},
+    {"id":"ks-05","type":"gap","level":"B1","q":"Kennst du Odoaker? — Ja, ich kenne ___. Ich habe ___ gestern geschrieben.","a":[["ihn"],["ihm"]],"why":"kennen + Akk. → ihn ; schreiben jdm → Dat. → ihm."},
+    {"id":"ks-06","type":"mcq","level":"B1","q":"„Das Haus gehört ___.“ (à elle)","options":["sie","ihr","ihn","ihnen"],"a":1,"why":"gehören + datif ; sie → ihr."},
+    {"id":"ks-07","type":"error","level":"B1","q":"Romulus gibt der Präfekt keinen Befehl.","a":["Romulus gibt dem Präfekten keinen Befehl."],"why":"COI au datif (dem) + N-Deklination : dem Präfekten."},
+    {"id":"ks-08","type":"classify","level":"B2","q":"Quel cas pour le groupe souligné ? « Ich danke **dem Lehrer** » etc.","cats":["Akkusativ","Dativ","Genitiv"],"items":[["Ich danke dem Lehrer.","Dativ"],["Ich frage den Lehrer.","Akkusativ"],["das Buch des Lehrers","Genitiv"],["Er folgt seinem Herrn.","Dativ"],["Sie besucht ihren Onkel.","Akkusativ"],["Das gefällt meinem Vater.","Dativ"]],"why":"danken, folgen, gefallen + Dat. ; fragen, besuchen + Akk."},
+    {"id":"ks-09","type":"gap","level":"B2","q":"Der Kaiser spricht mit ___ Neffen ___ Germanenfürsten. (sein / der)","a":[["seinem"],["des"]],"why":"mit + Dat. → seinem Neffen (N-Deklination) ; génitif → des Germanenfürsten."},
+    {"id":"ks-10","type":"gap","level":"B2","q":"Hast du ___ Herrn Müller gesehen? Ich muss ___ Kollegen etwas sagen. (der / mein)","a":[["den"],["meinem"]],"why":"N-Deklination : den Herrn (Akk.), meinem Kollegen (Dat.)."},
+    {"id":"ks-11","type":"error","level":"C1","q":"Odoaker will sich den Kaiser unterwerfen.","a":["Odoaker will sich dem Kaiser unterwerfen."],"why":"sich jdm unterwerfen → datif : dem Kaiser."},
+    {"id":"ks-12","type":"gap","level":"C1","q":"Er misstraut ___ Präsidenten und widerspricht ___ Berater. (der / jeder)","a":[["dem"],["jedem"]],"why":"misstrauen, widersprechen + datif."}
+  ]
+}

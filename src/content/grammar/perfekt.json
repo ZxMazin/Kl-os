@@ -1,0 +1,38 @@
+{
+  "id": "perfekt",
+  "module": "verbes",
+  "title": "Perfekt (haben / sein) et Plusquamperfekt",
+  "summary": "Auxiliaire + Partizip II à la fin ; hatte/war + Partizip II pour l'antériorité.",
+  "rule": [
+    {"p": "**Perfekt** = haben/sein au présent (position 2) + **Partizip II** (à la fin de la proposition). **Plusquamperfekt** = haben/sein au Präteritum (hatte/war) + Partizip II : action **antérieure** à une autre action passée."},
+    {"h": "Le Partizip II"},
+    {"table": {"head": ["Type", "Formation", "Exemples"], "rows": [
+      ["faible", "ge- + radical + -(e)t", "gesagt, gearbeitet, geöffnet"],
+      ["fort", "ge- + radical (souvent modifié) + -en", "gefunden, gesprochen, geschrieben"],
+      ["mixte", "ge- + radical modifié + -t", "gedacht, gebracht, gewusst"],
+      ["séparable", "particule + ge + verbe", "angekommen, aufgestanden, eingeladen"],
+      ["inséparable / -ieren", "**pas de ge-**", "bedeutet, verstanden, erinnert, studiert"]
+    ]}},
+    {"h": "haben ou sein ?"},
+    {"list": ["**sein** : verbes de **déplacement** sans COD (gehen, fahren, kommen, fliegen), de **changement d'état** (werden, sterben, einschlafen, aufwachen, passieren), et **sein, bleiben**.", "**haben** : tous les autres, notamment les verbes avec COD et les verbes pronominaux (sich erinnern → ich habe mich erinnert)."]},
+    {"tip": "fahren avec COD → haben : Ich **habe** das Auto gefahren. Sans COD → sein : Ich **bin** nach Bern gefahren. En Suisse, on entend aussi « ich bin gestanden/gesessen » : c'est correct en allemand standard suisse, mais à l'écrit scolaire on attend souvent « ich habe gestanden »."},
+    {"h": "Place dans la phrase"},
+    {"ex": ["Am Ende **hat** Odoaker die Macht **übernommen**. — À la fin, Odoacre a pris le pouvoir.", "Nachdem Ämilian aus der Gefangenschaft zurückgekehrt **war**, erkannte ihn niemand. — Après qu'Émilien était revenu de captivité, personne ne le reconnut."]}
+  ],
+  "exercises": [
+    {"id":"prf-01","type":"gap","level":"B1","q":"Romulus ___ den ganzen Tag ___ (schlafen).","a":[["hat"],["geschlafen"]],"why":"schlafen → haben + geschlafen."},
+    {"id":"prf-02","type":"gap","level":"B1","q":"Odoaker ___ nach Rom ___ (kommen).","a":[["ist"],["gekommen"]],"why":"kommen = déplacement → sein + gekommen."},
+    {"id":"prf-03","type":"gap","level":"B1","q":"Ich ___ lange über die Frage ___ (nachdenken).","a":[["habe"],["nachgedacht"]],"why":"nachdenken : séparable + mixte → nachgedacht ; haben."},
+    {"id":"prf-04","type":"gap","level":"B1","q":"Was ___ der Autor damit ___ (meinen)? Was ___ das ___ (bedeuten)?","a":[["hat"],["gemeint"],["hat"],["bedeutet"]],"why":"bedeuten est inséparable (be-) : pas de ge- → bedeutet."},
+    {"id":"prf-05","type":"mcq","level":"B1","q":"„Der Kaiser ___ sehr alt geworden.“","options":["hat","ist","wird","war geworden"],"a":1,"why":"werden = changement d'état → sein."},
+    {"id":"prf-06","type":"mcq","level":"B1","q":"Partizip II von „verstehen“ :","options":["geverstanden","verstehte","verstanden","verstand"],"a":2,"why":"Préfixe inséparable ver- → pas de ge- ; fort → verstanden."},
+    {"id":"prf-07","type":"order","level":"B1","words":["Am","Ende","hat","Odoaker","die","Macht","übernommen"],"a":["Odoaker hat am Ende die Macht übernommen"],"why":"Verbe conjugué (hat) en 2e position, Partizip II à la fin."},
+    {"id":"prf-08","type":"error","level":"B1","q":"Am Ende Odoaker hat gesiegt.","a":["Am Ende hat Odoaker gesiegt."],"why":"Am Ende occupe la position 1 → le verbe conjugué (hat) vient tout de suite après, puis le sujet."},
+    {"id":"prf-09","type":"transform","level":"B2","task":"Mets au Perfekt.","q":"Ämilian kehrt aus der Gefangenschaft zurück und erkennt seine Braut nicht.","a":["Ämilian ist aus der Gefangenschaft zurückgekehrt und hat seine Braut nicht erkannt."],"why":"zurückkehren (déplacement) → ist zurückgekehrt ; erkennen (COD, inséparable) → hat erkannt."},
+    {"id":"prf-10","type":"classify","level":"B2","q":"haben ou sein ?","cats":["haben","sein"],"items":[["sterben","sein"],["bleiben","sein"],["sich erinnern","haben"],["einschlafen","sein"],["passieren","sein"],["besuchen","haben"],["das Auto fahren","haben"],["aufwachen","sein"]],"why":"sein = déplacement / changement d'état / bleiben. Verbes pronominaux et avec COD → haben."},
+    {"id":"prf-11","type":"gap","level":"B2","q":"Nachdem der Präfekt die Nachricht ___ ___ (bringen), ___ (frühstücken) der Kaiser ruhig weiter.","a":[["gebracht"],["hatte"],["frühstückte"]],"why":"Antériorité dans le passé → Plusquamperfekt : nachdem … gebracht hatte. Puis Präteritum dans la principale."},
+    {"id":"prf-12","type":"transform","level":"B2","task":"Relie avec « nachdem » (Plusquamperfekt + Präteritum).","q":"Die Germanen erobern Italien. Odoaker kommt in die Villa.","a":["Nachdem die Germanen Italien erobert hatten, kam Odoaker in die Villa.","Odoaker kam in die Villa, nachdem die Germanen Italien erobert hatten."],"why":"nachdem + Plusquamperfekt (antérieur), principale au Präteritum."},
+    {"id":"prf-13","type":"error","level":"C1","q":"Nachdem er das Reich verraten hat, zog er sich auf sein Landgut zurück.","a":["Nachdem er das Reich verraten hatte, zog er sich auf sein Landgut zurück."],"why":"Concordance des temps : principale au Präteritum → nachdem + Plusquamperfekt (hatte verraten)."},
+    {"id":"prf-14","type":"gap","level":"C1","q":"Der Kaiser ___ sich nie für Politik ___ (interessieren); er ___ immer Hühner ___ (züchten).","a":[["hat"],["interessiert"],["hat"],["gezüchtet"]],"why":"-ieren → pas de ge- : interessiert ; züchten → gezüchtet."}
+  ]
+}

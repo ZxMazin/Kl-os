@@ -1,0 +1,40 @@
+{
+  "id": "praepositionen",
+  "module": "cas",
+  "title": "Prépositions et cas",
+  "summary": "mit dem Ende, für den Kaiser, in die / in der Stadt, wegen des Krieges.",
+  "focus": true,
+  "rule": [
+    {"table": {"head": ["Cas", "Prépositions"], "rows": [
+      ["Accusatif", "durch, für, gegen, ohne, um, bis, entlang (après le nom)"],
+      ["Datif", "aus, bei, mit, nach, seit, von, zu, gegenüber, außer, ab"],
+      ["Wechselpräpositionen", "an, auf, hinter, in, neben, über, unter, vor, zwischen → **wohin?** = Akk. / **wo?** = Dat."],
+      ["Génitif", "wegen, trotz, während, statt/anstatt, innerhalb, außerhalb, aufgrund, mangels, infolge, anlässlich, bezüglich, zufolge (après le nom, + Dat.)"]
+    ]}},
+    {"tip": "**mit + datif, toujours** : mit **dem** Ende, mit **einem** anderen Bild, mit **den** Germanen. Erreur fréquente : ~~mit das Ende~~."},
+    {"h": "Wechselpräpositionen"},
+    {"ex": ["Ich lege das Buch **auf den** Tisch. (wohin? → Akk.)", "Das Buch liegt **auf dem** Tisch. (wo? → Dat.)", "Die Germanen marschieren **in die** Stadt. / Sie sind **in der** Stadt."]},
+    {"p": "Couples de verbes : legen/liegen, stellen/stehen, setzen/sitzen, hängen (tr.)/hängen (intr.). Temps : **vor**, **in**, **an** + Dat. (vor dem Krieg, in der Nacht, am Montag)."},
+    {"h": "Contractions"},
+    {"p": "an dem → **am**, in dem → **im**, bei dem → **beim**, von dem → **vom**, zu dem → **zum**, zu der → **zur**, in das → **ins**, an das → **ans**."},
+    {"h": "Prépositions du génitif (style écrit)"},
+    {"ex": ["**Wegen des** Krieges / **Trotz der** Gefahr / **Während des** Urlaubs", "**Mangels** Beweisen (au pluriel sans article → souvent datif)", "**Den Beweisen zufolge** war er unschuldig. (zufolge après le nom + datif)"]}
+  ],
+  "exercises": [
+    {"id":"pp-01","type":"gap","level":"B1","q":"Wir sind mit ___ Ende des Stücks nicht zufrieden. (das)","a":[["dem"]],"why":"mit + datif → dem Ende."},
+    {"id":"pp-02","type":"gap","level":"B1","q":"Der Präfekt kämpft für ___ Reich und gegen ___ Germanen. (das / die, pl.)","a":[["das"],["die"]],"why":"für, gegen + accusatif."},
+    {"id":"pp-03","type":"gap","level":"B1","q":"Nach ___ Prüfung gehe ich zu ___ Freundin. (die / meine)","a":[["der"],["meiner"]],"why":"nach, zu + datif : der Prüfung, meiner Freundin."},
+    {"id":"pp-04","type":"gap","level":"B1","q":"Ich stelle die Vase auf ___ Tisch. Jetzt steht sie auf ___ Tisch.","a":[["den"],["dem"]],"why":"wohin? → Akk. (den) ; wo? → Dat. (dem)."},
+    {"id":"pp-05","type":"mcq","level":"B1","q":"„Er wohnt seit ___ Jahr in Bern.“","options":["ein","einen","einem","eines"],"a":2,"why":"seit + datif → einem Jahr."},
+    {"id":"pp-06","type":"error","level":"B1","q":"Am Ende gibt Romulus das Reich mit das Gefühl auf, richtig gehandelt zu haben.","a":["Am Ende gibt Romulus das Reich mit dem Gefühl auf, richtig gehandelt zu haben."],"why":"mit + datif : mit dem Gefühl."},
+    {"id":"pp-07","type":"error","level":"B1","q":"Ohne dem Kaiser kann man nichts entscheiden.","a":["Ohne den Kaiser kann man nichts entscheiden."],"why":"ohne + accusatif."},
+    {"id":"pp-08","type":"gap","level":"B1","q":"Wir fahren in ___ Ferien. Jetzt sind wir schon in ___ Ferien. (die, pl.)","a":[["die"],["den"]],"why":"wohin? → Akk. : in die Ferien ; wo? → Dat. pluriel : in den Ferien."},
+    {"id":"pp-09","type":"classify","level":"B2","q":"Quel cas après la préposition ?","cats":["Akkusativ","Dativ","Genitiv"],"items":[["durch","Akkusativ"],["gegenüber","Dativ"],["trotz","Genitiv"],["um","Akkusativ"],["aus","Dativ"],["innerhalb","Genitiv"],["mangels","Genitiv"],["seit","Dativ"]],"why":"Accusatif : durch, für, gegen, ohne, um. Datif : aus, bei, mit, nach, seit, von, zu, gegenüber. Génitif : trotz, innerhalb, mangels…"},
+    {"id":"pp-10","type":"gap","level":"B2","q":"Trotz ___ Gefahr bleibt der Kaiser ruhig; wegen ___ Krieges flieht der Hof. (die / der)","a":[["der"],["des"]],"why":"trotz, wegen + génitif."},
+    {"id":"pp-11","type":"gap","level":"B2","q":"Während ___ Urlaubs habe ich drei Romane gelesen. (der)","a":[["des"]],"why":"während + génitif → des Urlaubs."},
+    {"id":"pp-12","type":"gap","level":"B2","q":"Er hängt das Bild an ___ Wand; jetzt hängt es an ___ Wand. (die)","a":[["die"],["der"]],"why":"hängen (transitif, wohin?) → Akk. ; hängen (intransitif, wo?) → Dat."},
+    {"id":"pp-13","type":"gap","level":"C1","q":"Aufgrund ___ fehlenden Beweise wurde er freigesprochen. ___ Zeugen zufolge war er gar nicht dort. (die, pl.)","a":[["der"],["Den"]],"why":"aufgrund + génitif (der fehlenden Beweise). zufolge suit le nom et demande le datif : den Zeugen zufolge."},
+    {"id":"pp-14","type":"mcq","level":"C1","q":"„Er wurde ___ Beweisen freigesprochen.“","options":["wegen","mangels","trotz","laut"],"a":1,"why":"mangels = faute de (+ Gen. ; au pluriel sans article, datif : mangels Beweisen)."},
+    {"id":"pp-15","type":"error","level":"C1","q":"Innerhalb einem Jahr hatte sich das Reich aufgelöst.","a":["Innerhalb eines Jahres hatte sich das Reich aufgelöst."],"why":"innerhalb + génitif → eines Jahres."}
+  ]
+}

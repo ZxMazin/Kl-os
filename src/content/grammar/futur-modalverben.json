@@ -1,0 +1,41 @@
+{
+  "id": "futur-modalverben",
+  "module": "verbes",
+  "title": "Futur I et verbes de modalité",
+  "summary": "werden + infinitif ; können, müssen, dürfen, sollen, wollen, mögen.",
+  "rule": [
+    {"h": "Futur I"},
+    {"p": "**werden** (conjugué, position 2) + **infinitif** (à la fin). Sert à exprimer le futur (souvent remplacé par le présent + indication de temps) ou une **supposition** : Er wird wohl krank sein. (= Il est sans doute malade.)"},
+    {"ex": ["Das Reich wird untergehen. — L'empire va s'effondrer.", "Ich weiß, dass das Reich untergehen wird. — (subordonnée : werden à la fin)"]},
+    {"h": "Verbes de modalité"},
+    {"table": {"head": ["", "können", "müssen", "dürfen", "sollen", "wollen", "mögen (möchte)"], "rows": [
+      ["ich/er", "kann", "muss", "darf", "soll", "will", "mag (möchte)"],
+      ["du", "kannst", "musst", "darfst", "sollst", "willst", "magst (möchtest)"],
+      ["wir/sie", "können", "müssen", "dürfen", "sollen", "wollen", "mögen (möchten)"],
+      ["Präteritum", "konnte", "musste", "durfte", "sollte", "wollte", "mochte"]
+    ]}},
+    {"table": {"head": ["Verbe", "Sens"], "rows": [
+      ["können", "capacité, possibilité"],
+      ["müssen", "nécessité, obligation (nicht müssen = ne pas être obligé)"],
+      ["dürfen", "permission (nicht dürfen = interdiction !)"],
+      ["sollen", "consigne venant d'un autre, devoir moral"],
+      ["wollen", "volonté"],
+      ["mögen / möchte", "goût / souhait poli"]
+    ]}},
+    {"tip": "Au Perfekt avec un infinitif, on utilise le **double infinitif** : Er hat nicht kommen **können** (pas ~~gekonnt~~). Dans la subordonnée, l'auxiliaire se place **avant** le double infinitif : …, weil er nicht hat kommen können."},
+    {"p": "**Sens subjectif (C1)** : Er **soll** reich sein (on dit qu'il est riche). Er **will** alles gewusst haben (il prétend avoir tout su). Sie **muss** krank sein (elle est sûrement malade)."}
+  ],
+  "exercises": [
+    {"id":"fm-01","type":"gap","level":"B1","q":"Morgen ___ ich die Prüfung ___ (schreiben – Futur).","a":[["werde"],["schreiben"]],"why":"Futur I : werden conjugué + infinitif à la fin."},
+    {"id":"fm-02","type":"gap","level":"B1","q":"Du ___ (müssen) heute nicht kommen, aber du ___ (dürfen) natürlich.","a":[["musst"],["darfst"]],"why":"müssen → du musst ; dürfen → du darfst."},
+    {"id":"fm-03","type":"gap","level":"B1","q":"Er ___ (können) nicht schwimmen, aber er ___ (wollen) es lernen.","a":[["kann"],["will"]],"why":"Modaux : er kann, er will (pas de -t)."},
+    {"id":"fm-04","type":"mcq","level":"B1","q":"„Hier ___ man nicht rauchen.“ (= c'est interdit)","options":["muss","darf","soll","kann"],"a":1,"why":"Interdiction = nicht dürfen. « nicht müssen » signifie « ne pas être obligé »."},
+    {"id":"fm-05","type":"order","level":"B1","words":["Rom","wird","bald","untergehen"],"why":"werden en position 2, infinitif à la fin.","a":["Bald wird Rom untergehen"]},
+    {"id":"fm-06","type":"transform","level":"B2","task":"Mets au Perfekt.","q":"Romulus will das Reich nicht retten.","a":["Romulus hat das Reich nicht retten wollen."],"why":"Modal + infinitif au Perfekt → double infinitif : hat … retten wollen."},
+    {"id":"fm-07","type":"transform","level":"B2","task":"Commence par « Ich glaube, dass … ».","q":"Er hat nicht kommen können.","a":["Ich glaube, dass er nicht hat kommen können."],"why":"Avec un double infinitif, l'auxiliaire conjugué se met devant les deux infinitifs dans la subordonnée."},
+    {"id":"fm-08","type":"gap","level":"B2","q":"Als Kind ___ (dürfen) sie nie allein ausgehen; sie ___ (müssen) immer um acht zu Hause sein.","a":[["durfte"],["musste"]],"why":"Präteritum des modaux : sans Umlaut → durfte, musste."},
+    {"id":"fm-09","type":"mcq","level":"C1","q":"„Der Kaiser soll sehr faul gewesen sein.“ signifie :","options":["Le Kaiser devait être paresseux.","On dit que le Kaiser était très paresseux.","Le Kaiser veut être paresseux.","Le Kaiser sera paresseux."],"a":1,"why":"sollen + infinitif passé = rumeur, « on dit que »."},
+    {"id":"fm-10","type":"mcq","level":"C1","q":"„Er will nichts davon gewusst haben.“ signifie :","options":["Il ne veut rien savoir.","Il prétend n'en avoir rien su.","Il n'a pas voulu le savoir.","Il saura bientôt."],"a":1,"why":"wollen + infinitif passé = affirmation du sujet qu'on met en doute : « il prétend »."},
+    {"id":"fm-11","type":"gap","level":"C1","q":"Er ___ wohl schon zu Hause ___ (sein – supposition au Futur I).","a":[["wird"],["sein"]],"why":"Futur I pour une supposition sur le présent : er wird wohl … sein."}
+  ]
+}

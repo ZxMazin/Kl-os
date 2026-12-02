@@ -1,0 +1,55 @@
+[
+  {"id":"kollokationen","title":"Collocations","summary":"Les verbes qui vont avec les noms : eine Entscheidung treffen, Kritik üben…","deck":"argumentation","exercises":[
+    {"id":"ko-01","type":"gap","level":"B1","q":"Der Kaiser muss eine Entscheidung ___.","a":[["treffen"]],"why":"eine Entscheidung treffen (pas « machen »)."},
+    {"id":"ko-02","type":"gap","level":"B1","q":"Kannst du mir eine Frage ___?","a":[["beantworten"]],"why":"eine Frage beantworten / eine Frage stellen."},
+    {"id":"ko-03","type":"gap","level":"B1","q":"Darf ich dir eine Frage ___?","a":[["stellen"]],"why":"eine Frage stellen = poser une question."},
+    {"id":"ko-04","type":"gap","level":"B2","q":"Der Autor ___ Kritik an der Gesellschaft.","a":[["übt"]],"why":"Kritik üben (an + Dat.) = critiquer."},
+    {"id":"ko-05","type":"gap","level":"B2","q":"Bitte ___ Sie Stellung zu dieser These.","a":[["nehmen"]],"why":"Stellung nehmen zu + Dat."},
+    {"id":"ko-06","type":"gap","level":"B2","q":"Das Geld ___ dabei keine Rolle.","a":[["spielt"]],"why":"eine Rolle spielen."},
+    {"id":"ko-07","type":"gap","level":"B2","q":"Er hat den Plan in die Tat ___.","a":[["umgesetzt"]],"why":"etwas in die Tat umsetzen = réaliser."},
+    {"id":"ko-08","type":"gap","level":"B2","q":"Die Regierung muss endlich Massnahmen ___.","a":[["ergreifen","treffen"]],"why":"Maßnahmen ergreifen / treffen."},
+    {"id":"ko-09","type":"gap","level":"B2","q":"Der Präfekt ___ dem Kaiser einen Vorschlag.","a":[["macht","unterbreitet"]],"why":"einen Vorschlag machen (soutenu : unterbreiten)."},
+    {"id":"ko-10","type":"mcq","level":"B2","q":"„Einen Beitrag ___“","options":["machen","leisten","tun","geben"],"a":1,"why":"einen Beitrag leisten = apporter une contribution."},
+    {"id":"ko-11","type":"mcq","level":"C1","q":"„Eine Frage ___“ (soulever une question)","options":["aufwerfen","aufmachen","aufheben","auflegen"],"a":0,"why":"eine Frage aufwerfen."},
+    {"id":"ko-12","type":"mcq","level":"C1","q":"„In Kraft ___“ (entrer en vigueur)","options":["gehen","treten","kommen","stehen"],"a":1,"why":"in Kraft treten."},
+    {"id":"ko-13","type":"gap","level":"C1","q":"Seine Rede ___ grossen Eindruck auf das Publikum.","a":[["machte","hinterliess","hinterließ"]],"why":"Eindruck machen / hinterlassen (auf + Akk.)."},
+    {"id":"ko-14","type":"gap","level":"C1","q":"Man sollte alle Möglichkeiten in Betracht ___.","a":[["ziehen"]],"why":"in Betracht ziehen = prendre en considération."}
+  ]},
+  {"id":"wortbildung","title":"Familles de mots (Wortbildung)","summary":"Suffixes -ung, -heit, -keit, -schaft ; préfixes un-, miss- ; verbe ↔ nom ↔ adjectif.","deck":"allgemein","exercises":[
+    {"id":"wb-01","type":"gap","level":"B1","q":"entscheiden → die ___","a":[["Entscheidung"]],"why":"Verbe → nom en -ung (toujours féminin)."},
+    {"id":"wb-02","type":"gap","level":"B1","q":"frei → die ___ ; möglich → die ___","a":[["Freiheit"],["Möglichkeit"]],"why":"Adjectif → nom en -heit / -keit (féminin). -keit après -ig, -lich, -bar, -sam."},
+    {"id":"wb-03","type":"gap","level":"B1","q":"Freund → die ___ (amitié)","a":[["Freundschaft"]],"why":"-schaft : collectif / relation (féminin)."},
+    {"id":"wb-04","type":"classify","level":"B1","q":"-heit ou -keit ?","cats":["-heit","-keit"],"items":[["krank","-heit"],["ehrlich","-keit"],["schön","-heit"],["dankbar","-keit"],["sicher","-heit"],["gleichgültig","-keit"]],"why":"-keit après -ig, -lich, -bar, -sam (et souvent -er/-el) ; sinon -heit. Exception : sicher → Sicherheit."},
+    {"id":"wb-05","type":"gap","level":"B2","q":"erreichen → die ___ ; kontrollieren → die ___","a":[["Erreichung"],["Kontrolle"]],"why":"Erreichung (-ung) ; kontrollieren → die Kontrolle."},
+    {"id":"wb-06","type":"gap","level":"B2","q":"Eifersucht → ___ (adj.) ; Gefahr → ___ (adj.)","a":[["eifersüchtig"],["gefährlich"]],"why":"-ig / -lich forment des adjectifs."},
+    {"id":"wb-07","type":"gap","level":"B2","q":"Das Problem kann man nicht lösen. Es ist ___.","a":[["unlösbar"]],"why":"un- (négation) + -bar (possibilité)."},
+    {"id":"wb-08","type":"gap","level":"B2","q":"verstehen → das ___ (malentendu, préfixe miss-)","a":[["Missverständnis"]],"why":"miss- = mal/mauvais ; -nis forme des noms (das Verständnis, das Ergebnis)."},
+    {"id":"wb-09","type":"mcq","level":"B2","q":"Genre de « Ergebnis » :","options":["der","die","das"],"a":2,"why":"-nis : surtout neutre (das Ergebnis, das Verständnis), parfois féminin (die Erlaubnis)."},
+    {"id":"wb-10","type":"gap","level":"C1","q":"abdanken → die ___ ; untergehen → der ___","a":[["Abdankung"],["Untergang"]],"why":"-ung ; certains verbes forts donnent un nom sans suffixe : untergehen → der Untergang."},
+    {"id":"wb-11","type":"gap","level":"C1","q":"faul → die ___ ; gleichgültig → die ___","a":[["Faulheit"],["Gleichgültigkeit"]],"why":"faul → -heit ; gleichgültig (-ig) → -keit."},
+    {"id":"wb-12","type":"gap","level":"C1","q":"Man kann es nicht vermeiden; es ist ___.","a":[["unvermeidlich","unvermeidbar"]],"why":"un- + vermeid- + -lich/-bar."}
+  ]},
+  {"id":"synonyme","title":"Synonymes et antonymes","summary":"Varier son vocabulaire à l'écrit.","deck":"argumentation","exercises":[
+    {"id":"sy-01","type":"mcq","level":"B1","q":"Synonyme de « der Standpunkt » :","options":["die Ansicht","der Grund","die Folge","der Beweis"],"a":0,"why":"Standpunkt = Ansicht = Meinung = Position."},
+    {"id":"sy-02","type":"mcq","level":"B1","q":"Antonyme de « der Vorteil » :","options":["der Nachteil","der Vorwurf","das Gegenteil","der Nachweis"],"a":0,"why":"Vorteil ↔ Nachteil."},
+    {"id":"sy-03","type":"mcq","level":"B2","q":"Synonyme de « verheiratet » (soutenu) :","options":["vermählt","verlobt","vermählen","verwandt"],"a":0,"why":"vermählt = verheiratet (registre soutenu). verlobt = fiancé."},
+    {"id":"sy-04","type":"mcq","level":"B2","q":"Synonyme de « die Ursache » :","options":["die Folge","der Grund","das Ziel","die Wirkung"],"a":1,"why":"Ursache = Grund (cause). Folge / Wirkung = effet."},
+    {"id":"sy-05","type":"mcq","level":"B2","q":"Antonyme de « bewusst » :","options":["gewusst","unbewusst","bewusstlos","wissend"],"a":1,"why":"bewusst ↔ unbewusst."},
+    {"id":"sy-06","type":"mcq","level":"C1","q":"Synonyme de « geschändet » :","options":["entehrt","beschädigt","verschont","verehrt"],"a":0,"why":"geschändet = entehrt (déshonoré)."},
+    {"id":"sy-07","type":"mcq","level":"C1","q":"Synonyme de « vergeblich » :","options":["umsonst","vergesslich","verständlich","unvermeidlich"],"a":0,"why":"vergeblich = umsonst = en vain."},
+    {"id":"sy-08","type":"mcq","level":"C1","q":"« scheinbar » ou « anscheinend » ? „Der Kaiser ist nur ___ faul – in Wahrheit hat er einen Plan.“","options":["scheinbar","anscheinend"],"a":0,"why":"scheinbar = en apparence seulement (ce n'est pas vrai) ; anscheinend = apparemment (c'est sans doute vrai)."},
+    {"id":"sy-09","type":"mcq","level":"C1","q":"Synonyme de « infolgedessen » :","options":["folglich","trotzdem","stattdessen","indessen"],"a":0,"why":"infolgedessen = folglich = deshalb (konsekutiv)."}
+  ]},
+  {"id":"begriffe","title":"Termes d'analyse : définitions","summary":"Retrouver le terme d'analyse à partir de sa définition.","deck":"literatur","exercises":[
+    {"id":"lb-01","type":"mcq","level":"B2","q":"Verbindung zweier sich widersprechender Begriffe („bittersüß“, „beredtes Schweigen“) :","options":["Oxymoron","Metapher","Hyperbel","Ironie"],"a":0,"why":"Oxymoron."},
+    {"id":"lb-02","type":"mcq","level":"B2","q":"Der Moment, in dem eine Figur plötzlich die Wahrheit erkennt :","options":["Peripetie","Anagnorisis","Exposition","Katastrophe"],"a":1,"why":"Anagnorisis (Wiedererkennung, Erkenntnis)."},
+    {"id":"lb-03","type":"mcq","level":"B2","q":"Der erste Teil eines Dramas, der Figuren, Ort und Konflikt vorstellt :","options":["Exposition","Höhepunkt","Pointe","Katastrophe"],"a":0,"why":"Exposition."},
+    {"id":"lb-04","type":"mcq","level":"B2","q":"Plötzlicher Umschwung der Handlung :","options":["Leitmotiv","Peripetie","Parodie","Monolog"],"a":1,"why":"Peripetie."},
+    {"id":"lb-05","type":"mcq","level":"B2","q":"Komische Nachahmung eines bekannten Werks oder einer Gattung :","options":["Parodie","Tragödie","Symbol","Euphemismus"],"a":0,"why":"Parodie."},
+    {"id":"lb-06","type":"mcq","level":"C1","q":"Etwas, das zeitlich nicht in die dargestellte Epoche passt (z. B. ein Hosenfabrikant im alten Rom) :","options":["Anachronismus","Paradoxon","Groteske","Hyperbel"],"a":0,"why":"Anachronismus."},
+    {"id":"lb-07","type":"mcq","level":"C1","q":"Ein Motiv, das im Werk immer wiederkehrt (z. B. die Hühner) :","options":["Leitmotiv","Pointe","Regieanweisung","Exposition"],"a":0,"why":"Leitmotiv."},
+    {"id":"lb-08","type":"mcq","level":"C1","q":"Scheinbar widersinnige Aussage, die eine tiefere Wahrheit enthält :","options":["Paradoxon","Oxymoron","Ironie","Euphemismus"],"a":0,"why":"Paradoxon (l'oxymore, lui, réunit deux mots contradictoires)."},
+    {"id":"lb-09","type":"gap","level":"C1","q":"Die ___ (didascalie) beschreibt, wie der Kaiser frühstückt.","a":[["Regieanweisung"]],"why":"die Regieanweisung (pl. -en)."},
+    {"id":"lb-10","type":"gap","level":"C1","q":"„Er ist von uns gegangen“ ist ein ___ für „er ist gestorben“.","a":[["Euphemismus"]],"why":"der Euphemismus (pl. Euphemismen)."}
+  ]}
+]

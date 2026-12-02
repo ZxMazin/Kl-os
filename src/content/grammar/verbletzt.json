@@ -1,0 +1,32 @@
+{
+  "id": "verbletzt",
+  "module": "wortstellung",
+  "title": "Verbe à la fin dans la subordonnée",
+  "summary": "…, weil er das Reich nicht retten will. / …, dass er gekommen ist.",
+  "focus": true,
+  "rule": [
+    {"p": "Dans une **subordonnée** (introduite par une Subjunktion — weil, dass, obwohl, wenn, als… — ou un pronom relatif), le **verbe conjugué** va **tout à la fin**. Une subordonnée est toujours séparée par une **virgule**."},
+    {"table": {"head": ["Principale", "Subjunktion", "Milieu", "Fin : verbe conjugué en dernier"], "rows": [
+      ["Er bleibt zu Hause,", "weil", "er", "krank **ist**."],
+      ["Er bleibt zu Hause,", "weil", "er krank", "gewesen **ist**."],
+      ["Er bleibt zu Hause,", "weil", "er das Reich nicht", "retten **will**."],
+      ["Ich glaube,", "dass", "er morgen", "an**kommt**. (particule recollée)"]
+    ]}},
+    {"tip": "Exception : avec un **double infinitif** (Perfekt d'un modal), l'auxiliaire se met **devant** : …, weil er nicht **hat** kommen können."},
+    {"h": "Questions indirectes"},
+    {"p": "Les questions indirectes suivent la même règle : Ich weiß nicht, **ob** er kommt. / Sag mir, **warum** der Kaiser nichts **tut**."},
+    {"ex": ["Romulus erklärt, dass er Roms Richter **sein will**.", "Man versteht erst am Ende, warum der Kaiser so passiv **gewesen ist**."]}
+  ],
+  "exercises": [
+    {"id":"vl-01","type":"order","level":"B1","words":["Ich","weiß,","dass","der","Kaiser","Hühner","züchtet"],"why":"dass → verbe conjugué (züchtet) à la fin."},
+    {"id":"vl-02","type":"order","level":"B1","words":["Er","bleibt","ruhig,","obwohl","die","Germanen","kommen"],"why":"obwohl → verbe à la fin."},
+    {"id":"vl-03","type":"error","level":"B1","q":"Romulus ist glücklich, weil er muss nicht mehr regieren.","a":["Romulus ist glücklich, weil er nicht mehr regieren muss."],"why":"weil → verbe conjugué (muss) à la fin, après l'infinitif."},
+    {"id":"vl-04","type":"error","level":"B1","q":"Ich glaube, dass der Präfekt kommt morgen an.","a":["Ich glaube, dass der Präfekt morgen ankommt."],"why":"Dans la subordonnée, la particule se recolle : ankommt, à la fin."},
+    {"id":"vl-05","type":"transform","level":"B1","task":"Relie avec « weil ».","q":"Rea ist traurig. Sie liebt Ämilian.","a":["Rea ist traurig, weil sie Ämilian liebt."],"why":"weil + verbe à la fin."},
+    {"id":"vl-06","type":"transform","level":"B2","task":"Relie avec « dass ».","q":"Der Leser merkt schnell: Der Kaiser hat das Reich absichtlich verraten.","a":["Der Leser merkt schnell, dass der Kaiser das Reich absichtlich verraten hat."],"why":"Au Perfekt : Partizip II puis auxiliaire tout à la fin."},
+    {"id":"vl-07","type":"transform","level":"B2","task":"Fais une question indirecte : « Niemand versteht, … ».","q":"Warum hat der Kaiser nichts getan?","a":["Niemand versteht, warum der Kaiser nichts getan hat."],"why":"Question indirecte = subordonnée : verbe conjugué à la fin."},
+    {"id":"vl-08","type":"gap","level":"B2","q":"Ich weiß nicht, ___ er morgen ___ (kommen – présent).","a":[["ob"],["kommt"]],"why":"Question fermée indirecte → ob ; verbe à la fin."},
+    {"id":"vl-09","type":"order","level":"C1","words":["Er","sagt,","dass","er","das","Reich","nicht","hat","retten","wollen"],"why":"Double infinitif : l'auxiliaire (hat) se place devant retten wollen."},
+    {"id":"vl-10","type":"error","level":"C1","q":"Es ist klar, dass Romulus das Reich hätte retten können, wenn er gewollt hat.","a":["Es ist klar, dass Romulus das Reich hätte retten können, wenn er gewollt hätte."],"why":"Irréel du passé dans les deux propositions : wenn er gewollt hätte."}
+  ]
+}

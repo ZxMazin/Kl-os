@@ -1,0 +1,35 @@
+{
+  "id": "konsekutiv",
+  "module": "saetze",
+  "title": "Écrire un Konsekutivsatz (HS-HS et HS-NS)",
+  "summary": "deshalb / infolgedessen (HS-HS) ; sodass / so … dass (HS-NS).",
+  "focus": true,
+  "rule": [
+    {"p": "Un Konsekutivsatz exprime la **conséquence** d'un fait. Ordre logique : **cause → conséquence**."},
+    {"table": {"head": ["Structure", "Connecteur", "Exemple"], "rows": [
+      ["HS-HS (adverbe, inversion)", "deshalb, deswegen, daher, darum, also, folglich, infolgedessen, somit", "Die Kasse ist leer, **deshalb kann** der Kaiser die Soldaten nicht bezahlen."],
+      ["HS-NS (sodass)", "sodass / so dass", "Die Kasse ist leer, **sodass** der Kaiser die Soldaten nicht bezahlen **kann**."],
+      ["HS-NS (so … dass)", "so + adjectif/adverbe … dass", "Die Kasse ist **so** leer, **dass** der Kaiser nicht einmal seine Köche bezahlen **kann**."],
+      ["HS-NS (intensité)", "derart … dass, solch- … dass, zu … als dass (Konj. II)", "Die Lage ist **zu** ernst, **als dass** man lachen **könnte**."]
+    ]}},
+    {"tip": "« sodass » est **toujours après** la cause : on ne peut pas commencer la phrase par sodass. « so … dass » : **so** se place devant l'adjectif dans la principale, **dass** ouvre la subordonnée."},
+    {"h": "Méthode pour écrire ta propre phrase"},
+    {"list": ["1. Trouve une cause (A) et sa conséquence (B).", "2. HS-HS : A, **deshalb/infolgedessen + verbe + sujet** … B.", "3. HS-NS : A, **sodass** sujet … **verbe**. — ou : sujet verbe **so** adjectif, **dass** … **verbe**."]},
+    {"ex": ["Romulus will Rom bestrafen, **folglich** **unternimmt** er nichts gegen die Germanen.", "Romulus ist **so** gleichgültig, **dass** sogar seine Frau ihn **verlässt**."]}
+  ],
+  "exercises": [
+    {"id":"ks2-01","type":"gap","level":"B1","q":"Es regnet stark, ___ bleiben wir zu Hause. (konsekutiv, adverbe)","a":[["deshalb","deswegen","daher","darum","also","folglich","infolgedessen"]],"why":"Adverbe konsekutiv → inversion : deshalb bleiben wir."},
+    {"id":"ks2-02","type":"gap","level":"B1","q":"Es regnet stark, ___ wir zu Hause bleiben. (konsekutiv, Subjunktion)","a":[["sodass","so dass"]],"why":"sodass → verbe à la fin."},
+    {"id":"ks2-03","type":"gap","level":"B1","q":"Der Präfekt ist ___ müde, ___ er sofort einschläft.","a":[["so"],["dass"]],"why":"so + adjectif … dass + verbe à la fin."},
+    {"id":"ks2-04","type":"order","level":"B1","words":["Die","Kasse","ist","leer,","deshalb","fliehen","die","Soldaten"],"why":"deshalb (position 1) → verbe → sujet."},
+    {"id":"ks2-05","type":"order","level":"B1","words":["Die","Kasse","ist","leer,","sodass","die","Soldaten","fliehen"],"why":"sodass → verbe à la fin."},
+    {"id":"ks2-06","type":"error","level":"B1","q":"Romulus ist faul, deshalb er tut nichts.","a":["Romulus ist faul, deshalb tut er nichts."],"why":"deshalb → inversion."},
+    {"id":"ks2-07","type":"error","level":"B2","q":"Romulus ist faul, sodass tut er nichts.","a":["Romulus ist faul, sodass er nichts tut."],"why":"sodass est une Subjunktion → verbe à la fin."},
+    {"id":"ks2-08","type":"transform","level":"B2","task":"Écris un Konsekutivsatz HS-HS avec « infolgedessen ».","q":"Die Germanen erobern Pavia. → Die Römer verlieren ihre letzte Armee.","a":["Die Germanen erobern Pavia, infolgedessen verlieren die Römer ihre letzte Armee.","Die Germanen erobern Pavia. Infolgedessen verlieren die Römer ihre letzte Armee."],"why":"infolgedessen = adverbe → verbe (verlieren) puis sujet."},
+    {"id":"ks2-09","type":"transform","level":"B2","task":"Même idée en HS-NS avec « sodass ».","q":"Die Germanen erobern Pavia. → Die Römer verlieren ihre letzte Armee.","a":["Die Germanen erobern Pavia, sodass die Römer ihre letzte Armee verlieren.","Die Germanen erobern Pavia, so dass die Römer ihre letzte Armee verlieren."],"why":"sodass → verbe conjugué à la fin."},
+    {"id":"ks2-10","type":"transform","level":"B2","task":"Réécris avec « so … dass ».","q":"Der Kaiser ist sehr gelassen. Er frühstückt sogar während der Katastrophe.","a":["Der Kaiser ist so gelassen, dass er sogar während der Katastrophe frühstückt."],"why":"so remplace sehr devant l'adjectif ; dass + verbe à la fin."},
+    {"id":"ks2-11","type":"transform","level":"B2","task":"Transforme la cause (weil) en conséquence avec « deshalb ».","q":"Rea soll Cäsar Rupf heiraten, weil Rom Geld braucht.","a":["Rom braucht Geld, deshalb soll Rea Cäsar Rupf heiraten."],"why":"La cause (Rom braucht Geld) passe d'abord ; deshalb + inversion."},
+    {"id":"ks2-12","type":"transform","level":"C1","task":"Réécris avec « zu … als dass » (Konjunktiv II).","q":"Die Lage ist sehr ernst. Man kann nicht mehr lachen.","a":["Die Lage ist zu ernst, als dass man noch lachen könnte."],"why":"zu + adjectif, als dass + Konj. II : conséquence qui ne se réalise pas."},
+    {"id":"ks2-13","type":"transform","level":"C1","task":"Réécris avec « derart …, dass ».","q":"Die Kaiserin war sehr empört. Sie verließ den Raum.","a":["Die Kaiserin war derart empört, dass sie den Raum verließ.","Die Kaiserin war derart empört, dass sie den Raum verliess."],"why":"derart = so (soutenu) ; dass + verbe à la fin."}
+  ]
+}

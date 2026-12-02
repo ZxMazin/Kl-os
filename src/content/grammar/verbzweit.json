@@ -1,0 +1,36 @@
+{
+  "id": "verbzweit",
+  "module": "wortstellung",
+  "title": "Verbe en 2e position et inversion",
+  "summary": "Am Ende hat Odoaker … — le verbe conjugué est toujours le 2e élément.",
+  "focus": true,
+  "rule": [
+    {"p": "Dans la **proposition principale** (déclarative), le **verbe conjugué** occupe toujours la **2e position**. La 1re position peut être occupée par **un seul** élément (sujet, complément, adverbe, subordonnée entière…). Si ce n'est pas le sujet, le sujet passe **juste après le verbe** : c'est l'**inversion**."},
+    {"table": {"head": ["Position 1", "Verbe (2)", "Sujet / milieu", "Fin (partie 2 du verbe)"], "rows": [
+      ["Odoaker", "hat", "am Ende die Macht", "übernommen."],
+      ["Am Ende", "hat", "**Odoaker** die Macht", "übernommen."],
+      ["Die Macht", "hat", "Odoaker am Ende", "übernommen."],
+      ["Weil Rom fällt,", "ist", "**Romulus** zufrieden.", ""],
+      ["Deshalb", "will", "**er** das Reich nicht", "retten."]
+    ]}},
+    {"tip": "En français on dit « À la fin, Odoacre a … » ; en allemand, **pas de virgule et pas de sujet entre** : ~~Am Ende, Odoaker hat…~~ → **Am Ende hat Odoaker…**"},
+    {"h": "Ce qui ne compte pas comme position"},
+    {"p": "Les **Konjunktionen** und, aber, oder, denn, sondern (et doch) sont en **position 0** : elles ne changent rien. « …, **denn** er **will** Rom nicht retten. » Mais les **adverbes** deshalb, trotzdem, dann, sonst, stattdessen, außerdem, infolgedessen… occupent la **position 1** → inversion : « …, **deshalb will er** … »."},
+    {"h": "Verbe en 1re position"},
+    {"p": "Questions fermées (Kommst du?), impératif (Komm!), et conditionnelle sans wenn (Hätte er gekämpft, …)."}
+  ],
+  "exercises": [
+    {"id":"v2-01","type":"order","level":"B1","words":["Am","Ende","hat","Odoaker","die","Macht","übernommen"],"why":"« Am Ende » en position 1 → verbe (hat) en position 2 → sujet (Odoaker) juste après.","a":["Odoaker hat am Ende die Macht übernommen","Die Macht hat Odoaker am Ende übernommen"]},
+    {"id":"v2-02","type":"order","level":"B1","words":["Heute","liest","die","Klasse","den","dritten","Akt"],"why":"Heute = position 1, liest = position 2, sujet après le verbe.","a":["Die Klasse liest heute den dritten Akt","Den dritten Akt liest die Klasse heute"]},
+    {"id":"v2-03","type":"error","level":"B1","q":"Im ersten Akt der Präfekt kommt verwundet an.","a":["Im ersten Akt kommt der Präfekt verwundet an."],"why":"Im ersten Akt occupe la position 1 → verbe en 2 → sujet en 3."},
+    {"id":"v2-04","type":"error","level":"B1","q":"Danach Romulus geht in den Hühnerhof.","a":["Danach geht Romulus in den Hühnerhof."],"why":"danach (adverbe) = position 1 → inversion."},
+    {"id":"v2-05","type":"mcq","level":"B1","q":"Quelle phrase est correcte ?","options":["Am Ende, Romulus wird pensioniert.","Am Ende Romulus wird pensioniert.","Am Ende wird Romulus pensioniert.","Am Ende wird pensioniert Romulus."],"a":2,"why":"Position 1 : Am Ende ; 2 : wird ; puis sujet ; Partizip II à la fin."},
+    {"id":"v2-06","type":"transform","level":"B1","task":"Commence par « In diesem Moment ».","q":"Odoaker betritt in diesem Moment den Raum.","a":["In diesem Moment betritt Odoaker den Raum."],"why":"Nouvel élément en position 1 → le verbe reste en 2, le sujet passe derrière."},
+    {"id":"v2-07","type":"gap","level":"B2","q":"Rom fällt, ___ der Kaiser tut nichts. Rom fällt, ___ tut der Kaiser nichts.","a":[["aber","und"],["trotzdem","dennoch"]],"why":"aber/und = position 0 (pas d'inversion) ; trotzdem/dennoch = adverbe en position 1 (inversion)."},
+    {"id":"v2-08","type":"error","level":"B2","q":"Der Kaiser liebt seine Hühner, deshalb er isst nur Eier.","a":["Der Kaiser liebt seine Hühner, deshalb isst er nur Eier."],"why":"deshalb = position 1 → inversion : deshalb isst er."},
+    {"id":"v2-09","type":"error","level":"B2","q":"Er will das Reich nicht retten, denn hält er es für ungerecht.","a":["Er will das Reich nicht retten, denn er hält es für ungerecht."],"why":"denn = Konjunktion (position 0) → pas d'inversion : denn er hält."},
+    {"id":"v2-10","type":"transform","level":"B2","task":"Commence par la subordonnée.","q":"Romulus ist zufrieden, weil das Reich untergeht.","a":["Weil das Reich untergeht, ist Romulus zufrieden."],"why":"Une subordonnée en tête occupe toute la position 1 → verbe de la principale juste après la virgule."},
+    {"id":"v2-11","type":"order","level":"C1","words":["Dass","Rom","untergehen","muss,","hat","der","Kaiser","längst","erkannt"],"why":"La subordonnée « Dass … muss » = position 1 ; hat = position 2 ; Partizip à la fin."},
+    {"id":"v2-12","type":"error","level":"C1","q":"Obwohl die Germanen vor den Toren stehen, der Kaiser frühstückt in aller Ruhe.","a":["Obwohl die Germanen vor den Toren stehen, frühstückt der Kaiser in aller Ruhe."],"why":"Subordonnée en position 1 → le verbe de la principale suit directement (verbe-virgule-verbe)."}
+  ]
+}

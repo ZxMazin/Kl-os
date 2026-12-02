@@ -1,0 +1,40 @@
+{
+  "id": "hs-ns",
+  "module": "saetze",
+  "title": "HS-HS ou HS-NS ? Konjunktion, Adverb, Subjunktion",
+  "summary": "denn / deshalb / weil : trois connecteurs, trois ordres des mots.",
+  "focus": true,
+  "rule": [
+    {"p": "Pour relier deux idées, il existe **trois sortes de connecteurs**. Ce qui les distingue, c'est **la place du verbe** dans la 2e proposition."},
+    {"table": {"head": ["Type", "Structure", "Place du verbe", "Exemple"], "rows": [
+      ["**Konjunktion** (coordination)", "HS-HS", "position 0 → sujet + verbe (pas d'inversion)", "Rom fällt, **denn** der Kaiser **tut** nichts."],
+      ["**Konjunktionaladverb** (adverbe connecteur)", "HS-HS", "position 1 → **verbe** juste après (inversion)", "Der Kaiser tut nichts, **deshalb fällt** Rom."],
+      ["**Subjunktion** (subordination)", "HS-NS", "verbe conjugué **à la fin**", "Rom fällt, **weil** der Kaiser nichts **tut**."]
+    ]}},
+    {"h": "Les listes à connaître"},
+    {"table": {"head": ["Konjunktionen (position 0)", "Adverbes (position 1, inversion)", "Subjunktionen (verbe à la fin)"], "rows": [
+      ["und, oder, aber, denn, sondern, doch (« ADUSO »)", "deshalb, deswegen, daher, darum, also, folglich, infolgedessen, trotzdem, dennoch, sonst, andernfalls, stattdessen, dann, danach, außerdem, jedoch, allerdings, zudem", "weil, da, zumal, obwohl, obgleich, obschon, wenn, falls, sofern, dass, sodass, damit, indem, während, wohingegen, seit(dem), nachdem, bevor, bis, sobald, als, ob, ohne dass"]
+    ]}},
+    {"tip": "Astuce pour **denn** vs **weil** : même sens (kausal), mais denn → HS (verbe en 2e position), weil → NS (verbe à la fin). « denn » ne peut jamais commencer la phrase devant la cause."},
+    {"p": "**während** et **seitdem** peuvent aussi être des **prépositions** (während des Urlaubs) ou des adverbes (seitdem lebt er allein). Regarde le verbe : s'il est à la fin, c'est une Subjunktion."},
+    {"p": "**jedoch** est flexible : position 0 ou 1 (…, jedoch er bleibt / …, jedoch bleibt er). Dans le doute, utilise l'inversion."}
+  ],
+  "exercises": [
+    {"id":"hn-01","type":"classify","level":"B1","q":"Quel type de connecteur ?","cats":["Konjunktion (HS-HS, pos. 0)","Adverb (HS-HS, inversion)","Subjunktion (HS-NS)"],"items":[["denn","Konjunktion (HS-HS, pos. 0)"],["aber","Konjunktion (HS-HS, pos. 0)"],["oder","Konjunktion (HS-HS, pos. 0)"],["deshalb","Adverb (HS-HS, inversion)"],["trotzdem","Adverb (HS-HS, inversion)"],["weil","Subjunktion (HS-NS)"],["obwohl","Subjunktion (HS-NS)"],["sondern","Konjunktion (HS-HS, pos. 0)"]],"why":"ADUSO = position 0. deshalb/trotzdem = adverbes (inversion). weil/obwohl = Subjunktionen (verbe à la fin)."},
+    {"id":"hn-02","type":"classify","level":"B2","q":"Tes connecteurs du test : quel type ?","cats":["Konjunktion (HS-HS, pos. 0)","Adverb (HS-HS, inversion)","Subjunktion (HS-NS)"],"items":[["stattdessen","Adverb (HS-HS, inversion)"],["sonst","Adverb (HS-HS, inversion)"],["infolgedessen","Adverb (HS-HS, inversion)"],["zumal","Subjunktion (HS-NS)"],["sofern","Subjunktion (HS-NS)"],["obgleich","Subjunktion (HS-NS)"],["indem","Subjunktion (HS-NS)"],["seitdem (+ verbe à la fin)","Subjunktion (HS-NS)"]],"why":"stattdessen, sonst, infolgedessen sont des adverbes → inversion. zumal, sofern, obgleich, indem, seitdem → verbe à la fin."},
+    {"id":"hn-03","type":"gap","level":"B1","q":"Romulus tut nichts, denn er ___ den Untergang. (wollen)","a":[["will"]],"why":"denn = position 0 → sujet + verbe : denn er will …"},
+    {"id":"hn-04","type":"gap","level":"B1","q":"Romulus tut nichts, weil er den Untergang ___. (wollen)","a":[["will"]],"why":"weil → verbe à la fin."},
+    {"id":"hn-05","type":"order","level":"B1","words":["Der","Kaiser","will","den","Untergang,","deshalb","tut","er","nichts"],"why":"deshalb en position 1 → verbe (tut) → sujet (er)."},
+    {"id":"hn-06","type":"error","level":"B1","q":"Ich lerne viel, weil ich will die Prüfung bestehen.","a":["Ich lerne viel, weil ich die Prüfung bestehen will."],"why":"weil = Subjunktion → verbe conjugué à la fin."},
+    {"id":"hn-07","type":"error","level":"B1","q":"Rea gehorcht, denn sie ihren Vater liebt.","a":["Rea gehorcht, denn sie liebt ihren Vater."],"why":"denn = Konjunktion → ordre normal de la principale."},
+    {"id":"hn-08","type":"transform","level":"B2","task":"Remplace « weil » par « denn ».","q":"Der Präfekt ist erschöpft, weil er sechs Tage geritten ist.","a":["Der Präfekt ist erschöpft, denn er ist sechs Tage geritten."],"why":"denn → HS : verbe conjugué en 2e position."},
+    {"id":"hn-09","type":"transform","level":"B2","task":"Exprime la même idée avec « deshalb ».","q":"Der Präfekt ist erschöpft, weil er sechs Tage geritten ist.","a":["Der Präfekt ist sechs Tage geritten, deshalb ist er erschöpft.","Der Präfekt ist sechs Tage geritten. Deshalb ist er erschöpft."],"why":"deshalb introduit la conséquence et entraîne l'inversion : deshalb ist er."},
+    {"id":"hn-10","type":"transform","level":"B2","task":"Relie avec « obwohl » (HS-NS).","q":"Die Germanen stehen vor Rom. Trotzdem frühstückt der Kaiser.","a":["Der Kaiser frühstückt, obwohl die Germanen vor Rom stehen.","Obwohl die Germanen vor Rom stehen, frühstückt der Kaiser."],"why":"trotzdem (adverbe) ↔ obwohl (Subjunktion) : la proposition avec obwohl contient l'obstacle."},
+    {"id":"hn-11","type":"mcq","level":"B2","q":"„Du musst dich beeilen, ___ verpasst du den Zug.“","options":["weil","sonst","denn","obwohl"],"a":1,"why":"sonst = adverbe (inversion : sonst verpasst du)."},
+    {"id":"hn-12","type":"mcq","level":"B2","q":"„Romulus kämpft nicht; ___ züchtet er Hühner.“","options":["stattdessen","statt","anstatt dass","sondern"],"a":0,"why":"stattdessen = adverbe → inversion (züchtet er)."},
+    {"id":"hn-13","type":"gap","level":"B2","q":"Er kam pünktlich, ___ (zumal / denn — choisis selon l'ordre des mots) er nicht weit ___ (wohnen, Präteritum).","a":[["zumal"],["wohnte"]],"why":"Le verbe à la fin indique une Subjunktion : zumal (« d'autant plus que »)."},
+    {"id":"hn-14","type":"error","level":"C1","q":"Der Kaiser verrät sein Reich, infolgedessen die Germanen siegen.","a":["Der Kaiser verrät sein Reich, infolgedessen siegen die Germanen."],"why":"infolgedessen = adverbe → inversion."},
+    {"id":"hn-15","type":"error","level":"C1","q":"Sofern hat man genug Beweise, kann man ihn verurteilen.","a":["Sofern man genug Beweise hat, kann man ihn verurteilen."],"why":"sofern = Subjunktion (konditional) → verbe à la fin."},
+    {"id":"hn-16","type":"transform","level":"C1","task":"Réécris avec « indem » (moyen).","q":"Romulus rettet die Menschheit: Er lässt das Reich untergehen.","a":["Romulus rettet die Menschheit, indem er das Reich untergehen lässt."],"why":"indem (modal) = « en + participe présent » ; verbe conjugué (lässt) à la fin."}
+  ]
+}

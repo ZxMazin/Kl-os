@@ -1,0 +1,42 @@
+{
+  "id": "nomen",
+  "module": "cas",
+  "title": "Pluriel, genre et majuscules",
+  "summary": "das Wort → die Wörter ; die Freiheit ; Nomen immer groß.",
+  "focus": true,
+  "rule": [
+    {"h": "Majuscule"},
+    {"p": "En allemand, **tous les noms** prennent une majuscule, ainsi que les mots **nominalisés** : das Lesen, beim Essen, etwas Gutes, im Allgemeinen. Les adjectifs, verbes et pronoms restent en minuscule (sauf en début de phrase et la forme de politesse Sie/Ihr)."},
+    {"tip": "Piège fréquent : « das wort », « die wörter », « das ende ». Écris toujours **das Wort, die Wörter, das Ende**."},
+    {"h": "Genre : indices fiables"},
+    {"table": {"head": ["Genre", "Terminaisons / catégories"], "rows": [
+      ["**die**", "-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ie, -ei, -ur, -enz/-anz ; la plupart des noms en -e"],
+      ["**der**", "-er (agent : der Lehrer), -ling, -ismus, -ist, -or ; jours, mois, saisons ; la plupart des noms en -en (der Garten)"],
+      ["**das**", "-chen, -lein, -ment, -um, -tum (sauf der Reichtum, der Irrtum) ; infinitifs nominalisés (das Lesen) ; la plupart en Ge- (das Gebäude)"]
+    ]}},
+    {"p": "Noms composés : le **dernier** mot décide du genre : die Hühner**zucht**, der Kaiser**palast**, das Theater**stück**."},
+    {"h": "Pluriel : 5 grands types"},
+    {"table": {"head": ["Type", "Exemples"], "rows": [
+      ["-e (souvent avec Umlaut)", "der Tag → die Tage ; die Stadt → die Städte ; der Sohn → die Söhne"],
+      ["-er (Umlaut si possible)", "das Wort → die **Wörter** ; das Buch → die Bücher ; das Haus → die Häuser ; das Bild → die Bilder"],
+      ["-(e)n", "die Frau → die Frauen ; die Idee → die Ideen ; die Zeitung → die Zeitungen ; der Mensch → die Menschen"],
+      ["— (avec ou sans Umlaut)", "der Lehrer → die Lehrer ; der Vater → die Väter ; das Zimmer → die Zimmer"],
+      ["-s", "das Auto → die Autos ; das Hotel → die Hotels (mots étrangers, sigles)"]
+    ]}},
+    {"tip": "**Wort** a deux pluriels : die **Wörter** (mots isolés, vocabulaire) et die **Worte** (paroles, propos : « die letzten Worte des Kaisers »)."},
+    {"p": "Les féminins en -ung, -heit, -keit, -schaft, -ion font toujours **-en** : die Entscheidungen, die Möglichkeiten."}
+  ],
+  "exercises": [
+    {"id":"nm-01","type":"gap","level":"B1","q":"Ich lerne jeden Tag zwanzig neue ___ (das Wort).","a":[["Wörter"]],"why":"Mots de vocabulaire → die Wörter (pluriel en -er + Umlaut). Majuscule !"},
+    {"id":"nm-02","type":"gap","level":"B1","q":"In der Stadt gibt es viele alte ___ (das Haus) und schöne ___ (der Garten).","a":[["Häuser"],["Gärten"]],"why":"das Haus → die Häuser ; der Garten → die Gärten."},
+    {"id":"nm-03","type":"mcq","level":"B1","q":"Genre de « Freiheit » :","options":["der","die","das"],"a":1,"why":"-heit → toujours féminin."},
+    {"id":"nm-04","type":"mcq","level":"B1","q":"Genre de « Hühnerzucht » :","options":["der","die","das"],"a":1,"why":"Nom composé : le dernier élément décide → die Zucht."},
+    {"id":"nm-05","type":"error","level":"B1","q":"Am ende hat der kaiser alle seine wörter vergessen.","a":["Am Ende hat der Kaiser alle seine Wörter vergessen."],"why":"Majuscule à tous les noms : Ende, Kaiser, Wörter."},
+    {"id":"nm-06","type":"classify","level":"B1","q":"der, die ou das ?","cats":["der","die","das"],"items":[["Entscheidung","die"],["Mädchen","das"],["Frühling","der"],["Gesellschaft","die"],["Dokument","das"],["Optimismus","der"],["Lesen","das"],["Möglichkeit","die"]],"why":"-ung, -schaft, -keit → die ; -chen, -ment, infinitif → das ; -ling, -ismus → der."},
+    {"id":"nm-07","type":"gap","level":"B2","q":"Die ___ (Entscheidung) der ___ (Politiker) haben große ___ (Folge).","a":[["Entscheidungen"],["Politiker"],["Folgen"]],"why":"-ung → -en ; der Politiker → die Politiker (pas de terminaison) ; die Folge → die Folgen."},
+    {"id":"nm-08","type":"gap","level":"B2","q":"Der Kaiser hat zwei ___ (die Tochter)? Nein, nur eine. Aber er hat viele ___ (das Huhn).","a":[["Töchter"],["Hühner"]],"why":"die Tochter → die Töchter ; das Huhn → die Hühner."},
+    {"id":"nm-09","type":"error","level":"B2","q":"Beim lesen des Stücks habe ich viel neues gelernt.","a":["Beim Lesen des Stücks habe ich viel Neues gelernt."],"why":"Nominalisations : beim Lesen, viel Neues."},
+    {"id":"nm-10","type":"mcq","level":"C1","q":"„Seine letzten ___ waren: ‚Rom ist tot.‘“","options":["Wörter","Worte","Worten","Wortes"],"a":1,"why":"Paroles, propos → die Worte. Mots isolés (vocabulaire) → die Wörter."},
+    {"id":"nm-11","type":"gap","level":"C1","q":"Die ___ (Museum) und ___ (Thema) des Kurses sind spannend; wir lesen auch zwei ___ (Drama).","a":[["Museen"],["Themen"],["Dramen"]],"why":"Mots d'origine latine/grecque : das Museum → die Museen, das Thema → die Themen, das Drama → die Dramen."}
+  ]
+}

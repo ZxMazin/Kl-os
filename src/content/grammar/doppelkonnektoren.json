@@ -1,0 +1,30 @@
+{
+  "id": "doppelkonnektoren",
+  "module": "saetze",
+  "title": "Connecteurs doubles",
+  "summary": "nicht nur … sondern auch, weder … noch, entweder … oder, sowohl … als auch, je … desto, zwar … aber.",
+  "rule": [
+    {"table": {"head": ["Connecteur", "Sens", "Exemple"], "rows": [
+      ["**nicht nur … sondern auch**", "addition renforcée", "Er ist **nicht nur** Kaiser, **sondern auch** Hühnerzüchter."],
+      ["**sowohl … als auch**", "et … et", "**Sowohl** Julia **als auch** Rea wollen Rom retten."],
+      ["**weder … noch**", "ni … ni (négation : pas de nicht/kein en plus !)", "Er will **weder** kämpfen **noch** fliehen."],
+      ["**entweder … oder**", "ou bien … ou bien", "**Entweder** heiratet Rea Rupf, **oder** Rom geht unter."],
+      ["**zwar … aber**", "certes … mais", "Er ist **zwar** faul, **aber** nicht dumm."],
+      ["**je … desto / umso**", "plus … plus", "**Je** näher die Germanen **kommen**, **desto** ruhiger **wird** der Kaiser."]
+    ]}},
+    {"h": "Ordre des mots"},
+    {"list": ["**je** + comparatif : **subordonnée** → verbe à la fin. **desto/umso** + comparatif : **principale** → verbe juste après (inversion).", "En début de phrase, **entweder** peut être suivi de l'inversion ou non (Entweder heiratet Rea / Entweder Rea heiratet) ; **oder** est en position 0.", "**zwar** et **nicht nur** se placent comme des adverbes ; en tête de phrase → inversion : **Zwar ist** er faul, aber …", "Avec **sowohl … als auch** et **weder … noch** reliant deux sujets, le verbe s'accorde généralement au pluriel (sowohl … als auch) ou avec le sujet le plus proche (weder … noch)."]}
+  ],
+  "exercises": [
+    {"id":"dk-01","type":"gap","level":"B1","q":"Er spricht ___ Deutsch ___ Französisch. (ni … ni)","a":[["weder"],["noch"]],"why":"weder … noch = ni … ni."},
+    {"id":"dk-02","type":"gap","level":"B1","q":"Romulus ist ___ ___ Kaiser, ___ ___ Hühnerzüchter. (non seulement … mais aussi)","a":[["nicht"],["nur"],["sondern"],["auch"]],"why":"nicht nur … sondern auch."},
+    {"id":"dk-03","type":"gap","level":"B1","q":"___ du kommst mit, ___ du bleibst hier.","a":[["Entweder"],["oder"]],"why":"entweder … oder."},
+    {"id":"dk-04","type":"error","level":"B2","q":"Er will weder nicht kämpfen noch fliehen.","a":["Er will weder kämpfen noch fliehen."],"why":"weder … noch est déjà négatif : pas de nicht en plus."},
+    {"id":"dk-05","type":"transform","level":"B2","task":"Réécris avec « je … desto ».","q":"Wenn man mehr liest, versteht man mehr.","a":["Je mehr man liest, desto mehr versteht man.","Je mehr man liest, umso mehr versteht man."],"why":"je + comparatif + verbe à la fin ; desto + comparatif + verbe + sujet."},
+    {"id":"dk-06","type":"order","level":"B2","words":["Je","länger","der","Kaiser","schweigt,","desto","nervöser","wird","der","Hof"],"why":"je … schweigt (verbe à la fin), desto nervöser wird (inversion)."},
+    {"id":"dk-07","type":"error","level":"B2","q":"Je näher die Germanen kommen, desto der Kaiser wird ruhiger.","a":["Je näher die Germanen kommen, desto ruhiger wird der Kaiser."],"why":"desto + comparatif directement, puis verbe, puis sujet."},
+    {"id":"dk-08","type":"transform","level":"B2","task":"Relie avec « sowohl … als auch ».","q":"Julia will Rom retten. Rea will Rom auch retten.","a":["Sowohl Julia als auch Rea wollen Rom retten."],"why":"Deux sujets reliés → verbe au pluriel."},
+    {"id":"dk-09","type":"transform","level":"C1","task":"Réécris avec « zwar … aber » en commençant par « Zwar ».","q":"Der Kaiser wirkt lächerlich, aber er ist eigentlich weise.","a":["Zwar wirkt der Kaiser lächerlich, aber er ist eigentlich weise.","Zwar wirkt der Kaiser lächerlich, aber eigentlich ist er weise."],"why":"Zwar en position 1 → inversion (wirkt der Kaiser) ; aber = position 0."},
+    {"id":"dk-10","type":"transform","level":"C1","task":"Réécris avec « nicht nur …, sondern auch ».","q":"Romulus verrät das Reich und er verrät auch seine Familie.","a":["Romulus verrät nicht nur das Reich, sondern auch seine Familie."],"why":"nicht nur devant le 1er élément, sondern auch devant le 2e."}
+  ]
+}

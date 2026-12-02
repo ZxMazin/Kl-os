@@ -1,0 +1,33 @@
+{
+  "id": "relativsaetze",
+  "module": "saetze",
+  "title": "Propositions relatives",
+  "summary": "der Kaiser, der … / dem … / dessen … ; was, wo(r)- + prép.",
+  "rule": [
+    {"p": "Le pronom relatif prend le **genre et le nombre** de l'antécédent, mais son **cas** dépend de sa **fonction dans la relative**. Verbe à la fin, virgules autour."},
+    {"table": {"head": ["", "m", "f", "n", "pl"], "rows": [
+      ["Nom.", "der", "die", "das", "die"],
+      ["Akk.", "den", "die", "das", "die"],
+      ["Dat.", "dem", "der", "dem", "**denen**"],
+      ["Gen.", "**dessen**", "**deren**", "**dessen**", "**deren**"]
+    ]}},
+    {"ex": ["Der Kaiser, **der** Hühner züchtet, … (sujet → Nom.)", "Der Kaiser, **den** alle verachten, … (COD → Akk.)", "Der Kaiser, **dem** niemand gehorcht, … (gehorchen + Dat.)", "Der Kaiser, **dessen** Reich zerfällt, … (le reich « du » Kaiser → Gen.)", "Der Kaiser, **mit dem** Odoaker spricht, … (préposition + relatif)"]},
+    {"h": "was / wo"},
+    {"list": ["**was** après alles, nichts, etwas, vieles, das (pronom), un superlatif neutre, ou toute une proposition : Alles, **was** er sagt, ist ironisch. / Er dankt ab, **was** niemand erwartet hat.", "**wo** pour un lieu (die Stadt, **wo** / **in der** er lebt) ; **wo(r)- + prép.** quand l'antécédent est was/alles : Das ist alles, **worüber** er spricht."]},
+    {"tip": "Après **dessen / deren**, le nom suivant se décline normalement, sans article : der Kaiser, dessen **letzte** Hoffnung …"}
+  ],
+  "exercises": [
+    {"id":"rs-01","type":"gap","level":"B1","q":"Das ist der Präfekt, ___ aus Pavia kommt.","a":[["der"]],"why":"Sujet masculin → der."},
+    {"id":"rs-02","type":"gap","level":"B1","q":"Das ist die Tochter, ___ der Kaiser verheiraten will.","a":[["die"]],"why":"COD féminin → die."},
+    {"id":"rs-03","type":"gap","level":"B1","q":"Das sind die Germanen, vor ___ alle Angst haben.","a":[["denen"]],"why":"vor + Dat. pluriel → denen."},
+    {"id":"rs-04","type":"gap","level":"B1","q":"Der Mann, ___ ich geholfen habe, heißt Ämilian.","a":[["dem"]],"why":"helfen + Dat. → dem."},
+    {"id":"rs-05","type":"gap","level":"B2","q":"Romulus ist ein Kaiser, ___ Reich zerfällt.","a":[["dessen"]],"why":"Génitif (das Reich des Kaisers) masculin → dessen."},
+    {"id":"rs-06","type":"gap","level":"B2","q":"Rea ist eine Frau, ___ Verlobter in Gefangenschaft war.","a":[["deren"]],"why":"Génitif féminin → deren."},
+    {"id":"rs-07","type":"gap","level":"B2","q":"Alles, ___ der Kaiser sagt, klingt ironisch.","a":[["was"]],"why":"Après alles → was."},
+    {"id":"rs-08","type":"transform","level":"B2","task":"Relie avec un pronom relatif.","q":"Odoaker ist ein Germane. Romulus bewundert ihn.","a":["Odoaker ist ein Germane, den Romulus bewundert."],"why":"ihn (Akk. m) → den."},
+    {"id":"rs-09","type":"transform","level":"B2","task":"Relie avec préposition + pronom relatif.","q":"Das ist die Villa. Der Kaiser lebt in der Villa.","a":["Das ist die Villa, in der der Kaiser lebt.","Das ist die Villa, wo der Kaiser lebt."],"why":"in + Dat. f → in der (ou wo)."},
+    {"id":"rs-10","type":"error","level":"B2","q":"Die Soldaten, die der Kaiser kein Geld gibt, fliehen.","a":["Die Soldaten, denen der Kaiser kein Geld gibt, fliehen."],"why":"geben jdm → datif pluriel : denen."},
+    {"id":"rs-11","type":"gap","level":"C1","q":"Er dankt freiwillig ab, ___ niemand erwartet hat. Das ist das Einzige, ___ er stolz ist.","a":[["was"],["worauf"]],"why":"Relatif sur toute la proposition → was ; stolz sein auf + antécédent das Einzige → worauf."},
+    {"id":"rs-12","type":"transform","level":"C1","task":"Relie avec un relatif au génitif.","q":"Der Kaiser lacht. Seine letzte Hoffnung ist Odoaker.","a":["Der Kaiser, dessen letzte Hoffnung Odoaker ist, lacht."],"why":"seine → dessen ; l'adjectif se décline fort : dessen letzte Hoffnung."}
+  ]
+}
