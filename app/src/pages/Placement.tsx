@@ -10,6 +10,7 @@ import { LEVELS } from '../lib/types';
 import { ExerciseView } from '../components/ExerciseView';
 import { LessonFrame } from '../components/LessonFrame';
 import { dateFmt, t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 const DESC: Record<Level, string> = {
   A1: t('Tu découvres l’allemand : on commence par les bases.', 'Du entdeckst Deutsch: Wir beginnen mit den Grundlagen.'),
@@ -25,7 +26,7 @@ export function PlacementOffer({ onSkip }: { onSkip: () => void }) {
   return (
     <div className="auth">
       <div className="auth-card" style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '4rem' }}>🎯</div>
+        <div style={{ color: 'var(--primary)' }}><Icon name="target" size={60} stroke={1.4} /></div>
         <h1 style={{ color: 'var(--primary)' }}>{t('Quel est ton niveau ?', 'Welches Niveau hast du?')}</h1>
         <p className="muted" style={{ fontWeight: 700 }}>
           {t('Un test adaptatif de 10 à 20 questions (5 à 8 minutes) mesure ton niveau de A1 à C2 et ouvre le parcours directement au bon endroit.', 'Ein adaptiver Test mit 10 bis 20 Fragen (5 bis 8 Minuten) misst dein Niveau von A1 bis C2 und öffnet den Lernpfad direkt an der richtigen Stelle.')}
@@ -89,7 +90,7 @@ export function PlacementTest({ store }: { store: Store }) {
     return (
       <LessonFrame onClose={close}>
         <div style={{ textAlign: 'center', paddingTop: 20 }}>
-          <div style={{ fontSize: '3.5rem' }}>🎯</div>
+          <div style={{ color: 'var(--primary)' }}><Icon name="target" size={52} stroke={1.4} /></div>
           <h1 className="lesson-title">{t('Test de niveau', 'Einstufungstest')}</h1>
           <p style={{ fontWeight: 700 }}>
             {t('Les questions s’adaptent à tes réponses : on commence au niveau', 'Die Fragen passen sich deinen Antworten an: Wir beginnen bei Niveau')} {START_LEVEL}, {t('on monte si tu réussis', 'es geht nach oben, wenn du es schaffst')} ({BLOCK_PASS} {t('sur', 'von')} {BLOCK}), {t('on descend sinon.', 'sonst nach unten.')}
@@ -111,7 +112,7 @@ export function PlacementTest({ store }: { store: Store }) {
       <div className="lesson-screen">
         <div className="lesson-body" style={{ paddingBottom: 140 }}>
           <div className="result">
-            <div className="big">🎓</div>
+            <div className="big"><Icon name="level" size={56} stroke={1.4} /></div>
             <p className="muted" style={{ fontWeight: 800, margin: 0 }}>{t('Ton parcours commence au niveau', 'Dein Lernpfad beginnt bei Niveau')}</p>
             <div style={{ fontSize: '4.5rem', fontWeight: 900, color: sec.color, lineHeight: 1.1 }}>{placed}</div>
             <h2 style={{ marginTop: 6 }}>{sec.title}</h2>

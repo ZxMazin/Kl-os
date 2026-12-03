@@ -7,6 +7,7 @@ import { KIND_ICON, KIND_LABEL } from '../lib/lessons';
 import { LEVELS } from '../lib/types';
 import { CefrLadder } from '../components/Widgets';
 import { t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 // décalages horizontaux : le chemin serpente comme sur Duolingo
 const OFFSETS = [0, 46, 74, 46, 0, -46, -74, -46];
@@ -58,7 +59,7 @@ export function Learn({ store }: { store: Store }) {
 
       {(!store.placement || store.placement.skipped) && c.done < 10 && (
         <a className="callout" href="#/niveau">
-          <span className="callout-ic">🎯</span>
+          <span className="callout-ic"><Icon name="target" size={24} /></span>
           <span style={{ flex: 1 }}>
             <strong>{t('Tu n’es pas débutant ?', 'Kein Anfänger?')}</strong>
             <span className="muted"> {t('Fais le test de niveau (5–8 min) pour commencer directement au bon endroit.', 'Mach den Einstufungstest (5–8 Min.), um direkt an der richtigen Stelle zu beginnen.')}</span>
@@ -73,7 +74,7 @@ export function Learn({ store }: { store: Store }) {
         ))}
         {!curLesson && (
           <div className="card" style={{ textAlign: 'center', marginTop: 30, width: '100%' }}>
-            <div style={{ fontSize: '2.6rem' }}>🎓</div>
+            <Icon name="level" size={44} stroke={1.5} />
             <h2>{t('Parcours terminé — niveau C2 !', 'Lernpfad abgeschlossen — Niveau C2!')}</h2>
             <p className="muted">{t('Continue avec les révisions, les jeux et l’oral pour garder ton niveau.', 'Mach weiter mit Wiederholungen, Spielen und Sprechübungen, um dein Niveau zu halten.')}</p>
           </div>
@@ -138,7 +139,7 @@ function SectionPath({
                       setOpen(open === l.id ? null : l.id);
                     }}
                   >
-                    {st === 'done' ? '✓' : st === 'locked' ? '🔒' : KIND_ICON[l.kind]}
+                    <Icon name={st === 'done' ? 'check' : st === 'locked' ? 'lock' : KIND_ICON[l.kind]} size={st === 'locked' ? 24 : 30} stroke={st === 'done' ? 3 : 2} />
                   </button>
                   {open === l.id && <NodePop l={l} st={st} best={map[l.id]?.best} />}
                 </div>
@@ -161,7 +162,7 @@ function NodePop({ l, st, best }: { l: Lesson; st: LessonStatus; best?: number }
     <div className={`node-pop ${locked ? 'locked' : ''}`} onClick={(e) => e.stopPropagation()}>
       <div className="t">{l.title}</div>
       <div className="d">
-        {KIND_ICON[l.kind]} {KIND_LABEL[l.kind]}
+        <Icon name={KIND_ICON[l.kind]} size={15} /> {KIND_LABEL[l.kind]}
         {st === 'done' && best !== undefined ? ` · ${t('meilleur score', 'Bestwert')} ${Math.round(best * 100)} %` : ''}
       </div>
       {locked ? (

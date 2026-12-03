@@ -5,6 +5,7 @@ import { speak, ttsAvailable } from '../lib/speech';
 import { addXp } from '../lib/db';
 import type { Finish } from './Lesson';
 import { t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 const TABS = [
   ['overview', t('Repères', 'Überblick')],
@@ -19,7 +20,7 @@ function Cover({ b, big }: { b: Book; big?: boolean }) {
   return (
     <span className="book-cover" style={{ background: b.color ?? '#5b6b7a', ...(big ? {} : {}) }} aria-hidden>
       <span>
-        <span style={{ fontSize: big ? '1.6rem' : '1.1rem', display: 'block', marginBottom: 4 }}>{b.icon ?? '📖'}</span>
+        <span style={{ display: 'block', marginBottom: 4, opacity: 0.9 }}><Icon name={b.icon ?? 'book'} size={big ? 26 : 18} /></span>
         {b.title}
       </span>
     </span>
@@ -87,7 +88,7 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
             <RuleSheet blocks={c.blocks} />
             <div className="row" style={{ marginTop: 8 }}>
               {c.keywords.map((k) => (
-                <button key={k} className="chip" onClick={() => speak(k)} title={t('Écouter', 'Anhören')}>{ttsAvailable() ? '🔊 ' : ''}{k}</button>
+                <button key={k} className="chip" onClick={() => speak(k)} title={t('Écouter', 'Anhören')}>{ttsAvailable() ? <Icon name="speaker" size={14} /> : null} {k}</button>
               ))}
             </div>
           </div>
@@ -125,11 +126,11 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
       {tab === 'write' && (
         <div className="card">
           <h2>{t('Phrases utiles pour l’analyse', 'Nützliche Sätze für die Analyse')}</h2>
-          <p className="muted">{t('Réutilise ces tournures dans tes rédactions et à l’oral. Touche 🔊 pour les écouter.', 'Verwende diese Wendungen in deinen Aufsätzen und beim Sprechen. Tippe auf 🔊, um sie anzuhören.')}</p>
+          <p className="muted">{t('Réutilise ces tournures dans tes rédactions et à l’oral. Touche le haut-parleur pour les écouter.', 'Verwende diese Wendungen in deinen Aufsätzen und beim Sprechen. Tippe auf den Lautsprecher, um sie anzuhören.')}</p>
           <div className="list">
             {b.bausteine.map((s) => (
               <div className="list-item" key={s}>
-                {ttsAvailable() && <button className="speaker slow" onClick={() => speak(s)} aria-label={t('Écouter', 'Anhören')}>🔊</button>}
+                {ttsAvailable() && <button className="speaker slow" onClick={() => speak(s)} aria-label={t('Écouter', 'Anhören')}><Icon name="speaker" size={18} /></button>}
                 <div className="grow">{s}</div>
               </div>
             ))}
@@ -145,9 +146,9 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
         <div className="section">
           <h2>{t('S’entraîner', 'Üben')}</h2>
           <div className="grid grid-3">
-            {deck && <a className="card" href={`#/vocabulaire/revision/${b.deck}`}><strong>🗂 {t('Cartes', 'Karten')}</strong><div className="muted">{deck.title}</div></a>}
-            <a className="card" href={`#/lectures/${b.id}/quiz`}><strong>❓ Quiz</strong><div className="muted">{b.quiz.length} {t('questions', 'Fragen')}</div></a>
-            {scenario && <a className="card" href={`#/oral/d/${scenario.id}`}><strong>💬 {t('Discussion orale', 'Gespräch')}</strong><div className="muted">{scenario.questions.length} {t('questions', 'Fragen')}</div></a>}
+            {deck && <a className="card" href={`#/vocabulaire/revision/${b.deck}`}><strong className="row" style={{ gap: 8 }}><Icon name="cards" size={18} /> {t('Cartes', 'Karten')}</strong><div className="muted">{deck.title}</div></a>}
+            <a className="card" href={`#/lectures/${b.id}/quiz`}><strong className="row" style={{ gap: 8 }}><Icon name="help" size={18} /> Quiz</strong><div className="muted">{b.quiz.length} {t('questions', 'Fragen')}</div></a>
+            {scenario && <a className="card" href={`#/oral/d/${scenario.id}`}><strong className="row" style={{ gap: 8 }}><Icon name="message" size={18} /> {t('Discussion orale', 'Gespräch')}</strong><div className="muted">{scenario.questions.length} {t('questions', 'Fragen')}</div></a>}
           </div>
         </div>
       ) : (

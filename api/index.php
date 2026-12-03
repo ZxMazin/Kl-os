@@ -162,7 +162,7 @@ function register(): array {
     $q = db()->prepare('SELECT 1 FROM users WHERE username = ?');
     $q->execute([$username]);
     if ($q->fetch()) fail(409, msg('Ce nom d’utilisateur est déjà pris.', 'Dieser Benutzername ist schon vergeben.'));
-    $avatars = ['🦊', '🦉', '🐻', '🐼', '🦁', '🐯', '🐸', '🐧', '🦄', '🐙', '🐝', '🐳'];
+    $avatars = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
     db()->prepare('INSERT INTO users (username, email, display_name, pass_hash, role, avatar, created_at, last_seen, email_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([$username, $email ?: null, $display, password_hash($pass, PASSWORD_DEFAULT), $first ? 'admin' : 'user', $avatars[random_int(0, count($avatars) - 1)], time(), time(), $verify ? 0 : 1]);
     $id = (int)db()->lastInsertId();

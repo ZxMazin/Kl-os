@@ -10,6 +10,7 @@ import { Session, type SessionItem } from '../components/Session';
 import { rate, topicScores } from '../lib/stats';
 import { NotFound } from './Grammar';
 import { t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 /** Filtre : « tout », un deck, ou « liste:Nom » (mots personnels). */
 export function cardsFor(filter: string | undefined, custom: VocabCard[]): VocabCard[] {
@@ -514,7 +515,7 @@ export function MyWords({ store }: { store: Store }) {
                     <div className="sub">{c.fr} · <em>{c.list}</em></div>
                   </div>
                   <button className="btn small" onClick={() => edit(c)}>{t('Modifier', 'Bearbeiten')}</button>
-                  <button className="btn small danger" onClick={() => confirm(t(`Supprimer « ${c.de} » ?`, `„${c.de}“ löschen?`)) && deleteCard(c.id)}>✕</button>
+                  <button className="btn small danger" onClick={() => confirm(t(`Supprimer « ${c.de} » ?`, `„${c.de}“ löschen?`)) && deleteCard(c.id)}><Icon name="x" size={16} /></button>
                 </div>
               ))}
             </div>

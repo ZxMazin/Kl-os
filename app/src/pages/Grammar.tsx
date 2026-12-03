@@ -13,6 +13,7 @@ import type { GapEx, Level } from '../lib/types';
 import type { Finish } from './Lesson';
 import { addXp } from '../lib/db';
 import { t as tr } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 export const ruleHref = (topic: string) => `#/grammaire/${topic}`;
 
@@ -50,7 +51,7 @@ export function GrammarIndex({ store }: { store: Store }) {
                         const open = isTierUnlocked(t.id, levels, l, store.tiers);
                         return (
                           <span key={l} className={`badge ${tier && tier.best >= PASS ? 'ok' : open ? 'lvl' : ''}`}>
-                            {open ? '' : '🔒 '}{l}
+                            {open ? null : <Icon name="lock" size={13} />} {l}
                           </span>
                         );
                       })}
@@ -84,7 +85,7 @@ export function DrillList() {
         {DRILLS.map((d) => (
           <a className="card" href={`#/drill/${d.id}`} key={d.id} style={{ color: 'inherit', textDecoration: 'none' }}>
             <div className="row between">
-              <strong>⏱ {d.title}</strong>
+              <strong className="row" style={{ gap: 8 }}><Icon name="timer" size={18} /> {d.title}</strong>
               {best[d.id] ? <span className="badge">record : {best[d.id]}</span> : null}
             </div>
             <div className="muted" style={{ fontSize: '0.9rem' }}>{d.description}</div>
@@ -132,7 +133,7 @@ export function TopicPage({ id, store }: { id: string; store: Store }) {
                     {tier ? tr('Refaire', 'Wiederholen') : tr('Commencer', 'Starten')}
                   </a>
                 ) : (
-                  <button className="btn block" disabled>🔒 {tr('Verrouillé', 'Gesperrt')}</button>
+                  <button className="btn block" disabled><Icon name="lock" size={16} /> {tr('Verrouillé', 'Gesperrt')}</button>
                 )}
               </div>
             );
@@ -268,7 +269,7 @@ export function DrillRun({ id, seconds, embedded, onComplete }: { id: string; se
     <div>
       {!embedded && <a className="back" href="#/pratique">{tr('← Pratique', '← Üben')}</a>}
       <div className="page-head">
-        <h1>⏱ {d.title}</h1>
+        <h1>{d.title}</h1>
         <p>{d.description} {tr('Réponds le plus vite possible :', 'Antworte so schnell wie möglich:')} {seconds} {tr('secondes.', 'Sekunden.')}</p>
       </div>
       {phase === 'ready' && (

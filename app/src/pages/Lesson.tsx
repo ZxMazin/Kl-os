@@ -115,14 +115,14 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
       if (set)
         return (
           <LessonFrame onClose={close} key={`t-${key}`}>
-            <IntroCard icon="🧩" title={set.title} text={set.summary} onDone={done} />
+            <IntroCard icon="puzzle" title={set.title} text={set.summary} onDone={done} />
           </LessonFrame>
         );
     }
     if (lesson.kind === 'checkpoint')
       return (
         <LessonFrame onClose={close} key={`t-${key}`}>
-          <IntroCard icon="🏆" title={lesson.title} text={t('Un contrôle de 15 questions sur tout le niveau. Il faut 80 % pour valider le niveau. Pas de théorie ici : montre ce que tu sais !', 'Ein Test mit 15 Fragen zum ganzen Niveau. Du brauchst 80 %, um das Niveau abzuschliessen. Keine Theorie hier: Zeig, was du kannst!')} onDone={done} />
+          <IntroCard icon="trophy" title={lesson.title} text={t('Un contrôle de 15 questions sur tout le niveau. Il faut 80 % pour valider le niveau. Pas de théorie ici : montre ce que tu sais !', 'Ein Test mit 15 Fragen zum ganzen Niveau. Du brauchst 80 %, um das Niveau abzuschliessen. Keine Theorie hier: Zeig, was du kannst!')} onDone={done} />
         </LessonFrame>
       );
   }

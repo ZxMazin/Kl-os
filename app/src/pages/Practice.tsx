@@ -1,14 +1,15 @@
 import type { Store } from '../lib/hooks';
 import { DrillList } from './Grammar';
 import { t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 const TILES = [
-  { href: '#/grammaire', icon: '📘', title: t('Grammaire', 'Grammatik'), desc: t('Toutes les fiches de règle et leurs exercices par palier.', 'Alle Regelblätter und ihre Übungen nach Stufen.'), color: '#1f7fd1' },
-  { href: '#/vocabulaire', icon: '🗂', title: t('Vocabulaire', 'Wortschatz'), desc: t('Cartes en répétition espacée, exercices, tes propres mots.', 'Karteikarten mit verteilter Wiederholung, Übungen, eigene Wörter.'), color: '#2f9e5f' },
-  { href: '#/erreurs', icon: '🔁', title: t('Carnet d’erreurs', 'Fehlerheft'), desc: t('Tes erreurs reviennent jusqu’à ce qu’elles soient acquises.', 'Deine Fehler kommen wieder, bis du sie beherrschst.'), color: '#d21f3c' },
-  { href: '#/test', icon: '📝', title: t('Test de la semaine', 'Wochentest'), desc: t('20 questions ciblées sur tes points faibles.', '20 Fragen gezielt zu deinen Schwächen.'), color: '#d4870a' },
-  { href: '#/lectures', icon: '📖', title: t('Lectures', 'Lektüre'), desc: 'Kafka, Dürrenmatt, Frisch, Hauptmann, Kracht, Wahl.', color: '#e0680f' },
-  { href: '#/oral', icon: '🎙', title: t('Oral', 'Sprechen'), desc: t('Prononciation et discussions avec reconnaissance vocale.', 'Aussprache und Gespräche mit Spracherkennung.'), color: '#7a4fd0' },
+  { href: '#/grammaire', icon: 'grammar', title: t('Grammaire', 'Grammatik'), desc: t('Toutes les fiches de règle et leurs exercices par palier.', 'Alle Regelblätter und ihre Übungen nach Stufen.'), color: '#1f7fd1' },
+  { href: '#/vocabulaire', icon: 'cards', title: t('Vocabulaire', 'Wortschatz'), desc: t('Cartes en répétition espacée, exercices, tes propres mots.', 'Karteikarten mit verteilter Wiederholung, Übungen, eigene Wörter.'), color: '#2f9e5f' },
+  { href: '#/erreurs', icon: 'repeat', title: t('Carnet d’erreurs', 'Fehlerheft'), desc: t('Tes erreurs reviennent jusqu’à ce qu’elles soient acquises.', 'Deine Fehler kommen wieder, bis du sie beherrschst.'), color: '#d21f3c' },
+  { href: '#/test', icon: 'test', title: t('Test de la semaine', 'Wochentest'), desc: t('20 questions ciblées sur tes points faibles.', '20 Fragen gezielt zu deinen Schwächen.'), color: '#d4870a' },
+  { href: '#/lectures', icon: 'book', title: t('Lectures', 'Lektüre'), desc: 'Kafka, Dürrenmatt, Frisch, Hauptmann, Kracht, Wahl.', color: '#e0680f' },
+  { href: '#/oral', icon: 'mic', title: t('Oral', 'Sprechen'), desc: t('Prononciation et discussions avec reconnaissance vocale.', 'Aussprache und Gespräche mit Spracherkennung.'), color: '#7a4fd0' },
 ];
 
 export function PracticePage({ store }: { store: Store }) {
@@ -24,7 +25,7 @@ export function PracticePage({ store }: { store: Store }) {
         {TILES.map((x) => (
           <a key={x.href} className="card" href={x.href} style={{ borderColor: x.color }}>
             <div className="row between">
-              <span style={{ fontSize: '2rem' }}>{x.icon}</span>
+              <span className="feature-ic" style={{ color: x.color, background: `color-mix(in srgb, ${x.color} 13%, transparent)` }}><Icon name={x.icon} size={24} /></span>
               {x.href === '#/vocabulaire' && due > 0 && <span className="badge lvl">{due} {t('à revoir', 'fällig')}</span>}
               {x.href === '#/erreurs' && errs > 0 && <span className="badge bad">{errs}</span>}
             </div>

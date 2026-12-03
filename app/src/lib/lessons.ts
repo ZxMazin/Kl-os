@@ -97,7 +97,7 @@ export async function completeLesson(lesson: Lesson, score: number, passOverride
   const levelUp = after.validated && after.validated !== before.validated ? after.validated : null;
   if (levelUp)
     await logNotif(
-      { id: `level-${levelUp}`, icon: '🏆', title: t(`Niveau ${levelUp} validé !`, `Niveau ${levelUp} geschafft!`), body: t('Bravo ! La section suivante du parcours est ouverte.', 'Bravo! Der nächste Abschnitt des Lernpfads ist offen.'), href: '#/', ts: Date.now() },
+      { id: `level-${levelUp}`, icon: 'trophy', title: t(`Niveau ${levelUp} validé !`, `Niveau ${levelUp} geschafft!`), body: t('Bravo ! La section suivante du parcours est ouverte.', 'Bravo! Der nächste Abschnitt des Lernpfads ist offen.'), href: '#/', ts: Date.now() },
       true,
     );
   pushStats();
@@ -109,23 +109,23 @@ export async function applySkip(level: Level) {
   const map = await loadLessons();
   await saveLessons(skipTo(map, level));
   await addXp(XP.checkpoint, `skip:${level}`);
-  await logNotif({ id: `skip-${level}`, icon: '🚀', title: t(`Tu passes directement au niveau ${level}`, `Du springst direkt zu Niveau ${level}`), body: t('Les niveaux précédents sont validés.', 'Die vorherigen Niveaus sind abgeschlossen.'), href: '#/', ts: Date.now() });
+  await logNotif({ id: `skip-${level}`, icon: 'rocket', title: t(`Tu passes directement au niveau ${level}`, `Du springst direkt zu Niveau ${level}`), body: t('Les niveaux précédents sont validés.', 'Die vorherigen Niveaus sind abgeschlossen.'), href: '#/', ts: Date.now() });
   pushStats();
 }
 
 export const lessonById = (id: string) => ALL_LESSONS.find((l) => l.id === id);
 
 export const KIND_ICON: Record<string, string> = {
-  grammar: '📘',
-  vocab: '🗂',
-  set: '🧩',
-  drill: '⏱',
-  game: '🎮',
-  speak: '🎙',
-  discuss: '💬',
-  book: '📖',
-  bookquiz: '❓',
-  checkpoint: '🏆',
+  grammar: 'grammar',
+  vocab: 'cards',
+  set: 'puzzle',
+  drill: 'timer',
+  game: 'games',
+  speak: 'mic',
+  discuss: 'message',
+  book: 'book',
+  bookquiz: 'help',
+  checkpoint: 'trophy',
 };
 export const KIND_LABEL: Record<string, string> = {
   grammar: t('Grammaire', 'Grammatik'),
@@ -147,7 +147,7 @@ export async function applyPlacement(p: Placement) {
   await saveLessons(p.level === 'A1' ? map : skipTo(map, p.level));
   if (!p.skipped) {
     await addXp(20, 'placement');
-    await logNotif({ id: `placement-${p.ts}`, icon: '🎯', title: t(`Test de niveau : tu commences en ${p.level}`, `Einstufungstest: Du beginnst bei ${p.level}`), body: t('Ton parcours est ouvert à ce niveau. Tu peux refaire le test à tout moment dans ton profil.', 'Dein Lernpfad ist ab diesem Niveau offen. Du kannst den Test jederzeit in deinem Profil wiederholen.'), href: '#/', ts: p.ts });
+    await logNotif({ id: `placement-${p.ts}`, icon: 'target', title: t(`Test de niveau : tu commences en ${p.level}`, `Einstufungstest: Du beginnst bei ${p.level}`), body: t('Ton parcours est ouvert à ce niveau. Tu peux refaire le test à tout moment dans ton profil.', 'Dein Lernpfad ist ab diesem Niveau offen. Du kannst den Test jederzeit in deinem Profil wiederholen.'), href: '#/', ts: p.ts });
   }
   emitChange();
   pushStats();

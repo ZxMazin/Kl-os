@@ -4,6 +4,7 @@ import type { Exercise } from '../lib/types';
 import { checkAnswer, shuffle, type CheckResult, type UserAnswer, type Verdict } from '../lib/check';
 import { Rich } from './Rich';
 import { t } from '../lib/i18n';
+import { Icon } from './Icon';
 
 const DEFAULT_TASK: Record<Exercise['type'], string> = {
   gap: t('Complète.', 'Ergänze.'),
@@ -123,7 +124,7 @@ function Feedback({ ex, res, selfOk, ruleHref, children }: { ex: Exercise; res: 
         : t('Pas tout à fait…', 'Nicht ganz …');
   return (
     <div className={`sheet ${v === 'ok' ? 'ok' : v === 'case' ? 'case' : 'bad'}`} role="status">
-      <div className="verdict">{v === 'ok' ? '✓ ' : '✗ '}{title}</div>
+      <div className="verdict"><Icon name={v === 'ok' ? 'check' : 'x'} size={20} stroke={2.5} /> {title}</div>
       {(v !== 'ok' || selfOk) && (
         <div>
           <small style={{ color: 'inherit', fontWeight: 800 }}>{t('Réponse attendue :', 'Richtige Antwort:')}</small>

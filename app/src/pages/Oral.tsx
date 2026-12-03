@@ -19,6 +19,7 @@ import { XP } from '../lib/xp';
 import { RuleSheet } from '../components/Rich';
 import type { Finish } from './Lesson';
 import { t as tr } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 function SupportNotice() {
   const [voice, setVoice] = useState<string | null>(null);
@@ -30,8 +31,8 @@ function SupportNotice() {
   return (
     <div className="card raised" style={{ fontSize: '0.92rem' }}>
       <div className="row" style={{ gap: 18 }}>
-        <span>{ttsAvailable() ? '✅' : '⚠️'} {tr('Voix allemande', 'Deutsche Stimme')} {voice ? `: ${voice}` : ttsAvailable() ? tr('(chargement…)', '(wird geladen …)') : tr('indisponible', 'nicht verfügbar')}</span>
-        <span>{rec ? '✅' : '⚠️'} {tr('Reconnaissance vocale', 'Spracherkennung')} {rec ? tr('disponible', 'verfügbar') : tr('indisponible', 'nicht verfügbar')}</span>
+        <span><Icon name={ttsAvailable() ? 'check' : 'warning'} size={16} /> {tr('Voix allemande', 'Deutsche Stimme')} {voice ? `: ${voice}` : ttsAvailable() ? tr('(chargement…)', '(wird geladen …)') : tr('indisponible', 'nicht verfügbar')}</span>
+        <span><Icon name={rec ? 'check' : 'warning'} size={16} /> {tr('Reconnaissance vocale', 'Spracherkennung')} {rec ? tr('disponible', 'verfügbar') : tr('indisponible', 'nicht verfügbar')}</span>
       </div>
       {!rec && (
         <p className="muted" style={{ margin: '8px 0 0' }}>
@@ -56,7 +57,7 @@ export function OralIndex() {
       </div>
       <SupportNotice />
       <div className="section">
-        <h2>{tr('🎙 Prononciation', '🎙 Aussprache')}</h2>
+        <h2 className="row" style={{ gap: 8 }}><Icon name="mic" size={20} /> {tr('Prononciation', 'Aussprache')}</h2>
         <div className="grid grid-2">
           {PRONUNCIATION.map((p) => (
             <a key={p.id} className="card" href={`#/oral/p/${p.id}`}>
@@ -72,7 +73,7 @@ export function OralIndex() {
         </div>
       </div>
       <div className="section">
-        <h2>{tr('💬 Discussions', '💬 Gespräche')}</h2>
+        <h2 className="row" style={{ gap: 8 }}><Icon name="message" size={20} /> {tr('Discussions', 'Gespräche')}</h2>
         <div className="grid grid-2">
           {SCENARIOS.map((s) => (
             <a key={s.id} className="card" href={`#/oral/d/${s.id}`}>
@@ -95,8 +96,8 @@ function Speakers({ text }: { text: string }) {
   if (!ttsAvailable()) return null;
   return (
     <div className="row" style={{ gap: 8 }}>
-      <button className="speaker" title={tr('Écouter', 'Anhören')} aria-label={tr('Écouter le modèle', 'Vorbild anhören')} onClick={() => speak(text)}>🔊</button>
-      <button className="speaker slow" title={tr('Écouter lentement', 'Langsam anhören')} aria-label={tr('Écouter lentement', 'Langsam anhören')} onClick={() => speak(text, 0.6)}>🐢</button>
+      <button className="speaker" title={tr('Écouter', 'Anhören')} aria-label={tr('Écouter le modèle', 'Vorbild anhören')} onClick={() => speak(text)}><Icon name="speaker" size={20} /></button>
+      <button className="speaker slow" title={tr('Écouter lentement', 'Langsam anhören')} aria-label={tr('Écouter lentement', 'Langsam anhören')} onClick={() => speak(text, 0.6)}><Icon name="slow" size={18} /></button>
     </div>
   );
 }
@@ -182,7 +183,7 @@ export function PronLesson({ id, onComplete }: { id: string; onComplete?: Finish
   if (step === -1)
     return (
       <div>
-        <h1 className="lesson-title">🎙 {p.title}</h1>
+        <h1 className="lesson-title">{p.title}</h1>
         <RuleSheet blocks={p.blocks} />
         <SupportNotice />
         <div className="check-actions ex-actions">
@@ -194,7 +195,7 @@ export function PronLesson({ id, onComplete }: { id: string; onComplete?: Finish
     const avg = scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length);
     return (
       <div className="result">
-        <div className="big">🎙</div>
+        <div className="big"><Icon name="mic" size={52} stroke={1.5} /></div>
         <h1>{Math.round(avg * 100)} % {tr('de mots reconnus', 'der Wörter erkannt')}</h1>
         <div className="row" style={{ justifyContent: 'center' }}>
           <button className="btn lg" onClick={() => { setScores([]); setStep(0); }}>{tr('Recommencer', 'Nochmal')}</button>
@@ -216,7 +217,7 @@ export function PronLesson({ id, onComplete }: { id: string; onComplete?: Finish
             ? res.words.map((w, k) => <span key={k} className={`w ${w.ok ? 'ok' : 'miss'}`}>{w.w} </span>)
             : item.de}
         </div>
-        {item.tip && <div className="muted" style={{ fontWeight: 700 }}>💡 {item.tip}</div>}
+        {item.tip && <div className="muted" style={{ fontWeight: 700 }}><Icon name="idea" size={15} /> {item.tip}</div>}
         <div className="row" style={{ justifyContent: 'center', marginTop: 16, gap: 18 }}>
           <Speakers text={item.de} />
           <button
@@ -233,7 +234,7 @@ export function PronLesson({ id, onComplete }: { id: string; onComplete?: Finish
                   })
             }
           >
-            {mic.on ? '■' : '🎤'}
+            <Icon name={mic.on ? 'stop' : 'mic'} size={30} />
           </button>
         </div>
         <div className="transcript" style={{ marginTop: 12 }}>
@@ -259,7 +260,7 @@ export function PronLesson({ id, onComplete }: { id: string; onComplete?: Finish
       )}
       {!res && !canRecognize && mic.audio && (
         <div className="sheet case">
-          <div className="verdict">{tr('Compare ta voix avec le modèle 🔊', 'Vergleiche deine Stimme mit dem Vorbild 🔊')}</div>
+          <div className="verdict">{tr('Compare ta voix avec le modèle', 'Vergleiche deine Stimme mit dem Vorbild')}</div>
           <div className="ex-actions">
             <button className="btn primary" onClick={() => next(1)}>{tr('Bien prononcé', 'Gut ausgesprochen')}</button>
             <button className="btn" onClick={() => next(0.5)}>{tr('À retravailler', 'Noch üben')}</button>
@@ -293,7 +294,7 @@ export function DiscussLesson({ id, onComplete }: { id: string; onComplete?: Fin
   if (qi === -1)
     return (
       <div>
-        <h1 className="lesson-title">💬 {s.title}</h1>
+        <h1 className="lesson-title">{s.title}</h1>
         <p style={{ fontWeight: 700 }}>{s.intro}</p>
         <p className="muted">
           {tr('L’app pose chaque question à voix haute. Réponds au micro (ou tape ta réponse). Elle vérifie la longueur, les connecteurs et le vocabulaire attendus, puis te propose une réponse modèle à écouter.', 'Die App stellt jede Frage laut. Antworte ins Mikrofon (oder tippe deine Antwort). Sie prüft Länge, Konnektoren und den erwarteten Wortschatz und zeigt dir dann eine Musterantwort zum Anhören.')}
@@ -309,7 +310,7 @@ export function DiscussLesson({ id, onComplete }: { id: string; onComplete?: Fin
     const avg = scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length);
     return (
       <div className="result">
-        <div className="big">💬</div>
+        <div className="big"><Icon name="message" size={52} stroke={1.5} /></div>
         <h1>{tr('Discussion terminée', 'Gespräch beendet')} · {Math.round(avg * 100)} %</h1>
         <div className="row" style={{ justifyContent: 'center' }}>
           <button className="btn lg" onClick={() => { setScores([]); setQi(0); }}>{tr('Recommencer', 'Nochmal')}</button>
@@ -365,7 +366,7 @@ export function DiscussLesson({ id, onComplete }: { id: string; onComplete?: Fin
           {!typed ? (
             <>
               <button className={`mic ${mic.on ? 'on' : ''}`} onClick={() => (mic.on ? mic.stop() : mic.start(check))} aria-label={mic.on ? tr('Arrêter', 'Stopp') : tr('Répondre au micro', 'Ins Mikrofon antworten')}>
-                {mic.on ? '■' : '🎤'}
+                <Icon name={mic.on ? 'stop' : 'mic'} size={30} />
               </button>
               <div className="transcript" style={{ marginTop: 12 }}>{mic.on ? mic.interim || tr('Je t’écoute… touche ■ quand tu as fini.', 'Ich höre zu … tippe auf ■, wenn du fertig bist.') : tr('Touche le micro pour répondre.', 'Tippe auf das Mikrofon, um zu antworten.')}</div>
               {mic.error && <div className="error-box" style={{ marginTop: 10 }}>{mic.error}</div>}

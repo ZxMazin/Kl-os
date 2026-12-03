@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { sfx } from '../lib/sfx';
 import { t } from '../lib/i18n';
+import { Icon } from './Icon';
 
 /** Cadre plein écran des leçons (sans navigation), comme dans une app de jeu. */
 export function LessonFrame({ children, onClose, progress }: { children: ReactNode; onClose: () => void; progress?: number }) {
@@ -13,7 +14,7 @@ export function LessonFrame({ children, onClose, progress }: { children: ReactNo
   return (
     <div className="lesson-screen">
       <div className="lesson-top">
-        <button className="close" aria-label={t('Quitter', 'Beenden')} onClick={onClose}>✕</button>
+        <button className="close" aria-label={t('Quitter', 'Beenden')} onClick={onClose}><Icon name="x" size={18} /></button>
         {progress !== undefined && (
           <div className="bar">
             <span style={{ width: `${Math.max(0, Math.min(1, progress)) * 100}%` }} />
@@ -46,7 +47,7 @@ export function ResultScreen({ o, title, onContinue, onRetry, levelUp }: { o: Le
     <div className="lesson-screen">
       <div className="lesson-body" style={{ paddingBottom: 140 }}>
         <div className="result">
-          <div className="big">{levelUp ? '🏆' : o.passed ? (pct === 100 ? '🌟' : '🎉') : '💪'}</div>
+          <div className="big"><Icon name={levelUp ? 'trophy' : o.passed ? (pct === 100 ? 'star' : 'party') : 'progress'} size={56} stroke={1.5} /></div>
           <h1>{levelUp ? t(`Niveau ${levelUp} validé !`, `Niveau ${levelUp} geschafft!`) : o.passed ? (pct === 100 ? t('Parfait !', 'Perfekt!') : t('Leçon terminée !', 'Lektion abgeschlossen!')) : t('Encore un effort', 'Noch ein bisschen')}</h1>
           <p className="muted" style={{ fontWeight: 700 }}>
             {title ? `${title} · ` : ''}
@@ -55,15 +56,15 @@ export function ResultScreen({ o, title, onContinue, onRetry, levelUp }: { o: Le
           <div className="result-tiles">
             <div className="result-tile" style={{ borderColor: 'var(--gold)' }}>
               <div className="h" style={{ background: 'var(--gold)' }}>XP</div>
-              <div className="v" style={{ color: 'var(--gold)' }}>⚡ {o.xp}</div>
+              <div className="v" style={{ color: 'var(--gold)' }}><Icon name="zap" size={18} /> {o.xp}</div>
             </div>
             <div className="result-tile" style={{ borderColor: pct >= 80 ? 'var(--primary)' : 'var(--bad)' }}>
               <div className="h" style={{ background: pct >= 80 ? 'var(--primary)' : 'var(--bad)' }}>{t('Précision', 'Genauigkeit')}</div>
-              <div className="v" style={{ color: pct >= 80 ? 'var(--primary)' : 'var(--bad)' }}>🎯 {pct}%</div>
+              <div className="v" style={{ color: pct >= 80 ? 'var(--primary)' : 'var(--bad)' }}><Icon name="target" size={18} /> {pct}%</div>
             </div>
             <div className="result-tile" style={{ borderColor: 'var(--blue)' }}>
               <div className="h" style={{ background: 'var(--blue)' }}>{t('Temps', 'Zeit')}</div>
-              <div className="v" style={{ color: 'var(--blue)' }}>⏱ {min}:{String(sec).padStart(2, '0')}</div>
+              <div className="v" style={{ color: 'var(--blue)' }}><Icon name="timer" size={18} /> {min}:{String(sec).padStart(2, '0')}</div>
             </div>
           </div>
           {o.detail && <p className="muted">{o.detail}</p>}

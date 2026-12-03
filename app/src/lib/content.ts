@@ -269,7 +269,7 @@ const fileId = (path: string) => path.split('/').pop()!.replace('.json', '');
 const frOverlay = Object.fromEntries(Object.entries(BOOK_FR).map(([k, v]) => [fileId(k), v]));
 export const BOOKS: Book[] = Object.values(BOOK_FILES)
   .map((b) => {
-    if (b.id === 'bahnwaerter') return { ...b, order: 1, icon: '🚂', color: '#5b6b7a', scenario: 'd-bahnwaerter' };
+    if (b.id === 'bahnwaerter') return { ...b, order: 1, icon: 'train', color: '#5b6b7a', scenario: 'd-bahnwaerter' };
     return b;
   })
   .map((b) => {

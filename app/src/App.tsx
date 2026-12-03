@@ -29,15 +29,16 @@ import { Session } from './components/Session';
 import { bookQuizItems } from './lib/lessons';
 import type { Level } from './lib/types';
 import { t } from './lib/i18n';
+import { Icon, Avatar } from './components/Icon';
 
 const NAV = [
-  { path: '', label: t('Apprendre', 'Lernen'), ico: '🏠', tab: true },
-  { path: 'pratique', label: t('Pratique', 'Üben'), ico: '🏋️', tab: true },
-  { path: 'oral', label: t('Oral', 'Sprechen'), ico: '🎙️', tab: true },
-  { path: 'jeux', label: t('Jeux', 'Spiele'), ico: '🎮', tab: true },
-  { path: 'lectures', label: t('Lectures', 'Lektüre'), ico: '📖', tab: false },
-  { path: 'ligue', label: t('Ligue', 'Liga'), ico: '🏆', tab: true },
-  { path: 'profil', label: 'Profil', ico: '👤', tab: false },
+  { path: '', label: t('Apprendre', 'Lernen'), ico: 'home', tab: true },
+  { path: 'pratique', label: t('Pratique', 'Üben'), ico: 'practice', tab: true },
+  { path: 'oral', label: t('Oral', 'Sprechen'), ico: 'mic', tab: true },
+  { path: 'jeux', label: t('Jeux', 'Spiele'), ico: 'games', tab: true },
+  { path: 'lectures', label: t('Lectures', 'Lektüre'), ico: 'book', tab: false },
+  { path: 'ligue', label: t('Ligue', 'Liga'), ico: 'trophy', tab: true },
+  { path: 'profil', label: 'Profil', ico: 'user', tab: false },
 ];
 
 /** Section active de la navigation pour une route. */
@@ -67,7 +68,7 @@ export default function App() {
     const m = /verifie=(\d)/.exec(window.location.hash);
     if (m) {
       history.replaceState(null, '', window.location.pathname + '#/');
-      logNotif({ id: `verify-${Date.now()}`, icon: m[1] === '1' ? '✅' : '⚠️', title: m[1] === '1' ? t('Adresse e-mail vérifiée', 'E-Mail-Adresse bestätigt') : t('Lien de vérification expiré', 'Bestätigungslink abgelaufen'), body: m[1] === '1' ? t('Ton compte est activé. Bon apprentissage !', 'Dein Konto ist aktiviert. Viel Erfolg beim Lernen!') : t('Connecte-toi et demande un nouveau code.', 'Melde dich an und fordere einen neuen Code an.'), href: '#/', ts: Date.now() });
+      logNotif({ id: `verify-${Date.now()}`, icon: m[1] === '1' ? 'check' : 'warning', title: m[1] === '1' ? t('Adresse e-mail vérifiée', 'E-Mail-Adresse bestätigt') : t('Lien de vérification expiré', 'Bestätigungslink abgelaufen'), body: m[1] === '1' ? t('Ton compte est activé. Bon apprentissage !', 'Dein Konto ist aktiviert. Viel Erfolg beim Lernen!') : t('Connecte-toi et demande un nouveau code.', 'Melde dich an und fordere einen neuen Code an.'), href: '#/', ts: Date.now() });
     }
   }, []);
   // progression du compte récupérée ? (évite de proposer le test à un élève qui a déjà un parcours)
@@ -102,7 +103,7 @@ export default function App() {
         const since = (await getKv<number>('annSince')) ?? 0;
         const res = await api<{ items: { id: number; title: string; body: string; createdAt: number }[] }>('announcements', { query: { since: String(since) } });
         for (const a of res.items.reverse())
-          await logNotif({ id: `ann-${a.id}`, icon: '📣', title: a.title, body: a.body, href: '#/', ts: a.createdAt }, since > 0);
+          await logNotif({ id: `ann-${a.id}`, icon: 'megaphone', title: a.title, body: a.body, href: '#/', ts: a.createdAt }, since > 0);
         if (res.items.length) await setKv('annSince', Math.max(...res.items.map((a) => a.createdAt)));
       } catch {
         /* hors ligne */
@@ -143,27 +144,27 @@ export default function App() {
         </a>
         {NAV.map((n) => (
           <a key={n.path} href={`#/${n.path}`} className={`nav-link ${section === n.path ? 'active' : ''}`}>
-            <span className="ico">{n.ico}</span>
+            <span className="ico"><Icon name={n.ico} /></span>
             {n.label}
           </a>
         ))}
         {isAdmin && (
           <a href="#/admin" className={`nav-link ${r[0] === 'admin' ? 'active' : ''}`}>
-            <span className="ico">🛡️</span>Admin
+            <span className="ico"><Icon name="shield" /></span>Admin
           </a>
         )}
         <div className="nav-spacer" />
         <a href="#/a-propos" className={`nav-link ${r[0] === 'a-propos' ? 'active' : ''}`}>
-          <span className="ico">ℹ️</span>{t('À propos', 'Über Kléos')}
+          <span className="ico"><Icon name="info" /></span>{t('À propos', 'Über Kléos')}
         </a>
         <a href="#/reglages" className={`nav-link ${r[0] === 'reglages' ? 'active' : ''}`}>
-          <span className="ico">⚙️</span>{t('Réglages', 'Einstellungen')}
+          <span className="ico"><Icon name="settings" /></span>{t('Réglages', 'Einstellungen')}
         </a>
       </nav>
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <header className="topbar">
-          <a href="#/profil" aria-label="Profil" className="avatar">{auth?.user.avatar || '🙂'}</a>
+          <a href="#/profil" aria-label="Profil" className="avatar-link"><Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} /></a>
           <StatPills store={store} onBell={() => setBell((b) => !b)} unread={notifs.unread} />
         </header>
         <main className="main">{page}</main>
@@ -172,7 +173,7 @@ export default function App() {
       <aside className="rail">
         <div className="row between" style={{ marginBottom: 14 }}>
           <StatPills store={store} onBell={() => setBell((b) => !b)} unread={notifs.unread} />
-          <a href="#/profil" aria-label="Profil" className="avatar">{auth?.user.avatar || '🙂'}</a>
+          <a href="#/profil" aria-label="Profil" className="avatar-link"><Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} /></a>
         </div>
         <RailCards store={store} />
       </aside>
@@ -182,7 +183,7 @@ export default function App() {
       <nav className="tabbar" aria-label="Navigation">
         {NAV.filter((n) => n.tab).map((n) => (
           <a key={n.path} href={`#/${n.path}`} className={section === n.path ? 'active' : ''}>
-            <span className="ico">{n.ico}</span>
+            <span className="ico"><Icon name={n.ico} /></span>
             {n.label}
           </a>
         ))}

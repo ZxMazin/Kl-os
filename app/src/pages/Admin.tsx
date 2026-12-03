@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import { refreshMe, useAuth } from '../lib/auth';
 import { dateTimeFmt, t } from '../lib/i18n';
+import { Icon, Avatar } from '../components/Icon';
 
 interface AdminUser {
   id: number;
@@ -92,7 +93,7 @@ export function AdminPage() {
   return (
     <div>
       <div className="page-head">
-        <h1>{t('🛡 Espace admin', '🛡 Admin-Bereich')}</h1>
+        <h1>{t('Espace admin', 'Admin-Bereich')}</h1>
         <p>{t('Comptes, progression des élèves et annonces.', 'Konten, Fortschritt der Lernenden und Mitteilungen.')}</p>
       </div>
       {err && <div className="error-box">{err}</div>}
@@ -104,9 +105,9 @@ export function AdminPage() {
       <MailTest defaultTo={auth.user.email ?? ''} onVerified={load} />
       {stats && (
         <div className="grid grid-3">
-          <div className="stat-tile"><span className="emoji">👥</span><div><div className="v">{stats.users}</div><div className="l">{t('comptes', 'Konten')}</div></div></div>
-          <div className="stat-tile"><span className="emoji">🟢</span><div><div className="v">{stats.active1} / {stats.active7}</div><div className="l">{t('actifs 24 h / 7 j', 'aktiv 24 Std. / 7 T.')}</div></div></div>
-          <div className="stat-tile"><span className="emoji">⚡</span><div><div className="v">{stats.xpWeek}</div><div className="l">{t('XP cette semaine', 'XP diese Woche')}</div></div></div>
+          <div className="stat-tile"><span className="emoji"><Icon name="users" size={24} /></span><div><div className="v">{stats.users}</div><div className="l">{t('comptes', 'Konten')}</div></div></div>
+          <div className="stat-tile"><span className="emoji"><Icon name="activity" size={24} /></span><div><div className="v">{stats.active1} / {stats.active7}</div><div className="l">{t('actifs 24 h / 7 j', 'aktiv 24 Std. / 7 T.')}</div></div></div>
+          <div className="stat-tile"><span className="emoji"><Icon name="zap" size={24} /></span><div><div className="v">{stats.xpWeek}</div><div className="l">{t('XP cette semaine', 'XP diese Woche')}</div></div></div>
         </div>
       )}
       {stats && stats.levels.length > 0 && (
@@ -131,7 +132,7 @@ export function AdminPage() {
           <div className="list">
             {users.map((u) => (
               <div className="list-item" key={u.id} style={{ alignItems: 'flex-start', flexWrap: 'wrap' }}>
-                <span className="avatar">{u.avatar || '🙂'}</span>
+                <Avatar name={u.displayName} avatar={u.avatar} />
                 <div className="grow">
                   <div className="row" style={{ gap: 6 }}>
                     <strong>{u.displayName}</strong>
@@ -141,7 +142,7 @@ export function AdminPage() {
                     {u.email && u.emailVerified === false && <span className="badge focus">{t('e-mail non vérifié', 'E-Mail nicht bestätigt')}</span>}
                   </div>
                   <div className="sub">
-                    {u.email || t('pas d’e-mail', 'keine E-Mail')} · {t('niveau', 'Niveau')} {u.cefr} ({u.cefrPct} %) · {u.xpTotal} XP · 🔥 {u.streak} · {t('vu', 'gesehen')} {ago(u.lastSeen)} · {t('synchro', 'Sync')} {ago(u.syncedAt)}
+                    {u.email || t('pas d’e-mail', 'keine E-Mail')} · {t('niveau', 'Niveau')} {u.cefr} ({u.cefrPct} %) · {u.xpTotal} XP · {t('série', 'Serie')} {u.streak} · {t('vu', 'gesehen')} {ago(u.lastSeen)} · {t('synchro', 'Sync')} {ago(u.syncedAt)}
                   </div>
                   <div className="row" style={{ gap: 6, marginTop: 6 }}>
                     {u.role === 'user' ? (
@@ -202,7 +203,7 @@ export function AdminPage() {
                   <div className="sub">{a.body}</div>
                   <div className="sub">{dateTimeFmt(a.createdAt)}</div>
                 </div>
-                <button className="btn small danger" onClick={async () => { await api('admin/announce-delete', { method: 'POST', body: { id: a.id } }); load(); }}>✕</button>
+                <button className="btn small danger" onClick={async () => { await api('admin/announce-delete', { method: 'POST', body: { id: a.id } }); load(); }}><Icon name="x" size={16} /></button>
               </div>
             ))}
             {anns.length === 0 && <div className="empty">{t('Aucune annonce.', 'Keine Mitteilungen.')}</div>}
@@ -242,7 +243,7 @@ function MailTest({ defaultTo, onVerified }: { defaultTo: string; onVerified: ()
   };
   return (
     <div className="card" style={{ marginBottom: 14 }}>
-      <h2>{t('✉️ Test des e-mails', '✉️ E-Mail-Test')}</h2>
+      <h2>{t('Test des e-mails', 'E-Mail-Test')}</h2>
       <p className="muted" style={{ fontWeight: 600 }}>{t('Envoie un e-mail de test et affiche ce que répond le serveur mail. Aucun mot de passe n’est affiché.', 'Sendet eine Test-E-Mail und zeigt die Antwort des Mailservers. Es wird kein Passwort angezeigt.')}</p>
       <div className="row">
         <input type="email" value={to} onChange={(e) => setTo(e.target.value)} placeholder="ton.adresse@exemple.ch" style={{ flex: 1, minWidth: 220 }} />

@@ -8,8 +8,9 @@ import { logNotif } from '../lib/notify';
 import { getKv, setKv } from '../lib/db';
 import { isoWeekId } from '../lib/xp';
 import { dateFmt, t } from '../lib/i18n';
+import { AVATAR_COLORS, Avatar, Icon } from '../components/Icon';
 
-const AVATARS = ['🦊', '🦉', '🐻', '🐼', '🦁', '🐯', '🐸', '🐧', '🦄', '🐙', '🐝', '🐳', '🐢', '🦜', '🐺', '🐨', '🦖', '🐲', '🚂', '🐔'];
+const AVATARS = AVATAR_COLORS.map((_, i) => `c${i}`);
 
 const askCopy = async () => confirm(t('Tu as déjà une progression sur cet appareil (mode sans compte). La transférer dans ce compte ?', 'Auf diesem Gerät gibt es schon einen Fortschritt (ohne Konto). In dieses Konto übernehmen?'));
 
@@ -42,7 +43,7 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
       if (mode === 'login') await login(f.username.trim(), f.password);
       else {
         const r = await register({ username: f.username.trim(), password: f.password, displayName: f.displayName.trim() || f.username.trim(), email: f.email.trim() || undefined, invite: f.invite.trim() || undefined });
-        if (r.firstAdmin) await logNotif({ id: 'first-admin', icon: '🛡', title: t('Tu es administrateur', 'Du bist Administrator'), body: t('Premier compte créé : tu as accès à l’espace admin.', 'Erstes Konto erstellt: Du hast Zugang zum Admin-Bereich.'), href: '#/admin', ts: Date.now() });
+        if (r.firstAdmin) await logNotif({ id: 'first-admin', icon: 'shield', title: t('Tu es administrateur', 'Du bist Administrator'), body: t('Premier compte créé : tu as accès à l’espace admin.', 'Erstes Konto erstellt: Du hast Zugang zum Admin-Bereich.'), href: '#/admin', ts: Date.now() });
         if (r.mailError) sessionStorage.setItem('kleos-mail-error', r.mailError);
       }
       await afterLogin(askCopy);
@@ -175,7 +176,7 @@ export function VerifyEmail() {
     <div className="auth">
       <div className="auth-card">
         <div className="auth-logo">
-          <div style={{ fontSize: '3.5rem' }}>📬</div>
+          <Icon name="mail" size={52} stroke={1.5} />
           <h1 style={{ fontSize: '1.8rem' }}>{t('Vérifie ton e-mail', 'Bestätige deine E-Mail')}</h1>
           <p className="muted" style={{ fontWeight: 700 }}>
             {t('Un code à 6 chiffres a été envoyé à', 'Ein 6-stelliger Code wurde gesendet an')} <strong style={{ color: 'var(--text)' }}>{auth.user.email}</strong>. {t('Entre-le ici, ou clique sur le lien de l’e-mail. Pense à regarder dans les spams.', 'Gib ihn hier ein oder klicke auf den Link in der E-Mail. Schau auch im Spam-Ordner nach.')}
@@ -277,7 +278,7 @@ export function ProfilePage({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head row" style={{ gap: 16 }}>
-        <div className="avatar lg">{auth?.user.avatar || '🙂'}</div>
+        <Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} size="lg" />
         <div>
           <h1 style={{ margin: 0 }}>{auth ? auth.user.displayName : t('Mode sans compte', 'Ohne Konto')}</h1>
           <p>{auth ? `@${auth.user.username}${auth.user.role === 'admin' ? t(' · administrateur', ' · Administrator') : ''}` : t('Ta progression reste sur cet appareil.', 'Dein Fortschritt bleibt auf diesem Gerät.')}</p>
@@ -285,9 +286,9 @@ export function ProfilePage({ store }: { store: Store }) {
       </div>
 
       <div className="grid grid-3">
-        <div className="stat-tile"><span className="emoji">🔥</span><div><div className="v">{s.streak}</div><div className="l">{t('jours de série', 'Tage Serie')}</div></div></div>
-        <div className="stat-tile"><span className="emoji">⚡</span><div><div className="v">{s.xpTotal}</div><div className="l">{t('XP au total', 'XP insgesamt')}</div></div></div>
-        <div className="stat-tile"><span className="emoji">🎓</span><div><div className="v">{s.cefr.level} · {s.cefr.pct}%</div><div className="l">{t('niveau du parcours', 'Niveau im Lernpfad')}</div></div></div>
+        <div className="stat-tile"><span className="emoji"><Icon name="flame" size={24} /></span><div><div className="v">{s.streak}</div><div className="l">{t('jours de série', 'Tage Serie')}</div></div></div>
+        <div className="stat-tile"><span className="emoji"><Icon name="zap" size={24} /></span><div><div className="v">{s.xpTotal}</div><div className="l">{t('XP au total', 'XP insgesamt')}</div></div></div>
+        <div className="stat-tile"><span className="emoji"><Icon name="level" size={24} /></span><div><div className="v">{s.cefr.level} · {s.cefr.pct}%</div><div className="l">{t('niveau du parcours', 'Niveau im Lernpfad')}</div></div></div>
       </div>
       <div className="card" style={{ marginTop: 14 }}>
         <h3>{t('Progression A1 → C2', 'Fortschritt A1 → C2')}</h3>
@@ -310,11 +311,11 @@ export function ProfilePage({ store }: { store: Store }) {
       ) : (
         <>
           <div className="card" style={{ marginTop: 14 }}>
-            <h2>Avatar</h2>
-            <div className="row" style={{ gap: 6 }}>
+            <h2>{t('Couleur de l’avatar', 'Farbe des Avatars')}</h2>
+            <div className="row" style={{ gap: 10 }}>
               {AVATARS.map((a) => (
-                <button key={a} className={`chip ${auth.user.avatar === a ? 'on' : ''}`} style={{ fontSize: '1.4rem', padding: '4px 8px' }} onClick={() => run(() => updateMe({ avatar: a }), t('Avatar mis à jour.', 'Avatar aktualisiert.'))}>
-                  {a}
+                <button key={a} className={`avatar-pick ${auth.user.avatar === a ? 'on' : ''}`} aria-label={a} onClick={() => run(() => updateMe({ avatar: a }), t('Avatar mis à jour.', 'Avatar aktualisiert.'))}>
+                  <Avatar name={auth.user.displayName} avatar={a} />
                 </button>
               ))}
             </div>
@@ -370,8 +371,8 @@ export function ProfilePage({ store }: { store: Store }) {
       )}
       {msg && <div className="info-box" style={{ marginTop: 14 }}>{msg}</div>}
       <div className="row" style={{ marginTop: 14 }}>
-        <a className="btn" href="#/reglages">⚙ {t('Réglages', 'Einstellungen')}</a>
-        <a className="btn" href="#/progres">📈 {t('Statistiques', 'Statistik')}</a>
+        <a className="btn" href="#/reglages"><Icon name="settings" size={17} /> {t('Réglages', 'Einstellungen')}</a>
+        <a className="btn" href="#/progres"><Icon name="chart" size={17} /> {t('Statistiques', 'Statistik')}</a>
       </div>
     </div>
   );
@@ -410,7 +411,7 @@ export function LeaguePage({ store }: { store: Store }) {
           const prev = await getKv<number>(key);
           if (prev && r.me.rank > prev) {
             const above = r.items[r.me.rank - 2];
-            await logNotif({ id: `overtaken-${isoWeekId()}-${r.me.rank}`, icon: '⚔️', title: t('Tu as été dépassé·e !', 'Du wurdest überholt!'), body: t(`${above ? above.name : 'Quelqu’un'} est passé devant toi. Tu es ${r.me.rank}e cette semaine.`, `${above ? above.name : 'Jemand'} hat dich überholt. Du bist diese Woche auf Platz ${r.me.rank}.`), href: '#/ligue', ts: Date.now() });
+            await logNotif({ id: `overtaken-${isoWeekId()}-${r.me.rank}`, icon: 'swords', title: t('Tu as été dépassé·e !', 'Du wurdest überholt!'), body: t(`${above ? above.name : 'Quelqu’un'} est passé devant toi. Tu es ${r.me.rank}e cette semaine.`, `${above ? above.name : 'Jemand'} hat dich überholt. Du bist diese Woche auf Platz ${r.me.rank}.`), href: '#/ligue', ts: Date.now() });
           }
           await setKv(key, r.me.rank);
         }
@@ -426,7 +427,7 @@ export function LeaguePage({ store }: { store: Store }) {
   if (!auth)
     return (
       <div>
-        <div className="league-head"><div className="trophy">🏆</div><h1>{t('Ligue', 'Liga')}</h1></div>
+        <div className="league-head"><div className="trophy"><Icon name="trophy" size={44} stroke={1.5} /></div><h1>{t('Ligue', 'Liga')}</h1></div>
         <div className="card raised">
           <p style={{ fontWeight: 700 }}>{t('Crée un compte pour comparer ton XP avec les autres élèves chaque semaine.', 'Erstelle ein Konto, um deine XP jede Woche mit den anderen zu vergleichen.')}</p>
           <a className="btn primary" href="#/profil">{t('Créer un compte', 'Konto erstellen')}</a>
@@ -436,7 +437,7 @@ export function LeaguePage({ store }: { store: Store }) {
   return (
     <div>
       <div className="league-head">
-        <div className="trophy">{scope === 'week' ? '🏆' : '👑'}</div>
+        <div className="trophy"><Icon name={scope === 'week' ? 'trophy' : 'crown'} size={44} stroke={1.5} /></div>
         <h1 style={{ marginBottom: 4 }}>{scope === 'week' ? t('Ligue de la semaine', 'Liga der Woche') : t('Classement général', 'Gesamtrangliste')}</h1>
         <p className="muted" style={{ fontWeight: 700 }}>
           {scope === 'week' ? t('Le classement repart à zéro chaque lundi. Gagne de l’XP en faisant des leçons, des jeux et des révisions.', 'Die Rangliste beginnt jeden Montag bei null. Sammle XP mit Lektionen, Spielen und Wiederholungen.') : t('XP total depuis l’inscription.', 'Alle XP seit der Registrierung.')}
@@ -454,11 +455,11 @@ export function LeaguePage({ store }: { store: Store }) {
           {data.items.map((it) => (
             <div key={it.id}>
               <div className={`rank-row ${it.id === auth.user.id ? 'me' : ''}`}>
-                <span className={`rk ${it.rank <= 3 ? `top${it.rank}` : ''}`}>{it.rank <= 3 ? ['🥇', '🥈', '🥉'][it.rank - 1] : it.rank}</span>
-                <span className="avatar">{it.avatar || '🙂'}</span>
+                <span className={`rk ${it.rank <= 3 ? `top${it.rank}` : ''}`}>{it.rank <= 3 ? <Icon name="medal" size={20} /> : it.rank}</span>
+                <Avatar name={it.name} avatar={it.avatar} />
                 <span className="nm">
                   {it.name}
-                  <div className="muted" style={{ fontSize: '0.78rem', fontWeight: 700 }}>{it.cefr} · 🔥 {it.streak}</div>
+                  <div className="muted" style={{ fontSize: '0.78rem', fontWeight: 700 }}>{it.cefr} · <Icon name="flame" size={12} /> {it.streak}</div>
                 </span>
                 <span className="xp">{it.id === auth.user.id ? (scope === 'week' ? s.xpWeek : s.xpTotal) : it.xp} XP</span>
               </div>

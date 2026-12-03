@@ -4,6 +4,7 @@ import { RuleSheet } from './Rich';
 import { speak, ttsAvailable } from '../lib/speech';
 import { displayForms, displayNoun, displayPlural } from '../lib/content';
 import { t } from '../lib/i18n';
+import { Icon } from './Icon';
 
 /** Découpe une fiche en pages : une nouvelle page à chaque sous-titre. */
 export function splitRule(rule: RuleBlock[]): RuleBlock[][] {
@@ -50,7 +51,7 @@ export function TheoryPager({ topic, onDone, intro }: { topic: GrammarTopic; onD
   return (
     <div className="theory">
       <div className="row between" style={{ marginBottom: 6 }}>
-        <span className="badge lvl">📖 {t('Théorie', 'Theorie')}</span>
+        <span className="badge lvl"><Icon name="book" size={14} /> {t('Théorie', 'Theorie')}</span>
         <span className="muted" style={{ fontWeight: 800 }}>{i + 1} / {pages.length}</span>
       </div>
       <h1 className="lesson-title" style={{ marginBottom: 6 }}>{topic.title}</h1>
@@ -77,15 +78,15 @@ export function TheoryPager({ topic, onDone, intro }: { topic: GrammarTopic; onD
 export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; title: string; onDone: () => void }) {
   return (
     <div className="theory">
-      <span className="badge lvl">🗂 {t('Nouveaux mots', 'Neue Wörter')}</span>
+      <span className="badge lvl"><Icon name="cards" size={14} /> {t('Nouveaux mots', 'Neue Wörter')}</span>
       <h1 className="lesson-title" style={{ marginBottom: 6 }}>{title}</h1>
-      <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>{t(`Lis ces ${cards.length} mots (touche 🔊 pour les écouter), puis entraîne-toi.`, `Lies diese ${cards.length} Wörter (tippe auf 🔊, um sie zu hören) und übe dann.`)}</p>
+      <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>{t(`Lis ces ${cards.length} mots (touche le haut-parleur pour les écouter), puis entraîne-toi.`, `Lies diese ${cards.length} Wörter (tippe auf den Lautsprecher, um sie zu hören) und übe dann.`)}</p>
       <div className="card raised">
         <div className="list">
           {cards.map((c) => (
             <div className="list-item" key={c.id} style={{ alignItems: 'flex-start' }}>
               {ttsAvailable() && (
-                <button className="ex-speak" aria-label={`${t('Écouter', 'Anhören')} ${c.de}`} onClick={() => speak(displayNoun(c))}>🔊</button>
+                <button className="ex-speak" aria-label={`${t('Écouter', 'Anhören')} ${c.de}`} onClick={() => speak(displayNoun(c))}><Icon name="speaker" size={16} /></button>
               )}
               <div className="grow">
                 <div>
@@ -114,7 +115,7 @@ export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; tit
 export function IntroCard({ icon, title, text, onDone }: { icon: string; title: string; text: string; onDone: () => void }) {
   return (
     <div className="theory" style={{ textAlign: 'center', paddingTop: 30 }}>
-      <div style={{ fontSize: '3.2rem' }}>{icon}</div>
+      <div style={{ color: 'var(--primary)' }}><Icon name={icon} size={52} stroke={1.5} /></div>
       <h1 className="lesson-title">{title}</h1>
       <p style={{ fontWeight: 700 }}>{text}</p>
       <div className="check-actions ex-actions theory-actions">

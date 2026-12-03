@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { ALL_GRAMMAR_EXERCISES, ALL_LESSONS, BUILTIN_CARDS, CURRICULUM, PRONUNCIATION, SCENARIOS, TOPICS } from '../lib/content';
 import { lang, setLang, t } from '../lib/i18n';
 import { GAMES } from './Games';
+import { Icon } from '../components/Icon';
 
 const FEATURES = [
-  { icon: '🗺️', color: '#2f9e5f', title: t('Un parcours guidé', 'Ein geführter Lernpfad'), text: t('Des leçons courtes sur un chemin de A1 à C2 : chaque leçon réussie débloque la suivante, avec un contrôle à la fin de chaque niveau.', 'Kurze Lektionen auf einem Weg von A1 bis C2: Jede bestandene Lektion schaltet die nächste frei, mit einem Test am Ende jedes Niveaus.') },
-  { icon: '📘', color: '#1f7fd1', title: t('La grammaire, vraiment', 'Grammatik, richtig erklärt'), text: t('Des fiches claires avec tableaux et exemples, puis des exercices variés corrigés immédiatement : la correction rappelle la règle.', 'Klare Lerneinheiten mit Tabellen und Beispielen, dann abwechslungsreiche Übungen mit sofortiger Korrektur, die an die Regel erinnert.') },
-  { icon: '🗂️', color: '#d4870a', title: t('Du vocabulaire qui reste', 'Wortschatz, der bleibt'), text: t('Des cartes en répétition espacée (comme Anki) avec article, pluriel, formes des verbes et exemple. Tu peux ajouter les mots de tes lectures.', 'Karteikarten mit verteilter Wiederholung (wie Anki) mit Artikel, Plural, Stammformen und Beispiel. Du kannst Wörter aus deiner Lektüre hinzufügen.') },
-  { icon: '🎙️', color: '#7a4fd0', title: t('L’oral et l’accent', 'Sprechen und Aussprache'), text: t('Écoute le modèle, répète : l’app te dit quels mots elle a compris. Puis réponds à voix haute à des questions de discussion.', 'Hör dir das Vorbild an und sprich nach: Die App zeigt dir, welche Wörter sie verstanden hat. Dann beantwortest du Diskussionsfragen laut.') },
-  { icon: '🔁', color: '#d21f3c', title: t('Tes erreurs reviennent', 'Deine Fehler kommen wieder'), text: t('Chaque erreur va dans un carnet et revient quelques jours plus tard, jusqu’à ce que tu la réussisses plusieurs fois.', 'Jeder Fehler kommt ins Fehlerheft und kehrt einige Tage später zurück, bis du ihn mehrmals richtig machst.') },
-  { icon: '📖', color: '#e0680f', title: t('Les lectures du cours', 'Die Schullektüre'), text: t('Fiches de lecture (Bahnwärter Thiel), termes d’analyse littéraire et vocabulaire soutenu de Romulus der Große.', 'Lektüreblätter (Bahnwärter Thiel), Begriffe der literarischen Analyse und gehobener Wortschatz aus „Romulus der Große“.') },
-  { icon: '🎮', color: '#1f7fd1', title: t('Des jeux', 'Spiele'), text: t('Artikel-Blitz, Memory, Konnektor-Sprint… pour automatiser les articles, les connecteurs et l’ordre des mots en s’amusant.', 'Artikel-Blitz, Memory, Konnektor-Sprint … um Artikel, Konnektoren und Wortstellung spielerisch zu automatisieren.') },
-  { icon: '🏆', color: '#ffc93c', title: t('Une ligue entre élèves', 'Eine Liga unter Schülern'), text: t('Gagne de l’XP, garde ta série de jours et compare-toi aux autres dans la ligue de la semaine.', 'Sammle XP, halte deine Serie und vergleiche dich in der Wochenliga mit den anderen.') },
+  { icon: 'map', color: '#2f9e5f', title: t('Un parcours guidé', 'Ein geführter Lernpfad'), text: t('Des leçons courtes sur un chemin de A1 à C2 : chaque leçon réussie débloque la suivante, avec un contrôle à la fin de chaque niveau.', 'Kurze Lektionen auf einem Weg von A1 bis C2: Jede bestandene Lektion schaltet die nächste frei, mit einem Test am Ende jedes Niveaus.') },
+  { icon: 'grammar', color: '#1f7fd1', title: t('La grammaire, vraiment', 'Grammatik, richtig erklärt'), text: t('Des fiches claires avec tableaux et exemples, puis des exercices variés corrigés immédiatement : la correction rappelle la règle.', 'Klare Lerneinheiten mit Tabellen und Beispielen, dann abwechslungsreiche Übungen mit sofortiger Korrektur, die an die Regel erinnert.') },
+  { icon: 'cards', color: '#d4870a', title: t('Du vocabulaire qui reste', 'Wortschatz, der bleibt'), text: t('Des cartes en répétition espacée (comme Anki) avec article, pluriel, formes des verbes et exemple. Tu peux ajouter les mots de tes lectures.', 'Karteikarten mit verteilter Wiederholung (wie Anki) mit Artikel, Plural, Stammformen und Beispiel. Du kannst Wörter aus deiner Lektüre hinzufügen.') },
+  { icon: 'mic', color: '#7a4fd0', title: t('L’oral et l’accent', 'Sprechen und Aussprache'), text: t('Écoute le modèle, répète : l’app te dit quels mots elle a compris. Puis réponds à voix haute à des questions de discussion.', 'Hör dir das Vorbild an und sprich nach: Die App zeigt dir, welche Wörter sie verstanden hat. Dann beantwortest du Diskussionsfragen laut.') },
+  { icon: 'repeat', color: '#d21f3c', title: t('Tes erreurs reviennent', 'Deine Fehler kommen wieder'), text: t('Chaque erreur va dans un carnet et revient quelques jours plus tard, jusqu’à ce que tu la réussisses plusieurs fois.', 'Jeder Fehler kommt ins Fehlerheft und kehrt einige Tage später zurück, bis du ihn mehrmals richtig machst.') },
+  { icon: 'book', color: '#e0680f', title: t('Les lectures du cours', 'Die Schullektüre'), text: t('Fiches de lecture (Bahnwärter Thiel), termes d’analyse littéraire et vocabulaire soutenu de Romulus der Große.', 'Lektüreblätter (Bahnwärter Thiel), Begriffe der literarischen Analyse und gehobener Wortschatz aus „Romulus der Große“.') },
+  { icon: 'games', color: '#1f7fd1', title: t('Des jeux', 'Spiele'), text: t('Artikel-Blitz, Memory, Konnektor-Sprint… pour automatiser les articles, les connecteurs et l’ordre des mots en s’amusant.', 'Artikel-Blitz, Memory, Konnektor-Sprint … um Artikel, Konnektoren und Wortstellung spielerisch zu automatisieren.') },
+  { icon: 'trophy', color: '#ffc93c', title: t('Une ligue entre élèves', 'Eine Liga unter Schülern'), text: t('Gagne de l’XP, garde ta série de jours et compare-toi aux autres dans la ligue de la semaine.', 'Sammle XP, halte deine Serie und vergleiche dich in der Wochenliga mit den anderen.') },
 ];
 
 const FAQ = [
@@ -80,7 +81,7 @@ function AboutContent({ cta }: { cta?: React.ReactNode }) {
           {FEATURES.map((f) => (
             <div key={f.title} className="card feature" style={{ borderColor: f.color }}>
               <div className="row" style={{ gap: 12, alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-                <span style={{ fontSize: '2rem' }}>{f.icon}</span>
+                <span className="feature-ic" style={{ color: f.color, background: `color-mix(in srgb, ${f.color} 13%, transparent)` }}><Icon name={f.icon} size={24} /></span>
                 <div>
                   <h3 style={{ color: f.color, margin: '0 0 4px' }}>{f.title}</h3>
                   <p className="muted" style={{ margin: 0, fontWeight: 600 }}>{f.text}</p>
@@ -146,7 +147,7 @@ export function Landing({ onStart }: { onStart: (mode: 'login' | 'register') => 
       <header className="landing-top">
         <span className="brand" style={{ padding: 0, fontSize: '1.4rem' }}><img src="./icon.svg" alt="" /> kléos</span>
         <span className="row" style={{ gap: 8 }}>
-          <button className="btn small ghost" onClick={() => setLang(lang() === 'de' ? 'fr' : 'de')} title={t('Deutsche Version', 'Version française')}>{lang() === 'de' ? '🇫🇷 FR' : '🇩🇪 DE'}</button>
+          <button className="btn small ghost" onClick={() => setLang(lang() === 'de' ? 'fr' : 'de')} title={t('Deutsche Version', 'Version française')}>{lang() === 'de' ? 'FR' : 'DE'}</button>
           <button className="btn small" onClick={() => onStart('login')}>{t('Se connecter', 'Anmelden')}</button>
         </span>
       </header>

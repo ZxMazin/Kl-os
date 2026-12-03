@@ -9,6 +9,7 @@ import { LEVELS } from '../lib/types';
 import { CefrLadder, useSummary } from '../components/Widgets';
 import { xpByDay } from '../lib/xp';
 import { t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 export function ProgressPage({ store }: { store: Store }) {
   const scores = useMemo(() => topicScores(store.answers), [store.answers]);
@@ -49,9 +50,9 @@ export function ProgressPage({ store }: { store: Store }) {
       </div>
 
       <div className="grid grid-3" style={{ marginTop: 14 }}>
-        <div className="stat-tile"><span className="emoji">⚡</span><div><div className="v">{sum.xpTotal}</div><div className="l">{t('XP au total', 'XP insgesamt')} · {sum.xpWeek} {t('cette semaine', 'diese Woche')}</div></div></div>
-        <div className="stat-tile"><span className="emoji">🔥</span><div><div className="v">{sum.streak} {t('j', 'T.')}</div><div className="l">{t('série en cours', 'aktuelle Serie')}</div></div></div>
-        <div className="stat-tile"><span className="emoji">📊</span><div><div className="v">{estimateLevel(lvl)}</div><div className="l">{t('niveau mesuré aux exercices', 'in Übungen gemessenes Niveau')} · {totalAnswers} {t('réponses', 'Antworten')}</div></div></div>
+        <div className="stat-tile"><span className="emoji"><Icon name="zap" size={24} /></span><div><div className="v">{sum.xpTotal}</div><div className="l">{t('XP au total', 'XP insgesamt')} · {sum.xpWeek} {t('cette semaine', 'diese Woche')}</div></div></div>
+        <div className="stat-tile"><span className="emoji"><Icon name="flame" size={24} /></span><div><div className="v">{sum.streak} {t('j', 'T.')}</div><div className="l">{t('série en cours', 'aktuelle Serie')}</div></div></div>
+        <div className="stat-tile"><span className="emoji"><Icon name="chart" size={24} /></span><div><div className="v">{estimateLevel(lvl)}</div><div className="l">{t('niveau mesuré aux exercices', 'in Übungen gemessenes Niveau')} · {totalAnswers} {t('réponses', 'Antworten')}</div></div></div>
       </div>
 
       <div className="card" style={{ marginTop: 14 }}>

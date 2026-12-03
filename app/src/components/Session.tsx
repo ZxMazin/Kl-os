@@ -5,6 +5,7 @@ import { expectedText } from '../lib/check';
 import { ExerciseView, type Outcome } from './ExerciseView';
 import { Rich } from './Rich';
 import { t } from '../lib/i18n';
+import { Icon } from './Icon';
 
 export interface SessionItem {
   ex: Exercise;
@@ -34,7 +35,7 @@ interface Props {
   noErrorLog?: boolean;
   /** Mode leçon : plein écran, les erreurs reviennent en fin de série, pas d'écran de bilan intégré. */
   lesson?: { title?: string; onClose: () => void };
-  /** Théorie consultable pendant la leçon (bouton 📖). */
+  /** Théorie consultable pendant la leçon (bouton théorie). */
   theory?: ReactNode;
 }
 
@@ -135,14 +136,14 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
             <span style={{ width: `${(i / queue.length) * 100}%` }} />
           </div>
           {theory && (
-            <button className="theory-btn" title={t('Revoir la théorie', 'Theorie ansehen')} aria-label={t('Revoir la théorie', 'Theorie ansehen')} onClick={() => setShowTheory(true)}>📖</button>
+            <button className="theory-btn" title={t('Revoir la théorie', 'Theorie ansehen')} aria-label={t('Revoir la théorie', 'Theorie ansehen')} onClick={() => setShowTheory(true)}><Icon name="book" size={18} /></button>
           )}
         </div>
         {showTheory && (
           <div className="theory-overlay" onClick={(e) => e.target === e.currentTarget && setShowTheory(false)}>
             <div className="inner">
               <div className="row between" style={{ marginBottom: 8 }}>
-                <strong>📖 {t('Théorie', 'Theorie')}</strong>
+                <strong className="row" style={{ gap: 8 }}><Icon name="book" size={18} /> {t('Théorie', 'Theorie')}</strong>
                 <button className="btn small" onClick={() => setShowTheory(false)}>{t('Fermer', 'Schliessen')}</button>
               </div>
               {theory}

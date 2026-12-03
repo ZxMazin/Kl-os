@@ -52,7 +52,7 @@ self.addEventListener('periodicsync', (event: any) => {
       if (last === today() || (sent && (await sent.text()) === today())) return;
       await c.put('reminder-sent', new Response(today()));
       await self.registration.showNotification(fr ? 'Kléos — ta leçon du jour' : 'Kléos — deine Lektion für heute', {
-        body: fr ? 'Quelques minutes d’allemand pour garder ta série 🔥' : 'Ein paar Minuten Deutsch, um deine Serie zu halten 🔥',
+        body: fr ? 'Quelques minutes d’allemand pour garder ta série.' : 'Ein paar Minuten Deutsch, um deine Serie zu halten.',
         icon: 'icon-192.png',
         badge: 'icon-192.png',
         tag: 'kleos-reminder',

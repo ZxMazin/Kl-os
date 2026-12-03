@@ -8,13 +8,14 @@ import type { OrderEx, VocabCard } from '../lib/types';
 import { ExerciseView } from '../components/ExerciseView';
 import type { Finish } from './Lesson';
 import { t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 export const GAMES = [
-  { id: 'artikel', icon: '⚡', title: 'Artikel-Blitz', desc: t('der, die ou das ? Le plus vite possible, avec des combos.', 'der, die oder das? So schnell wie möglich, mit Combos.'), color: '#1f7fd1' },
-  { id: 'memory', icon: '🧠', title: 'Memory', desc: t('Retrouve les paires mot allemand ↔ traduction.', 'Finde die Paare: deutsches Wort ↔ französische Übersetzung.'), color: '#7a4fd0' },
-  { id: 'konnektor', icon: '🔗', title: 'Konnektor-Sprint', desc: t('Kausal, konsekutiv, konzessiv… classe les connecteurs.', 'Kausal, konsekutiv, konzessiv … ordne die Konnektoren zu.'), color: '#d4870a' },
-  { id: 'anagramm', icon: '🔤', title: 'Buchstabensalat', desc: t('Remets les lettres dans l’ordre pour retrouver le mot.', 'Bring die Buchstaben in die richtige Reihenfolge.'), color: '#2f9e5f' },
-  { id: 'satzbau', icon: '🧱', title: 'Satzbau-Turbo', desc: t('Construis un maximum de phrases correctes en 90 s.', 'Bilde in 90 s so viele richtige Sätze wie möglich.'), color: '#e0583a' },
+  { id: 'artikel', icon: 'zap', title: 'Artikel-Blitz', desc: t('der, die ou das ? Le plus vite possible, avec des combos.', 'der, die oder das? So schnell wie möglich, mit Combos.'), color: '#1f7fd1' },
+  { id: 'memory', icon: 'brain', title: 'Memory', desc: t('Retrouve les paires mot allemand ↔ traduction.', 'Finde die Paare: deutsches Wort ↔ französische Übersetzung.'), color: '#7a4fd0' },
+  { id: 'konnektor', icon: 'link', title: 'Konnektor-Sprint', desc: t('Kausal, konsekutiv, konzessiv… classe les connecteurs.', 'Kausal, konsekutiv, konzessiv … ordne die Konnektoren zu.'), color: '#d4870a' },
+  { id: 'anagramm', icon: 'type', title: 'Buchstabensalat', desc: t('Remets les lettres dans l’ordre pour retrouver le mot.', 'Bring die Buchstaben in die richtige Reihenfolge.'), color: '#2f9e5f' },
+  { id: 'satzbau', icon: 'blocks', title: 'Satzbau-Turbo', desc: t('Construis un maximum de phrases correctes en 90 s.', 'Bilde in 90 s so viele richtige Sätze wie möglich.'), color: '#e0583a' },
 ];
 
 const KONNEKTOREN: [string, string][] = [
@@ -59,11 +60,11 @@ export function GamePlay({ id, store, onComplete }: { id: string; store: Store; 
   if (end)
     return (
       <div className="result">
-        <div className="big">{end.record ? '🏆' : end.passed ? '🎉' : '💪'}</div>
+        <div className="big"><Icon name={end.record ? 'trophy' : end.passed ? 'party' : 'progress'} size={56} stroke={1.5} /></div>
         <h1>{end.record ? t('Nouveau record !', 'Neuer Rekord!') : end.passed ? t('Bien joué !', 'Gut gespielt!') : t('Partie terminée', 'Spiel vorbei')}</h1>
         <p className="muted" style={{ fontWeight: 700 }}>{end.detail}</p>
         <div className="result-tiles">
-          <div className="result-tile" style={{ borderColor: 'var(--gold)' }}><div className="h" style={{ background: 'var(--gold)' }}>XP</div><div className="v" style={{ color: 'var(--gold)' }}>⚡ {end.xp}</div></div>
+          <div className="result-tile" style={{ borderColor: 'var(--gold)' }}><div className="h" style={{ background: 'var(--gold)' }}>XP</div><div className="v" style={{ color: 'var(--gold)' }}><Icon name="zap" size={18} /> {end.xp}</div></div>
           <div className="result-tile" style={{ borderColor: 'var(--blue)' }}><div className="h" style={{ background: 'var(--blue)' }}>{t('Points', 'Punkte')}</div><div className="v" style={{ color: 'var(--blue)' }}>{end.points}</div></div>
           <div className="result-tile" style={{ borderColor: 'var(--purple)' }}><div className="h" style={{ background: 'var(--purple)' }}>{t('Record', 'Rekord')}</div><div className="v" style={{ color: 'var(--purple)' }}>{end.best}</div></div>
         </div>
@@ -82,7 +83,7 @@ export function GamePlay({ id, store, onComplete }: { id: string; store: Store; 
   return (
     <div>
       <div className="row" style={{ marginBottom: 6 }}>
-        <span style={{ fontSize: '1.8rem' }}>{g.icon}</span>
+        <span className="feature-ic" style={{ color: g.color, background: `color-mix(in srgb, ${g.color} 13%, transparent)` }}><Icon name={g.icon} size={24} /></span>
         <h2 style={{ margin: 0 }}>{g.title}</h2>
       </div>
       {id === 'artikel' && <ArtikelBlitz {...props} />}
@@ -175,15 +176,15 @@ function ArtikelBlitz({ store, onEnd }: GameProps) {
   return (
     <div className="game-stage">
       <div className="row between">
-        <span className={`timer ${left <= 10 ? 'low' : ''}`}>⏱ {Math.max(0, left)} s</span>
-        <span>{'❤️'.repeat(Math.max(0, st.lives))}{'🖤'.repeat(3 - Math.max(0, st.lives))}</span>
+        <span className={`timer ${left <= 10 ? 'low' : ''}`}><Icon name="timer" size={18} /> {Math.max(0, left)} s</span>
+        <span>{[0, 1, 2].map((k) => <span key={k} style={{ color: k < st.lives ? 'var(--bad)' : 'var(--surface-3)' }}>●</span>)}</span>
         <span style={{ fontWeight: 900 }}>{st.points} pts</span>
       </div>
       <div className={`game-word ${flash && !flash.ok ? 'shake' : ''}`} style={{ color: flash ? (flash.ok ? 'var(--ok)' : 'var(--bad)') : undefined }}>
         {flash ? `${flash.art} ${c.de}` : c.de}
       </div>
       <div className="muted" style={{ marginTop: -10, marginBottom: 18, fontWeight: 700 }}>{c.fr}</div>
-      {st.combo >= 3 && <div className="combo">🔥 Combo ×{st.combo} {st.combo >= 5 ? `(points ×${1 + Math.floor(st.combo / 5)})` : ''}</div>}
+      {st.combo >= 3 && <div className="combo"><Icon name="flame" size={16} /> Combo ×{st.combo} {st.combo >= 5 ? `(points ×${1 + Math.floor(st.combo / 5)})` : ''}</div>}
       <div className="game-buttons" style={{ marginTop: 12 }}>
         <button className="btn lg" style={{ background: '#2563eb', color: '#fff' }} onClick={() => answer('der')}>der</button>
         <button className="btn lg" style={{ background: '#d0336b', color: '#fff' }} onClick={() => answer('die')}>die</button>
@@ -283,8 +284,8 @@ function KonnektorSprint({ onEnd }: GameProps) {
   return (
     <div className="game-stage">
       <div className="row between">
-        <span className={`timer ${left <= 10 ? 'low' : ''}`}>⏱ {Math.max(0, left)} s</span>
-        {st.combo >= 3 && <span className="combo">🔥 ×{st.combo}</span>}
+        <span className={`timer ${left <= 10 ? 'low' : ''}`}><Icon name="timer" size={18} /> {Math.max(0, left)} s</span>
+        {st.combo >= 3 && <span className="combo"><Icon name="flame" size={16} /> ×{st.combo}</span>}
         <span style={{ fontWeight: 900 }}>{st.points} pts</span>
       </div>
       <div className={`game-word ${flash && !flash.ok ? 'shake' : ''}`} style={{ color: flash ? (flash.ok ? 'var(--ok)' : 'var(--bad)') : undefined }}>{word}</div>
@@ -381,7 +382,7 @@ function Satzbau({ onEnd }: GameProps) {
   return (
     <div>
       <div className="row between" style={{ marginBottom: 12 }}>
-        <span className={`timer ${left <= 10 ? 'low' : ''}`}>⏱ {Math.max(0, left)} s</span>
+        <span className={`timer ${left <= 10 ? 'low' : ''}`}><Icon name="timer" size={18} /> {Math.max(0, left)} s</span>
         <span style={{ fontWeight: 900 }}>✓ {st.ok}</span>
       </div>
       <ExerciseView
@@ -412,7 +413,7 @@ export function GamesIndex() {
         {GAMES.map((g) => (
           <a key={g.id} className="card game-card" href={`#/jeux/${g.id}`} style={{ borderColor: g.color }}>
             <div className="row between">
-              <span className="icon">{g.icon}</span>
+              <span className="feature-ic" style={{ color: g.color, background: `color-mix(in srgb, ${g.color} 13%, transparent)` }}><Icon name={g.icon} size={24} /></span>
               {best[g.id] ? <span className="badge gold">{t('record', 'Rekord')} {best[g.id]}</span> : <span className="badge">{t('nouveau', 'neu')}</span>}
             </div>
             <h3 style={{ margin: '8px 0 4px', color: g.color }}>{g.title}</h3>

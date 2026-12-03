@@ -10,13 +10,13 @@ export function InstallCard() {
   if (inst.installed)
     return (
       <div className="card">
-        <h2>📲 {t('Application', 'App')}</h2>
+        <h2>{t('Application', 'App')}</h2>
         <p className="muted" style={{ margin: 0 }}>{t('Kléos est installée sur cet appareil.', 'Kléos ist auf diesem Gerät installiert.')} ✓</p>
       </div>
     );
   return (
     <div className="card">
-      <h2>📲 {t('Installer l’application', 'App installieren')}</h2>
+      <h2>{t('Installer l’application', 'App installieren')}</h2>
       <p className="muted">{t('Kléos s’installe comme une vraie app sur ordinateur (fenêtre à part, icône dans le Dock ou la barre des tâches) et sur téléphone, et fonctionne hors ligne.', 'Kléos lässt sich wie eine echte App auf dem Computer (eigenes Fenster, Symbol im Dock oder in der Taskleiste) und auf dem Handy installieren und funktioniert offline.')}</p>
       {inst.canPrompt ? (
         <button className="btn primary" onClick={() => inst.prompt()}>{t('Installer Kléos', 'Kléos installieren')}</button>
@@ -73,15 +73,15 @@ export function SettingsPage({ store }: { store: Store }) {
         <p>{t('Langue, objectifs, notifications, application et sauvegarde.', 'Sprache, Ziele, Benachrichtigungen, App und Sicherung.')}</p>
       </div>
       <div className="card">
-        <h2>🌐 {t('Langue', 'Sprache')}</h2>
+        <h2>{t('Langue', 'Sprache')}</h2>
         <p className="muted">{t('Langue de l’interface, des explications et des corrections. Les traductions du vocabulaire restent en français.', 'Sprache der Oberfläche, der Erklärungen und der Korrekturen. Die Übersetzungen im Wortschatz bleiben auf Französisch.')}</p>
         <div className="row">
-          <button className={`btn ${lang() === 'de' ? 'primary' : ''}`} aria-pressed={lang() === 'de'} onClick={() => lang() !== 'de' && setLang('de')}>🇩🇪 Deutsch</button>
-          <button className={`btn ${lang() === 'fr' ? 'primary' : ''}`} aria-pressed={lang() === 'fr'} onClick={() => lang() !== 'fr' && setLang('fr')}>🇫🇷 Français</button>
+          <button className={`btn ${lang() === 'de' ? 'primary' : ''}`} aria-pressed={lang() === 'de'} onClick={() => lang() !== 'de' && setLang('de')}>Deutsch</button>
+          <button className={`btn ${lang() === 'fr' ? 'primary' : ''}`} aria-pressed={lang() === 'fr'} onClick={() => lang() !== 'fr' && setLang('fr')}>Français</button>
         </div>
       </div>
       <div className="card">
-        <h2>🎯 {t('Objectifs', 'Ziele')}</h2>
+        <h2>{t('Objectifs', 'Ziele')}</h2>
         <div className="form-grid">
           <label className="field">{t('Objectif quotidien (minutes)', 'Tagesziel (Minuten)')}
             <input type="number" min={5} max={120} value={s.dailyGoalMin} onChange={(e) => save({ ...s, dailyGoalMin: Math.max(5, Number(e.target.value) || 15) })} />
@@ -100,13 +100,13 @@ export function SettingsPage({ store }: { store: Store }) {
           </label>
         </div>
         <label className="switch">
-          <span>🔊 {t('Effets sonores', 'Soundeffekte')}</span>
+          <span>{t('Effets sonores', 'Soundeffekte')}</span>
           <input type="checkbox" checked={s.sfx} onChange={(e) => save({ ...s, sfx: e.target.checked })} />
         </label>
       </div>
 
       <div className="card">
-        <h2>🔔 {t('Notifications', 'Benachrichtigungen')}</h2>
+        <h2>{t('Notifications', 'Benachrichtigungen')}</h2>
         <p className="muted">{t('Rappel quotidien si ton objectif n’est pas atteint, annonces de l’admin, niveau validé, dépassement au classement.', 'Tägliche Erinnerung, wenn dein Ziel nicht erreicht ist, Mitteilungen des Admins, geschaffte Niveaus, Überholungen in der Rangliste.')}</p>
         {!notifSupported() ? (
           <div className="info-box">{t('Ce navigateur ne gère pas les notifications. Sur iPhone, installe d’abord Kléos sur l’écran d’accueil (iOS 16.4 ou plus).', 'Dieser Browser unterstützt keine Benachrichtigungen. Auf dem iPhone installiere Kléos zuerst auf dem Home-Bildschirm (iOS 16.4 oder neuer).')}</div>
@@ -148,7 +148,7 @@ export function SettingsPage({ store }: { store: Store }) {
       <InstallCard />
 
       <div className="card">
-        <h2>💾 {t('Sauvegarde', 'Sicherung')}</h2>
+        <h2>{t('Sauvegarde', 'Sicherung')}</h2>
         <p className="muted">{t('Avec un compte, ta progression est synchronisée automatiquement. Tu peux aussi l’exporter dans un fichier.', 'Mit einem Konto wird dein Fortschritt automatisch synchronisiert. Du kannst ihn auch in eine Datei exportieren.')}</p>
         <div className="row">
           <button className="btn primary" onClick={doExport}>{t('Exporter (.json)', 'Exportieren (.json)')}</button>

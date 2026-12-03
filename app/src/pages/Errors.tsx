@@ -9,6 +9,7 @@ import { Session, type SessionItem } from '../components/Session';
 import { Rich } from '../components/Rich';
 import { ruleHref } from './Grammar';
 import { t } from '../lib/i18n';
+import { Icon } from '../components/Icon';
 
 export function topicName(id: string) {
   return TOPIC_BY_ID.get(id)?.title ?? DECK_BY_ID.get(id)?.title ?? (id === 'perso' ? t('Mes mots', 'Meine Wörter') : id);
@@ -118,7 +119,7 @@ function ErrorRow({ e }: { e: ErrorEntry }) {
             <div className="sub">{days <= 0 ? t('à revoir', 'fällig') : t(`dans ${days} j`, `in ${days} T.`)}</div>
           </>
         )}
-        <button className="btn small ghost danger" title={t('Retirer du carnet', 'Aus dem Heft entfernen')} onClick={() => deleteError(e.exId)}>✕</button>
+        <button className="btn small ghost danger" title={t('Retirer du carnet', 'Aus dem Heft entfernen')} onClick={() => deleteError(e.exId)}><Icon name="x" size={16} /></button>
       </div>
     </div>
   );

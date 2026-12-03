@@ -602,3 +602,29 @@ tr:last-child td { border-bottom: 0; }
 
 .node-wrap.raised { z-index: 10; }
 .unit-banner + .node-wrap { margin-top: 52px; }
+
+/* ---------- Icônes (Lucide) et avatars à initiales ---------- */
+.ic-svg { flex-shrink: 0; display: inline-block; vertical-align: -0.18em; }
+.nav-link .ico, .tabbar .ico { display: inline-flex; align-items: center; justify-content: center; }
+.nav-link .ico .ic-svg { width: 20px; height: 20px; }
+.tabbar .ico .ic-svg { width: 24px; height: 24px; }
+.nav-link.active .ico { color: #fff; }
+.stat-pill .ic-svg { vertical-align: -0.2em; }
+.avatar { font-weight: 700; font-size: 0.86rem; letter-spacing: 0.02em; box-shadow: none; }
+.avatar.lg { font-size: 1.9rem; }
+.avatar-link { display: inline-flex; text-decoration: none !important; }
+.avatar-pick { border: 0; background: none; padding: 3px; border-radius: 50%; cursor: pointer; box-shadow: 0 0 0 2px transparent; }
+.avatar-pick.on { box-shadow: 0 0 0 2px var(--primary); }
+.feature-ic { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; }
+.stat-tile .emoji { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); }
+.result .big { color: var(--primary); }
+.league-head .trophy { color: var(--gold); }
+.rank-row .rk .ic-svg { vertical-align: -0.25em; }
+.sheet .verdict { display: flex; align-items: center; gap: 8px; }
+.speaker, .ex-speak, .mic, .lesson-top .close, .lesson-top .theory-btn { display: inline-flex; align-items: center; justify-content: center; }
+.callout-ic { display: inline-flex; color: var(--primary); }
+.node .ic-svg { width: auto; }
+.node.current .ic-svg, .node.done .ic-svg { color: #fff; }
+.node-pop .d .ic-svg { vertical-align: -0.2em; }
+.combo .ic-svg, .timer .ic-svg { vertical-align: -0.2em; }
+.badge .ic-svg { vertical-align: -0.15em; }
