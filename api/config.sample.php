@@ -31,6 +31,8 @@ return [
     ],
     // Exiger la vérification de l'adresse e-mail à l'inscription (si les e-mails sont activés).
     'require_email_verification' => true,
+    // Double authentification : code par e-mail à la connexion sur un nouvel appareil (comptes avec e-mail confirmé).
+    'two_factor' => true,
     // Adresse du site pour les liens dans les e-mails (vide = détectée automatiquement).
     // Le domaine accentué est accepté : il est converti en xn--klos-cpa.org.
     'site_url' => 'https://kléos.org',

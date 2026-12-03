@@ -51,11 +51,16 @@ function route(string $m, string $r): array {
     switch ("$m $r") {
         case 'GET health':
             db();
-            return ['ok' => true, 'time' => time(), 'week' => week_id(), 'emailVerification' => verification_required(), 'mail' => mail_enabled()];
+            return ['ok' => true, 'time' => time(), 'week' => week_id(), 'emailVerification' => verification_required(), 'mail' => mail_enabled(), 'twoFactor' => mail_enabled() && (bool)config()['two_factor']];
 
         // ---------- Comptes ----------
         case 'POST auth/register': return register();
         case 'POST auth/login': return login();
+        case 'POST auth/login-verify': return login_verify();
+        case 'POST auth/login-resend': return login_resend();
+        case 'GET me/devices': return my_devices();
+        case 'POST me/devices-revoke': return revoke_devices();
+        case 'POST me/two-factor': return set_two_factor();
         case 'POST auth/logout':
             $t = bearer();
             if ($t) db()->prepare('DELETE FROM sessions WHERE token_hash = ?')->execute([hash('sha256', $t)]);
@@ -191,7 +196,68 @@ function login(): array {
     if (password_needs_rehash($u['pass_hash'], PASSWORD_DEFAULT))
         db()->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
     db()->prepare('DELETE FROM sessions WHERE expires_at < ?')->execute([time()]);
+    $devices = is_array($b['devices'] ?? null) ? $b['devices'] : [];
+    if (two_factor_needed($u, $devices)) {
+        // mot de passe correct, mais nouvel appareil : on envoie un code et on attend la 2e étape
+        rate_limit('2fa-send:' . $u['id'], 6, 900);
+        $ticket = send_code($u, 'login');
+        return ['twoFactor' => true, 'ticket' => $ticket, 'email' => mask_email((string)$u['email'])];
+    }
     return ['token' => new_session((int)$u['id']), 'user' => public_user($u)];
+}
+
+/** Retrouve l'utilisateur d'une connexion en attente (ticket = lien du code de connexion). */
+function login_ticket_user(string $ticket): array {
+    if (!preg_match('/^[a-f0-9]{48}$/', $ticket)) fail(400, msg('Connexion expirée. Recommence.', 'Anmeldung abgelaufen. Bitte neu anmelden.'));
+    $q = db()->prepare("SELECT u.* FROM email_codes c JOIN users u ON u.id = c.user_id WHERE c.purpose = 'login' AND c.link_hash = ?");
+    $q->execute([hash('sha256', $ticket)]);
+    $u = $q->fetch();
+    if (!$u) fail(400, msg('Connexion expirée. Recommence.', 'Anmeldung abgelaufen. Bitte neu anmelden.'));
+    if ((int)$u['disabled']) fail(403, msg('Ce compte est désactivé. Contacte l’administrateur.', 'Dieses Konto ist deaktiviert. Wende dich an den Administrator.'));
+    return $u;
+}
+
+function login_verify(): array {
+    $b = body();
+    rate_limit('2fa:' . client_ip(), 20, 900);
+    $u = login_ticket_user((string)($b['ticket'] ?? ''));
+    if (!check_code((int)$u['id'], 'login', (string)($b['code'] ?? ''))) fail(400, msg('Code incorrect.', 'Falscher Code.'));
+    $out = ['token' => new_session((int)$u['id']), 'user' => public_user($u)];
+    if (!empty($b['remember'])) $out['device'] = trust_device((int)$u['id']);
+    return $out;
+}
+
+function login_resend(): array {
+    $u = login_ticket_user((string)(body()['ticket'] ?? ''));
+    rate_limit('2fa-send:' . $u['id'], 6, 900);
+    return ['ticket' => send_code($u, 'login'), 'email' => mask_email((string)$u['email'])];
+}
+
+function my_devices(): array {
+    $u = current_user();
+    $q = db()->prepare('SELECT label, created_at, expires_at FROM trusted_devices WHERE user_id = ? AND expires_at > ? ORDER BY created_at DESC');
+    $q->execute([$u['id'], time()]);
+    return ['items' => array_map(fn($r) => ['label' => $r['label'], 'createdAt' => (int)$r['created_at'] * 1000, 'expiresAt' => (int)$r['expires_at'] * 1000], $q->fetchAll()),
+        'available' => mail_enabled() && (bool)config()['two_factor']];
+}
+
+function revoke_devices(): array {
+    $u = current_user();
+    db()->prepare('DELETE FROM trusted_devices WHERE user_id = ?')->execute([$u['id']]);
+    return ['ok' => true];
+}
+
+function set_two_factor(): array {
+    $u = current_user();
+    $b = body();
+    $on = !empty($b['enabled']);
+    // désactiver demande le mot de passe
+    if (!$on && !password_verify((string)($b['password'] ?? ''), $u['pass_hash'])) fail(403, msg('Mot de passe incorrect.', 'Falsches Passwort.'));
+    db()->prepare('UPDATE users SET two_factor = ? WHERE id = ?')->execute([$on ? 1 : 0, $u['id']]);
+    if (!$on) db()->prepare('DELETE FROM trusted_devices WHERE user_id = ?')->execute([$u['id']]);
+    $q = db()->prepare('SELECT * FROM users WHERE id = ?');
+    $q->execute([$u['id']]);
+    return ['user' => public_user($q->fetch())];
 }
 
 function update_me(): array {

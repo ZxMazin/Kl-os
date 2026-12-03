@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { forgotPassword, login, logout, register, resendCode, resetPassword, updateMe, useAuth, verifyEmail } from '../lib/auth';
+import { forgotPassword, login, logout, register, resendCode, resendLoginCode, resetPassword, setTwoFactor, updateMe, useAuth, verifyEmail, verifyLogin, type TwoFactorChallenge } from '../lib/auth';
 import { api, apiInfo, type ApiInfo } from '../lib/api';
 import { afterLogin, getSyncStatus, onSyncStatus, push, pushStats } from '../lib/sync';
 import { go, type Store } from '../lib/hooks';
@@ -33,6 +33,7 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
   const [f, setF] = useState({ username: '', password: '', displayName: '', email: '', invite: '' });
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [challenge, setChallenge] = useState<TwoFactorChallenge | null>(null);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   const needEmail = !!info?.emailVerification;
   const submit = async (e: React.FormEvent) => {
@@ -40,8 +41,13 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
     setErr(null);
     setBusy(true);
     try {
-      if (mode === 'login') await login(f.username.trim(), f.password);
-      else {
+      if (mode === 'login') {
+        const r = await login(f.username.trim(), f.password);
+        if ('ticket' in r) {
+          setChallenge(r);
+          return;
+        }
+      } else {
         const r = await register({ username: f.username.trim(), password: f.password, displayName: f.displayName.trim() || f.username.trim(), email: f.email.trim() || undefined, invite: f.invite.trim() || undefined });
         if (r.firstAdmin) await logNotif({ id: 'first-admin', icon: 'shield', title: t('Tu es administrateur', 'Du bist Administrator'), body: t('Premier compte créé : tu as accès à l’espace admin.', 'Erstes Konto erstellt: Du hast Zugang zum Admin-Bereich.'), href: '#/admin', ts: Date.now() });
         if (r.mailError) sessionStorage.setItem('kleos-mail-error', r.mailError);
@@ -55,6 +61,7 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
     }
   };
   if (mode === 'forgot') return <ForgotForm onBack={() => setMode('login')} onDone={onDone} />;
+  if (challenge) return <TwoFactorForm challenge={challenge} onBack={() => setChallenge(null)} onDone={onDone} />;
   return (
     <div>
       <div className="tabs">
@@ -144,6 +151,182 @@ function ForgotForm({ onBack, onDone }: { onBack: () => void; onDone?: () => voi
 }
 
 /** Écran bloquant tant que l'adresse e-mail n'est pas vérifiée. */
+/** 2e étape de connexion : code reçu par e-mail sur un nouvel appareil. */
+function TwoFactorForm({ challenge, onBack, onDone }: { challenge: TwoFactorChallenge; onBack: () => void; onDone?: () => void }) {
+  const [ch, setCh] = useState(challenge);
+  const [code, setCode] = useState('');
+  const [remember, setRemember] = useState(true);
+  const [err, setErr] = useState<string | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [wait, setWait] = useState(30);
+  useEffect(() => {
+    if (wait <= 0) return;
+    const id = setTimeout(() => setWait(wait - 1), 1000);
+    return () => clearTimeout(id);
+  }, [wait]);
+  const run = async (fn: () => Promise<void>) => {
+    setErr(null);
+    setMsg(null);
+    setBusy(true);
+    try {
+      await fn();
+    } catch (e: any) {
+      setErr(e?.message ?? t('Erreur', 'Fehler'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="stack">
+      <div style={{ textAlign: 'center' }}>
+        <span className="feature-ic" style={{ color: 'var(--primary)', background: 'var(--primary-soft)', width: 56, height: 56, borderRadius: 16 }}>
+          <Icon name="shield" size={28} />
+        </span>
+        <h2 style={{ margin: '12px 0 4px' }}>{t('Vérification en deux étapes', 'Bestätigung in zwei Schritten')}</h2>
+        <p className="muted" style={{ margin: 0 }}>
+          {t('Nouvel appareil : nous avons envoyé un code à 6 chiffres à', 'Neues Gerät: Wir haben einen 6-stelligen Code gesendet an')} <strong style={{ color: 'var(--text)' }}>{ch.email}</strong>. {t('Il est valable 10 minutes.', 'Er ist 10 Minuten gültig.')}
+        </p>
+      </div>
+      <form
+        className="stack"
+        onSubmit={(e) => {
+          e.preventDefault();
+          run(async () => {
+            await verifyLogin(ch.ticket, code, remember);
+            await afterLogin(askCopy);
+            onDone?.();
+          });
+        }}
+      >
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={7}
+          placeholder="123456"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          aria-label={t('Code de connexion', 'Anmeldecode')}
+          autoFocus
+          style={{ letterSpacing: '0.4em', fontSize: '1.6rem', textAlign: 'center', fontWeight: 700 }}
+        />
+        <label className="switch" style={{ padding: 0 }}>
+          <span>{t('Se souvenir de cet appareil pendant 90 jours', 'Dieses Gerät 90 Tage lang merken')}</span>
+          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+        </label>
+        {err && <div className="error-box">{err}</div>}
+        {msg && <div className="info-box">{msg}</div>}
+        <button className="btn primary block lg" disabled={busy || code.replace(/\D/g, '').length !== 6}>{t('Se connecter', 'Anmelden')}</button>
+      </form>
+      <div className="row" style={{ justifyContent: 'center' }}>
+        <button
+          type="button"
+          className="btn ghost small"
+          disabled={busy || wait > 0}
+          onClick={() =>
+            run(async () => {
+              setCh(await resendLoginCode(ch.ticket));
+              setWait(60);
+              setMsg(t('Nouveau code envoyé.', 'Neuer Code gesendet.'));
+            })
+          }
+        >
+          {wait > 0 ? t(`Renvoyer (${wait} s)`, `Erneut senden (${wait} s)`) : t('Renvoyer le code', 'Code erneut senden')}
+        </button>
+        <button type="button" className="btn ghost small" onClick={onBack}>{t('Retour', 'Zurück')}</button>
+      </div>
+      <p className="muted" style={{ fontSize: '0.85rem', textAlign: 'center', margin: 0 }}>
+        {t('Pas de mail ? Regarde dans les spams. Ce n’est pas toi qui te connectes ? Change ton mot de passe.', 'Keine E-Mail? Schau im Spam-Ordner nach. Du meldest dich gar nicht an? Ändere dein Passwort.')}
+      </p>
+    </div>
+  );
+}
+
+/** Profil : double authentification et appareils de confiance. */
+function SecurityCard() {
+  const auth = useAuth();
+  const [info, setInfo] = useState<{ items: { label: string; createdAt: number; expiresAt: number }[]; available: boolean } | null>(null);
+  const [pw, setPw] = useState('');
+  const [asking, setAsking] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const load = () => api<{ items: { label: string; createdAt: number; expiresAt: number }[]; available: boolean }>('me/devices').then(setInfo).catch(() => setInfo(null));
+  useEffect(() => {
+    load();
+  }, []);
+  if (!auth || !info?.available) return null;
+  const run = async (fn: () => Promise<unknown>, ok: string) => {
+    setErr(null);
+    setMsg(null);
+    try {
+      await fn();
+      setMsg(ok);
+      load();
+    } catch (e: any) {
+      setErr(e?.message ?? t('Erreur', 'Fehler'));
+    }
+  };
+  const on = auth.user.twoFactor !== false;
+  const usable = !!auth.user.email && auth.user.emailVerified !== false;
+  return (
+    <div className="card">
+      <h2 className="row" style={{ gap: 8 }}><Icon name="shield" size={20} /> {t('Sécurité', 'Sicherheit')}</h2>
+      <div className="switch" style={{ alignItems: 'flex-start' }}>
+        <div>
+          <strong>{t('Double authentification par e-mail', 'Zwei-Faktor-Authentifizierung per E-Mail')}</strong>
+          <div className="muted" style={{ fontSize: '0.9rem' }}>
+            {usable
+              ? t('Sur un nouvel appareil, un code est envoyé à ton adresse en plus du mot de passe.', 'Auf einem neuen Gerät wird zusätzlich zum Passwort ein Code an deine Adresse gesendet.')
+              : t('Ajoute et confirme une adresse e-mail pour l’activer.', 'Füge eine E-Mail-Adresse hinzu und bestätige sie, um sie zu aktivieren.')}
+          </div>
+        </div>
+        <span className={`badge ${on && usable ? 'ok' : ''}`}>{on && usable ? t('active', 'aktiv') : t('inactive', 'inaktiv')}</span>
+      </div>
+      {usable && (on ? (
+        asking ? (
+          <form className="row" onSubmit={(e) => { e.preventDefault(); run(async () => { await setTwoFactor(false, pw); setAsking(false); setPw(''); }, t('Double authentification désactivée.', 'Zwei-Faktor-Authentifizierung deaktiviert.')); }}>
+            <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder={t('Ton mot de passe', 'Dein Passwort')} autoComplete="current-password" style={{ flex: 1, minWidth: 180 }} autoFocus />
+            <button className="btn danger" disabled={!pw}>{t('Désactiver', 'Deaktivieren')}</button>
+            <button type="button" className="btn ghost" onClick={() => setAsking(false)}>{t('Annuler', 'Abbrechen')}</button>
+          </form>
+        ) : (
+          <button className="btn small" onClick={() => setAsking(true)}>{t('Désactiver…', 'Deaktivieren …')}</button>
+        )
+      ) : (
+        <button className="btn primary small" onClick={() => run(() => setTwoFactor(true), t('Double authentification activée.', 'Zwei-Faktor-Authentifizierung aktiviert.'))}>{t('Activer', 'Aktivieren')}</button>
+      ))}
+      {on && usable && (
+        <>
+          <h3 style={{ marginTop: 18 }}>{t('Appareils de confiance', 'Vertrauenswürdige Geräte')}</h3>
+          {info.items.length === 0 ? (
+            <p className="muted" style={{ margin: 0 }}>{t('Aucun appareil mémorisé : le code sera demandé à chaque nouvelle connexion.', 'Keine gespeicherten Geräte: Der Code wird bei jeder neuen Anmeldung verlangt.')}</p>
+          ) : (
+            <>
+              <div className="list">
+                {info.items.map((d, i) => (
+                  <div className="list-item" key={i}>
+                    <Icon name="device" size={18} />
+                    <div className="grow">
+                      <div>{d.label}</div>
+                      <div className="sub">{t('ajouté le', 'hinzugefügt am')} {dateFmt(d.createdAt)} · {t('expire le', 'läuft ab am')} {dateFmt(d.expiresAt)}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button className="btn small danger" style={{ marginTop: 8 }} onClick={() => run(() => api('me/devices-revoke', { method: 'POST' }), t('Tous les appareils devront redonner un code.', 'Alle Geräte müssen wieder einen Code eingeben.'))}>
+                {t('Oublier tous les appareils', 'Alle Geräte vergessen')}
+              </button>
+            </>
+          )}
+        </>
+      )}
+      {err && <div className="error-box" style={{ marginTop: 10 }}>{err}</div>}
+      {msg && <div className="info-box" style={{ marginTop: 10 }}>{msg}</div>}
+    </div>
+  );
+}
+
 export function VerifyEmail() {
   const auth = useAuth();
   const [code, setCode] = useState('');
@@ -343,6 +526,7 @@ export function ProfilePage({ store }: { store: Store }) {
               <button className="btn" disabled={!pw.old || pw.new.length < 8} onClick={() => run(async () => { await updateMe({ oldPassword: pw.old, newPassword: pw.new }); setPw({ old: '', new: '' }); }, t('Mot de passe modifié.', 'Passwort geändert.'))}>{t('Changer', 'Ändern')}</button>
             </div>
           </div>
+          <SecurityCard />
           <div className="card">
             <h2>{t('Synchronisation', 'Synchronisierung')}</h2>
             <p className="muted">

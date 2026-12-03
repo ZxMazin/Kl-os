@@ -14,6 +14,7 @@ function config(): array {
         'timezone' => 'Europe/Zurich',
         'mail' => ['driver' => 'none'],
         'require_email_verification' => true,
+        'two_factor' => true,
         'site_url' => '',
     ];
     date_default_timezone_set($cfg['timezone']);
@@ -95,6 +96,13 @@ function migrate(PDO $pdo): void {
             tries INT NOT NULL DEFAULT 0,
             PRIMARY KEY (user_id, purpose)
         )$eng",
+        "CREATE TABLE IF NOT EXISTS trusted_devices (
+            token_hash CHAR(64) PRIMARY KEY,
+            user_id INT NOT NULL,
+            label VARCHAR(120) NOT NULL DEFAULT '',
+            created_at $big NOT NULL,
+            expires_at $big NOT NULL
+        )$eng",
         "CREATE TABLE IF NOT EXISTS attempts (
             k VARCHAR(190) PRIMARY KEY,
             n INT NOT NULL,
@@ -104,6 +112,8 @@ function migrate(PDO $pdo): void {
     foreach ($stmts as $s) $pdo->exec($s);
     // Colonnes ajoutées après la première version : les comptes existants sont considérés comme vérifiés.
     ensure_column($pdo, 'users', 'email_verified', 'INT NOT NULL DEFAULT 1');
+    // double authentification par e-mail (activée par défaut pour les comptes avec e-mail confirmé)
+    ensure_column($pdo, 'users', 'two_factor', 'INT NOT NULL DEFAULT 1');
 }
 
 function ensure_column(PDO $pdo, string $table, string $col, string $def): void {
@@ -233,6 +243,7 @@ function public_user(array $u): array {
         'role' => $u['role'],
         'avatar' => $u['avatar'],
         'emailVerified' => (bool)(int)($u['email_verified'] ?? 1),
+        'twoFactor' => (bool)(int)($u['two_factor'] ?? 1),
         'createdAt' => (int)$u['created_at'] * 1000,
     ];
 }
@@ -272,7 +283,7 @@ function site_url(): string {
 }
 
 /** Crée un code à 6 chiffres (30 min) + un jeton de lien, et les envoie par e-mail. */
-function send_code(array $u, string $purpose): void {
+function send_code(array $u, string $purpose): string {
     if (!$u['email']) fail(400, msg('Aucune adresse e-mail sur ce compte.', 'Für dieses Konto ist keine E-Mail-Adresse hinterlegt.'));
     $code = (string)random_int(100000, 999999);
     $link = bin2hex(random_bytes(24));
@@ -281,7 +292,19 @@ function send_code(array $u, string $purpose): void {
     $pdo->prepare('INSERT INTO email_codes (user_id, purpose, code_hash, link_hash, expires_at, tries) VALUES (?, ?, ?, ?, ?, 0)')
         ->execute([$u['id'], $purpose, hash('sha256', $u['id'] . ':' . $code), hash('sha256', $link), time() + 1800]);
     $name = $u['display_name'];
-    if ($purpose === 'verify') {
+    if ($purpose === 'login') {
+        $device = device_label();
+        $when = date('d.m.Y H:i');
+        if (lang() === 'fr') {
+            $subject = "Ton code de connexion Kléos : $code";
+            $text = "Bonjour $name,\n\nQuelqu'un (toi, normalement) se connecte à Kléos sur un nouvel appareil.\nAppareil : $device\nDate : $when\n\nTon code de connexion : $code\n\nLe code est valable 10 minutes. Si ce n'est pas toi, ne donne ce code à personne et change ton mot de passe.";
+            $html = mail_html('Connexion sur un nouvel appareil', "Bonjour $name, entre ce code dans Kléos pour terminer la connexion ($device, $when) :", $code, null, '', 'Le code est valable 10 minutes. Si ce n’est pas toi, ne donne ce code à personne et change ton mot de passe.');
+        } else {
+            $subject = "Dein Kléos-Anmeldecode: $code";
+            $text = "Hallo $name,\n\njemand (normalerweise du) meldet sich auf einem neuen Gerät bei Kléos an.\nGerät: $device\nZeit: $when\n\nDein Anmeldecode: $code\n\nDer Code ist 10 Minuten gültig. Wenn du das nicht warst, gib den Code niemandem weiter und ändere dein Passwort.";
+            $html = mail_html('Anmeldung auf einem neuen Gerät', "Hallo $name, gib diesen Code in Kléos ein, um die Anmeldung abzuschliessen ($device, $when):", $code, null, '', 'Der Code ist 10 Minuten gültig. Wenn du das nicht warst, gib den Code niemandem weiter und ändere dein Passwort.');
+        }
+    } elseif ($purpose === 'verify') {
         $url = site_url() . 'api/index.php?r=auth/verify-link&u=' . $u['id'] . '&t=' . $link;
         if (lang() === 'fr') {
             $subject = "Ton code Kléos : $code";
@@ -309,6 +332,47 @@ function send_code(array $u, string $purpose): void {
         error_log('[kleos] e-mail : ' . $e->getMessage());
         fail(502, msg('L’e-mail n’a pas pu être envoyé. Réessaie plus tard ou contacte l’administrateur.', 'Die E-Mail konnte nicht gesendet werden. Versuch es später nochmal oder wende dich an den Administrator.'));
     }
+    if ($purpose === 'login') $pdo->prepare('UPDATE email_codes SET expires_at = ? WHERE user_id = ? AND purpose = ?')->execute([time() + 600, $u['id'], $purpose]);
+    return $link;
+}
+
+/** Navigateur et système, pour l'e-mail de connexion et la liste des appareils. */
+function device_label(): string {
+    $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+    $b = 'Browser';
+    foreach (['Edg/' => 'Edge', 'OPR/' => 'Opera', 'Firefox/' => 'Firefox', 'Chrome/' => 'Chrome', 'Safari/' => 'Safari'] as $k => $v) if (str_contains($ua, $k)) { $b = $v; break; }
+    $os = '';
+    foreach (['iPhone' => 'iPhone', 'iPad' => 'iPad', 'Android' => 'Android', 'Mac OS X' => 'Mac', 'Windows' => 'Windows', 'Linux' => 'Linux'] as $k => $v) if (str_contains($ua, $k)) { $os = $v; break; }
+    return $os ? "$b, $os" : $b;
+}
+
+/** Double authentification nécessaire pour ce compte et cet appareil ? */
+function two_factor_needed(array $u, array $deviceTokens): bool {
+    if (!mail_enabled() || !config()['two_factor']) return false;
+    if (!(int)($u['two_factor'] ?? 1) || !$u['email'] || !(int)($u['email_verified'] ?? 1)) return false;
+    $pdo = db();
+    $pdo->prepare('DELETE FROM trusted_devices WHERE expires_at < ?')->execute([time()]);
+    foreach (array_slice($deviceTokens, 0, 10) as $t) {
+        if (!is_string($t) || !preg_match('/^[a-f0-9]{64}$/', $t)) continue;
+        $q = $pdo->prepare('SELECT user_id FROM trusted_devices WHERE token_hash = ?');
+        $q->execute([hash('sha256', $t)]);
+        if ((int)($q->fetchColumn() ?: 0) === (int)$u['id']) return false;
+    }
+    return true;
+}
+
+/** Mémorise cet appareil 90 jours ; renvoie le jeton à garder côté client. */
+function trust_device(int $uid): string {
+    $t = bin2hex(random_bytes(32));
+    db()->prepare('INSERT INTO trusted_devices (token_hash, user_id, label, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
+        ->execute([hash('sha256', $t), $uid, device_label(), time(), time() + 90 * 86400]);
+    return $t;
+}
+
+/** Adresse masquée pour l'écran du code : l•••@gmail.com */
+function mask_email(string $e): string {
+    [$a, $d] = array_pad(explode('@', $e, 2), 2, '');
+    return mb_substr($a, 0, 1) . '•••@' . $d;
 }
 
 /** Vérifie un code (5 essais max). */

@@ -30,9 +30,55 @@ export function useAuth(): AuthState | null {
   return a;
 }
 
-export async function login(username: string, password: string) {
-  const r = await api<{ token: string; user: User }>('auth/login', { method: 'POST', body: { username, password } });
+// ---------- Double authentification : appareils de confiance ----------
+const DEVICES_KEY = 'kleos-devices';
+function deviceTokens(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(DEVICES_KEY) || '[]');
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(-10) : [];
+  } catch {
+    return [];
+  }
+}
+function rememberDevice(t: string) {
+  try {
+    localStorage.setItem(DEVICES_KEY, JSON.stringify([...deviceTokens().filter((x) => x !== t), t].slice(-10)));
+  } catch {
+    /* stockage indisponible : le code sera redemandé */
+  }
+}
+
+/** Étape 2 en attente : le mot de passe est bon, un code a été envoyé par e-mail. */
+export interface TwoFactorChallenge {
+  ticket: string;
+  email: string;
+}
+
+/** Connexion : renvoie l'utilisateur, ou un défi « code par e-mail » si l'appareil est nouveau. */
+export async function login(username: string, password: string): Promise<User | TwoFactorChallenge> {
+  const r = await api<{ token?: string; user?: User; twoFactor?: boolean; ticket?: string; email?: string }>('auth/login', {
+    method: 'POST',
+    body: { username, password, devices: deviceTokens() },
+  });
+  if (r.twoFactor) return { ticket: r.ticket!, email: r.email ?? '' };
+  set({ token: r.token!, user: r.user! });
+  return r.user!;
+}
+
+export async function verifyLogin(ticket: string, code: string, remember: boolean) {
+  const r = await api<{ token: string; user: User; device?: string }>('auth/login-verify', { method: 'POST', body: { ticket, code, remember } });
+  if (r.device) rememberDevice(r.device);
   set({ token: r.token, user: r.user });
+  return r.user;
+}
+
+export async function resendLoginCode(ticket: string) {
+  return api<TwoFactorChallenge>('auth/login-resend', { method: 'POST', body: { ticket } });
+}
+
+export async function setTwoFactor(enabled: boolean, password?: string) {
+  const r = await api<{ user: User }>('me/two-factor', { method: 'POST', body: { enabled, password } });
+  if (state) set({ ...state, user: r.user });
   return r.user;
 }
 

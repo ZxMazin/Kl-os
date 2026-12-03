@@ -2,7 +2,7 @@ import {
   Activity, AlertTriangle, BarChart3, Bell, BookOpen, BookText, Brain, Bug, Check, CircleHelp, ClipboardList, Crown, Download,
   Drama, Dumbbell, Flame, Gamepad2, Globe, GraduationCap, House, Layers, Lightbulb, Link2, Lock, Mail, Map, Medal, Megaphone,
   MessageCircle, Mic, PartyPopper, Puzzle, Rocket, RotateCcw, Save, Settings, Shield, Shirt, Snail, Sparkles, Star, Swords,
-  Target, Timer, TrainFront, TrendingUp, Trophy, Type, User, Users, Volume2, Waves, X, Zap, Blocks, Bird, Feather, LogIn, Square, Info,
+  Target, Timer, TrainFront, TrendingUp, Trophy, Type, User, Users, Volume2, Waves, X, Zap, Blocks, Bird, Feather, LogIn, Square, Info, MonitorSmartphone,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -68,6 +68,7 @@ const ICONS: Record<string, LucideIcon> = {
   login: LogIn,
   stop: Square,
   info: Info,
+  device: MonitorSmartphone,
 };
 
 export function Icon({ name, size = 20, stroke = 1.8, className, title }: { name: string; size?: number; stroke?: number; className?: string; title?: string }) {

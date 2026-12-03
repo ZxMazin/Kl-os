@@ -63,8 +63,29 @@ check "reset mauvais code" 'Code incorrect' "$(j POST auth/reset '' '{"username"
 check "reset mdp court" '8 caractères' "$(j POST auth/reset '' "{\"username\":\"lea\",\"code\":\"$C\",\"password\":\"court\"}")"
 check "reset ok" '"token"' "$(j POST auth/reset '' "{\"username\":\"lea\",\"code\":\"$C\",\"password\":\"nouveaumdp1\"}")"
 check "ancien jeton révoqué" 'Connecte-toi' "$(j GET me "$T")"
-check "login nouveau mdp" '"token"' "$(j POST auth/login '' '{"username":"lea","password":"nouveaumdp1"}')"
 check "code à usage unique" 'expiré' "$(j POST auth/reset '' "{\"username\":\"lea\",\"code\":\"$C\",\"password\":\"autremdp12\"}")"
+# --- double authentification par e-mail (nouvel appareil) ---
+R=$(j POST auth/login '' '{"username":"lea","password":"nouveaumdp1"}')
+check "2FA demandée" '"twoFactor":true' "$R"
+check "2FA pas de jeton" 'masqué' "$(echo "$R" | grep -q '"token"' && echo jeton || echo masqué)"
+check "2FA e-mail masqué" 'l•••@test.ch' "$R"
+TK=$(echo "$R" | php -r 'echo json_decode(stream_get_contents(STDIN))->ticket ?? "";')
+check "2FA e-mail envoyé" 'Code de connexion\|code de connexion' "$(tail -c 2000 "$TMP/mail.log")"
+check "2FA mauvais code" 'Code incorrect' "$(j POST auth/login-verify '' "{\"ticket\":\"$TK\",\"code\":\"000000\"}")"
+check "2FA ticket invalide" 'expirée' "$(j POST auth/login-verify '' '{"ticket":"abc","code":"123456"}')"
+C=$(lastcode)
+R=$(j POST auth/login-verify '' "{\"ticket\":\"$TK\",\"code\":\"$C\",\"remember\":true}")
+check "2FA bon code" '"token"' "$R"
+DEV=$(echo "$R" | php -r 'echo json_decode(stream_get_contents(STDIN))->device ?? "";')
+T=$(echo "$R" | tok)
+check "2FA appareil mémorisé" '"token"' "$(j POST auth/login '' "{\"username\":\"lea\",\"password\":\"nouveaumdp1\",\"devices\":[\"$DEV\"]}")"
+check "2FA appareil d'un autre" '"twoFactor":true' "$(j POST auth/login '' "{\"username\":\"tom\",\"password\":\"motdepasse1\",\"devices\":[\"$DEV\"]}")"
+check "2FA liste appareils" '"items":\[{' "$(j GET me/devices "$T")"
+check "2FA désactiver sans mdp" 'incorrect' "$(j POST me/two-factor "$T" '{"enabled":false,"password":"faux"}')"
+check "2FA désactiver" '"twoFactor":false' "$(j POST me/two-factor "$T" '{"enabled":false,"password":"nouveaumdp1"}')"
+check "login sans 2FA" '"token"' "$(j POST auth/login '' '{"username":"lea","password":"nouveaumdp1"}')"
+check "2FA réactiver" '"twoFactor":true' "$(j POST me/two-factor "$T" '{"enabled":true}')"
+check "appareils oubliés" '"items":\[\]' "$(j GET me/devices "$T")"
 
 # --- SMTP : faux serveur qui enregistre la conversation ---
 python3 - "$SMTP_PORT" "$TMP/smtp.txt" <<'PY' &

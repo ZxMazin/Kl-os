@@ -10,6 +10,8 @@ export interface User {
   createdAt: number;
   /** false tant que l'adresse e-mail n'est pas confirmée (si la vérification est active) */
   emailVerified?: boolean;
+  /** double authentification par e-mail activée */
+  twoFactor?: boolean;
 }
 
 const BASE = './api/index.php?r=';
