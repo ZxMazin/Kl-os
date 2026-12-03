@@ -12,6 +12,9 @@ function config(): array {
         'invite_code' => '',
         'dev_origin' => '',
         'timezone' => 'Europe/Zurich',
+        'mail' => ['driver' => 'none'],
+        'require_email_verification' => true,
+        'site_url' => '',
     ];
     date_default_timezone_set($cfg['timezone']);
     return $cfg;
@@ -83,6 +86,15 @@ function migrate(PDO $pdo): void {
             created_at $big NOT NULL,
             created_by INT NOT NULL
         )$eng",
+        "CREATE TABLE IF NOT EXISTS email_codes (
+            user_id INT NOT NULL,
+            purpose VARCHAR(10) NOT NULL,
+            code_hash CHAR(64) NOT NULL,
+            link_hash CHAR(64) NOT NULL,
+            expires_at $big NOT NULL,
+            tries INT NOT NULL DEFAULT 0,
+            PRIMARY KEY (user_id, purpose)
+        )$eng",
         "CREATE TABLE IF NOT EXISTS attempts (
             k VARCHAR(190) PRIMARY KEY,
             n INT NOT NULL,
@@ -90,6 +102,16 @@ function migrate(PDO $pdo): void {
         )$eng",
     ];
     foreach ($stmts as $s) $pdo->exec($s);
+    // Colonnes ajoutées après la première version : les comptes existants sont considérés comme vérifiés.
+    ensure_column($pdo, 'users', 'email_verified', 'INT NOT NULL DEFAULT 1');
+}
+
+function ensure_column(PDO $pdo, string $table, string $col, string $def): void {
+    $mysql = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+    $cols = $mysql
+        ? array_column($pdo->query("SHOW COLUMNS FROM $table")->fetchAll(PDO::FETCH_ASSOC), 'Field')
+        : array_column($pdo->query("PRAGMA table_info($table)")->fetchAll(PDO::FETCH_ASSOC), 'name');
+    if (!in_array($col, $cols, true)) $pdo->exec("ALTER TABLE $table ADD COLUMN $col $def");
 }
 
 // ---------- HTTP ----------
@@ -184,7 +206,7 @@ function current_user(bool $required = true): ?array {
 }
 
 function require_admin(): array {
-    $u = current_user();
+    $u = verified_user();
     if ($u['role'] !== 'admin') fail(403, 'Réservé aux administrateurs.');
     return $u;
 }
@@ -197,9 +219,85 @@ function public_user(array $u): array {
         'email' => $u['email'],
         'role' => $u['role'],
         'avatar' => $u['avatar'],
+        'emailVerified' => (bool)(int)($u['email_verified'] ?? 1),
         'createdAt' => (int)$u['created_at'] * 1000,
     ];
 }
 
 /** Semaine ISO, ex. « 2026-W49 » (même calcul que l'app). */
 function week_id(?int $ts = null): string { return date('o-\WW', $ts ?? time()); }
+
+
+// ---------- Vérification de l'e-mail et récupération du mot de passe ----------
+require_once __DIR__ . '/mail.php';
+
+/** La vérification est active seulement si l'envoi d'e-mails est configuré. */
+function verification_required(): bool {
+    return mail_enabled() && (bool)config()['require_email_verification'];
+}
+
+/** Utilisateur connecté ET avec une adresse vérifiée (si la vérification est active). */
+function verified_user(): array {
+    $u = current_user();
+    if (verification_required() && !(int)$u['email_verified']) fail(403, 'Vérifie d’abord ton adresse e-mail.');
+    return $u;
+}
+
+/** Adresse publique du site (pour les liens dans les e-mails). */
+function site_url(): string {
+    $cfg = trim((string)config()['site_url']);
+    if ($cfg !== '') return rtrim($cfg, '/') . '/';
+    $https = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    $dir = rtrim(str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/api/index.php'))), '/');
+    return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dir . '/';
+}
+
+/** Crée un code à 6 chiffres (30 min) + un jeton de lien, et les envoie par e-mail. */
+function send_code(array $u, string $purpose): void {
+    if (!$u['email']) fail(400, 'Aucune adresse e-mail sur ce compte.');
+    $code = (string)random_int(100000, 999999);
+    $link = bin2hex(random_bytes(24));
+    $pdo = db();
+    $pdo->prepare('DELETE FROM email_codes WHERE user_id = ? AND purpose = ?')->execute([$u['id'], $purpose]);
+    $pdo->prepare('INSERT INTO email_codes (user_id, purpose, code_hash, link_hash, expires_at, tries) VALUES (?, ?, ?, ?, ?, 0)')
+        ->execute([$u['id'], $purpose, hash('sha256', $u['id'] . ':' . $code), hash('sha256', $link), time() + 1800]);
+    $name = $u['display_name'];
+    if ($purpose === 'verify') {
+        $url = site_url() . 'api/index.php?r=auth/verify-link&u=' . $u['id'] . '&t=' . $link;
+        $subject = "Ton code Kléos : $code";
+        $text = "Bonjour $name,\n\nVoici ton code pour vérifier ton adresse e-mail sur Kléos : $code\n\nOu ouvre ce lien : $url\n\nLe code est valable 30 minutes. Si tu n'as pas créé de compte, ignore ce message.";
+        $html = mail_html("Vérifie ton adresse e-mail", "Bonjour $name, entre ce code dans Kléos pour activer ton compte :", $code, $url, 'Vérifier mon adresse', 'Le code est valable 30 minutes. Si tu n’as pas créé de compte sur Kléos, ignore ce message.');
+    } else {
+        $subject = "Kléos : code pour changer ton mot de passe";
+        $text = "Bonjour $name,\n\nVoici ton code pour choisir un nouveau mot de passe sur Kléos : $code\n\nLe code est valable 30 minutes. Si tu n'as rien demandé, ignore ce message : ton mot de passe ne change pas.";
+        $html = mail_html('Nouveau mot de passe', "Bonjour $name, entre ce code dans Kléos pour choisir un nouveau mot de passe :", $code, null, '', 'Le code est valable 30 minutes. Si tu n’as rien demandé, ignore ce message : ton mot de passe ne change pas.');
+    }
+    try {
+        send_mail((string)$u['email'], $subject, $text, $html);
+    } catch (Throwable $e) {
+        error_log('[kleos] e-mail : ' . $e->getMessage());
+        fail(502, 'L’e-mail n’a pas pu être envoyé. Réessaie plus tard ou contacte l’administrateur.');
+    }
+}
+
+/** Vérifie un code (5 essais max). */
+function check_code(int $uid, string $purpose, string $code): bool {
+    $pdo = db();
+    $q = $pdo->prepare('SELECT * FROM email_codes WHERE user_id = ? AND purpose = ?');
+    $q->execute([$uid, $purpose]);
+    $r = $q->fetch();
+    if (!$r || (int)$r['expires_at'] < time()) fail(400, 'Code expiré. Demande un nouveau code.');
+    if ((int)$r['tries'] >= 5) fail(429, 'Trop d’essais. Demande un nouveau code.');
+    if (!hash_equals($r['code_hash'], hash('sha256', $uid . ':' . preg_replace('/\D/', '', $code)))) {
+        $pdo->prepare('UPDATE email_codes SET tries = tries + 1 WHERE user_id = ? AND purpose = ?')->execute([$uid, $purpose]);
+        return false;
+    }
+    $pdo->prepare('DELETE FROM email_codes WHERE user_id = ? AND purpose = ?')->execute([$uid, $purpose]);
+    return true;
+}
+
+function email_taken(string $email, int $exceptId = 0): bool {
+    $q = db()->prepare('SELECT 1 FROM users WHERE LOWER(email) = ? AND id <> ?');
+    $q->execute([strtolower($email), $exceptId]);
+    return (bool)$q->fetch();
+}

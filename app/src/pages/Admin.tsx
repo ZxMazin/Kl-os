@@ -11,6 +11,7 @@ interface AdminUser {
   avatar: string;
   createdAt: number;
   disabled: boolean;
+  emailVerified?: boolean;
   lastSeen: number;
   xpTotal: number;
   cefr: string;
@@ -130,6 +131,7 @@ export function AdminPage() {
                     <span className="muted">@{u.username}</span>
                     {u.role === 'admin' && <span className="badge lvl">admin</span>}
                     {u.disabled && <span className="badge bad">désactivé</span>}
+                    {u.email && u.emailVerified === false && <span className="badge focus">e-mail non vérifié</span>}
                   </div>
                   <div className="sub">
                     {u.email || 'pas d’e-mail'} · niveau {u.cefr} ({u.cefrPct} %) · {u.xpTotal} XP · 🔥 {u.streak} · vu {ago(u.lastSeen)} · synchro {ago(u.syncedAt)}
@@ -139,6 +141,9 @@ export function AdminPage() {
                       <button className="btn small" onClick={() => act(u, 'make_admin', `Donner les droits admin à @${u.username} ?`)}>Rendre admin</button>
                     ) : (
                       u.id !== auth.user.id && <button className="btn small" onClick={() => act(u, 'make_user')}>Retirer admin</button>
+                    )}
+                    {u.email && u.emailVerified === false && (
+                      <button className="btn small" onClick={() => act(u, 'verify_email', `Valider à la main l’adresse ${u.email} ?`)}>Valider l’e-mail</button>
                     )}
                     <button className="btn small" onClick={() => act(u, 'reset_password', `Générer un nouveau mot de passe pour @${u.username} ?`)}>Nouveau mot de passe</button>
                     {u.id !== auth.user.id &&

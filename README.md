@@ -35,6 +35,18 @@ Envoyer dans `public_html` : `index.html`, `sw.js`, `manifest.webmanifest`, `ico
      `config.php` n'est jamais dans Git et n'est jamais servi au navigateur. Les tables se créent toutes seules.
 4. Ouvrir le site et **créer le premier compte : il devient automatiquement administrateur** (menu « Admin »).
 
+### E-mails : vérification des comptes et mot de passe oublié
+1. hPanel → **E-mails** → crée une boîte, par exemple `noreply@ton-domaine.ch`.
+2. Dans `api/config.php`, remplis la section `mail` (voir `config.sample.php`) :
+   `driver => 'smtp'`, `smtp_host => 'smtp.hostinger.com'`, `smtp_port => 465`, `smtp_secure => 'ssl'`,
+   `smtp_user` / `from` = l'adresse de la boîte, `smtp_pass` = son mot de passe.
+3. Vérifie : `https://ton-site/api/index.php?r=health` doit afficher `"emailVerification":true`.
+
+Dès que l'envoi est configuré : l'e-mail devient obligatoire à l'inscription, un code à 6 chiffres (et un lien)
+est envoyé pour activer le compte, et « Mot de passe oublié ? » apparaît sur l'écran de connexion.
+Les comptes créés avant restent actifs. L'admin peut valider une adresse à la main.
+Tant que `driver` vaut `'none'`, rien ne change (pas de vérification).
+
 Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration => false`) ou exiger un
 **code d'invitation** pour ta classe (`invite_code => 'gymnase-4B'`).
 
@@ -52,7 +64,8 @@ Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration
 | **Oral** | 8 leçons de prononciation pour francophones (ü/ö, ich/ach-Laut, r, st/sp, finales…) : écoute du modèle (normal/lent), reconnaissance vocale mot à mot, enregistrement pour se réécouter. 7 discussions guidées (A1 → C2) avec analyse de la réponse et réponse modèle. |
 | **Jeux** | Artikel-Blitz, Memory, Konnektor-Sprint, Buchstabensalat, Satzbau-Turbo. |
 | **Lectures** | Bahnwärter Thiel : repères, résumés des 3 chapitres, personnages, motifs, naturalisme, phrases d'analyse, quiz, discussion orale. |
-| **Comptes** | Inscription / connexion, profil et avatar, synchronisation automatique entre appareils, mode sans compte possible. |
+| **Présentation** | Page d'accueil publique (fonctionnalités, fonctionnement, FAQ, données) avant la connexion, aussi accessible via « À propos ». |
+| **Comptes** | Inscription / connexion, vérification de l'e-mail par code, mot de passe oublié, profil et avatar, synchronisation automatique entre appareils, mode sans compte possible. |
 | **Classement** | Ligue de la semaine (remise à zéro le lundi) et classement général. |
 | **Admin** | Statistiques, liste des élèves (niveau, XP, série, dernière activité), rôles, désactivation, nouveau mot de passe, suppression, annonces. |
 | **Notifications** | Centre de notifications (objectif, cartes, erreurs, test, niveau validé, dépassement au classement, annonces) et rappel quotidien du navigateur. |

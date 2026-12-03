@@ -8,7 +8,7 @@ Options -Indexes
 </IfModule>
 SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 # Ne jamais servir la configuration, les données ni les fichiers internes
-<FilesMatch "^(config\.php|config\.sample\.php|lib\.php|.*\.sqlite.*|.*\.md)$">
+<FilesMatch "^(config\.php|config\.sample\.php|lib\.php|mail\.php|.*\.log|.*\.sqlite.*|.*\.md)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>

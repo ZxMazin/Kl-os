@@ -7,6 +7,8 @@ export interface User {
   role: 'user' | 'admin';
   avatar: string;
   createdAt: number;
+  /** false tant que l'adresse e-mail n'est pas confirmée (si la vérification est active) */
+  emailVerified?: boolean;
 }
 
 const BASE = './api/index.php?r=';
@@ -73,12 +75,22 @@ export async function api<T = any>(route: string, opts: { method?: string; body?
   return data as T;
 }
 
-let healthCache: Promise<boolean> | null = null;
-/** L'API est-elle installée et joignable ? (résultat mis en cache) */
-export function apiAvailable(force = false): Promise<boolean> {
+export interface ApiInfo {
+  up: boolean;
+  /** inscription avec vérification de l'adresse e-mail */
+  emailVerification: boolean;
+  /** envoi d'e-mails configuré (mot de passe oublié) */
+  mail: boolean;
+}
+let healthCache: Promise<ApiInfo> | null = null;
+/** L'API est-elle installée et joignable ? Quelles options sont actives ? (mis en cache) */
+export function apiInfo(force = false): Promise<ApiInfo> {
   if (!healthCache || force)
-    healthCache = api<{ ok: boolean }>('health')
-      .then((r) => !!r.ok)
-      .catch(() => false);
+    healthCache = api<{ ok: boolean; emailVerification?: boolean; mail?: boolean }>('health')
+      .then((r) => ({ up: !!r.ok, emailVerification: !!r.emailVerification, mail: !!r.mail }))
+      .catch(() => ({ up: false, emailVerification: false, mail: false }));
   return healthCache;
+}
+export function apiAvailable(force = false): Promise<boolean> {
+  return apiInfo(force).then((i) => i.up);
 }

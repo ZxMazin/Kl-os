@@ -16,6 +16,27 @@ if ($method === 'OPTIONS') { http_response_code(204); exit; }
 
 $route = trim((string)($_GET['r'] ?? ''), '/');
 
+// Lien de vérification reçu par e-mail : vérifie puis renvoie vers l'app.
+if ($route === 'auth/verify-link') {
+    $ok = false;
+    try {
+        $uid = (int)($_GET['u'] ?? 0);
+        $t = (string)($_GET['t'] ?? '');
+        $q = db()->prepare("SELECT * FROM email_codes WHERE user_id = ? AND purpose = 'verify'");
+        $q->execute([$uid]);
+        $row = $q->fetch();
+        if ($row && (int)$row['expires_at'] > time() && preg_match('/^[a-f0-9]{48}$/', $t) && hash_equals($row['link_hash'], hash('sha256', $t))) {
+            db()->prepare('UPDATE users SET email_verified = 1 WHERE id = ?')->execute([$uid]);
+            db()->prepare("DELETE FROM email_codes WHERE user_id = ? AND purpose = 'verify'")->execute([$uid]);
+            $ok = true;
+        }
+    } catch (Throwable $e) {
+        error_log('[kleos] ' . $e);
+    }
+    header('Location: ' . site_url() . '#/?verifie=' . ($ok ? '1' : '0'), true, 302);
+    exit;
+}
+
 try {
     $out = route($method, $route);
     send(200, $out);
@@ -30,7 +51,7 @@ function route(string $m, string $r): array {
     switch ("$m $r") {
         case 'GET health':
             db();
-            return ['ok' => true, 'time' => time(), 'week' => week_id()];
+            return ['ok' => true, 'time' => time(), 'week' => week_id(), 'emailVerification' => verification_required(), 'mail' => mail_enabled()];
 
         // ---------- Comptes ----------
         case 'POST auth/register': return register();
@@ -39,6 +60,22 @@ function route(string $m, string $r): array {
             $t = bearer();
             if ($t) db()->prepare('DELETE FROM sessions WHERE token_hash = ?')->execute([hash('sha256', $t)]);
             return ['ok' => true];
+        case 'POST auth/verify':
+            $u = current_user();
+            if ((int)$u['email_verified']) return ['user' => public_user($u)];
+            rate_limit('verify:' . $u['id'], 10, 900);
+            if (!check_code((int)$u['id'], 'verify', (string)(body()['code'] ?? ''))) fail(400, 'Code incorrect.');
+            db()->prepare('UPDATE users SET email_verified = 1 WHERE id = ?')->execute([$u['id']]);
+            $u['email_verified'] = 1;
+            return ['user' => public_user($u)];
+        case 'POST auth/resend':
+            $u = current_user();
+            if ((int)$u['email_verified']) return ['ok' => true, 'already' => true];
+            rate_limit('resend:' . $u['id'], 5, 3600);
+            send_code($u, 'verify');
+            return ['ok' => true];
+        case 'POST auth/forgot': return forgot();
+        case 'POST auth/reset': return reset_password();
         case 'GET me':
             $u = current_user();
             return ['user' => public_user($u)];
@@ -52,14 +89,14 @@ function route(string $m, string $r): array {
 
         // ---------- Progression ----------
         case 'GET progress':
-            $u = current_user();
+            $u = verified_user();
             $q = db()->prepare('SELECT data, updated_at FROM progress WHERE user_id = ?');
             $q->execute([$u['id']]);
             $p = $q->fetch();
             return $p ? ['data' => $p['data'], 'updatedAt' => (int)$p['updated_at']] : ['data' => null, 'updatedAt' => 0];
         case 'PUT progress': return save_progress();
         case 'PUT stats':
-            $u = current_user();
+            $u = verified_user();
             save_stats((int)$u['id'], body()['stats'] ?? []);
             return ['ok' => true];
 
@@ -68,7 +105,7 @@ function route(string $m, string $r): array {
 
         // ---------- Annonces / notifications ----------
         case 'GET announcements':
-            current_user();
+            verified_user();
             $since = (int)($_GET['since'] ?? 0);
             $q = db()->prepare('SELECT id, title, body, created_at FROM announcements WHERE created_at > ? ORDER BY created_at DESC LIMIT 20');
             $q->execute([intdiv($since, 1000)]);
@@ -117,16 +154,27 @@ function register(): array {
     }
     if (!preg_match('/^[a-z0-9_.-]{3,24}$/', $username)) fail(400, 'Nom d’utilisateur : 3 à 24 caractères (lettres, chiffres, . _ -).');
     if (strlen($pass) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');
+    $verify = verification_required();
+    if ($verify && $email === '') fail(400, 'Une adresse e-mail est nécessaire pour vérifier ton compte.');
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(400, 'Adresse e-mail invalide.');
+    if ($email !== '' && email_taken($email)) fail(409, 'Cette adresse e-mail est déjà utilisée.');
     $q = db()->prepare('SELECT 1 FROM users WHERE username = ?');
     $q->execute([$username]);
     if ($q->fetch()) fail(409, 'Ce nom d’utilisateur est déjà pris.');
     $avatars = ['🦊', '🦉', '🐻', '🐼', '🦁', '🐯', '🐸', '🐧', '🦄', '🐙', '🐝', '🐳'];
-    db()->prepare('INSERT INTO users (username, email, display_name, pass_hash, role, avatar, created_at, last_seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-        ->execute([$username, $email ?: null, $display, password_hash($pass, PASSWORD_DEFAULT), $first ? 'admin' : 'user', $avatars[random_int(0, count($avatars) - 1)], time(), time()]);
+    db()->prepare('INSERT INTO users (username, email, display_name, pass_hash, role, avatar, created_at, last_seen, email_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$username, $email ?: null, $display, password_hash($pass, PASSWORD_DEFAULT), $first ? 'admin' : 'user', $avatars[random_int(0, count($avatars) - 1)], time(), time(), $verify ? 0 : 1]);
     $id = (int)db()->lastInsertId();
     $u = db()->query("SELECT * FROM users WHERE id = $id")->fetch();
-    return ['token' => new_session($id), 'user' => public_user($u), 'firstAdmin' => $first];
+    $mailError = null;
+    if ($verify) {
+        try {
+            send_code($u, 'verify');
+        } catch (HttpError $e) {
+            $mailError = $e->getMessage(); // le compte existe : l'élève pourra redemander un code
+        }
+    }
+    return ['token' => new_session($id), 'user' => public_user($u), 'firstAdmin' => $first, 'mailError' => $mailError];
 }
 
 function login(): array {
@@ -160,11 +208,20 @@ function update_me(): array {
         $fields[] = 'avatar = ?';
         $vals[] = mb_substr(str_in($b, 'avatar', 16), 0, 4);
     }
+    $emailChanged = false;
     if (isset($b['email'])) {
         $e = str_in($b, 'email', 190);
         if ($e !== '' && !filter_var($e, FILTER_VALIDATE_EMAIL)) fail(400, 'Adresse e-mail invalide.');
-        $fields[] = 'email = ?';
-        $vals[] = $e ?: null;
+        if (strcasecmp($e, (string)$u['email']) !== 0) {
+            if ($e === '' && verification_required()) fail(400, 'Une adresse e-mail est nécessaire.');
+            if ($e !== '' && email_taken($e, (int)$u['id'])) fail(409, 'Cette adresse e-mail est déjà utilisée.');
+            $fields[] = 'email = ?';
+            $vals[] = $e ?: null;
+            if (verification_required()) {
+                $fields[] = 'email_verified = 0';
+                $emailChanged = true;
+            }
+        }
     }
     if (isset($b['newPassword'])) {
         if (!password_verify((string)($b['oldPassword'] ?? ''), $u['pass_hash'])) fail(403, 'Ancien mot de passe incorrect.');
@@ -178,11 +235,49 @@ function update_me(): array {
     }
     $q = db()->prepare('SELECT * FROM users WHERE id = ?');
     $q->execute([$u['id']]);
-    return ['user' => public_user($q->fetch())];
+    $fresh = $q->fetch();
+    if ($emailChanged) {
+        rate_limit('resend:' . $u['id'], 5, 3600);
+        send_code($fresh, 'verify');
+    }
+    return ['user' => public_user($fresh)];
+}
+
+function forgot(): array {
+    if (!mail_enabled()) fail(400, 'La récupération par e-mail n’est pas activée. Demande un nouveau mot de passe à l’administrateur.');
+    $login = strtolower(str_in(body(), 'username', 190));
+    rate_limit('forgot:' . client_ip(), 10, 3600);
+    $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
+    $q->execute([$login, $login]);
+    $u = $q->fetch();
+    // même réponse que le compte existe ou non (on ne révèle pas qui est inscrit)
+    if ($u && $u['email'] && !(int)$u['disabled']) {
+        rate_limit('forgot-user:' . $u['id'], 3, 3600);
+        send_code($u, 'reset');
+    }
+    return ['ok' => true];
+}
+
+function reset_password(): array {
+    $b = body();
+    $login = strtolower(str_in($b, 'username', 190));
+    $pass = (string)($b['password'] ?? '');
+    rate_limit('reset:' . client_ip(), 15, 3600);
+    if (strlen($pass) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');
+    $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
+    $q->execute([$login, $login]);
+    $u = $q->fetch();
+    if (!$u || (int)$u['disabled']) fail(400, 'Code incorrect.');
+    if (!check_code((int)$u['id'], 'reset', (string)($b['code'] ?? ''))) fail(400, 'Code incorrect.');
+    // le code reçu par e-mail prouve aussi que l'adresse est valide
+    db()->prepare('UPDATE users SET pass_hash = ?, email_verified = 1 WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
+    db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$u['id']]);
+    $u['email_verified'] = 1;
+    return ['token' => new_session((int)$u['id']), 'user' => public_user($u)];
 }
 
 function save_progress(): array {
-    $u = current_user();
+    $u = verified_user();
     $b = body();
     $data = $b['data'] ?? null;
     if (!is_string($data) || strlen($data) > 7_000_000) fail(400, 'Progression invalide.');
@@ -209,7 +304,7 @@ function save_stats(int $uid, $s): void {
 }
 
 function leaderboard(): array {
-    $me = current_user();
+    $me = verified_user();
     $scope = ($_GET['scope'] ?? 'week') === 'all' ? 'all' : 'week';
     $week = week_id();
     $xp = $scope === 'week' ? "CASE WHEN s.week_id = ? THEN s.xp_week ELSE 0 END" : 's.xp_total';
@@ -296,6 +391,10 @@ function admin_user_action(): array {
         case 'enable':
             db()->prepare('UPDATE users SET disabled = 0 WHERE id = ?')->execute([$id]);
             return ['ok' => true];
+        case 'verify_email':
+            db()->prepare('UPDATE users SET email_verified = 1 WHERE id = ?')->execute([$id]);
+            db()->prepare('DELETE FROM email_codes WHERE user_id = ?')->execute([$id]);
+            return ['ok' => true];
         case 'reset_password':
             $alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
             $pw = '';
@@ -317,6 +416,6 @@ function admin_user_action(): array {
 
 function delete_user(int $id): void {
     $pdo = db();
-    foreach (['sessions', 'progress', 'stats'] as $t) $pdo->prepare("DELETE FROM $t WHERE user_id = ?")->execute([$id]);
+    foreach (['sessions', 'progress', 'stats', 'email_codes'] as $t) $pdo->prepare("DELETE FROM $t WHERE user_id = ?")->execute([$id]);
     $pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
 }

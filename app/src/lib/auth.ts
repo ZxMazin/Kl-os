@@ -37,7 +37,7 @@ export async function login(username: string, password: string) {
 }
 
 export async function register(p: { username: string; password: string; displayName: string; email?: string; invite?: string }) {
-  const r = await api<{ token: string; user: User; firstAdmin: boolean }>('auth/register', { method: 'POST', body: p });
+  const r = await api<{ token: string; user: User; firstAdmin: boolean; mailError?: string | null }>('auth/register', { method: 'POST', body: p });
   set({ token: r.token, user: r.user });
   return r;
 }
@@ -83,4 +83,24 @@ export function acceptGuest() {
   } catch {
     /* */
   }
+}
+
+// ---------- Vérification de l'e-mail ----------
+export async function verifyEmail(code: string) {
+  const r = await api<{ user: User }>('auth/verify', { method: 'POST', body: { code } });
+  if (state) set({ ...state, user: r.user });
+  return r.user;
+}
+export async function resendCode() {
+  await api('auth/resend', { method: 'POST' });
+}
+
+// ---------- Mot de passe oublié ----------
+export async function forgotPassword(username: string) {
+  await api('auth/forgot', { method: 'POST', body: { username } });
+}
+export async function resetPassword(username: string, code: string, password: string) {
+  const r = await api<{ token: string; user: User }>('auth/reset', { method: 'POST', body: { username, code, password } });
+  set({ token: r.token, user: r.user });
+  return r.user;
 }

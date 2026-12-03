@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { acceptGuest, login, logout, register, updateMe, useAuth } from '../lib/auth';
-import { api, apiAvailable } from '../lib/api';
+import { acceptGuest, forgotPassword, login, logout, register, resendCode, resetPassword, updateMe, useAuth, verifyEmail } from '../lib/auth';
+import { api, apiInfo, type ApiInfo } from '../lib/api';
 import { afterLogin, getSyncStatus, onSyncStatus, push, pushStats } from '../lib/sync';
 import { go, type Store } from '../lib/hooks';
 import { CefrLadder, useSummary } from '../components/Widgets';
@@ -13,20 +13,26 @@ const AVATARS = ['🦊', '🦉', '🐻', '🐼', '🦁', '🐯', '🐸', '🐧',
 const askCopy = async () => confirm('Tu as déjà une progression sur cet appareil (mode sans compte). La transférer dans ce compte ?');
 
 export function useApiUp() {
-  const [up, setUp] = useState<boolean | null>(null);
+  const info = useApiInfo();
+  return info === null ? null : info.up;
+}
+export function useApiInfo() {
+  const [info, setInfo] = useState<ApiInfo | null>(null);
   useEffect(() => {
-    apiAvailable().then(setUp);
+    apiInfo().then(setInfo);
   }, []);
-  return up;
+  return info;
 }
 
-/** Formulaires de connexion / inscription. */
+/** Formulaires de connexion / inscription / mot de passe oublié. */
 export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; initial?: 'login' | 'register' }) {
-  const [mode, setMode] = useState<'login' | 'register'>(initial);
+  const info = useApiInfo();
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initial);
   const [f, setF] = useState({ username: '', password: '', displayName: '', email: '', invite: '' });
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
+  const needEmail = !!info?.emailVerification;
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErr(null);
@@ -36,6 +42,7 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
       else {
         const r = await register({ username: f.username.trim(), password: f.password, displayName: f.displayName.trim() || f.username.trim(), email: f.email.trim() || undefined, invite: f.invite.trim() || undefined });
         if (r.firstAdmin) await logNotif({ id: 'first-admin', icon: '🛡', title: 'Tu es administrateur', body: 'Premier compte créé : tu as accès à l’espace admin.', href: '#/admin', ts: Date.now() });
+        if (r.mailError) sessionStorage.setItem('kleos-mail-error', r.mailError);
       }
       await afterLogin(askCopy);
       onDone?.();
@@ -45,6 +52,7 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
       setBusy(false);
     }
   };
+  if (mode === 'forgot') return <ForgotForm onBack={() => setMode('login')} onDone={onDone} />;
   return (
     <div>
       <div className="tabs">
@@ -62,8 +70,8 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
           {mode === 'register' && <span className="hint">3 à 24 caractères : lettres, chiffres, . _ -</span>}
         </label>
         {mode === 'register' && (
-          <label className="field">E-mail <span className="hint">(facultatif)</span>
-            <input type="email" value={f.email} onChange={set('email')} autoComplete="email" />
+          <label className="field">E-mail {needEmail ? <span className="hint">(un code de vérification y sera envoyé)</span> : <span className="hint">(facultatif)</span>}
+            <input type="email" value={f.email} onChange={set('email')} autoComplete="email" required={needEmail} />
           </label>
         )}
         <label className="field">Mot de passe
@@ -77,13 +85,145 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
         )}
         {err && <div className="error-box">{err}</div>}
         <button className="btn primary block lg" disabled={busy}>{busy ? '…' : mode === 'login' ? 'Se connecter' : 'Créer mon compte'}</button>
+        {mode === 'login' && info?.mail && (
+          <button type="button" className="btn ghost block small" onClick={() => setMode('forgot')}>Mot de passe oublié ?</button>
+        )}
       </form>
     </div>
   );
 }
 
-/** Premier écran : connexion, inscription ou mode sans compte. */
-export function Welcome({ onGuest }: { onGuest: () => void }) {
+function ForgotForm({ onBack, onDone }: { onBack: () => void; onDone?: () => void }) {
+  const [step, setStep] = useState<'ask' | 'reset'>('ask');
+  const [login, setLogin] = useState('');
+  const [code, setCode] = useState('');
+  const [pw, setPw] = useState('');
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const run = async (f: () => Promise<void>) => {
+    setErr(null);
+    setBusy(true);
+    try {
+      await f();
+    } catch (e: any) {
+      setErr(e?.message ?? 'Erreur');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div>
+      <h2 style={{ marginTop: 0 }}>Mot de passe oublié</h2>
+      {step === 'ask' ? (
+        <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await forgotPassword(login.trim()); setStep('reset'); }); }}>
+          <p className="muted" style={{ fontWeight: 700 }}>Entre ton nom d’utilisateur ou ton e-mail : si un compte existe, un code y sera envoyé.</p>
+          <label className="field">Nom d’utilisateur ou e-mail
+            <input type="text" value={login} onChange={(e) => setLogin(e.target.value)} required autoCapitalize="off" autoComplete="username" />
+          </label>
+          {err && <div className="error-box">{err}</div>}
+          <button className="btn primary block lg" disabled={busy}>Recevoir un code</button>
+        </form>
+      ) : (
+        <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await resetPassword(login.trim(), code, pw); await afterLogin(askCopy); onDone?.(); }); }}>
+          <div className="info-box">Si ce compte existe, un code à 6 chiffres vient d’être envoyé par e-mail (pense aux spams).</div>
+          <label className="field">Code reçu
+            <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required style={{ letterSpacing: '0.3em', fontSize: '1.3rem', textAlign: 'center' }} />
+          </label>
+          <label className="field">Nouveau mot de passe <span className="hint">(8 caractères ou plus)</span>
+            <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} required minLength={8} autoComplete="new-password" />
+          </label>
+          {err && <div className="error-box">{err}</div>}
+          <button className="btn primary block lg" disabled={busy}>Changer le mot de passe</button>
+        </form>
+      )}
+      <button type="button" className="btn ghost block small" style={{ marginTop: 10 }} onClick={onBack}>← Retour à la connexion</button>
+    </div>
+  );
+}
+
+/** Écran bloquant tant que l'adresse e-mail n'est pas vérifiée. */
+export function VerifyEmail() {
+  const auth = useAuth();
+  const [code, setCode] = useState('');
+  const [msg, setMsg] = useState<string | null>(() => sessionStorage.getItem('kleos-mail-error'));
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [wait, setWait] = useState(0);
+  const [editing, setEditing] = useState(false);
+  const [email, setEmail] = useState(auth?.user.email ?? '');
+  useEffect(() => {
+    if (wait <= 0) return;
+    const t = setTimeout(() => setWait(wait - 1), 1000);
+    return () => clearTimeout(t);
+  }, [wait]);
+  if (!auth) return null;
+  const run = async (f: () => Promise<void>) => {
+    setErr(null);
+    setMsg(null);
+    sessionStorage.removeItem('kleos-mail-error');
+    setBusy(true);
+    try {
+      await f();
+    } catch (e: any) {
+      setErr(e?.message ?? 'Erreur');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="auth">
+      <div className="auth-card">
+        <div className="auth-logo">
+          <div style={{ fontSize: '3.5rem' }}>📬</div>
+          <h1 style={{ fontSize: '1.8rem' }}>Vérifie ton e-mail</h1>
+          <p className="muted" style={{ fontWeight: 700 }}>
+            Un code à 6 chiffres a été envoyé à <strong style={{ color: 'var(--text)' }}>{auth.user.email}</strong>. Entre-le ici, ou clique sur le lien de l’e-mail. Pense à regarder dans les spams.
+          </p>
+        </div>
+        <div className="card raised stack">
+          {!editing ? (
+            <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await verifyEmail(code); pushStats(); }); }}>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={7}
+                placeholder="123456"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                aria-label="Code de vérification"
+                autoFocus
+                style={{ letterSpacing: '0.4em', fontSize: '1.6rem', textAlign: 'center', fontWeight: 900 }}
+              />
+              {err && <div className="error-box">{err}</div>}
+              {msg && <div className="info-box">{msg}</div>}
+              <button className="btn primary block lg" disabled={busy || code.replace(/\D/g, '').length !== 6}>Vérifier</button>
+              <div className="row" style={{ justifyContent: 'center' }}>
+                <button type="button" className="btn ghost small" disabled={busy || wait > 0} onClick={() => run(async () => { await resendCode(); setWait(60); setMsg('Nouveau code envoyé.'); })}>
+                  {wait > 0 ? `Renvoyer (${wait} s)` : 'Renvoyer le code'}
+                </button>
+                <button type="button" className="btn ghost small" onClick={() => setEditing(true)}>Changer d’adresse</button>
+              </div>
+            </form>
+          ) : (
+            <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await updateMe({ email: email.trim() }); setEditing(false); setWait(60); setMsg('Code envoyé à la nouvelle adresse.'); }); }}>
+              <label className="field">Nouvelle adresse e-mail
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+              </label>
+              {err && <div className="error-box">{err}</div>}
+              <button className="btn primary block" disabled={busy}>Envoyer le code</button>
+              <button type="button" className="btn ghost small" onClick={() => setEditing(false)}>Annuler</button>
+            </form>
+          )}
+        </div>
+        <button className="btn ghost block" style={{ marginTop: 12 }} onClick={() => logout()}>Se déconnecter</button>
+      </div>
+    </div>
+  );
+}
+
+/** Connexion, inscription ou mode sans compte (après la page de présentation). */
+export function Welcome({ onGuest, onBack, initial = 'login' }: { onGuest: () => void; onBack?: () => void; initial?: 'login' | 'register' }) {
   const up = useApiUp();
   return (
     <div className="auth">
@@ -97,7 +237,7 @@ export function Welcome({ onGuest }: { onGuest: () => void }) {
           {up === null ? (
             <div className="empty">Connexion au serveur…</div>
           ) : up ? (
-            <AuthForms />
+            <AuthForms initial={initial} />
           ) : (
             <div className="info-box">Les comptes ne sont pas disponibles sur ce serveur (API PHP absente). Tu peux utiliser Kléos sans compte : ta progression reste sur cet appareil.</div>
           )}
@@ -112,6 +252,9 @@ export function Welcome({ onGuest }: { onGuest: () => void }) {
         >
           Continuer sans compte
         </button>
+        {onBack && (
+          <button className="btn ghost block small" onClick={onBack}>← Découvrir Kléos</button>
+        )}
       </div>
     </div>
   );
@@ -189,7 +332,10 @@ export function ProfilePage({ store }: { store: Store }) {
             <h2>Profil</h2>
             <div className="form-grid">
               <label className="field">Nom affiché<input type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} /></label>
-              <label className="field">E-mail<input type="email" value={email ?? ''} onChange={(e) => setEmail(e.target.value)} /></label>
+              <label className="field">E-mail {auth.user.email ? (auth.user.emailVerified === false ? <span className="badge bad">non vérifié</span> : <span className="badge ok">vérifié</span>) : null}
+                <input type="email" value={email ?? ''} onChange={(e) => setEmail(e.target.value)} />
+                <span className="hint">Si tu changes d’adresse, un code de vérification y sera envoyé.</span>
+              </label>
             </div>
             <div className="ex-actions">
               <button className="btn primary" onClick={() => run(() => updateMe({ displayName: name, email: email ?? '' }), 'Profil enregistré.')}>Enregistrer</button>

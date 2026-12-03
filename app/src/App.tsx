@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRoute, useStore, useStudyTimer, type Store } from './lib/hooks';
-import { guestAccepted, refreshMe, useAuth } from './lib/auth';
+import { acceptGuest, guestAccepted, refreshMe, useAuth } from './lib/auth';
 import { api } from './lib/api';
 import { pull, push, startSync } from './lib/sync';
 import { setSfx } from './lib/sfx';
@@ -18,7 +18,8 @@ import { PracticePage } from './pages/Practice';
 import { GamePage, GamesIndex } from './pages/Games';
 import { OralIndex, OralPage } from './pages/Oral';
 import { BookPage, BooksIndex } from './pages/Book';
-import { LeaguePage, ProfilePage, Welcome } from './pages/Account';
+import { LeaguePage, ProfilePage, VerifyEmail, Welcome } from './pages/Account';
+import { AboutPage, Landing } from './pages/About';
 import { AdminPage } from './pages/Admin';
 import { PlacementOffer, PlacementTest } from './pages/Placement';
 import { applyPlacement } from './lib/lessons';
@@ -51,6 +52,8 @@ export default function App() {
   const store = useStore();
   const auth = useAuth();
   const [guest, setGuest] = useState(guestAccepted());
+  // page de présentation → connexion / inscription
+  const [gate, setGate] = useState<'landing' | 'login' | 'register'>('landing');
   const [bell, setBell] = useState(false);
   const sum = useSummary(store);
   const notifs = useNotifs(store);
@@ -60,6 +63,12 @@ export default function App() {
   useEffect(() => {
     startSync();
     refreshMe();
+    // retour du lien de vérification reçu par e-mail
+    const m = /verifie=(\d)/.exec(window.location.hash);
+    if (m) {
+      history.replaceState(null, '', window.location.pathname + '#/');
+      logNotif({ id: `verify-${Date.now()}`, icon: m[1] === '1' ? '✅' : '⚠️', title: m[1] === '1' ? 'Adresse e-mail vérifiée' : 'Lien de vérification expiré', body: m[1] === '1' ? 'Ton compte est activé. Bon apprentissage !' : 'Connecte-toi et demande un nouveau code.', href: '#/', ts: Date.now() });
+    }
   }, []);
   // progression du compte récupérée ? (évite de proposer le test à un élève qui a déjà un parcours)
   const [pulled, setPulled] = useState(false);
@@ -104,7 +113,22 @@ export default function App() {
     return () => clearInterval(t);
   }, [auth?.user.id]);
 
-  if (!auth && !guest) return <Welcome onGuest={() => setGuest(true)} />;
+  if (!auth && !guest)
+    return gate === 'landing' ? (
+      <Landing
+        onStart={(m) => {
+          setGate(m);
+          window.scrollTo(0, 0);
+        }}
+        onGuest={() => {
+          acceptGuest();
+          setGuest(true);
+        }}
+      />
+    ) : (
+      <Welcome key={gate} initial={gate} onGuest={() => setGuest(true)} onBack={() => setGate('landing')} />
+    );
+  if (auth && auth.user.emailVerified === false) return <VerifyEmail />;
   // Nouveau profil : on propose d'abord le test de niveau
   if (store.loaded && (!auth || pulled) && !store.placement && r[0] !== 'niveau' && Object.keys(store.lessons).length === 0 && store.answers.length === 0)
     return <PlacementOffer onSkip={() => applyPlacement({ level: 'A1', ts: Date.now(), skipped: true })} />;
@@ -131,6 +155,9 @@ export default function App() {
           </a>
         )}
         <div className="nav-spacer" />
+        <a href="#/a-propos" className={`nav-link ${r[0] === 'a-propos' ? 'active' : ''}`}>
+          <span className="ico">ℹ️</span>À propos
+        </a>
         <a href="#/reglages" className={`nav-link ${r[0] === 'reglages' ? 'active' : ''}`}>
           <span className="ico">⚙️</span>Réglages
         </a>
@@ -197,6 +224,8 @@ function renderPage(r: string[], store: Store) {
       return <Learn store={store} />;
     case 'lecon':
       return <LessonRunner key={r[1]} id={r[1]} store={store} />;
+    case 'a-propos':
+      return <AboutPage />;
     case 'niveau':
       return <PlacementTest store={store} />;
     case 'saut':
