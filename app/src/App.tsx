@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRoute, useStore, useStudyTimer, type Store } from './lib/hooks';
-import { acceptGuest, guestAccepted, refreshMe, useAuth } from './lib/auth';
+import { refreshMe, useAuth } from './lib/auth';
 import { api } from './lib/api';
 import { pull, push, startSync } from './lib/sync';
 import { setSfx } from './lib/sfx';
@@ -51,7 +51,6 @@ export default function App() {
   const r = useRoute();
   const store = useStore();
   const auth = useAuth();
-  const [guest, setGuest] = useState(guestAccepted());
   // page de présentation → connexion / inscription
   const [gate, setGate] = useState<'landing' | 'login' | 'register'>('landing');
   const [bell, setBell] = useState(false);
@@ -113,24 +112,22 @@ export default function App() {
     return () => clearInterval(t);
   }, [auth?.user.id]);
 
-  if (!auth && !guest)
+  // Connexion obligatoire : page de présentation, puis connexion / inscription
+  if (!auth)
     return gate === 'landing' ? (
       <Landing
         onStart={(m) => {
           setGate(m);
           window.scrollTo(0, 0);
         }}
-        onGuest={() => {
-          acceptGuest();
-          setGuest(true);
-        }}
       />
     ) : (
-      <Welcome key={gate} initial={gate} onGuest={() => setGuest(true)} onBack={() => setGate('landing')} />
+      <Welcome key={gate} initial={gate} onBack={() => setGate('landing')} />
     );
-  if (auth && auth.user.emailVerified === false) return <VerifyEmail />;
+  // les administrateurs ne sont pas bloqués (pour pouvoir réparer l'envoi d'e-mails depuis l'admin)
+  if (auth.user.emailVerified === false && auth.user.role !== 'admin') return <VerifyEmail />;
   // Nouveau profil : on propose d'abord le test de niveau
-  if (store.loaded && (!auth || pulled) && !store.placement && r[0] !== 'niveau' && Object.keys(store.lessons).length === 0 && store.answers.length === 0)
+  if (store.loaded && pulled && !store.placement && r[0] !== 'niveau' && Object.keys(store.lessons).length === 0 && store.answers.length === 0)
     return <PlacementOffer onSkip={() => applyPlacement({ level: 'A1', ts: Date.now(), skipped: true })} />;
 
   const section = sectionOf(r);

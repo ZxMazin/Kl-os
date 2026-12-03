@@ -23,8 +23,15 @@ tok() { php -r 'echo json_decode(stream_get_contents(STDIN))->token ?? "";'; }
 lastcode() { grep -oE 'code[^0-9]*[0-9]{6}' "$TMP/mail.log" | tail -1 | grep -oE '[0-9]{6}'; }
 
 check health '"emailVerification":true' "$(j GET health)"
+# 1er compte = admin : jamais bloqué par la vérification
+RA=$(j POST auth/register '' '{"username":"chef","password":"motdepasse1","email":"chef@test.ch"}')
+TA=$(echo "$RA" | tok)
+check "admin non vérifié mais pas bloqué" '"data"' "$(j GET progress "$TA")"
+check "admin : test d'envoi" '"ok":true' "$(j POST admin/test-mail "$TA" '{"to":"chef@test.ch"}')"
+check "admin : test e-mail accentué" 'xn--klos-cpa.org' "$(j POST admin/test-mail "$TA" '{"to":"x@kléos.org"}')"
 check "email obligatoire" 'e-mail est nécessaire' "$(j POST auth/register '' '{"username":"lea","password":"motdepasse1"}')"
 R=$(j POST auth/register '' '{"username":"lea","password":"motdepasse1","email":"lea@test.ch","displayName":"Léa"}')
+check "élève = user" '"role":"user"' "$R"
 check "inscription non vérifiée" '"emailVerified":false' "$R"
 T=$(echo "$R" | tok)
 check "e-mail envoyé" 'lea@test.ch' "$(cat "$TMP/mail.log")"
@@ -99,6 +106,54 @@ sleep 0.2
 check "SMTP RCPT" 'RCPT TO:<eleve@test.ch>' "$(cat "$TMP/smtp.txt")"
 check "SMTP sujet encodé" 'Subject: =?UTF-8?B?' "$(cat "$TMP/smtp.txt")"
 check "SMTP auth" "$(printf 'noreply@test.ch' | base64)" "$(cat "$TMP/smtp.txt")"
+
+# --- SMTP : serveur qui refuse l'identifiant xn--… et accepte la forme accentuée ---
+SMTP_PORT2=2527
+python3 - "$SMTP_PORT2" "$TMP/smtp2.txt" <<'PY' &
+import socket, sys, base64
+port, out = int(sys.argv[1]), sys.argv[2]
+s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('127.0.0.1', port)); s.listen(1)
+c, _ = s.accept(); f = c.makefile('rb'); log = open(out, 'w')
+def send(x): c.sendall((x + '\r\n').encode())
+send('220 fake'); state = None; user = None; data = False
+while True:
+    line = f.readline()
+    if not line: break
+    t = line.decode(errors='replace').rstrip('\r\n'); log.write(t + '\n'); log.flush()
+    if data:
+        if t == '.': data = False; send('250 queued')
+        continue
+    u = t.upper()
+    if state == 'user': user = base64.b64decode(t).decode(); state = 'pass'; send('334 UGFzc3dvcmQ6'); continue
+    if state == 'pass':
+        state = None
+        if user.startswith('noreply@kl\u00e9os'): send('235 ok')
+        else: send('535 bad credentials')
+        continue
+    if u.startswith('EHLO'): send('250-fake'); send('250 AUTH LOGIN')
+    elif u == 'AUTH LOGIN': state = 'user'; send('334 VXNlcm5hbWU6')
+    elif u == 'RSET': send('250 ok')
+    elif u.startswith('MAIL') or u.startswith('RCPT'): send('250 ok')
+    elif u == 'DATA': data = True; send('354 go')
+    elif u == 'QUIT': send('221 bye'); break
+    else: send('500 ?')
+c.close()
+PY
+SPID2=$!
+sleep 0.4
+cat > "$TMP/smtp2.php" <<PHP
+<?php
+putenv('KLEOS_CONFIG=$TMP/smtpcfg2.php');
+file_put_contents('$TMP/smtpcfg2.php', "<?php return ['mail' => ['driver' => 'smtp', 'from' => 'noreply@kléos.org', 'smtp_host' => '127.0.0.1', 'smtp_port' => $SMTP_PORT2, 'smtp_secure' => 'none', 'smtp_user' => 'noreply@kléos.org', 'smtp_pass' => 'secret']];");
+require '$DIR/api/lib.php';
+send_mail('eleve@test.ch', 'Test', 'x', '<p>x</p>');
+echo "SMTP2-OK\n"; echo implode("\n", smtp_log());
+PHP
+R2=$(php "$TMP/smtp2.php" 2>&1)
+check "SMTP repli identifiant accentué" 'SMTP2-OK' "$R2"
+check "SMTP mot de passe masqué" 'mot de passe masqué' "$R2"
+if echo "$R2" | grep -q secret; then fail=$((fail+1)); echo "ÉCHEC : mot de passe visible dans le journal"; else pass=$((pass+1)); fi
+kill $SPID2 2>/dev/null || true
 
 echo "E-mails : $pass réussis, $fail échoués"
 [ $fail -eq 0 ]

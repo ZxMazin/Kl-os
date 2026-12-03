@@ -50,6 +50,8 @@ Conseil : si possible, réserve aussi `kleos.org` (sans accent) et redirige-le, 
 Dès que l'envoi est configuré : l'e-mail devient obligatoire à l'inscription, un code à 6 chiffres (et un lien)
 est envoyé pour activer le compte, et « Mot de passe oublié ? » apparaît sur l'écran de connexion.
 Les comptes créés avant restent actifs. L'admin peut valider une adresse à la main.
+Si les e-mails n'arrivent pas : **Admin → Test des e-mails** affiche la conversation avec le serveur mail
+(sans mot de passe) et l'erreur exacte. Les administrateurs ne sont jamais bloqués par la vérification.
 Tant que `driver` vaut `'none'`, rien ne change (pas de vérification).
 
 Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration => false`) ou exiger un
@@ -70,7 +72,7 @@ Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration
 | **Jeux** | Artikel-Blitz, Memory, Konnektor-Sprint, Buchstabensalat, Satzbau-Turbo. |
 | **Lectures** | Bahnwärter Thiel : repères, résumés des 3 chapitres, personnages, motifs, naturalisme, phrases d'analyse, quiz, discussion orale. |
 | **Présentation** | Page d'accueil publique (fonctionnalités, fonctionnement, FAQ, données) avant la connexion, aussi accessible via « À propos ». |
-| **Comptes** | Inscription / connexion, vérification de l'e-mail par code, mot de passe oublié, profil et avatar, synchronisation automatique entre appareils, mode sans compte possible. |
+| **Comptes** | Connexion obligatoire (pas de mode invité). Inscription / connexion, vérification de l'e-mail par code, mot de passe oublié, profil et avatar, synchronisation automatique entre appareils. |
 | **Classement** | Ligue de la semaine (remise à zéro le lundi) et classement général. |
 | **Admin** | Statistiques, liste des élèves (niveau, XP, série, dernière activité), rôles, désactivation, nouveau mot de passe, suppression, annonces. |
 | **Notifications** | Centre de notifications (objectif, cartes, erreurs, test, niveau validé, dépassement au classement, annonces) et rappel quotidien du navigateur. |

@@ -130,6 +130,7 @@ function route(string $m, string $r): array {
             require_admin();
             db()->prepare('DELETE FROM announcements WHERE id = ?')->execute([(int)(body()['id'] ?? 0)]);
             return ['ok' => true];
+        case 'POST admin/test-mail': return admin_test_mail();
         case 'GET admin/announcements':
             require_admin();
             $rows = db()->query('SELECT id, title, body, created_at FROM announcements ORDER BY created_at DESC LIMIT 50')->fetchAll();
@@ -418,4 +419,29 @@ function delete_user(int $id): void {
     $pdo = db();
     foreach (['sessions', 'progress', 'stats', 'email_codes'] as $t) $pdo->prepare("DELETE FROM $t WHERE user_id = ?")->execute([$id]);
     $pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
+}
+
+/** Diagnostic : envoie un e-mail de test et renvoie la conversation SMTP (sans mot de passe). */
+function admin_test_mail(): array {
+    $a = require_admin();
+    $b = body();
+    $to = normalize_email(str_in($b, 'to', 190) ?: (string)$a['email']);
+    $driver = in_array($b['driver'] ?? '', ['smtp', 'mail'], true) ? $b['driver'] : null;
+    $c = mail_config();
+    $summary = [
+        'driver' => $driver ?? $c['driver'],
+        'host' => $c['smtp_host'], 'port' => $c['smtp_port'], 'secure' => $c['smtp_secure'],
+        'user' => normalize_email((string)$c['smtp_user']), 'from' => normalize_email((string)$c['from']),
+        'passwordSet' => $c['smtp_pass'] !== '',
+        'openssl' => extension_loaded('openssl'),
+        'php' => PHP_VERSION,
+    ];
+    if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) fail(400, 'Indique une adresse e-mail de destination.');
+    $GLOBALS['kleos_driver_override'] = $driver;
+    try {
+        send_mail($to, 'Test Kléos ✔', "Si tu lis ce message, l'envoi d'e-mails de Kléos fonctionne.", mail_html('Test d’envoi', 'Si tu lis ce message, l’envoi d’e-mails de Kléos fonctionne.', 'OK', null, '', 'E-mail envoyé depuis l’espace admin.'));
+        return ['ok' => true, 'to' => $to, 'config' => $summary, 'transcript' => smtp_log()];
+    } catch (Throwable $e) {
+        return ['ok' => false, 'to' => $to, 'error' => $e->getMessage(), 'config' => $summary, 'transcript' => smtp_log()];
+    }
 }

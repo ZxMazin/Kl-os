@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { acceptGuest, forgotPassword, login, logout, register, resendCode, resetPassword, updateMe, useAuth, verifyEmail } from '../lib/auth';
+import { forgotPassword, login, logout, register, resendCode, resetPassword, updateMe, useAuth, verifyEmail } from '../lib/auth';
 import { api, apiInfo, type ApiInfo } from '../lib/api';
 import { afterLogin, getSyncStatus, onSyncStatus, push, pushStats } from '../lib/sync';
 import { go, type Store } from '../lib/hooks';
@@ -222,8 +222,8 @@ export function VerifyEmail() {
   );
 }
 
-/** Connexion, inscription ou mode sans compte (après la page de présentation). */
-export function Welcome({ onGuest, onBack, initial = 'login' }: { onGuest: () => void; onBack?: () => void; initial?: 'login' | 'register' }) {
+/** Connexion ou inscription (après la page de présentation). */
+export function Welcome({ onBack, initial = 'login' }: { onBack?: () => void; initial?: 'login' | 'register' }) {
   const up = useApiUp();
   return (
     <div className="auth">
@@ -239,21 +239,11 @@ export function Welcome({ onGuest, onBack, initial = 'login' }: { onGuest: () =>
           ) : up ? (
             <AuthForms initial={initial} />
           ) : (
-            <div className="info-box">Les comptes ne sont pas disponibles sur ce serveur (API PHP absente). Tu peux utiliser Kléos sans compte : ta progression reste sur cet appareil.</div>
+            <div className="error-box">Le serveur ne répond pas. Vérifie ta connexion Internet et réessaie dans un instant.</div>
           )}
         </div>
-        <button
-          className="btn ghost block"
-          style={{ marginTop: 12 }}
-          onClick={() => {
-            acceptGuest();
-            onGuest();
-          }}
-        >
-          Continuer sans compte
-        </button>
         {onBack && (
-          <button className="btn ghost block small" onClick={onBack}>← Découvrir Kléos</button>
+          <button className="btn ghost block small" style={{ marginTop: 12 }} onClick={onBack}>← Découvrir Kléos</button>
         )}
       </div>
     </div>

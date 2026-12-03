@@ -52,12 +52,13 @@ function send_mail(string $to, string $subject, string $text, string $html): voi
     $c = mail_config();
     $to = normalize_email($to);
     $c['from'] = normalize_email((string)$c['from']);
+    $c['smtp_user_raw'] = (string)$c['smtp_user'];
     $c['smtp_user'] = normalize_email((string)$c['smtp_user']);
     if (!filter_var($to, FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Adresse invalide');
     if ($c['from'] === '') $c['from'] = $c['smtp_user'] ?: 'noreply@' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
+    if (!empty($GLOBALS['kleos_driver_override'])) $c['driver'] = $GLOBALS['kleos_driver_override'];
     switch ($c['driver']) {
         case 'log':
-            $msg = build_message($to, $subject, $text, $html, $c);
             file_put_contents($c['log_file'], "=== " . date('c') . " TO: $to SUBJECT: $subject\n$text\n\n", FILE_APPEND | LOCK_EX);
             return;
         case 'mail':
@@ -74,11 +75,46 @@ function send_mail(string $to, string $subject, string $text, string $html): voi
     throw new RuntimeException('Envoi d’e-mails désactivé');
 }
 
+/** Journal de la dernière conversation SMTP (mots de passe masqués), pour le diagnostic admin. */
+function smtp_log(?string $line = null): array {
+    static $log = [];
+    if ($line === '__reset__') $log = [];
+    elseif ($line !== null) $log[] = $line;
+    return $log;
+}
+
+/**
+ * Envoi SMTP. Essaie plusieurs réglages si le premier échoue :
+ * le port configuré puis l'autre (465 SSL ↔ 587 STARTTLS), et l'identifiant sous forme
+ * ASCII (xn--…) puis accentuée (kléos.org), avec AUTH LOGIN puis AUTH PLAIN.
+ */
 function smtp_send(string $to, string $message, array $c): void {
-    $host = ($c['smtp_secure'] === 'ssl' ? 'ssl://' : '') . $c['smtp_host'];
-    $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
-    $fp = @stream_socket_client("$host:{$c['smtp_port']}", $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
-    if (!$fp) throw new RuntimeException("Connexion SMTP impossible : $errstr");
+    smtp_log('__reset__');
+    $attempts = [[(int)$c['smtp_port'], $c['smtp_secure']]];
+    if ($c['smtp_secure'] === 'ssl') $attempts[] = [587, 'tls'];
+    elseif ($c['smtp_secure'] === 'tls') $attempts[] = [465, 'ssl'];
+    $users = array_values(array_unique(array_filter([$c['smtp_user'], $c['smtp_user_raw'] ?? ''])));
+    $last = null;
+    foreach ($attempts as [$port, $secure]) {
+        try {
+            smtp_session($to, $message, $c, $port, $secure, $users);
+            return;
+        } catch (SmtpConnectError $e) {
+            $last = $e; // problème de connexion : on essaie l'autre port
+            smtp_log('!! ' . $e->getMessage());
+        }
+    }
+    throw $last ?? new RuntimeException('SMTP : échec');
+}
+
+class SmtpConnectError extends RuntimeException {}
+
+function smtp_session(string $to, string $message, array $c, int $port, string $secure, array $users): void {
+    $host = ($secure === 'ssl' ? 'ssl://' : '') . $c['smtp_host'];
+    smtp_log("-- connexion $host:$port ($secure)");
+    $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $c['smtp_host']]]);
+    $fp = @stream_socket_client("$host:$port", $errno, $errstr, 12, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$fp) throw new SmtpConnectError("Connexion impossible à {$c['smtp_host']}:$port : $errstr ($errno)");
     stream_set_timeout($fp, 15);
     $read = function () use ($fp): array {
         $lines = '';
@@ -86,35 +122,58 @@ function smtp_send(string $to, string $message, array $c): void {
             $lines .= $line;
             if (strlen($line) < 4 || $line[3] === ' ') break;
         }
+        foreach (explode("\n", trim($lines)) as $l) smtp_log('S: ' . trim($l));
         return [(int)substr($lines, 0, 3), $lines];
     };
-    $cmd = function (string $line, array $expect) use ($fp, $read): string {
+    $send = function (string $line, string $shown = '') use ($fp) {
+        smtp_log('C: ' . ($shown ?: $line));
         fwrite($fp, $line . "\r\n");
+    };
+    $cmd = function (string $line, array $expect, string $shown = '') use ($send, $read): array {
+        $send($line, $shown);
         [$code, $resp] = $read();
-        if (!in_array($code, $expect, true)) throw new RuntimeException('SMTP : ' . trim($resp));
-        return $resp;
+        if (!in_array($code, $expect, true)) throw new RuntimeException('Le serveur SMTP a répondu : ' . trim($resp));
+        return [$code, $resp];
     };
     try {
         [$code, $resp] = $read();
-        if ($code !== 220) throw new RuntimeException('SMTP : ' . trim($resp));
-        $ehlo = 'EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'localhost');
-        $cmd($ehlo, [250]);
-        if ($c['smtp_secure'] === 'tls') {
+        if ($code !== 220) throw new SmtpConnectError('Accueil SMTP inattendu : ' . trim($resp));
+        $ehlo = 'EHLO ' . preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['SERVER_NAME'] ?? 'localhost');
+        [, $caps] = $cmd($ehlo, [250]);
+        if ($secure === 'tls') {
             $cmd('STARTTLS', [220]);
-            if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) throw new RuntimeException('STARTTLS a échoué');
-            $cmd($ehlo, [250]);
+            if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) throw new SmtpConnectError('STARTTLS a échoué');
+            [, $caps] = $cmd($ehlo, [250]);
         }
-        if ($c['smtp_user'] !== '') {
-            $cmd('AUTH LOGIN', [334]);
-            $cmd(base64_encode($c['smtp_user']), [334]);
-            $cmd(base64_encode($c['smtp_pass']), [235]);
+        if ($users && $c['smtp_pass'] !== '') {
+            $ok = false;
+            $methods = stripos($caps, 'PLAIN') !== false && stripos($caps, 'LOGIN') === false ? ['PLAIN'] : ['LOGIN', 'PLAIN'];
+            foreach ($users as $user) {
+                foreach ($methods as $m) {
+                    try {
+                        if ($m === 'LOGIN') {
+                            $cmd('AUTH LOGIN', [334]);
+                            $cmd(base64_encode($user), [334], "(identifiant $user)");
+                            $cmd(base64_encode($c['smtp_pass']), [235], '(mot de passe masqué)');
+                        } else {
+                            $cmd('AUTH PLAIN ' . base64_encode("\0$user\0" . $c['smtp_pass']), [235], "AUTH PLAIN (identifiant $user, mot de passe masqué)");
+                        }
+                        $ok = true;
+                        break 2;
+                    } catch (RuntimeException $e) {
+                        smtp_log('!! authentification refusée');
+                        // on remet la session dans un état propre avant l'essai suivant
+                        try { $cmd('RSET', [250]); } catch (RuntimeException $e2) { /* ignore */ }
+                    }
+                }
+            }
+            if (!$ok) throw new RuntimeException('Authentification SMTP refusée : vérifie smtp_user (adresse complète de la boîte) et smtp_pass (mot de passe de la boîte mail).');
         }
         $cmd('MAIL FROM:<' . $c['from'] . '>', [250]);
         $cmd('RCPT TO:<' . $to . '>', [250, 251]);
         $cmd('DATA', [354]);
-        // « dot-stuffing » : une ligne commençant par un point est doublée
         $data = preg_replace('/^\./m', '..', $message);
-        $cmd($data . "\r\n.", [250]);
+        $cmd($data . "\r\n.", [250], '(contenu du message)');
         $cmd('QUIT', [221]);
     } finally {
         fclose($fp);

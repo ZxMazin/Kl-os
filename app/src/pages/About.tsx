@@ -15,7 +15,7 @@ const FEATURES = [
 
 const FAQ = [
   ['Pour qui est Kléos ?', 'Pour les francophones qui apprennent l’allemand, en particulier les élèves de gymnase qui veulent passer du niveau B1 au C1. Le parcours commence à A1 et va jusqu’à C2 : le test de niveau te place au bon endroit.'],
-  ['Faut-il créer un compte ?', 'Non. Tu peux essayer sans compte : ta progression reste alors sur ton appareil. Avec un compte, elle est sauvegardée en ligne, synchronisée entre ton ordinateur et ton téléphone, et tu participes au classement.'],
+  ['Pourquoi faut-il un compte ?', 'Ton compte sauvegarde ta progression en ligne, la synchronise entre ton ordinateur et ton téléphone, et te fait participer au classement de ta classe. Si ta classe a un code d’invitation, demande-le à ton enseignant·e ou à l’administrateur du site.'],
   ['À quoi sert mon adresse e-mail ?', 'Uniquement à vérifier ton compte et à récupérer ton mot de passe si tu l’oublies. Elle n’est jamais affichée aux autres élèves.'],
   ['Quelles données sont enregistrées ?', 'Ton pseudo, ton e-mail, ta progression (réponses, scores, cartes) et ton XP. Il n’y a ni publicité ni pisteur. Tu peux supprimer ton compte à tout moment depuis ton profil.'],
   ['Ça marche sur téléphone ?', 'Oui : Kléos s’adapte à l’écran et s’installe comme une application, sur téléphone comme sur ordinateur. Une fois installée, elle fonctionne aussi hors ligne.'],
@@ -131,12 +131,11 @@ function AboutContent({ cta }: { cta?: React.ReactNode }) {
 }
 
 /** Page d'accueil publique, avant la connexion. */
-export function Landing({ onStart, onGuest }: { onStart: (mode: 'login' | 'register') => void; onGuest: () => void }) {
+export function Landing({ onStart }: { onStart: (mode: 'login' | 'register') => void }) {
   const cta = (
     <div className="cta">
       <button className="btn primary lg" onClick={() => onStart('register')}>Commencer</button>
       <button className="btn lg" onClick={() => onStart('login')}>J’ai déjà un compte</button>
-      <button className="btn ghost" onClick={onGuest}>Essayer sans compte</button>
     </div>
   );
   return (

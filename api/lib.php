@@ -206,7 +206,7 @@ function current_user(bool $required = true): ?array {
 }
 
 function require_admin(): array {
-    $u = verified_user();
+    $u = current_user();
     if ($u['role'] !== 'admin') fail(403, 'Réservé aux administrateurs.');
     return $u;
 }
@@ -239,7 +239,8 @@ function verification_required(): bool {
 /** Utilisateur connecté ET avec une adresse vérifiée (si la vérification est active). */
 function verified_user(): array {
     $u = current_user();
-    if (verification_required() && !(int)$u['email_verified']) fail(403, 'Vérifie d’abord ton adresse e-mail.');
+    // les administrateurs ne sont jamais bloqués (sinon impossible de réparer l'envoi d'e-mails)
+    if (verification_required() && !(int)$u['email_verified'] && $u['role'] !== 'admin') fail(403, 'Vérifie d’abord ton adresse e-mail.');
     return $u;
 }
 

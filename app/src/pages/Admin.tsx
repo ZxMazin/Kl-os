@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
-import { useAuth } from '../lib/auth';
+import { refreshMe, useAuth } from '../lib/auth';
 
 interface AdminUser {
   id: number;
@@ -95,6 +95,12 @@ export function AdminPage() {
         <p>Comptes, progression des élèves et annonces.</p>
       </div>
       {err && <div className="error-box">{err}</div>}
+      {auth.user.email && auth.user.emailVerified === false && (
+        <div className="info-box" style={{ marginBottom: 14 }}>
+          Ton adresse {auth.user.email} n’est pas encore vérifiée. En tant qu’admin tu n’es pas bloqué : utilise « Test des e-mails » ci-dessous pour trouver ce qui empêche l’envoi.
+        </div>
+      )}
+      <MailTest defaultTo={auth.user.email ?? ''} onVerified={load} />
       {stats && (
         <div className="grid grid-3">
           <div className="stat-tile"><span className="emoji">👥</span><div><div className="v">{stats.users}</div><div className="l">comptes</div></div></div>
@@ -202,6 +208,80 @@ export function AdminPage() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+interface MailResult {
+  ok: boolean;
+  to: string;
+  error?: string;
+  config: { driver: string; host: string; port: number; secure: string; user: string; from: string; passwordSet: boolean; openssl: boolean; php: string };
+  transcript: string[];
+}
+
+/** Diagnostic de l'envoi d'e-mails : affiche la conversation avec le serveur SMTP (sans mot de passe). */
+function MailTest({ defaultTo, onVerified }: { defaultTo: string; onVerified: () => void }) {
+  const auth = useAuth();
+  const [to, setTo] = useState(defaultTo);
+  const [res, setRes] = useState<MailResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const run = async (driver?: 'smtp' | 'mail') => {
+    setBusy(true);
+    setErr(null);
+    setRes(null);
+    try {
+      setRes(await api<MailResult>('admin/test-mail', { method: 'POST', body: { to, driver } }));
+    } catch (e: any) {
+      setErr(e?.message ?? 'Erreur');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="card" style={{ marginBottom: 14 }}>
+      <h2>✉️ Test des e-mails</h2>
+      <p className="muted" style={{ fontWeight: 600 }}>Envoie un e-mail de test et affiche ce que répond le serveur mail. Aucun mot de passe n’est affiché.</p>
+      <div className="row">
+        <input type="email" value={to} onChange={(e) => setTo(e.target.value)} placeholder="ton.adresse@exemple.ch" style={{ flex: 1, minWidth: 220 }} />
+        <button className="btn primary" disabled={busy || !to} onClick={() => run()}>{busy ? 'Envoi…' : 'Tester l’envoi'}</button>
+        <button className="btn small" disabled={busy || !to} onClick={() => run('mail')} title="Utilise la fonction mail() de PHP au lieu de SMTP">Essayer avec mail()</button>
+      </div>
+      {err && <div className="error-box" style={{ marginTop: 10 }}>{err}</div>}
+      {res && (
+        <div style={{ marginTop: 12 }}>
+          {res.ok ? (
+            <div className="info-box" style={{ background: 'var(--ok-soft)', color: 'var(--ok)' }}>
+              ✓ E-mail envoyé à {res.to} avec « {res.config.driver} ». Regarde ta boîte (et les spams).
+              {res.config.driver === 'mail' && ' Si ça marche avec mail(), mets \'driver\' => \'mail\' dans config.php.'}
+            </div>
+          ) : (
+            <div className="error-box">✗ {res.error}</div>
+          )}
+          <p className="muted" style={{ fontSize: '0.85rem', fontWeight: 700, margin: '10px 0 4px' }}>
+            Réglages lus : {res.config.driver} · {res.config.host}:{res.config.port} ({res.config.secure}) · identifiant {res.config.user || '(vide)'} · expéditeur {res.config.from || '(vide)'} ·
+            mot de passe {res.config.passwordSet ? 'présent' : 'ABSENT'} · OpenSSL {res.config.openssl ? 'oui' : 'NON'} · PHP {res.config.php}
+          </p>
+          {res.transcript.length > 0 && (
+            <pre style={{ background: 'var(--bg-2)', border: '2px solid var(--border)', borderRadius: 12, padding: 12, fontSize: '0.78rem', overflowX: 'auto', whiteSpace: 'pre-wrap', maxHeight: 300 }}>
+              {res.transcript.join('\n')}
+            </pre>
+          )}
+          {res.ok && auth?.user.emailVerified === false && (
+            <button
+              className="btn small"
+              onClick={async () => {
+                await api('admin/user', { method: 'POST', body: { id: auth.user.id, action: 'verify_email' } });
+                await refreshMe();
+                onVerified();
+              }}
+            >
+              Marquer mon adresse comme vérifiée
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
