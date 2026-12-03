@@ -15,23 +15,25 @@ return [
     'open_registration' => true,
     'invite_code' => '',              // ex. 'gymnase-4B' ; vide = pas de code demandé
     // ---------- E-mails (vérification des comptes, mot de passe oublié) ----------
-    // Sur Hostinger : hPanel → E-mails → crée une boîte, ex. noreply@ton-domaine.ch,
+    // Sur Hostinger : hPanel → E-mails → crée une boîte, ex. noreply@kléos.org,
     // puis mets son adresse et son mot de passe ci-dessous.
+    // kléos.org peut aussi s'écrire xn--klos-cpa.org (même domaine) : les deux fonctionnent.
     // Tant que 'driver' vaut 'none', aucun e-mail n'est envoyé et les comptes ne sont pas vérifiés.
     'mail' => [
         'driver'      => 'none',                  // 'smtp' (conseillé), 'mail' (fonction PHP), 'none'
-        'from'        => 'noreply@ton-domaine.ch',
+        'from'        => 'noreply@kléos.org',
         'from_name'   => 'Kléos',
         'smtp_host'   => 'smtp.hostinger.com',
         'smtp_port'   => 465,
         'smtp_secure' => 'ssl',                   // 465 = 'ssl' ; 587 = 'tls'
-        'smtp_user'   => 'noreply@ton-domaine.ch',
+        'smtp_user'   => 'noreply@kléos.org',
         'smtp_pass'   => 'MOT_DE_PASSE_DE_LA_BOITE_MAIL',
     ],
     // Exiger la vérification de l'adresse e-mail à l'inscription (si les e-mails sont activés).
     'require_email_verification' => true,
     // Adresse du site pour les liens dans les e-mails (vide = détectée automatiquement).
-    'site_url' => '',
+    // Le domaine accentué est accepté : il est converti en xn--klos-cpa.org.
+    'site_url' => 'https://kléos.org',
     // Origine autorisée pour le développement local (vide en production).
     'dev_origin' => '',
     'timezone' => 'Europe/Zurich',

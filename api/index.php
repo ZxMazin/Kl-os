@@ -144,7 +144,7 @@ function register(): array {
     rate_limit('reg:' . client_ip(), 10, 3600);
     $username = strtolower(str_in($b, 'username', 32));
     $display = str_in($b, 'displayName', 60) ?: $username;
-    $email = str_in($b, 'email', 190);
+    $email = normalize_email(str_in($b, 'email', 190));
     $pass = (string)($b['password'] ?? '');
     $count = (int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
     $first = $count === 0;
@@ -179,7 +179,7 @@ function register(): array {
 
 function login(): array {
     $b = body();
-    $login = strtolower(str_in($b, 'username', 190));
+    $login = strtolower(normalize_email(str_in($b, 'username', 190)));
     $pass = (string)($b['password'] ?? '');
     rate_limit('login:' . client_ip() . ':' . $login, 8, 600);
     $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
@@ -210,7 +210,7 @@ function update_me(): array {
     }
     $emailChanged = false;
     if (isset($b['email'])) {
-        $e = str_in($b, 'email', 190);
+        $e = normalize_email(str_in($b, 'email', 190));
         if ($e !== '' && !filter_var($e, FILTER_VALIDATE_EMAIL)) fail(400, 'Adresse e-mail invalide.');
         if (strcasecmp($e, (string)$u['email']) !== 0) {
             if ($e === '' && verification_required()) fail(400, 'Une adresse e-mail est nécessaire.');
@@ -245,7 +245,7 @@ function update_me(): array {
 
 function forgot(): array {
     if (!mail_enabled()) fail(400, 'La récupération par e-mail n’est pas activée. Demande un nouveau mot de passe à l’administrateur.');
-    $login = strtolower(str_in(body(), 'username', 190));
+    $login = strtolower(normalize_email(str_in(body(), 'username', 190)));
     rate_limit('forgot:' . client_ip(), 10, 3600);
     $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
     $q->execute([$login, $login]);
@@ -260,7 +260,7 @@ function forgot(): array {
 
 function reset_password(): array {
     $b = body();
-    $login = strtolower(str_in($b, 'username', 190));
+    $login = strtolower(normalize_email(str_in($b, 'username', 190)));
     $pass = (string)($b['password'] ?? '');
     rate_limit('reset:' . client_ip(), 15, 3600);
     if (strlen($pass) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');

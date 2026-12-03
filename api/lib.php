@@ -246,7 +246,12 @@ function verified_user(): array {
 /** Adresse publique du site (pour les liens dans les e-mails). */
 function site_url(): string {
     $cfg = trim((string)config()['site_url']);
-    if ($cfg !== '') return rtrim($cfg, '/') . '/';
+    if ($cfg !== '') {
+        // https://kléos.org → https://xn--klos-cpa.org (les liens dans les e-mails restent cliquables partout)
+        if (preg_match('#^(https?://)([^/]+)(.*)$#', $cfg, $m) && preg_match('/[^\x20-\x7e]/', $m[2]) && function_exists('idn_to_ascii'))
+            $cfg = $m[1] . (idn_to_ascii(mb_strtolower($m[2]), IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46) ?: $m[2]) . $m[3];
+        return rtrim($cfg, '/') . '/';
+    }
     $https = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
     $dir = rtrim(str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/api/index.php'))), '/');
     return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dir . '/';
@@ -300,4 +305,17 @@ function email_taken(string $email, int $exceptId = 0): bool {
     $q = db()->prepare('SELECT 1 FROM users WHERE LOWER(email) = ? AND id <> ?');
     $q->execute([strtolower($email), $exceptId]);
     return (bool)$q->fetch();
+}
+
+/** Adresse e-mail avec domaine accentué (ex. kléos.org) → forme ASCII (xn--klos-cpa.org) utilisable partout. */
+function normalize_email(string $email): string {
+    $email = trim($email);
+    $at = strrpos($email, '@');
+    if ($at === false) return $email;
+    $domain = substr($email, $at + 1);
+    if (preg_match('/[^\x20-\x7e]/', $domain) && function_exists('idn_to_ascii')) {
+        $ascii = idn_to_ascii(mb_strtolower($domain), IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+        if ($ascii) $domain = $ascii;
+    }
+    return substr($email, 0, $at + 1) . $domain;
 }

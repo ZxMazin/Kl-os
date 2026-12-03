@@ -35,8 +35,13 @@ Envoyer dans `public_html` : `index.html`, `sw.js`, `manifest.webmanifest`, `ico
      `config.php` n'est jamais dans Git et n'est jamais servi au navigateur. Les tables se créent toutes seules.
 4. Ouvrir le site et **créer le premier compte : il devient automatiquement administrateur** (menu « Admin »).
 
+### Domaine kléos.org
+Le domaine contient un accent : sa forme technique est **`xn--klos-cpa.org`** (même site). Les navigateurs
+affichent `kléos.org` ; l'API convertit automatiquement les adresses e-mail et `site_url` écrits avec l'accent.
+Conseil : si possible, réserve aussi `kleos.org` (sans accent) et redirige-le, car beaucoup le taperont sans « é ».
+
 ### E-mails : vérification des comptes et mot de passe oublié
-1. hPanel → **E-mails** → crée une boîte, par exemple `noreply@ton-domaine.ch`.
+1. hPanel → **E-mails** → crée une boîte, par exemple `noreply@kléos.org` (alias technique : `noreply@xn--klos-cpa.org`).
 2. Dans `api/config.php`, remplis la section `mail` (voir `config.sample.php`) :
    `driver => 'smtp'`, `smtp_host => 'smtp.hostinger.com'`, `smtp_port => 465`, `smtp_secure => 'ssl'`,
    `smtp_user` / `from` = l'adresse de la boîte, `smtp_pass` = son mot de passe.

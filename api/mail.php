@@ -50,6 +50,9 @@ function build_message(string $to, string $subject, string $text, string $html, 
 /** Envoie un e-mail ; lève une exception en cas d'échec. */
 function send_mail(string $to, string $subject, string $text, string $html): void {
     $c = mail_config();
+    $to = normalize_email($to);
+    $c['from'] = normalize_email((string)$c['from']);
+    $c['smtp_user'] = normalize_email((string)$c['smtp_user']);
     if (!filter_var($to, FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Adresse invalide');
     if ($c['from'] === '') $c['from'] = $c['smtp_user'] ?: 'noreply@' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
     switch ($c['driver']) {
