@@ -120,7 +120,6 @@ export function displayForms(c: VocabCard): string | undefined {
 // ---------- Parcours, lectures, oral ----------
 import curriculumData from '../content/curriculum.json';
 import speechData from '../content/speech.json';
-import bahnwaerter from '../content/books/bahnwaerter.json';
 import type { RuleBlock } from './types';
 
 export type LessonKind =
@@ -220,7 +219,14 @@ export interface Book {
   year: number;
   genre: string;
   epoch: string;
-  deck: string;
+  deck?: string;
+  /** langue du texte de base : 'de' (nouvelles fiches) ou 'fr' (Bahnwärter Thiel) */
+  lang?: 'de' | 'fr';
+  order?: number;
+  icon?: string;
+  color?: string;
+  surprise?: boolean;
+  scenario?: string;
   intro: RuleBlock[];
   chapters: { n: number; title: string; blocks: RuleBlock[]; keywords: string[] }[];
   characters: { name: string; desc: string }[];
@@ -231,6 +237,8 @@ export interface Book {
   prompts: string[];
 }
 interface BookDe {
+  title?: string;
+  epoch?: string;
   genre?: string;
   intro?: RuleBlock[];
   chapters?: { title: string; blocks: RuleBlock[] }[];
@@ -242,7 +250,9 @@ interface BookDe {
 function localizeBook(b: Book, o: BookDe): Book {
   return {
     ...b,
+    title: o.title ?? b.title,
     genre: o.genre ?? b.genre,
+    epoch: o.epoch ?? b.epoch,
     intro: o.intro ?? b.intro,
     chapters: b.chapters.map((c, i) => ({ ...c, title: o.chapters?.[i]?.title ?? c.title, blocks: o.chapters?.[i]?.blocks ?? c.blocks })),
     characters: b.characters.map((c, i) => ({ name: o.characters?.[i]?.name ?? c.name, desc: o.characters?.[i]?.desc ?? c.desc })),
@@ -251,5 +261,20 @@ function localizeBook(b: Book, o: BookDe): Book {
     quiz: b.quiz.map((e) => localizeExercise(e, o.quiz?.[e.id])),
   };
 }
-export const BOOKS = [DE ? localizeBook(bahnwaerter as unknown as Book, bahnwaerterDe as BookDe) : (bahnwaerter as unknown as Book)];
+// Fiches de lecture : base allemande + traduction française (content/fr/books), sauf Bahnwärter Thiel (base française + overlay allemand).
+const BOOK_FILES = import.meta.glob('../content/books/*.json', { eager: true, import: 'default' }) as Record<string, Book>;
+const BOOK_FR = import.meta.glob('../content/fr/books/*.json', { eager: true, import: 'default' }) as Record<string, BookDe>;
+const BOOK_DE: Record<string, BookDe> = { bahnwaerter: bahnwaerterDe as BookDe };
+const fileId = (path: string) => path.split('/').pop()!.replace('.json', '');
+const frOverlay = Object.fromEntries(Object.entries(BOOK_FR).map(([k, v]) => [fileId(k), v]));
+export const BOOKS: Book[] = Object.values(BOOK_FILES)
+  .map((b) => {
+    if (b.id === 'bahnwaerter') return { ...b, order: 1, icon: '🚂', color: '#5b6b7a', scenario: 'd-bahnwaerter' };
+    return b;
+  })
+  .map((b) => {
+    if ((b.lang ?? 'fr') === 'fr') return DE && BOOK_DE[b.id] ? localizeBook(b, BOOK_DE[b.id]) : b;
+    return !DE && frOverlay[b.id] ? localizeBook(b, frOverlay[b.id]) : b;
+  })
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 export const BOOK_BY_ID = new Map(BOOKS.map((b) => [b.id, b]));

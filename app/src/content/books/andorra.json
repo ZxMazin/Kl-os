@@ -1,0 +1,98 @@
+{
+  "id": "andorra",
+  "lang": "de",
+  "order": 6,
+  "icon": "🎭",
+  "color": "#9c3d54",
+  "surprise": true,
+  "title": "Andorra",
+  "author": "Max Frisch",
+  "year": 1961,
+  "genre": "Stück in zwölf Bildern (Drama)",
+  "epoch": "Nachkriegsliteratur, Schweizer Literatur",
+  "intro": [
+    { "p": "**Max Frisch** (1911–1991), Zürcher Architekt und Schriftsteller, zeigt in *Andorra* (Uraufführung 1961 im Schauspielhaus Zürich), wie ein **Vorurteil** einen Menschen zerstört. Der junge **Andri** wächst im erfundenen Kleinstaat Andorra auf und gilt als **Jude**, den sein Vater, der Lehrer, vor den „Schwarzen“ gerettet habe. Alle sagen ihm, wie „ein Jude“ sei — bis er es selbst glaubt. Doch Andri ist kein Jude: Er ist der uneheliche Sohn des Lehrers. Als die Schwarzen einmarschieren, wird er ermordet; die Andorraner fühlen sich unschuldig." },
+    { "table": { "head": ["Überblick", ""], "rows": [
+      ["Autor", "Max Frisch (1911–1991), Zürich"],
+      ["Uraufführung", "1961, Schauspielhaus Zürich"],
+      ["Gattung", "Drama in zwölf Bildern, mit Zeugenaussagen „an der Zeugenschranke“"],
+      ["Ort", "Andorra, ein erfundener Kleinstaat (nicht das echte Land)"],
+      ["Thema", "Vorurteil, Antisemitismus, Identität, Schuld und Mitläufertum"],
+      ["Leitgedanke", "„Du sollst dir kein Bildnis machen“ — ein Bibelgebot, das Frisch immer wieder aufgreift"]
+    ] } },
+    { "tip": "Überraschung! *Andorra* ist eine der meistgelesenen Schullektüren in der Schweiz und passt perfekt zu *Romulus*: zwei Schweizer Stücke über Schuld nach 1945." }
+  ],
+  "chapters": [
+    { "n": 1, "title": "Anfang — Das Bild vom Juden", "keywords": ["das Vorurteil", "der Tischler", "die Lehre", "weißeln", "das Geld"], "blocks": [
+      { "p": "**Barblin** weißelt vor dem Fest das Haus ihres Vaters — Andorra will „weiß“ und rein erscheinen. Andri, der Pflegesohn des Lehrers, möchte **Tischler** werden. Der Tischler verlangt eine unverschämt hohe Summe für die Lehre." },
+      { "p": "Andri baut einen guten Stuhl, doch der Geselle gibt ihn als seinen eigenen aus, und der Tischler glaubt ihm. Er schickt Andri in den **Verkauf**: „Juden“ könnten mit Geld umgehen. Das Vorurteil bestimmt, was man in Andri sieht." }
+    ] },
+    { "n": 2, "title": "Entwicklung — Liebe und Verbot", "keywords": ["die Heirat", "das Verbot", "die Lüge", "die Wahrheit", "die Identität"], "blocks": [
+      { "p": "Andri und **Barblin** lieben sich und wollen heiraten. Der **Lehrer verbietet** es, ohne den Grund zu nennen: Andri ist in Wahrheit sein eigener Sohn, Barblin also seine **Halbschwester**." },
+      { "p": "Andri deutet das Verbot als **Antisemitismus**. Er beginnt, das Bild, das andere von ihm haben, anzunehmen: Er beobachtet sich selbst und findet „jüdische“ Eigenschaften." }
+    ] },
+    { "n": 3, "title": "Wendepunkt — Die Wahrheit kommt zu spät", "keywords": ["die Señora", "der Stein", "annehmen", "zu spät", "der Pater"], "blocks": [
+      { "p": "Die **Señora** aus dem Land der Schwarzen kommt nach Andorra: Sie ist Andris **leibliche Mutter**. Der Lehrer hatte die Geschichte vom geretteten Judenkind erfunden, um seine Untreue zu verbergen und um als mutig zu gelten." },
+      { "p": "Der **Pater** versucht, Andri die Wahrheit zu sagen. Doch Andri hat das fremde Bild schon angenommen: Er will Jude sein. Die Señora wird durch einen **Steinwurf** getötet — man beschuldigt Andri." }
+    ] },
+    { "n": 4, "title": "Katastrophe — Die Judenschau", "keywords": ["der Einmarsch", "die Judenschau", "der Mitläufer", "die Schuld", "die Zeugenschranke"], "blocks": [
+      { "p": "Die **Schwarzen** marschieren ein. Bei der **„Judenschau“** müssen alle Andorraner barfuß mit schwarzem Tuch über den Platz gehen; ein „Judenschauer“ soll den Juden am Gang erkennen. Er zeigt auf Andri, der abgeführt und **getötet** wird." },
+      { "p": "Der Lehrer erhängt sich. Barblin wird wahnsinnig und weißelt den Platz. Zwischen den Bildern treten die Andorraner an die **Zeugenschranke** und rechtfertigen sich: „Ich bin nicht schuld …“ — keiner übernimmt Verantwortung." }
+    ] }
+  ],
+  "characters": [
+    { "name": "Andri", "desc": "Der junge Mann, der als „Judenkind“ gilt. Zuerst will er dazugehören; unter dem Druck der Vorurteile **nimmt er das fremde Bild an**. Seine Identität wird von außen gemacht." },
+    { "name": "Barblin", "desc": "Tochter des Lehrers, liebt Andri. Sie ist eine der wenigen, die zu ihm hält, wird aber vom Soldaten missbraucht und am Ende **wahnsinnig**." },
+    { "name": "Der Lehrer (Can)", "desc": "Andris leiblicher Vater. Seine **Lebenslüge** sollte mutig wirken, wird aber zur Ursache der Katastrophe. Er trinkt, schweigt zu lange und zerbricht." },
+    { "name": "Die Señora", "desc": "Andris Mutter aus dem Land der „Schwarzen“. Ihr Tod liefert den Vorwand, Andri zu beschuldigen." },
+    { "name": "Der Pater", "desc": "Meint es gut, macht sich aber auch ein **Bildnis** von Andri — er gesteht später seine Schuld ein." },
+    { "name": "Die Andorraner (Tischler, Wirt, Soldat, Doktor, Geselle, Jemand)", "desc": "Typen statt Individuen. Sie verkörpern **Mitläufertum, Feigheit und Antisemitismus** und reden sich an der Zeugenschranke heraus." }
+  ],
+  "motifs": [
+    { "name": "Das Weißeln", "desc": "Die Andorraner weißeln ihre Häuser: Bild für den Wunsch, **rein und unschuldig** zu erscheinen, während man Schuld überdeckt." },
+    { "name": "Das Bildnis", "desc": "„Du sollst dir kein Bildnis machen“: Jeder legt Andri auf ein Bild fest — und das Bild verändert ihn." },
+    { "name": "Die Zeugenschranke", "desc": "Brecht’sche Unterbrechung: Die Figuren sprechen zum Publikum und **verfremden** das Geschehen. Der Zuschauer soll urteilen." },
+    { "name": "Die Schwarzen", "desc": "Der übermächtige Nachbarstaat: Anspielung auf das **nationalsozialistische Deutschland**, ohne es zu nennen." }
+  ],
+  "context": [
+    { "h": "Ein Modell, kein Land" },
+    { "list": [
+      "Frisch betont: Andorra ist ein **Modell**, nicht das wirkliche Land. Es kann überall sein — auch in der Schweiz.",
+      "Das Stück zeigt den Mechanismus des **Antisemitismus** nach 1945, ohne direkt vom Holocaust zu erzählen.",
+      "Es fragt nach der Schuld der **Mitläufer** und der „neutralen“ Zuschauer."
+    ] },
+    { "h": "Episches Theater" },
+    { "list": [
+      "Einflüsse von **Bertolt Brecht**: Unterbrechungen, direkte Ansprache, Verfremdung.",
+      "Das Publikum soll nicht nur mitfühlen, sondern **nachdenken**."
+    ] },
+    { "tip": "Typische Aufgabe: Analysiere eine Aussage an der Zeugenschranke und erkläre, wie sich die Figur rechtfertigt." }
+  ],
+  "bausteine": [
+    "Das Drama „Andorra“ von Max Frisch wurde 1961 in Zürich uraufgeführt.",
+    "Im Mittelpunkt steht Andri, der fälschlicherweise für einen Juden gehalten wird.",
+    "Das Stück zeigt, wie Vorurteile die Identität eines Menschen verändern können.",
+    "An der Zeugenschranke rechtfertigen sich die Andorraner, ohne Verantwortung zu übernehmen.",
+    "Andorra ist kein reales Land, sondern ein Modell für jede Gesellschaft.",
+    "Der Leitgedanke lautet: „Du sollst dir kein Bildnis machen.“"
+  ],
+  "quiz": [
+    { "id": "an-01", "type": "mcq", "level": "B1", "q": "Was möchte Andri werden?", "options": ["Lehrer", "Tischler", "Soldat", "Arzt"], "a": 1, "why": "Er will Tischler werden; der Tischler schickt ihn in den Verkauf." },
+    { "id": "an-02", "type": "mcq", "level": "B1", "q": "Wen liebt Andri?", "options": ["die Señora", "Barblin", "die Mutter", "niemanden"], "a": 1, "why": "Barblin — die Tochter des Lehrers." },
+    { "id": "an-03", "type": "mcq", "level": "B1", "q": "Warum verbietet der Lehrer die Heirat?", "options": ["Weil Andri Jude ist.", "Weil Barblin Andris Halbschwester ist.", "Weil Andri arm ist.", "Weil Barblin zu jung ist."], "a": 1, "why": "Andri ist der leibliche Sohn des Lehrers." },
+    { "id": "an-04", "type": "mcq", "level": "B2", "q": "Wer ist die Señora?", "options": ["die Wirtin", "Andris leibliche Mutter", "Barblins Mutter", "eine Spionin"], "a": 1, "why": "Sie kommt aus dem Land der Schwarzen; Andri ist ihr Sohn." },
+    { "id": "an-05", "type": "classify", "level": "B2", "q": "Wahr oder falsch?", "cats": ["wahr", "falsch"], "items": [["Andri ist ein jüdisches Findelkind.", "falsch"], ["Andorra ist ein erfundenes Land.", "wahr"], ["Die Figuren sprechen an der Zeugenschranke.", "wahr"], ["Der Lehrer sagt Andri sofort die Wahrheit.", "falsch"], ["Bei der Judenschau wird Andri ausgewählt.", "wahr"]], "why": "Andri ist kein Jude; der Lehrer schweigt zu lange." },
+    { "id": "an-06", "type": "gap", "level": "B2", "q": "„Du sollst dir kein ___ machen.“", "a": [["Bildnis"]], "why": "das Bildnis — Leitgedanke bei Max Frisch." },
+    { "id": "an-07", "type": "mcq", "level": "B2", "q": "Wofür steht das Weißeln der Häuser?", "options": ["für Sauberkeit im Alltag", "für den Wunsch, unschuldig und rein zu erscheinen", "für ein Fest", "für den Frühling"], "a": 1, "why": "Man überdeckt Schuld mit weißer Farbe." },
+    { "id": "an-08", "type": "mcq", "level": "C1", "q": "Was ist die Funktion der Zeugenschranke?", "options": ["Sie erzählt die Vorgeschichte.", "Sie unterbricht das Spiel und zeigt, wie sich die Mitläufer rechtfertigen.", "Sie ist ein Gerichtssaal am Ende.", "Sie ist ein Liebesmonolog."], "a": 1, "why": "Verfremdung nach Brecht: Das Publikum soll urteilen." },
+    { "id": "an-09", "type": "gap", "level": "C1", "q": "Menschen, die Unrecht geschehen lassen, ohne aktiv mitzumachen, nennt man ___.", "a": [["Mitläufer"]], "why": "der Mitläufer, die Mitläufer." },
+    { "id": "an-10", "type": "mcq", "level": "C1", "q": "Warum nennt Frisch Andorra ein „Modell“?", "options": ["Weil es ein Spielzeugland ist.", "Weil der Mechanismus des Vorurteils überall vorkommen kann.", "Weil es in der Zukunft spielt.", "Weil es keine Figuren gibt."], "a": 1, "why": "Andorra kann jede Gesellschaft sein — auch die eigene." }
+  ],
+  "prompts": [
+    "Wer ist schuld an Andris Tod? Nenne mindestens drei Figuren und begründe.",
+    "Wie verändert sich Andri im Lauf des Stücks?",
+    "Was bedeutet „Du sollst dir kein Bildnis machen“ für dich im Alltag?",
+    "Warum heißen die Feinde nur „die Schwarzen“?",
+    "Vergleiche „Andorra“ mit „Romulus der Große“: Was sagen beide Stücke über Schuld?"
+  ]
+}

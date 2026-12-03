@@ -1,0 +1,99 @@
+{
+  "id": "romulus",
+  "lang": "de",
+  "order": 3,
+  "icon": "🐔",
+  "color": "#8a5a1f",
+  "deck": "gehoben",
+  "title": "Romulus der Große",
+  "author": "Friedrich Dürrenmatt",
+  "year": 1949,
+  "genre": "Komödie in vier Akten (Drama)",
+  "epoch": "Nachkriegsliteratur, Schweizer Literatur",
+  "intro": [
+    { "p": "**Friedrich Dürrenmatt** (1921–1990), Schweizer Dramatiker aus dem Kanton Bern, nennt sein Stück *Romulus der Große* eine **„ungeschichtliche historische Komödie“**. Uraufgeführt 1949 in Basel, später mehrmals überarbeitet. Im März 476 stehen die Germanen vor Rom — doch der letzte weströmische Kaiser **Romulus** kümmert sich nur um seine **Hühnerzucht**. Hinter der Komik steckt eine ernste Frage: Darf ein Staat, der selbst Unrecht begangen hat, von seinen Bürgern Opfer verlangen?" },
+    { "table": { "head": ["Überblick", ""], "rows": [
+      ["Autor", "Friedrich Dürrenmatt (1921–1990), Schweiz"],
+      ["Uraufführung", "1949, Stadttheater Basel (spätere Fassungen 1957 und 1964)"],
+      ["Gattung", "Komödie / Tragikomödie in vier Akten"],
+      ["Zeit und Ort", "15. und 16. März 476, Landsitz des Kaisers in Kampanien"],
+      ["Untertitel", "„Eine ungeschichtliche historische Komödie“"],
+      ["Thema", "Untergang eines Reiches, Schuld, Vaterlandsliebe, Verantwortung"]
+    ] } }
+  ],
+  "chapters": [
+    { "n": 1, "title": "Akt 1 — Der Kaiser und seine Hühner", "keywords": ["die Hühnerzucht", "der Untergang", "die Gleichgültigkeit", "der Hofstaat", "die Büste"], "blocks": [
+      { "p": "Der Präfekt **Spurius Titus Mamma** bringt nach tagelangem Ritt die Nachricht: Die Germanen haben das Heer besiegt und marschieren auf Rom. Romulus interessiert sich mehr für das **Frühstück** und die Eier seiner Hühner, die er nach Kaisern benennt. Die Staatskasse ist leer; Romulus verkauft die Büsten berühmter Römer an einen Kunsthändler." },
+      { "p": "Der oströmische Kaiser **Zeno** erscheint als Flüchtling und will Hilfe. Der Hof wirkt wie ein **komisches Theater**, während das Reich zerfällt." }
+    ] },
+    { "n": 2, "title": "Akt 2 — Das Angebot von Cäsar Rupf", "keywords": ["der Fabrikant", "die Hose", "das Lösegeld", "die Mitgift", "verweigern"], "blocks": [
+      { "p": "Der reiche Hosenfabrikant **Cäsar Rupf** bietet an, die Germanen mit Geld zu vertreiben — wenn er Romulus’ Tochter **Rea** heiraten darf. Rea liebt aber **Ämilian**, der aus germanischer Gefangenschaft zurückkehrt, abgemagert und verbittert." },
+      { "p": "Alle drängen Romulus, das Angebot anzunehmen. Romulus **lehnt ab**: Ein Staat, der nur noch durch einen Hosenfabrikanten gerettet werden kann, soll untergehen." }
+    ] },
+    { "n": 3, "title": "Akt 3 — Die Nacht der Verschwörung", "keywords": ["die Verschwörung", "der Richter", "die Schuld", "das Vaterland", "ertrinken"], "blocks": [
+      { "p": "In der Nacht spricht Romulus mit seiner Frau **Julia** und mit Rea. Er enthüllt sein Ziel: Er ist Kaiser geworden, um das Römische Reich **zu liquidieren**. Rom habe selbst andere Völker unterworfen und verdiene den Untergang — Romulus sieht sich als **Richter Roms**." },
+      { "p": "Ämilian und die Hofleute versuchen, Romulus zu **ermorden**. Der Ruf „Die Germanen kommen!“ lässt sie fliehen. Julia und Rea fliehen nach Sizilien und **ertrinken** auf dem Weg." }
+    ] },
+    { "n": 4, "title": "Akt 4 — Odoaker", "keywords": ["der Germanenfürst", "die Pensionierung", "der Neffe", "sich unterwerfen", "die Ironie"], "blocks": [
+      { "p": "Romulus erwartet ruhig den Tod. Doch der Germanenfürst **Odoaker** ist selbst ein friedlicher **Hühnerzüchter**. Er will sich Romulus **unterwerfen**, weil er seinen kriegerischen Neffen **Theoderich** fürchtet." },
+      { "p": "Beide Pläne scheitern: Romulus darf nicht sterben, Odoaker nicht abdanken. Romulus wird **pensioniert** und lebt fortan in einer Villa; Odoaker wird König von Italien. Das Ende ist bitter-ironisch: Der Plan des „großen“ Romulus führt zu einer weniger heldenhaften Zukunft, als er dachte." }
+    ] }
+  ],
+  "characters": [
+    { "name": "Romulus Augustus", "desc": "Letzter Kaiser Westroms. Wirkt **faul und gleichgültig**, ist aber in Wahrheit ein **mutiger Moralist**: Er will das schuldige Reich bewusst untergehen lassen. Am Ende scheitert er an der Wirklichkeit." },
+    { "name": "Julia", "desc": "Die Kaiserin, ehrgeizig und auf **Macht und Staat** fixiert. Sie hat Romulus aus Machtgier geheiratet." },
+    { "name": "Rea", "desc": "Tochter des Kaisers. Sie liebt Ämilian und spielt Theater (Antigone). Sie wäre bereit, sich für das Vaterland zu **opfern** und Rupf zu heiraten." },
+    { "name": "Ämilian", "desc": "Reas Verlobter, kehrt aus der Gefangenschaft zurück. Verkörpert den **fanatischen Patriotismus**, der zum Mordversuch führt." },
+    { "name": "Cäsar Rupf", "desc": "Hosenfabrikant aus Germanien, Symbol des **Kapitals**: Er will Rom kaufen wie eine Firma." },
+    { "name": "Odoaker", "desc": "Germanenfürst und Hühnerzüchter, friedlich und klug — der **Spiegel** von Romulus. Auch er wird von der Geschichte gezwungen, gegen seinen Willen zu handeln." },
+    { "name": "Zeno der Isaurier", "desc": "Oströmischer Kaiser auf der Flucht, gefangen in leeren Zeremonien und Formeln." }
+  ],
+  "motifs": [
+    { "name": "Die Hühner", "desc": "Romulus benennt sie nach Kaisern; nur „Odoaker“ legt gut. Die Hühner zeigen ironisch den **Verfall der Macht** — und verbinden Romulus mit Odoaker." },
+    { "name": "Die Büsten", "desc": "Romulus verkauft die Büsten der großen Römer: Die **Geschichte** ist zur Ware geworden." },
+    { "name": "Das Groteske", "desc": "Für Dürrenmatt ist die Welt nur noch als **Komödie** darstellbar: Das Ernste erscheint im Lächerlichen." },
+    { "name": "Die Hose", "desc": "Rupfs Hosen stehen für die **moderne Wirtschaft**, die die alten Ideale ersetzt." }
+  ],
+  "context": [
+    { "h": "Dürrenmatt und die Komödie" },
+    { "list": [
+      "Dürrenmatt: Die Welt sei zu chaotisch für die **Tragödie**; „uns kommt nur noch die Komödie bei“.",
+      "Das **Groteske** verbindet Komik und Schrecken.",
+      "Die Handlung nimmt die **„schlimmstmögliche Wendung“** — ein Gedanke, den Dürrenmatt später formuliert (*Die Physiker*)."
+    ] },
+    { "h": "Geschichte und Gegenwart (1949)" },
+    { "list": [
+      "Das Stück entsteht kurz nach dem **Zweiten Weltkrieg**: Man kann es als Kritik an Nationalismus und blindem „Opfer für das Vaterland“ lesen.",
+      "„Ungeschichtlich“: Dürrenmatt erfindet frei — der historische Romulus war ein Kind.",
+      "Für Schweizer Leser: Die neutrale Schweiz stellt Fragen nach Schuld und Verantwortung von außen."
+    ] },
+    { "tip": "Typische Aufgabe: Romulus’ Rolle als „Richter Roms“ erklären und beurteilen, ob er ein Held oder ein Versager ist." }
+  ],
+  "bausteine": [
+    "In der Komödie „Romulus der Große“ von Friedrich Dürrenmatt geht es um den Untergang des Weströmischen Reiches.",
+    "Auf den ersten Blick wirkt Romulus faul und gleichgültig, in Wahrheit verfolgt er jedoch einen klaren Plan.",
+    "Romulus versteht sich als Richter Roms, weil das Reich selbst Unrecht begangen hat.",
+    "Durch das Groteske gelingt es Dürrenmatt, ernste Fragen komisch darzustellen.",
+    "Die Begegnung mit Odoaker stellt eine ironische Wendung dar.",
+    "Man kann das Stück als Kritik am blinden Patriotismus lesen."
+  ],
+  "quiz": [
+    { "id": "ro-01", "type": "mcq", "level": "B1", "q": "Was ist Romulus’ Hobby?", "options": ["Pferdezucht", "Hühnerzucht", "Malerei", "Jagd"], "a": 1, "why": "Er züchtet Hühner und benennt sie nach Kaisern." },
+    { "id": "ro-02", "type": "mcq", "level": "B1", "q": "Wer will Rom mit Geld retten?", "options": ["Zeno", "Odoaker", "Cäsar Rupf", "Ämilian"], "a": 2, "why": "Der Hosenfabrikant Cäsar Rupf — wenn er Rea heiraten darf." },
+    { "id": "ro-03", "type": "mcq", "level": "B1", "q": "Wann spielt das Stück?", "options": ["im Jahr 44 v. Chr.", "im März 476", "im Jahr 1949", "im Mittelalter"], "a": 1, "why": "15.–16. März 476, Untergang Westroms." },
+    { "id": "ro-04", "type": "mcq", "level": "B2", "q": "Warum lehnt Romulus Rupfs Angebot ab?", "options": ["Er hasst Hosen.", "Das Reich soll untergehen, weil es schuldig ist.", "Rea will nicht.", "Er hat genug Geld."], "a": 1, "why": "Er will das Reich bewusst liquidieren." },
+    { "id": "ro-05", "type": "classify", "level": "B2", "q": "In welchem Akt passiert das?", "cats": ["Akt 1", "Akt 2", "Akt 3", "Akt 4"], "items": [["Spurius Titus Mamma bringt die schlechte Nachricht.", "Akt 1"], ["Rupf macht sein Angebot.", "Akt 2"], ["Die Hofleute wollen Romulus ermorden.", "Akt 3"], ["Odoaker will sich unterwerfen.", "Akt 4"]], "why": "1: Nachricht · 2: Rupf · 3: Nacht und Verschwörung · 4: Odoaker." },
+    { "id": "ro-06", "type": "mcq", "level": "B2", "q": "Was haben Romulus und Odoaker gemeinsam?", "options": ["Beide wollen Krieg.", "Beide sind Hühnerzüchter und lieben den Frieden.", "Beide sind Fabrikanten.", "Beide wollen Rea heiraten."], "a": 1, "why": "Odoaker ist ein Spiegelbild von Romulus." },
+    { "id": "ro-07", "type": "gap", "level": "B2", "q": "Romulus sieht sich als ___ Roms.", "a": [["Richter"]], "why": "der Richter: Er richtet über die Schuld des Reiches." },
+    { "id": "ro-08", "type": "mcq", "level": "C1", "q": "Was bedeutet „ungeschichtliche historische Komödie“?", "options": ["Das Stück erzählt die Geschichte genau.", "Ein historischer Stoff wird frei erfunden und modern gedeutet.", "Es ist eine Tragödie.", "Es spielt in der Zukunft."], "a": 1, "why": "Dürrenmatt nutzt Geschichte als Material, nicht als Dokument." },
+    { "id": "ro-09", "type": "gap", "level": "C1", "q": "Die Mischung aus Komik und Schrecken nennt man das ___.", "a": [["Groteske"]], "why": "das Groteske — zentral bei Dürrenmatt." },
+    { "id": "ro-10", "type": "mcq", "level": "C1", "q": "Wie endet das Stück für Romulus?", "options": ["Er stirbt als Held.", "Er wird pensioniert.", "Er wird König von Italien.", "Er flieht nach Sizilien."], "a": 1, "why": "Ironisches Ende: kein heroischer Tod, sondern Pension." }
+  ],
+  "prompts": [
+    "Ist Romulus ein Held oder ein Versager? Begründe deine Meinung.",
+    "Warum findet Romulus, dass Rom untergehen soll?",
+    "Vergleiche Romulus und Odoaker.",
+    "Was ist komisch an dem Stück, und was ist ernst?",
+    "Was sagt das Stück über Vaterlandsliebe? Bezieh dich auf Ämilian."
+  ]
+}

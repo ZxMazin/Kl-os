@@ -1,0 +1,92 @@
+{
+  "id": "22bahnen",
+  "lang": "de",
+  "order": 5,
+  "icon": "🏊",
+  "color": "#1f7fa8",
+  "title": "22 Bahnen",
+  "author": "Caroline Wahl",
+  "year": 2023,
+  "genre": "Roman (Gegenwartsroman)",
+  "epoch": "Gegenwartsliteratur",
+  "intro": [
+    { "p": "*22 Bahnen* (2023) ist der Debütroman von **Caroline Wahl** (geb. 1995) und wurde schnell zum Bestseller. Die Ich-Erzählerin **Tilda** studiert Mathematik, arbeitet an der Supermarktkasse und kümmert sich um ihre kleine Schwester **Ida**, weil die **alkoholkranke Mutter** dazu nicht fähig ist. Halt gibt ihr eine Routine: jeden Tag **22 Bahnen** im Freibad. Als ihr eine Doktorandenstelle in **Berlin** angeboten wird und **Viktor** auftaucht, gerät ihr streng geordnetes Leben ins Wanken." },
+    { "table": { "head": ["Überblick", ""], "rows": [
+      ["Autorin", "Caroline Wahl (geb. 1995)"],
+      ["Erscheinung", "2023"],
+      ["Gattung", "Roman; Fortsetzung aus Idas Sicht: *Windstärke 17* (2024)"],
+      ["Erzählerin", "Ich-Erzählerin Tilda, im Präsens, sehr direkt und lakonisch"],
+      ["Ort", "eine deutsche Kleinstadt („diese Stadt“): Wohnung, Supermarkt, Freibad, Uni"],
+      ["Themen", "Verantwortung, Geschwisterliebe, Sucht in der Familie, Trauer, Freiheit"]
+    ] } },
+    { "tip": "Der Roman ist urheberrechtlich geschützt: Hier stehen nur eigene Zusammenfassungen. Prüfe Details (Namen, Reihenfolge) immer im Buch selbst." }
+  ],
+  "chapters": [
+    { "n": 1, "title": "Teil 1 — Routine als Rettung", "keywords": ["die Bahn", "das Freibad", "die Supermarktkasse", "die Verantwortung", "die Routine"], "blocks": [
+      { "p": "Tilda organisiert ihr Leben mit Zahlen und festen Abläufen: Uni, Schichten an der Kasse, Schwimmen. Zu Hause schützt sie die zehnjährige **Ida** vor den Launen der **trinkenden Mutter**. Die Wohnung ist ein Ort der Angst, das Freibad ein Ort der Ruhe." },
+      { "p": "Die Mathematik und das Zählen der Bahnen geben Tilda **Kontrolle** in einer Welt, die sie sonst nicht kontrollieren kann." }
+    ] },
+    { "n": 2, "title": "Teil 2 — Viktor und die Vergangenheit", "keywords": ["die Trauer", "der Unfall", "sich verlieben", "die Nähe", "verdrängen"], "blocks": [
+      { "p": "Im Freibad taucht **Viktor** auf, der ältere Bruder von **Ivan**, einem verstorbenen Freund aus Tildas Jugend. Beide tragen eine **Trauer** mit sich, über die sie lange nicht sprechen." },
+      { "p": "Zwischen Tilda und Viktor entsteht eine vorsichtige **Liebesgeschichte**. Zum ersten Mal lässt Tilda jemanden an sich heran — und merkt, wie erschöpft sie eigentlich ist." }
+    ] },
+    { "n": 3, "title": "Teil 3 — Gehen oder bleiben?", "keywords": ["die Doktorandenstelle", "das Dilemma", "loslassen", "die Zukunft", "die Schuld"], "blocks": [
+      { "p": "Tilda bekommt die Chance auf eine **Promotion in Berlin**. Doch wer passt dann auf Ida auf? Das zentrale **Dilemma** des Romans: eigene Zukunft oder Verantwortung für die Schwester." },
+      { "p": "Eine Krise mit der Mutter zwingt Tilda zur Entscheidung. Am Ende lernt sie, **Hilfe anzunehmen** und auch an sich selbst zu denken. Der Schluss ist leise und **hoffnungsvoll**." }
+    ] }
+  ],
+  "characters": [
+    { "name": "Tilda", "desc": "Ich-Erzählerin, Mathematikstudentin. **Diszipliniert, ironisch, verschlossen**. Sie übernimmt die Elternrolle für Ida (Parentifizierung) und stellt eigene Wünsche zurück." },
+    { "name": "Ida", "desc": "Tildas zehnjährige Schwester, **fantasievoll** (sie malt) und verletzlich. Ihre Beziehung zu Tilda ist das Herz des Romans." },
+    { "name": "Die Mutter", "desc": "**Alkoholkrank**, launisch, mal liebevoll, mal grausam. Sie wird nicht als Monster gezeigt, sondern als kranker Mensch, der seine Kinder überfordert." },
+    { "name": "Viktor", "desc": "Ivans älterer Bruder. Er trauert ebenfalls und wird für Tilda zum Gegenüber, mit dem sie **Schmerz und Nähe** teilen kann." },
+    { "name": "Ivan", "desc": "Ein verstorbener Freund aus Tildas Jugend. Abwesend, aber prägend: Sein Tod ist eine **offene Wunde** für Tilda und Viktor." }
+  ],
+  "motifs": [
+    { "name": "Das Schwimmen / die 22 Bahnen", "desc": "Ritual der **Selbstkontrolle** und Flucht aus dem Alltag. Im Wasser ist Tilda frei — und doch schwimmt sie immer im Kreis." },
+    { "name": "Zahlen und Mathematik", "desc": "Ordnung gegen das **Chaos** der Familie. Tilda zählt, um nicht zu fühlen." },
+    { "name": "Die Stadt", "desc": "„Diese Stadt“ steht für **Enge** und Stillstand; Berlin steht für Aufbruch." },
+    { "name": "Idas Bilder", "desc": "Idas Zeichnungen zeigen, was sie nicht aussprechen kann, und ihre eigene Stärke." }
+  ],
+  "context": [
+    { "h": "Ein Gegenwartsroman" },
+    { "list": [
+      "Ein **junger Ton**: kurze Sätze, Alltagssprache, Ironie, Präsens.",
+      "Themen der Gegenwart: **Kinder suchtkranker Eltern**, psychische Belastung, Care-Arbeit junger Erwachsener.",
+      "Der Roman wurde ein Bestseller und erreichte viele junge Leser, auch über soziale Medien."
+    ] },
+    { "h": "Für die Analyse" },
+    { "list": [
+      "Erzählperspektive: Was bewirkt die **Ich-Erzählung im Präsens**? (Nähe, Unmittelbarkeit, aber nur Tildas Sicht.)",
+      "Figurenkonstellation: Tilda zwischen **Ida**, der **Mutter** und **Viktor**.",
+      "Symbolik des **Wassers** und der Zahl 22."
+    ] }
+  ],
+  "bausteine": [
+    "Der Roman „22 Bahnen“ von Caroline Wahl erschien 2023 und erzählt von der Studentin Tilda.",
+    "Tilda übernimmt die Verantwortung für ihre kleine Schwester, weil die Mutter alkoholkrank ist.",
+    "Das tägliche Schwimmen dient Tilda als Ritual, um die Kontrolle zu behalten.",
+    "Der Roman zeigt das Dilemma zwischen Pflichtgefühl und dem Wunsch nach einem eigenen Leben.",
+    "Durch die Ich-Perspektive erlebt der Leser Tildas Gefühle sehr unmittelbar.",
+    "Das Ende des Romans ist offen, aber hoffnungsvoll."
+  ],
+  "quiz": [
+    { "id": "zb-01", "type": "mcq", "level": "B1", "q": "Wie viele Bahnen schwimmt Tilda jeden Tag?", "options": ["12", "20", "22", "50"], "a": 2, "why": "22 Bahnen — daher der Titel." },
+    { "id": "zb-02", "type": "mcq", "level": "B1", "q": "Was studiert Tilda?", "options": ["Medizin", "Mathematik", "Kunst", "Jura"], "a": 1, "why": "Mathematik: Zahlen geben ihr Halt." },
+    { "id": "zb-03", "type": "mcq", "level": "B1", "q": "Um wen kümmert sich Tilda?", "options": ["um ihren Vater", "um ihre Schwester Ida", "um Viktor", "um ihre Großmutter"], "a": 1, "why": "Ida ist zehn; die Mutter ist alkoholkrank." },
+    { "id": "zb-04", "type": "mcq", "level": "B1", "q": "Wo arbeitet Tilda?", "options": ["im Schwimmbad", "an der Supermarktkasse", "in einer Bank", "in einer Schule"], "a": 1, "why": "Sie arbeitet an der Kasse, um Geld zu verdienen." },
+    { "id": "zb-05", "type": "mcq", "level": "B2", "q": "Wer ist Viktor?", "options": ["Tildas Professor", "der Bruder des verstorbenen Ivan", "Idas Vater", "ein Kollege aus dem Supermarkt"], "a": 1, "why": "Viktor ist Ivans älterer Bruder; beide Figuren verbindet die Trauer." },
+    { "id": "zb-06", "type": "mcq", "level": "B2", "q": "Was ist Tildas großes Dilemma?", "options": ["Sie muss zwischen zwei Männern wählen.", "Eine Stelle in Berlin oder bei Ida bleiben?", "Sie will mit dem Schwimmen aufhören.", "Sie verliert ihre Arbeit."], "a": 1, "why": "Eigene Zukunft vs. Verantwortung für die Schwester." },
+    { "id": "zb-07", "type": "gap", "level": "B2", "q": "Die Mutter ist ___krank.", "a": [["alkohol", "Alkohol"]], "why": "alkoholkrank = an Alkoholsucht erkrankt." },
+    { "id": "zb-08", "type": "mcq", "level": "C1", "q": "Wie wirkt die Ich-Erzählung im Präsens?", "options": ["distanziert und objektiv", "unmittelbar und nah an Tildas Gefühlen", "märchenhaft", "allwissend"], "a": 1, "why": "Präsens + Ich-Form = Nähe und Unmittelbarkeit." },
+    { "id": "zb-09", "type": "gap", "level": "C1", "q": "Wenn ein Kind die Rolle der Eltern übernimmt, spricht man von ___.", "a": [["Parentifizierung"]], "why": "die Parentifizierung — Fachbegriff für die Rollenumkehr." },
+    { "id": "zb-10", "type": "mcq", "level": "C1", "q": "Was symbolisiert das Schwimmen?", "options": ["Sport und Erfolg", "Kontrolle und Flucht, aber auch Stillstand", "Reichtum", "die Liebe zu Viktor"], "a": 1, "why": "Im Wasser ist Tilda frei — und schwimmt doch im Kreis." }
+  ],
+  "prompts": [
+    "Beschreibe Tildas Alltag. Was gibt ihr Halt?",
+    "Soll Tilda nach Berlin gehen? Nimm Stellung mit „einerseits … andererseits“.",
+    "Wie wird die Mutter dargestellt? Ist sie nur „böse“?",
+    "Was bedeutet die Beziehung zu Viktor für Tilda?",
+    "Welche Rolle spielt das Wasser im Roman?"
+  ]
+}

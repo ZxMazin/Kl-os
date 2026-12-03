@@ -1,0 +1,95 @@
+{
+  "id": "verwandlung",
+  "lang": "de",
+  "order": 2,
+  "icon": "🪲",
+  "color": "#3d5a80",
+  "title": "Die Verwandlung",
+  "author": "Franz Kafka",
+  "year": 1915,
+  "genre": "Erzählung (Novelle), 3 Teile",
+  "epoch": "Moderne / Expressionismus",
+  "intro": [
+    { "p": "**Franz Kafka** (1883–1924), deutschsprachiger Schriftsteller aus Prag, veröffentlicht *Die Verwandlung* 1915. Der Handlungsreisende **Gregor Samsa** erwacht eines Morgens als riesiges Ungeziefer. Das Unglaubliche wird nüchtern erzählt — und gerade das macht den Text so beunruhigend. Im Zentrum steht nicht das Warum der Verwandlung, sondern die Frage, wie die **Familie** auf den nutzlos gewordenen Sohn reagiert." },
+    { "table": { "head": ["Überblick", ""], "rows": [
+      ["Autor", "Franz Kafka (1883–1924), Prag"],
+      ["Erscheinung", "1915"],
+      ["Gattung", "Erzählung (oft als Novelle bezeichnet), 3 Teile"],
+      ["Epoche", "Klassische Moderne, Nähe zum Expressionismus"],
+      ["Ort", "die Wohnung der Familie Samsa, vor allem Gregors Zimmer"],
+      ["Erzähler", "Er-Erzähler, fast immer aus Gregors Perspektive (personal)"]
+    ] } },
+    { "ex": ["Erster Satz: „Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.“"] }
+  ],
+  "chapters": [
+    { "n": 1, "title": "Teil I — Das Erwachen", "keywords": ["das Ungeziefer", "der Handlungsreisende", "der Prokurist", "die Pflicht", "verwandelt"], "blocks": [
+      { "p": "Gregor erwacht als Käfer. Seine erste Sorge gilt nicht seinem Körper, sondern dem **Zug**, den er verpasst hat: Er ist **Handlungsreisender** und ernährt mit seinem Gehalt die ganze Familie, deren Schulden er beim Chef abbezahlt." },
+      { "p": "Der **Prokurist** der Firma erscheint und droht mit Entlassung. Als Gregor die Tür öffnet, flieht der Prokurist entsetzt, die Mutter fällt in Ohnmacht, und der **Vater** treibt Gregor mit einem Stock in sein Zimmer zurück — Gregor wird dabei verletzt." }
+    ] },
+    { "n": 2, "title": "Teil II — Die Isolation", "keywords": ["die Schwester", "die Geige", "der Apfel", "ausräumen", "die Ernährung"], "blocks": [
+      { "p": "Die Schwester **Grete** versorgt Gregor mit Essen und probiert aus, was er mag. Gregor erfährt, dass die Familie doch etwas **Geld gespart** hat — er hätte also nicht so hart arbeiten müssen. Langsam gewöhnt er sich an seinen Körper und kriecht an Wänden und Decke." },
+      { "p": "Grete und die Mutter **räumen sein Zimmer aus**, damit er mehr Platz hat. Gregor klammert sich an ein Bild an der Wand: Er will seine menschliche Vergangenheit nicht verlieren. Der Vater, der inzwischen wieder arbeitet und eine Uniform trägt, **bombardiert Gregor mit Äpfeln**; ein Apfel bleibt in seinem Rücken stecken." }
+    ] },
+    { "n": 3, "title": "Teil III — Der Tod", "keywords": ["die Zimmerherren", "die Last", "loswerden", "die Bedienerin", "die Erleichterung"], "blocks": [
+      { "p": "Die Familie nimmt **drei Zimmerherren** auf und arbeitet hart. Gregors Zimmer wird zur Rumpelkammer, man vernachlässigt ihn. Als Grete den Herren auf der **Geige** vorspielt, kriecht Gregor angezogen von der Musik ins Wohnzimmer; die Zimmerherren kündigen empört." },
+      { "p": "Nun erklärt Grete: Man müsse versuchen, **es** loszuwerden — sie nennt ihren Bruder nicht mehr „er“. In der Nacht stirbt Gregor, „mit Rührung und Liebe“ an seine Familie denkend. Die **Bedienerin** findet ihn am Morgen. Die Familie macht erleichtert einen Ausflug aufs Land und bemerkt, dass Grete zu einer jungen Frau aufgeblüht ist." }
+    ] }
+  ],
+  "characters": [
+    { "name": "Gregor Samsa", "desc": "Handlungsreisender, der für die Schulden der Familie arbeitet. **Pflichtbewusst und selbstlos**, aber innerlich unfrei. Nach der Verwandlung bleibt er menschlich im Denken, wird aber von allen nur noch als **Last** gesehen." },
+    { "name": "Grete Samsa", "desc": "Die 17-jährige Schwester. Zuerst **fürsorglich**, dann zunehmend genervt; am Ende fordert sie, Gregor loszuwerden. Ihre Entwicklung verläuft **gegenläufig** zu Gregors: Sie wird selbstständig, während er verfällt." },
+    { "name": "Der Vater", "desc": "Zu Beginn alt und bequem, lässt sich von Gregor versorgen. Nach der Verwandlung wird er wieder **stark und autoritär** (Uniform) und verletzt Gregor zweimal. Er verkörpert die **Macht des Vaters**, ein zentrales Thema bei Kafka." },
+    { "name": "Die Mutter", "desc": "Asthmatisch und schwach, schwankt zwischen **Liebe** und **Entsetzen**. Sie will Gregor sehen, fällt aber beim Anblick in Ohnmacht." },
+    { "name": "Der Prokurist", "desc": "Vertreter der **Arbeitswelt**: Er erscheint sofort, als Gregor einmal zu spät ist, und verkörpert Misstrauen und Druck der Firma." },
+    { "name": "Die Zimmerherren", "desc": "Drei bärtige, pedantische Untermieter. Sie zeigen, wie die Familie sich nach außen anpasst, und lösen mit ihrer Kündigung das Ende aus." }
+  ],
+  "motifs": [
+    { "name": "Die Verwandlung", "desc": "Bild für **Entfremdung**: Gregor war schon vorher ein „Insekt“ im Getriebe der Arbeit — die Verwandlung macht seine Lage nur sichtbar. Sie wird nie erklärt." },
+    { "name": "Die Tür", "desc": "Grenze zwischen Gregor und der Familie. Wer sie öffnet oder schließt, hat die **Macht**; sie zeigt die wachsende **Isolation**." },
+    { "name": "Der Apfel", "desc": "Der Apfel im Rücken erinnert an den **Sündenfall** und an Strafe. Die faulende Wunde führt zu Gregors langsamen Tod." },
+    { "name": "Die Musik (Geige)", "desc": "Gretes Geigenspiel weckt in Gregor eine Sehnsucht nach etwas Höherem: „War er ein Tier, da ihn Musik so ergriff? Ihm war, als zeige sich ihm der Weg zu der ersehnten unbekannten Nahrung.“" },
+    { "name": "Das Bild der Dame im Pelz", "desc": "Das einzige Objekt, das Gregor verteidigt: Rest seines **menschlichen** Lebens und seiner Wünsche." }
+  ],
+  "context": [
+    { "h": "Kafka und die Moderne" },
+    { "list": [
+      "Kafka schreibt auf Deutsch in **Prag** (Österreich-Ungarn), als Teil einer jüdischen, deutschsprachigen Minderheit.",
+      "Er arbeitet tagsüber in einer **Versicherungsanstalt** und schreibt nachts — die Spannung zwischen Brotberuf und Schreiben spiegelt sich in Gregor.",
+      "Sein Verhältnis zum **dominanten Vater** prägt viele Texte (vgl. *Brief an den Vater*, 1919)."
+    ] },
+    { "h": "Typisch „kafkaesk“" },
+    { "list": [
+      "Das **Unmögliche** wird ganz sachlich erzählt; niemand fragt nach dem Warum.",
+      "Der Mensch ist **ohnmächtig** gegenüber Familie, Arbeit, Bürokratie.",
+      "Viele Deutungen sind möglich: **sozial** (Entfremdung durch Arbeit), **psychologisch** (Vater-Sohn-Konflikt), **biografisch**, **religiös**."
+    ] },
+    { "tip": "In der Analyse: nicht nur nacherzählen, sondern **deuten**. Zeige an einer Textstelle, wie die Familie Gregor immer weniger als Menschen behandelt (er → es)." }
+  ],
+  "bausteine": [
+    "Die Erzählung „Die Verwandlung“ von Franz Kafka erschien 1915 und gehört zur literarischen Moderne.",
+    "Im Mittelpunkt steht der Handlungsreisende Gregor Samsa, der sich eines Morgens in ein Ungeziefer verwandelt.",
+    "Auffällig ist, dass das Unglaubliche völlig nüchtern erzählt wird.",
+    "Die Verwandlung kann als Bild für die Entfremdung des Menschen in der Arbeitswelt gedeutet werden.",
+    "Während Gregor immer schwächer wird, entwickelt sich Grete zu einer selbstständigen jungen Frau.",
+    "Am Ende empfindet die Familie Gregors Tod nicht als Verlust, sondern als Erleichterung."
+  ],
+  "quiz": [
+    { "id": "vw-01", "type": "mcq", "level": "B1", "q": "Welchen Beruf hat Gregor Samsa?", "options": ["Lehrer", "Handlungsreisender", "Bankier", "Arzt"], "a": 1, "why": "Er ist Handlungsreisender und bezahlt die Schulden der Familie." },
+    { "id": "vw-02", "type": "mcq", "level": "B1", "q": "Woran denkt Gregor zuerst nach der Verwandlung?", "options": ["an seinen Körper", "an den verpassten Zug", "an seine Schwester", "an einen Arzt"], "a": 1, "why": "Seine erste Sorge gilt der Arbeit — ein Zeichen seiner Entfremdung." },
+    { "id": "vw-03", "type": "mcq", "level": "B1", "q": "Wer versorgt Gregor anfangs mit Essen?", "options": ["die Mutter", "der Vater", "Grete", "die Bedienerin"], "a": 2, "why": "Grete kümmert sich zuerst fürsorglich um ihn." },
+    { "id": "vw-04", "type": "mcq", "level": "B2", "q": "Womit verletzt der Vater Gregor im zweiten Teil?", "options": ["mit einem Messer", "mit Äpfeln", "mit einem Buch", "mit der Tür"], "a": 1, "why": "Ein Apfel bleibt in Gregors Rücken stecken und fault." },
+    { "id": "vw-05", "type": "classify", "level": "B2", "q": "In welchem Teil passiert das?", "cats": ["Teil I", "Teil II", "Teil III"], "items": [["Der Prokurist kommt in die Wohnung.", "Teil I"], ["Gregor erfährt von den Ersparnissen der Familie.", "Teil II"], ["Grete und die Mutter räumen das Zimmer aus.", "Teil II"], ["Grete spielt Geige für die Zimmerherren.", "Teil III"], ["Die Familie macht einen Ausflug aufs Land.", "Teil III"]], "why": "Teil I: Erwachen · Teil II: Isolation · Teil III: Tod." },
+    { "id": "vw-06", "type": "mcq", "level": "B2", "q": "Wie nennt Grete ihren Bruder am Ende?", "options": ["er", "es", "Gregor", "mein Bruder"], "a": 1, "why": "„es“ — Gregor wird nicht mehr als Mensch gesehen." },
+    { "id": "vw-07", "type": "gap", "level": "B2", "q": "Die Verwandlung kann als Bild für die ___ des Menschen in der Arbeitswelt gedeutet werden.", "a": [["Entfremdung"]], "why": "die Entfremdung — Schlüsselbegriff der Interpretation." },
+    { "id": "vw-08", "type": "mcq", "level": "C1", "q": "Was ist typisch „kafkaesk“?", "options": ["Ein Held besiegt alle Feinde.", "Das Absurde wird sachlich erzählt, der Mensch ist ohnmächtig.", "Die Natur wird romantisch verklärt.", "Alles wird am Ende erklärt."], "a": 1, "why": "Nüchterner Ton, unerklärliche Ereignisse, ohnmächtige Figuren." },
+    { "id": "vw-09", "type": "mcq", "level": "C1", "q": "Wie entwickeln sich Gregor und Grete im Verlauf?", "options": ["Beide werden stärker.", "gegenläufig: Gregor verfällt, Grete blüht auf", "Beide werden schwächer.", "Sie bleiben gleich."], "a": 1, "why": "Ihre Entwicklung ist gegenläufig — am Ende ist Grete eine junge Frau." },
+    { "id": "vw-10", "type": "gap", "level": "C1", "q": "Nach Gregors Tod empfindet die Familie vor allem ___.", "a": [["Erleichterung"]], "why": "die Erleichterung: Sie machen einen Ausflug und planen die Zukunft." }
+  ],
+  "prompts": [
+    "Beschreibe Gregors Situation vor der Verwandlung. War er glücklich?",
+    "Wie verändert sich Grete? Benutze „zuerst … später … am Ende“.",
+    "Ist die Familie schuld an Gregors Tod? Nimm Stellung mit „einerseits … andererseits“.",
+    "Was könnte die Verwandlung bedeuten? Nenne zwei Deutungen.",
+    "Warum wird die Verwandlung nie erklärt? Was bewirkt das beim Leser?"
+  ]
+}

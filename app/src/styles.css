@@ -544,3 +544,10 @@ tr:last-child td { border-bottom: 0; }
 .book-head { display: flex; gap: 18px; align-items: flex-start; }
 .book-head .book-cover { width: 86px; height: 118px; font-size: 0.9rem; padding: 9px; }
 .quote { font-family: var(--serif); font-style: italic; border-left: 3px solid var(--primary); padding-left: 14px; margin: 12px 0; }
+.book-cover span { display: block; }
+.book-row { text-decoration: none !important; align-items: center; }
+.book-row + .book-row::before { left: 82px; }
+.book-head { display: flex; gap: 18px; align-items: flex-end; }
+.book-head p { margin: 0; }
+.book-cover { overflow: hidden; word-break: break-word; hyphens: auto; }
+.book-head .book-cover { font-size: 0.78rem; }

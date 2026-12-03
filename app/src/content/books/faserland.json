@@ -1,0 +1,96 @@
+{
+  "id": "faserland",
+  "lang": "de",
+  "order": 4,
+  "icon": "🧥",
+  "color": "#4d6b3c",
+  "title": "Faserland",
+  "author": "Christian Kracht",
+  "year": 1995,
+  "genre": "Roman (Reiseroman, Popliteratur)",
+  "epoch": "Popliteratur der 1990er-Jahre",
+  "intro": [
+    { "p": "*Faserland* (1995), der erste Roman des Schweizers **Christian Kracht** (geb. 1966 in Saanen), gilt als Gründungstext der deutschen **Popliteratur**. Ein namenloser, reicher junger Ich-Erzähler reist von **Sylt** im Norden quer durch Deutschland bis nach **Zürich**. Er trägt Barbourjacke, kennt alle Marken, trinkt und feiert — und fühlt sich dabei vollkommen **leer**. Hinter der glatten Oberfläche erzählt der Roman von Orientierungslosigkeit, Einsamkeit und dem Unbehagen an Deutschland." },
+    { "table": { "head": ["Überblick", ""], "rows": [
+      ["Autor", "Christian Kracht (geb. 1966), Schweizer"],
+      ["Erscheinung", "1995"],
+      ["Gattung", "Roman; Reise in Stationen von Nord nach Süd"],
+      ["Erzähler", "namenloser Ich-Erzähler, Mitte zwanzig, reich, Internatsschüler von früher"],
+      ["Stil", "Umgangssprache, Markennamen, Wiederholungen, Monolog"],
+      ["Titel", "Wortspiel: „Vaterland“ + „Faser“ (Barbour-Stoff) — und ein falsch geschriebenes „Fatherland“"]
+    ] } },
+    { "tip": "Der Roman ist urheberrechtlich geschützt: Hier stehen nur eigene Zusammenfassungen. Prüfe Details immer im Buch selbst." }
+  ],
+  "chapters": [
+    { "n": 1, "title": "Norden — Sylt und Hamburg", "keywords": ["die Barbourjacke", "die Marke", "der Champagner", "oberflächlich", "die Party"], "blocks": [
+      { "p": "Der Roman beginnt auf **Sylt** an einer Fischbude. Der Erzähler trinkt mit Karin, einer alten Bekannten, und urteilt über die Kleidung anderer Leute. Schon hier zeigt sich sein Blick: Menschen werden nach **Marken** und Äußerlichkeiten eingeordnet." },
+      { "p": "In **Hamburg** folgen Partys, Alkohol und Drogen bei seinem Freund Nigel. Der Erzähler beobachtet viel, gehört aber nirgends richtig dazu." }
+    ] },
+    { "n": 2, "title": "Mitte — Frankfurt und Heidelberg", "keywords": ["der Ekel", "die Fremdheit", "das Gespräch", "die Nazis", "fliehen"], "blocks": [
+      { "p": "Die Reise führt weiter nach Süden, nach **Frankfurt** und **Heidelberg**. Immer wieder trifft der Erzähler alte Bekannte aus Internatszeiten, doch die Gespräche bleiben **leer**. Er flieht aus jeder Situation, die ihm zu nahe kommt." },
+      { "p": "Ein wiederkehrendes Motiv ist sein Unbehagen gegenüber **Deutschland** und der Vergangenheit: Er sieht in vielen Menschen heimliche „Nazis“ — ein Zeichen seiner Abwehr, aber auch seiner Unfähigkeit, sich ernsthaft mit Geschichte auseinanderzusetzen." }
+    ] },
+    { "n": 3, "title": "Süden — München und Bodensee", "keywords": ["die Einsamkeit", "der Freund", "die Verzweiflung", "die Villa", "verlassen"], "blocks": [
+      { "p": "Über **München** gelangt er an den **Bodensee**, zur Geburtstagsfeier seines Freundes **Rollo** in einer Villa. Rollo ist reich und tief **verzweifelt**; er sucht Nähe. Der Erzähler kann darauf nicht eingehen und **lässt ihn allein** zurück." },
+      { "p": "Diese Szene ist ein Wendepunkt: Die Leere ist nicht mehr nur cool, sondern zeigt sich als **Einsamkeit** und Unfähigkeit zur Freundschaft." }
+    ] },
+    { "n": 4, "title": "Schweiz — Zürich und der See", "keywords": ["die Schweiz", "das Grab", "der See", "das offene Ende", "die Sehnsucht"], "blocks": [
+      { "p": "In **Zürich** hofft der Erzähler, Ruhe zu finden. Er besucht das Grab von **Thomas Mann** in Kilchberg und ist enttäuscht." },
+      { "p": "Am Ende lässt er sich auf dem **Zürichsee** hinausrudern. Das **offene Ende** lässt Raum für Deutungen: Aufbruch, Flucht oder Selbstauflösung." }
+    ] }
+  ],
+  "characters": [
+    { "name": "Der Ich-Erzähler", "desc": "Namenlos, Mitte zwanzig, aus reicher Familie. **Snobistisch**, urteilt über Kleidung und Geschmack, aber innerlich **orientierungslos und einsam**. Er flieht vor Nähe, Verantwortung und der eigenen Geschichte." },
+    { "name": "Karin", "desc": "Bekannte auf Sylt, ebenfalls aus der Welt der Reichen; mit ihr beginnt die Reise in der Oberflächlichkeit." },
+    { "name": "Nigel", "desc": "Freund in Hamburg, Gastgeber von Partys mit Drogen; steht für **Exzess** ohne Sinn." },
+    { "name": "Alexander", "desc": "Alter Bekannter aus der Internatszeit; die Begegnungen zeigen, dass auch alte Freundschaften leer geworden sind." },
+    { "name": "Rollo", "desc": "Reicher Freund am Bodensee, **verzweifelt und hilflos**. Seine Not ist der stärkste Gegenpol zur Coolness des Erzählers." }
+  ],
+  "motifs": [
+    { "name": "Die Barbourjacke", "desc": "Statussymbol und **Rüstung**: Der Erzähler definiert sich über Kleidung. Die Jacke steht für die Welt der Marken." },
+    { "name": "Die Reise nach Süden", "desc": "Eine **Flucht**, keine Entwicklung: Er verlässt jeden Ort, sobald es ernst wird. Ziel ist die Schweiz, das scheinbar „saubere“ Land." },
+    { "name": "Deutschland und die NS-Vergangenheit", "desc": "Das „Faserland“: Der Erzähler spürt Schuld und Ekel, weicht der Auseinandersetzung aber aus." },
+    { "name": "Ekel und Erbrechen", "desc": "Körperliche Reaktionen zeigen, was der Erzähler nicht in Worte fassen kann." }
+  ],
+  "context": [
+    { "h": "Popliteratur der 90er-Jahre" },
+    { "list": [
+      "Popliteratur nutzt **Markennamen, Musik, Alltagssprache** und beschreibt die Konsumgesellschaft von innen.",
+      "Weitere Autoren: Benjamin von Stuckrad-Barre (*Soloalbum*, 1998), Florian Illies (*Generation Golf*, 2000).",
+      "Debatte: Ist der Roman **Kritik** an der Oberflächlichkeit — oder feiert er sie? Die Ironie macht beides möglich."
+    ] },
+    { "h": "Nach der Wiedervereinigung" },
+    { "list": [
+      "Der Roman spielt im Deutschland der **1990er-Jahre**, kurz nach 1990.",
+      "Er zeigt eine **Generation ohne Ideale**, die alles hat und nichts sucht."
+    ] },
+    { "tip": "Typische Aufgabe: die Erzählhaltung des Ich-Erzählers beschreiben und beurteilen, ob man ihm glauben kann (unzuverlässiges Erzählen)." }
+  ],
+  "bausteine": [
+    "Der Roman „Faserland“ von Christian Kracht erschien 1995 und gilt als Klassiker der Popliteratur.",
+    "Der namenlose Ich-Erzähler reist von Sylt bis nach Zürich.",
+    "Auffällig ist, dass der Erzähler Menschen vor allem nach ihrer Kleidung und ihren Marken beurteilt.",
+    "Hinter seiner Coolness verbergen sich Einsamkeit und Orientierungslosigkeit.",
+    "Die Reise nach Süden kann als Flucht gedeutet werden.",
+    "Das offene Ende auf dem Zürichsee lässt mehrere Deutungen zu."
+  ],
+  "quiz": [
+    { "id": "fl-01", "type": "mcq", "level": "B1", "q": "Wo beginnt die Reise des Erzählers?", "options": ["in Zürich", "auf Sylt", "in München", "in Berlin"], "a": 1, "why": "Sylt im Norden, Ende in der Schweiz." },
+    { "id": "fl-02", "type": "mcq", "level": "B1", "q": "Welches Kleidungsstück ist typisch für den Erzähler?", "options": ["ein Anzug", "eine Barbourjacke", "eine Lederjacke", "ein Trainingsanzug"], "a": 1, "why": "Die Barbourjacke ist sein Statussymbol." },
+    { "id": "fl-03", "type": "mcq", "level": "B1", "q": "Wie heißt der Erzähler?", "options": ["Rollo", "Nigel", "Er hat keinen Namen.", "Christian"], "a": 2, "why": "Der Ich-Erzähler bleibt namenlos." },
+    { "id": "fl-04", "type": "mcq", "level": "B2", "q": "Zu welcher Strömung gehört „Faserland“?", "options": ["Naturalismus", "Popliteratur", "Romantik", "Exilliteratur"], "a": 1, "why": "Gründungstext der deutschen Popliteratur der 90er." },
+    { "id": "fl-05", "type": "classify", "level": "B2", "q": "In welchem Teil Deutschlands bzw. Europas?", "cats": ["Norden", "Süden", "Schweiz"], "items": [["Sylt", "Norden"], ["Hamburg", "Norden"], ["Bodensee", "Süden"], ["München", "Süden"], ["Kilchberg", "Schweiz"], ["Zürichsee", "Schweiz"]], "why": "Die Reise führt von Nord nach Süd." },
+    { "id": "fl-06", "type": "mcq", "level": "B2", "q": "Was passiert bei Rollo am Bodensee?", "options": ["Der Erzähler tröstet ihn lange.", "Der Erzähler lässt den verzweifelten Rollo allein.", "Rollo wirft ihn hinaus.", "Sie reisen zusammen weiter."], "a": 1, "why": "Der Erzähler kann keine Nähe zulassen und geht." },
+    { "id": "fl-07", "type": "gap", "level": "B2", "q": "Der Erzähler beurteilt Menschen nach ihren ___ (Kleidung, Produkte).", "a": [["Marken"]], "why": "die Marke, die Marken." },
+    { "id": "fl-08", "type": "mcq", "level": "C1", "q": "Was spielt der Titel „Faserland“ an?", "options": ["an eine Textilfabrik", "an „Vaterland“ / „Fatherland“", "an eine Insel", "an einen Fluss"], "a": 1, "why": "Wortspiel mit Vaterland — und der Faser des Stoffes." },
+    { "id": "fl-09", "type": "mcq", "level": "C1", "q": "Warum kann man den Erzähler „unzuverlässig“ nennen?", "options": ["Er lügt nie.", "Er sieht alles subjektiv, widerspricht sich und verdrängt.", "Er ist allwissend.", "Er erzählt in der dritten Person."], "a": 1, "why": "Seine Urteile sagen mehr über ihn als über die anderen." },
+    { "id": "fl-10", "type": "gap", "level": "C1", "q": "Das Ende auf dem Zürichsee ist ___: Es lässt mehrere Deutungen zu.", "a": [["offen"]], "why": "ein offenes Ende." }
+  ],
+  "prompts": [
+    "Beschreibe den Ich-Erzähler. Ist er sympathisch?",
+    "Warum reist der Erzähler immer weiter? Ist es eine Flucht?",
+    "Was kritisiert der Roman — oder kritisiert er gar nichts?",
+    "Welche Rolle spielen Marken und Kleidung?",
+    "Wie deutest du das Ende auf dem Zürichsee?"
+  ]
+}

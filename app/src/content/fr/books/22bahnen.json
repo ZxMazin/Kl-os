@@ -1,0 +1,175 @@
+{
+ "epoch": "Littérature contemporaine",
+ "genre": "Roman (roman contemporain)",
+ "intro": [
+  {
+   "p": "*22 Bahnen* (2023) est le premier roman de **Caroline Wahl** (née en 1995), vite devenu un best-seller. La narratrice **Tilda** étudie les mathématiques, travaille à la caisse d'un supermarché et s'occupe de sa petite sœur **Ida**, parce que leur **mère alcoolique** n'en est pas capable. Une routine la tient debout : chaque jour, **22 longueurs** à la piscine. Quand on lui propose un poste de doctorante à **Berlin** et que **Viktor** réapparaît, sa vie si bien ordonnée vacille."
+  },
+  {
+   "table": {
+    "head": [
+     "Repères",
+     ""
+    ],
+    "rows": [
+     [
+      "Autrice",
+      "Caroline Wahl (née en 1995)"
+     ],
+     [
+      "Parution",
+      "2023"
+     ],
+     [
+      "Genre",
+      "roman ; suite du point de vue d'Ida : *Windstärke 17* (2024)"
+     ],
+     [
+      "Narratrice",
+      "Tilda, à la 1re personne et au présent, ton direct et laconique"
+     ],
+     [
+      "Lieu",
+      "une petite ville allemande (« diese Stadt ») : appartement, supermarché, piscine, université"
+     ],
+     [
+      "Thèmes",
+      "responsabilité, amour entre sœurs, addiction dans la famille, deuil, liberté"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Le roman est protégé par le droit d'auteur : il n'y a ici que des résumés personnels. Vérifie toujours les détails (noms, ordre des événements) dans le livre."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Partie 1 — La routine qui sauve",
+   "blocks": [
+    {
+     "p": "Tilda organise sa vie avec des chiffres et des horaires fixes : université, caisse, natation. À la maison, elle protège **Ida**, dix ans, des humeurs de la **mère qui boit**. L'appartement est un lieu d'angoisse, la piscine un lieu de calme."
+    },
+    {
+     "p": "Les mathématiques et le comptage des longueurs donnent à Tilda un **contrôle** sur un monde qu'elle ne maîtrise pas autrement."
+    }
+   ]
+  },
+  {
+   "title": "Partie 2 — Viktor et le passé",
+   "blocks": [
+    {
+     "p": "À la piscine apparaît **Viktor**, le frère aîné d'**Ivan**, un ami de jeunesse de Tilda aujourd'hui décédé. Tous deux portent un **deuil** dont ils ne parlent pas pendant longtemps."
+    },
+    {
+     "p": "Entre Tilda et Viktor naît une **histoire d'amour** prudente. Pour la première fois, Tilda laisse quelqu'un s'approcher — et se rend compte à quel point elle est épuisée."
+    }
+   ]
+  },
+  {
+   "title": "Partie 3 — Partir ou rester ?",
+   "blocks": [
+    {
+     "p": "Tilda a la possibilité de faire un **doctorat à Berlin**. Mais qui s'occupera d'Ida ? C'est le **dilemme** central du roman : son propre avenir ou la responsabilité envers sa sœur."
+    },
+    {
+     "p": "Une crise avec la mère oblige Tilda à décider. À la fin, elle apprend à **accepter de l'aide** et à penser aussi à elle-même. La fin est discrète et **pleine d'espoir**."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Tilda",
+   "desc": "Narratrice, étudiante en mathématiques. **Disciplinée, ironique, renfermée**. Elle joue le rôle de parent pour Ida (parentification) et met ses propres désirs de côté."
+  },
+  {
+   "name": "Ida",
+   "desc": "La sœur de Tilda, dix ans, **pleine d'imagination** (elle dessine) et vulnérable. Sa relation avec Tilda est le cœur du roman."
+  },
+  {
+   "name": "La mère",
+   "desc": "**Alcoolique**, lunatique, tantôt tendre, tantôt cruelle. Elle n'est pas montrée comme un monstre, mais comme une personne malade qui dépasse ses enfants."
+  },
+  {
+   "name": "Viktor",
+   "desc": "Le frère aîné d'Ivan. Lui aussi est en deuil ; il devient pour Tilda quelqu'un avec qui partager **douleur et proximité**."
+  },
+  {
+   "name": "Ivan",
+   "desc": "Un ami de jeunesse de Tilda, décédé. Absent mais marquant : sa mort est une **blessure ouverte** pour Tilda et Viktor."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Das Schwimmen (les 22 longueurs)",
+   "desc": "Rituel de **contrôle de soi** et de fuite du quotidien. Dans l'eau, Tilda est libre — et pourtant elle tourne en rond."
+  },
+  {
+   "name": "Zahlen (chiffres et mathématiques)",
+   "desc": "L'ordre contre le **chaos** familial. Tilda compte pour ne pas ressentir."
+  },
+  {
+   "name": "Die Stadt (la ville)",
+   "desc": "« Cette ville » représente l'**étroitesse** et l'immobilité ; Berlin représente le départ."
+  },
+  {
+   "name": "Idas Bilder (les dessins d'Ida)",
+   "desc": "Les dessins d'Ida montrent ce qu'elle ne peut pas dire, et sa propre force."
+  }
+ ],
+ "context": [
+  {
+   "h": "Un roman contemporain"
+  },
+  {
+   "list": [
+    "Un **ton jeune** : phrases courtes, langue de tous les jours, ironie, présent.",
+    "Des thèmes actuels : **enfants de parents dépendants**, charge mentale, travail de soin assumé par de jeunes adultes.",
+    "Le roman est devenu un best-seller et a touché beaucoup de jeunes lecteurs, notamment via les réseaux sociaux."
+   ]
+  },
+  {
+   "h": "Pour l'analyse"
+  },
+  {
+   "list": [
+    "Point de vue : quel effet produit la **narration à la 1re personne au présent** ? (Proximité, immédiateté, mais seulement le regard de Tilda.)",
+    "Constellation des personnages : Tilda entre **Ida**, la **mère** et **Viktor**.",
+    "Symbolique de l'**eau** et du nombre 22."
+   ]
+  }
+ ],
+ "quiz": {
+  "zb-01": {
+   "why": "22 longueurs — d'où le titre."
+  },
+  "zb-02": {
+   "why": "Les mathématiques : les chiffres lui donnent un appui."
+  },
+  "zb-03": {
+   "why": "Ida a dix ans ; la mère est alcoolique."
+  },
+  "zb-04": {
+   "why": "Elle travaille à la caisse pour gagner de l'argent."
+  },
+  "zb-05": {
+   "why": "Viktor est le frère aîné d'Ivan ; le deuil les relie."
+  },
+  "zb-06": {
+   "why": "Son propre avenir contre la responsabilité envers sa sœur."
+  },
+  "zb-07": {
+   "why": "alkoholkrank = alcoolique (malade de l'alcool)."
+  },
+  "zb-08": {
+   "why": "Présent + 1re personne = proximité et immédiateté."
+  },
+  "zb-09": {
+   "why": "die Parentifizierung (la parentification) — terme technique pour l'inversion des rôles."
+  },
+  "zb-10": {
+   "why": "Dans l'eau, Tilda est libre — et tourne pourtant en rond."
+  }
+ }
+}

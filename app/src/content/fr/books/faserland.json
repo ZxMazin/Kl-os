@@ -1,0 +1,188 @@
+{
+ "epoch": "Littérature pop des années 1990",
+ "genre": "Roman (roman de voyage, littérature pop)",
+ "intro": [
+  {
+   "p": "*Faserland* (1995), premier roman du Suisse **Christian Kracht** (né en 1966 à Saanen), est considéré comme le texte fondateur de la **littérature pop** allemande. Un narrateur jeune, riche et anonyme traverse l'Allemagne de **Sylt**, au nord, jusqu'à **Zurich**. Il porte une veste Barbour, connaît toutes les marques, boit et fait la fête — et se sent complètement **vide**. Sous la surface lisse, le roman parle de perte de repères, de solitude et du malaise face à l'Allemagne."
+  },
+  {
+   "table": {
+    "head": [
+     "Repères",
+     ""
+    ],
+    "rows": [
+     [
+      "Auteur",
+      "Christian Kracht (né en 1966), Suisse"
+     ],
+     [
+      "Parution",
+      "1995"
+     ],
+     [
+      "Genre",
+      "roman ; voyage en étapes du nord au sud"
+     ],
+     [
+      "Narrateur",
+      "« je » anonyme, environ 25 ans, riche, ancien élève d'internat"
+     ],
+     [
+      "Style",
+      "langue parlée, noms de marques, répétitions, monologue"
+     ],
+     [
+      "Titre",
+      "jeu de mots : « Vaterland » (patrie) + « Faser » (la fibre du tissu Barbour) — et un « Fatherland » mal écrit"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Le roman est protégé par le droit d'auteur : il n'y a ici que des résumés personnels. Vérifie toujours les détails dans le livre."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Nord — Sylt et Hambourg",
+   "blocks": [
+    {
+     "p": "Le roman commence sur l'île de **Sylt**, devant une baraque à poisson. Le narrateur boit avec Karin, une vieille connaissance, et juge les vêtements des autres. Son regard est déjà là : les gens sont classés selon leurs **marques** et leur apparence."
+    },
+    {
+     "p": "À **Hambourg** suivent fêtes, alcool et drogues chez son ami Nigel. Le narrateur observe beaucoup, mais n'appartient vraiment à aucun groupe."
+    }
+   ]
+  },
+  {
+   "title": "Centre — Francfort et Heidelberg",
+   "blocks": [
+    {
+     "p": "Le voyage continue vers le sud, à **Francfort** et **Heidelberg**. Il recroise sans cesse d'anciennes connaissances d'internat, mais les conversations restent **vides**. Il fuit toute situation qui devient trop proche."
+    },
+    {
+     "p": "Un motif récurrent est son malaise face à l'**Allemagne** et à son passé : il voit partout des « nazis » cachés — signe de rejet, mais aussi de son incapacité à affronter sérieusement l'histoire."
+    }
+   ]
+  },
+  {
+   "title": "Sud — Munich et le lac de Constance",
+   "blocks": [
+    {
+     "p": "Par **Munich**, il arrive au **lac de Constance**, à la fête d'anniversaire de son ami **Rollo** dans une villa. Rollo est riche et profondément **désespéré** ; il cherche de la proximité. Le narrateur n'arrive pas à y répondre et **le laisse seul**."
+    },
+    {
+     "p": "Cette scène est un tournant : le vide n'est plus seulement « cool », il apparaît comme **solitude** et incapacité à l'amitié."
+    }
+   ]
+  },
+  {
+   "title": "Suisse — Zurich et le lac",
+   "blocks": [
+    {
+     "p": "À **Zurich**, le narrateur espère trouver le calme. Il visite la tombe de **Thomas Mann** à Kilchberg et en est déçu."
+    },
+    {
+     "p": "À la fin, il se fait conduire en barque sur le **lac de Zurich**. La **fin ouverte** laisse place à plusieurs interprétations : nouveau départ, fuite ou dissolution de soi."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Le narrateur",
+   "desc": "Anonyme, environ 25 ans, d'une famille riche. **Snob**, il juge les vêtements et les goûts, mais il est intérieurement **perdu et seul**. Il fuit la proximité, la responsabilité et sa propre histoire."
+  },
+  {
+   "name": "Karin",
+   "desc": "Connaissance à Sylt, issue elle aussi du monde des riches ; avec elle commence le voyage dans la superficialité."
+  },
+  {
+   "name": "Nigel",
+   "desc": "Ami à Hambourg, organisateur de fêtes avec drogues ; il représente l'**excès** sans but."
+  },
+  {
+   "name": "Alexander",
+   "desc": "Ancienne connaissance d'internat ; les rencontres montrent que même les vieilles amitiés sont devenues vides."
+  },
+  {
+   "name": "Rollo",
+   "desc": "Ami riche au bord du lac de Constance, **désespéré et démuni**. Sa détresse est le contrepoint le plus fort à la froideur du narrateur."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Die Barbourjacke (la veste Barbour)",
+   "desc": "Symbole de statut et **armure** : le narrateur se définit par ses vêtements. La veste représente le monde des marques."
+  },
+  {
+   "name": "Die Reise nach Süden (le voyage vers le sud)",
+   "desc": "Une **fuite**, pas une évolution : il quitte chaque lieu dès que cela devient sérieux. Le but est la Suisse, pays en apparence « propre »."
+  },
+  {
+   "name": "Deutschland und die NS-Vergangenheit",
+   "desc": "La « Faserland » : le narrateur ressent culpabilité et dégoût, mais évite de se confronter au passé nazi."
+  },
+  {
+   "name": "Ekel und Erbrechen (dégoût et vomissement)",
+   "desc": "Les réactions du corps montrent ce que le narrateur ne parvient pas à dire."
+  }
+ ],
+ "context": [
+  {
+   "h": "La littérature pop des années 1990"
+  },
+  {
+   "list": [
+    "La littérature pop utilise **marques, musique, langue courante** et décrit la société de consommation de l'intérieur.",
+    "Autres auteurs : Benjamin von Stuckrad-Barre (*Soloalbum*, 1998), Florian Illies (*Generation Golf*, 2000).",
+    "Débat : le roman **critique**-t-il la superficialité — ou la célèbre-t-il ? L'ironie rend les deux lectures possibles."
+   ]
+  },
+  {
+   "h": "Après la réunification"
+  },
+  {
+   "list": [
+    "Le roman se passe dans l'Allemagne des **années 1990**, peu après 1990.",
+    "Il montre une **génération sans idéaux**, qui a tout et ne cherche rien."
+   ]
+  },
+  {
+   "tip": "Exercice typique : décrire l'attitude du narrateur et juger si l'on peut le croire (narrateur non fiable)."
+  }
+ ],
+ "quiz": {
+  "fl-01": {
+   "why": "Sylt au nord, arrivée en Suisse."
+  },
+  "fl-02": {
+   "why": "La veste Barbour est son symbole de statut."
+  },
+  "fl-03": {
+   "why": "Le narrateur reste anonyme."
+  },
+  "fl-04": {
+   "why": "Texte fondateur de la littérature pop allemande des années 90."
+  },
+  "fl-05": {
+   "why": "Le voyage va du nord au sud."
+  },
+  "fl-06": {
+   "why": "Le narrateur ne supporte pas la proximité et s'en va."
+  },
+  "fl-07": {
+   "why": "die Marke, die Marken (la marque)."
+  },
+  "fl-08": {
+   "why": "Jeu de mots avec Vaterland (patrie) — et la fibre (Faser) du tissu."
+  },
+  "fl-09": {
+   "why": "Ses jugements en disent plus sur lui que sur les autres."
+  },
+  "fl-10": {
+   "why": "une fin ouverte (ein offenes Ende)."
+  }
+ }
+}

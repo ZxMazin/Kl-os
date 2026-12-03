@@ -1,0 +1,194 @@
+{
+ "epoch": "Littérature d’après-guerre, littérature suisse",
+ "genre": "Comédie en quatre actes (théâtre)",
+ "intro": [
+  {
+   "p": "**Friedrich Dürrenmatt** (1921–1990), dramaturge suisse du canton de Berne, qualifie *Romulus der Große* de **« comédie historique non historique »**. Créée en 1949 à Bâle, puis remaniée plusieurs fois. En mars 476, les Germains sont aux portes de Rome — mais le dernier empereur d'Occident, **Romulus**, ne s'occupe que de son **élevage de poules**. Derrière le comique se cache une question sérieuse : un État qui a lui-même commis l'injustice peut-il exiger des sacrifices de ses citoyens ?"
+  },
+  {
+   "table": {
+    "head": [
+     "Repères",
+     ""
+    ],
+    "rows": [
+     [
+      "Auteur",
+      "Friedrich Dürrenmatt (1921–1990), Suisse"
+     ],
+     [
+      "Création",
+      "1949, Stadttheater de Bâle (versions ultérieures 1957 et 1964)"
+     ],
+     [
+      "Genre",
+      "comédie / tragi-comédie en quatre actes"
+     ],
+     [
+      "Temps et lieu",
+      "15 et 16 mars 476, la résidence de l'empereur en Campanie"
+     ],
+     [
+      "Sous-titre",
+      "« Eine ungeschichtliche historische Komödie »"
+     ],
+     [
+      "Thèmes",
+      "chute d'un empire, culpabilité, patriotisme, responsabilité"
+     ]
+    ]
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Acte 1 — L'empereur et ses poules",
+   "blocks": [
+    {
+     "p": "Le préfet **Spurius Titus Mamma** arrive après des jours de chevauchée : les Germains ont battu l'armée et marchent sur Rome. Romulus s'intéresse davantage à son **petit-déjeuner** et aux œufs de ses poules, qu'il baptise du nom d'empereurs. Les caisses sont vides ; Romulus vend les bustes de Romains célèbres à un marchand d'art."
+    },
+    {
+     "p": "L'empereur d'Orient **Zénon** arrive en fugitif et demande de l'aide. La cour ressemble à un **théâtre comique** pendant que l'empire s'effondre."
+    }
+   ]
+  },
+  {
+   "title": "Acte 2 — L'offre de César Rupf",
+   "blocks": [
+    {
+     "p": "Le riche fabricant de pantalons **César Rupf** propose de chasser les Germains avec son argent — à condition d'épouser **Rea**, la fille de Romulus. Mais Rea aime **Émilien**, qui revient de captivité chez les Germains, amaigri et aigri."
+    },
+    {
+     "p": "Tout le monde pousse Romulus à accepter. Romulus **refuse** : un État qui ne peut plus être sauvé que par un fabricant de pantalons doit disparaître."
+    }
+   ]
+  },
+  {
+   "title": "Acte 3 — La nuit du complot",
+   "blocks": [
+    {
+     "p": "La nuit, Romulus parle avec sa femme **Julia** et avec Rea. Il révèle son but : il est devenu empereur pour **liquider** l'Empire romain. Rome a elle-même soumis d'autres peuples et mérite sa chute — Romulus se voit comme le **juge de Rome**."
+    },
+    {
+     "p": "Émilien et les courtisans tentent de l'**assassiner**. Le cri « Les Germains arrivent ! » les fait fuir. Julia et Rea fuient vers la Sicile et **se noient** en route."
+    }
+   ]
+  },
+  {
+   "title": "Acte 4 — Odoacre",
+   "blocks": [
+    {
+     "p": "Romulus attend calmement la mort. Mais le chef germain **Odoacre** est lui-même un **éleveur de poules** pacifique. Il veut **se soumettre** à Romulus, car il craint son neveu belliqueux **Théodoric**."
+    },
+    {
+     "p": "Les deux plans échouent : Romulus ne peut pas mourir, Odoacre ne peut pas abdiquer. Romulus est **mis à la retraite** dans une villa ; Odoacre devient roi d'Italie. La fin est d'une ironie amère : le plan du « grand » Romulus aboutit à un avenir bien moins héroïque qu'il ne l'imaginait."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Romulus Augustus",
+   "desc": "Dernier empereur d'Occident. Il paraît **paresseux et indifférent**, mais c'est en réalité un **moraliste courageux** : il veut laisser sombrer consciemment un empire coupable. À la fin, il se heurte à la réalité."
+  },
+  {
+   "name": "Julia",
+   "desc": "L'impératrice, ambitieuse et obsédée par le **pouvoir et l'État**. Elle a épousé Romulus par soif de pouvoir."
+  },
+  {
+   "name": "Rea",
+   "desc": "La fille de l'empereur. Elle aime Émilien et répète une pièce (*Antigone*). Elle serait prête à se **sacrifier** pour la patrie en épousant Rupf."
+  },
+  {
+   "name": "Émilien (Ämilian)",
+   "desc": "Le fiancé de Rea, revenu de captivité. Il incarne le **patriotisme fanatique** qui mène à la tentative de meurtre."
+  },
+  {
+   "name": "César Rupf",
+   "desc": "Fabricant de pantalons germain, symbole du **capital** : il veut acheter Rome comme une entreprise."
+  },
+  {
+   "name": "Odoacre (Odoaker)",
+   "desc": "Chef germain et éleveur de poules, pacifique et sage — le **miroir** de Romulus. Lui aussi est forcé par l'histoire d'agir contre sa volonté."
+  },
+  {
+   "name": "Zénon l'Isaurien",
+   "desc": "Empereur d'Orient en fuite, prisonnier de cérémonies et de formules vides."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Die Hühner (les poules)",
+   "desc": "Romulus les nomme d'après des empereurs ; seule « Odoacre » pond bien. Les poules montrent avec ironie le **déclin du pouvoir** — et relient Romulus à Odoacre."
+  },
+  {
+   "name": "Die Büsten (les bustes)",
+   "desc": "Romulus vend les bustes des grands Romains : l'**histoire** est devenue une marchandise."
+  },
+  {
+   "name": "Das Groteske (le grotesque)",
+   "desc": "Pour Dürrenmatt, le monde ne peut plus être représenté que comme une **comédie** : le sérieux apparaît dans le ridicule."
+  },
+  {
+   "name": "Die Hose (le pantalon)",
+   "desc": "Les pantalons de Rupf représentent l'**économie moderne** qui remplace les anciens idéaux."
+  }
+ ],
+ "context": [
+  {
+   "h": "Dürrenmatt et la comédie"
+  },
+  {
+   "list": [
+    "Pour Dürrenmatt, le monde est trop chaotique pour la **tragédie** ; seule la comédie peut encore le saisir.",
+    "Le **grotesque** mêle comique et effroi.",
+    "L'action prend le **« pire tournant possible »** — idée que Dürrenmatt formule plus tard (*Les Physiciens*)."
+   ]
+  },
+  {
+   "h": "Histoire et présent (1949)"
+  },
+  {
+   "list": [
+    "La pièce naît juste après la **Seconde Guerre mondiale** : on peut la lire comme une critique du nationalisme et du « sacrifice pour la patrie ».",
+    "« Non historique » : Dürrenmatt invente librement — le Romulus historique était un enfant.",
+    "Pour un lecteur suisse : la Suisse neutre pose de l'extérieur la question de la culpabilité et de la responsabilité."
+   ]
+  },
+  {
+   "tip": "Exercice typique : expliquer le rôle de Romulus comme « juge de Rome » et juger s'il est un héros ou un raté."
+  }
+ ],
+ "quiz": {
+  "ro-01": {
+   "why": "Il élève des poules et leur donne des noms d'empereurs."
+  },
+  "ro-02": {
+   "why": "Le fabricant de pantalons César Rupf — s'il peut épouser Rea."
+  },
+  "ro-03": {
+   "why": "15–16 mars 476, chute de l'Empire d'Occident."
+  },
+  "ro-04": {
+   "why": "Il veut liquider l'empire volontairement."
+  },
+  "ro-05": {
+   "why": "1 : la nouvelle · 2 : Rupf · 3 : la nuit du complot · 4 : Odoacre."
+  },
+  "ro-06": {
+   "why": "Odoacre est le reflet de Romulus."
+  },
+  "ro-07": {
+   "why": "der Richter (le juge) : il juge la culpabilité de l'empire."
+  },
+  "ro-08": {
+   "why": "Dürrenmatt utilise l'histoire comme matériau, pas comme document."
+  },
+  "ro-09": {
+   "why": "das Groteske (le grotesque) — central chez Dürrenmatt."
+  },
+  "ro-10": {
+   "why": "Fin ironique : pas de mort héroïque, mais la retraite."
+  }
+ }
+}

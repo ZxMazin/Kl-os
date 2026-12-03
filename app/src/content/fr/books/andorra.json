@@ -1,0 +1,192 @@
+{
+ "epoch": "Littérature d’après-guerre, littérature suisse",
+ "genre": "Pièce en douze tableaux (théâtre)",
+ "intro": [
+  {
+   "p": "**Max Frisch** (1911–1991), architecte et écrivain zurichois, montre dans *Andorra* (création en 1961 au Schauspielhaus de Zurich) comment un **préjugé** détruit un être humain. Le jeune **Andri** grandit dans le petit État imaginaire d'Andorra et passe pour un **Juif** que son père, l'instituteur, aurait sauvé des « Noirs ». Tout le monde lui dit comment est « un Juif » — jusqu'à ce qu'il le croie lui-même. Pourtant Andri n'est pas juif : c'est le fils illégitime de l'instituteur. Quand les Noirs envahissent le pays, il est assassiné ; les Andorrans se sentent innocents."
+  },
+  {
+   "table": {
+    "head": [
+     "Repères",
+     ""
+    ],
+    "rows": [
+     [
+      "Auteur",
+      "Max Frisch (1911–1991), Zurich"
+     ],
+     [
+      "Création",
+      "1961, Schauspielhaus de Zurich"
+     ],
+     [
+      "Genre",
+      "drame en douze tableaux, avec des témoignages « à la barre des témoins »"
+     ],
+     [
+      "Lieu",
+      "Andorra, un petit État imaginaire (pas le pays réel)"
+     ],
+     [
+      "Thèmes",
+      "préjugé, antisémitisme, identité, culpabilité et suivisme"
+     ],
+     [
+      "Idée directrice",
+      "« Tu ne te feras pas d'image » (Du sollst dir kein Bildnis machen) — commandement biblique que Frisch reprend souvent"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Surprise ! *Andorra* est l'une des lectures scolaires les plus lues en Suisse et va très bien avec *Romulus* : deux pièces suisses sur la culpabilité après 1945."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Début — L'image du Juif",
+   "blocks": [
+    {
+     "p": "Avant la fête, **Barblin** blanchit à la chaux la maison de son père — Andorra veut paraître « blanche » et pure. Andri, le fils adoptif de l'instituteur, veut devenir **menuisier**. Le menuisier exige une somme scandaleuse pour l'apprentissage."
+    },
+    {
+     "p": "Andri fabrique une bonne chaise, mais le compagnon la fait passer pour la sienne, et le menuisier le croit. Il envoie Andri à la **vente** : les « Juifs » sauraient manier l'argent. Le préjugé décide de ce que l'on voit en Andri."
+    }
+   ]
+  },
+  {
+   "title": "Développement — Amour et interdiction",
+   "blocks": [
+    {
+     "p": "Andri et **Barblin** s'aiment et veulent se marier. L'**instituteur l'interdit** sans dire pourquoi : Andri est en vérité son propre fils, Barblin est donc sa **demi-sœur**."
+    },
+    {
+     "p": "Andri interprète l'interdiction comme de l'**antisémitisme**. Il commence à accepter l'image que les autres ont de lui : il s'observe et se trouve des traits « juifs »."
+    }
+   ]
+  },
+  {
+   "title": "Tournant — La vérité arrive trop tard",
+   "blocks": [
+    {
+     "p": "La **Señora**, venue du pays des Noirs, arrive à Andorra : c'est la **mère biologique** d'Andri. L'instituteur avait inventé l'histoire de l'enfant juif sauvé pour cacher son infidélité et passer pour courageux."
+    },
+    {
+     "p": "Le **curé** essaie de dire la vérité à Andri. Mais Andri a déjà accepté l'image étrangère : il veut être juif. La Señora est tuée d'un **jet de pierre** — on accuse Andri."
+    }
+   ]
+  },
+  {
+   "title": "Catastrophe — La « Judenschau »",
+   "blocks": [
+    {
+     "p": "Les **Noirs** envahissent le pays. Lors de la **« Judenschau »** (l'inspection des Juifs), tous les Andorrans doivent traverser la place pieds nus, avec un drap noir ; un « inspecteur » doit reconnaître le Juif à sa démarche. Il désigne Andri, qui est emmené et **tué**."
+    },
+    {
+     "p": "L'instituteur se pend. Barblin devient folle et blanchit la place. Entre les tableaux, les Andorrans viennent à la **barre des témoins** et se justifient : « Ce n'est pas ma faute… » — personne n'assume sa responsabilité."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Andri",
+   "desc": "Le jeune homme qui passe pour un « enfant juif ». D'abord il veut appartenir au groupe ; sous la pression des préjugés, il **accepte l'image étrangère**. Son identité est fabriquée de l'extérieur."
+  },
+  {
+   "name": "Barblin",
+   "desc": "La fille de l'instituteur, amoureuse d'Andri. Une des rares à le soutenir, elle est abusée par le soldat et devient **folle** à la fin."
+  },
+  {
+   "name": "L'instituteur (Can)",
+   "desc": "Le père biologique d'Andri. Son **mensonge de vie** devait paraître courageux, mais il devient la cause de la catastrophe. Il boit, se tait trop longtemps et se brise."
+  },
+  {
+   "name": "La Señora",
+   "desc": "La mère d'Andri, venue du pays des « Noirs ». Sa mort fournit le prétexte pour accuser Andri."
+  },
+  {
+   "name": "Le curé (der Pater)",
+   "desc": "Il veut bien faire, mais lui aussi se fait une **image** d'Andri — il reconnaît ensuite sa faute."
+  },
+  {
+   "name": "Les Andorrans (menuisier, aubergiste, soldat, médecin, compagnon, « Quelqu'un »)",
+   "desc": "Des types plutôt que des individus. Ils incarnent **suivisme, lâcheté et antisémitisme** et se dédouanent à la barre des témoins."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Das Weißeln (le blanchiment)",
+   "desc": "Les Andorrans blanchissent leurs maisons : image du désir de paraître **purs et innocents** tout en recouvrant la faute."
+  },
+  {
+   "name": "Das Bildnis (l'image)",
+   "desc": "« Tu ne te feras pas d'image » : chacun fige Andri dans une image — et l'image le transforme."
+  },
+  {
+   "name": "Die Zeugenschranke (la barre des témoins)",
+   "desc": "Interruption à la Brecht : les personnages s'adressent au public et **distancient** l'action. Le spectateur doit juger."
+  },
+  {
+   "name": "Die Schwarzen (les Noirs)",
+   "desc": "Le puissant État voisin : allusion à l'**Allemagne nazie**, sans la nommer."
+  }
+ ],
+ "context": [
+  {
+   "h": "Un modèle, pas un pays"
+  },
+  {
+   "list": [
+    "Frisch insiste : Andorra est un **modèle**, pas le pays réel. Cela peut être partout — aussi en Suisse.",
+    "La pièce montre le mécanisme de l'**antisémitisme** après 1945, sans raconter directement la Shoah.",
+    "Elle pose la question de la culpabilité des **suiveurs** et des spectateurs « neutres »."
+   ]
+  },
+  {
+   "h": "Théâtre épique"
+  },
+  {
+   "list": [
+    "Influences de **Bertolt Brecht** : interruptions, adresse directe, distanciation.",
+    "Le public ne doit pas seulement compatir, mais **réfléchir**."
+   ]
+  },
+  {
+   "tip": "Exercice typique : analyser une déclaration à la barre des témoins et expliquer comment le personnage se justifie."
+  }
+ ],
+ "quiz": {
+  "an-01": {
+   "why": "Il veut être menuisier ; le menuisier l'envoie à la vente."
+  },
+  "an-02": {
+   "why": "Barblin — la fille de l'instituteur."
+  },
+  "an-03": {
+   "why": "Andri est le fils biologique de l'instituteur."
+  },
+  "an-04": {
+   "why": "Elle vient du pays des Noirs ; Andri est son fils."
+  },
+  "an-05": {
+   "why": "Andri n'est pas juif ; l'instituteur se tait trop longtemps."
+  },
+  "an-06": {
+   "why": "das Bildnis (l'image) — idée directrice chez Max Frisch."
+  },
+  "an-07": {
+   "why": "On recouvre la faute de peinture blanche."
+  },
+  "an-08": {
+   "why": "Distanciation à la Brecht : le public doit juger."
+  },
+  "an-09": {
+   "why": "der Mitläufer, die Mitläufer (les suiveurs)."
+  },
+  "an-10": {
+   "why": "Andorra peut être n'importe quelle société — y compris la nôtre."
+  }
+ }
+}

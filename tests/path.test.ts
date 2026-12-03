@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { execSync } from 'node:child_process';
-import { ALL_LESSONS, BOOK_BY_ID, CURRICULUM, DECK_BY_ID, PRONUNCIATION, SCENARIOS, TOPIC_BY_ID, VOCAB_SETS } from '../app/src/lib/content';
+import { ALL_LESSONS, BOOK_BY_ID, BOOKS, CURRICULUM, DECK_BY_ID, PRONUNCIATION, SCENARIOS, TOPIC_BY_ID, VOCAB_SETS } from '../app/src/lib/content';
 import { DRILLS } from '../app/src/lib/drills';
 import { cefrProgress, currentLessonIndex, lessonStatus, recordLesson, sectionLessons, skipTo, type LessonMap } from '../app/src/lib/path';
 import { isoWeekId, totalXp, weekStart } from '../app/src/lib/xp';
@@ -188,6 +188,24 @@ describe('théorie en pages', () => {
       expect(pages.length, t.id).toBeGreaterThanOrEqual(1);
       expect(pages.flat().length, t.id).toBe(t.rule.length);
       for (const p of pages) expect(p.length === 1 && 'h' in p[0], `${t.id} : page vide`).toBe(false);
+    }
+  });
+});
+
+describe('lectures', () => {
+  it('six œuvres, quiz cohérents', () => {
+    expect(BOOKS.map((b: any) => b.id)).toEqual(['bahnwaerter', 'verwandlung', 'romulus', 'faserland', '22bahnen', 'andorra']);
+    for (const b of BOOKS) {
+      expect(b.chapters.length, b.id).toBeGreaterThan(1);
+      expect(b.characters.length, b.id).toBeGreaterThan(2);
+      const ids = new Set();
+      for (const e of b.quiz) {
+        expect(ids.has(e.id), e.id).toBe(false);
+        ids.add(e.id);
+        if (e.type === 'mcq') expect(e.a, e.id).toBeLessThan(e.options.length);
+        if (e.type === 'gap') expect(e.q.split('___').length - 1, e.id).toBe(e.a.length);
+        if (e.type === 'classify') for (const [, c] of e.items) expect(e.cats, e.id).toContain(c);
+      }
     }
   });
 });

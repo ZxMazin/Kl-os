@@ -1,0 +1,188 @@
+{
+ "epoch": "Modernité / expressionnisme",
+ "genre": "Récit (nouvelle), 3 parties",
+ "intro": [
+  {
+   "p": "**Franz Kafka** (1883–1924), écrivain de langue allemande né à Prague, publie *Die Verwandlung* (*La Métamorphose*) en 1915. Le représentant de commerce **Gregor Samsa** se réveille un matin transformé en insecte géant. L'incroyable est raconté sur un ton neutre, et c'est justement ce qui rend le texte si inquiétant. La question n'est pas *pourquoi* la métamorphose a lieu, mais comment la **famille** réagit face à ce fils devenu inutile."
+  },
+  {
+   "table": {
+    "head": [
+     "Repères",
+     ""
+    ],
+    "rows": [
+     [
+      "Auteur",
+      "Franz Kafka (1883–1924), Prague"
+     ],
+     [
+      "Parution",
+      "1915"
+     ],
+     [
+      "Genre",
+      "Récit (souvent appelé *Novelle*), 3 parties"
+     ],
+     [
+      "Époque",
+      "Modernité classique, proche de l'expressionnisme"
+     ],
+     [
+      "Lieu",
+      "l'appartement de la famille Samsa, surtout la chambre de Gregor"
+     ],
+     [
+      "Narrateur",
+      "narrateur à la 3e personne, presque toujours du point de vue de Gregor"
+     ]
+    ]
+   }
+  },
+  {
+   "ex": [
+    "Première phrase : « Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt. »"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Partie I — Le réveil",
+   "blocks": [
+    {
+     "p": "Gregor se réveille en insecte. Son premier souci n'est pas son corps mais le **train** qu'il a manqué : il est **représentant de commerce** et fait vivre toute la famille, dont il rembourse les dettes auprès de son patron."
+    },
+    {
+     "p": "Le **fondé de pouvoir** (*Prokurist*) de l'entreprise arrive et menace de le licencier. Quand Gregor ouvre la porte, le fondé de pouvoir s'enfuit horrifié, la mère s'évanouit et le **père** repousse Gregor dans sa chambre à coups de canne — Gregor est blessé."
+    }
+   ]
+  },
+  {
+   "title": "Partie II — L'isolement",
+   "blocks": [
+    {
+     "p": "Sa sœur **Grete** le nourrit et teste ce qu'il aime. Gregor apprend que la famille a en fait **de l'argent de côté** : il n'aurait pas eu besoin de travailler aussi dur. Peu à peu, il s'habitue à son corps et grimpe aux murs et au plafond."
+    },
+    {
+     "p": "Grete et la mère **vident sa chambre** pour lui laisser de la place. Gregor s'accroche à un tableau au mur : il ne veut pas perdre son passé humain. Le père, qui a repris un travail et porte un uniforme, **le bombarde de pommes** ; l'une d'elles reste plantée dans son dos."
+    }
+   ]
+  },
+  {
+   "title": "Partie III — La mort",
+   "blocks": [
+    {
+     "p": "La famille prend **trois locataires** et travaille dur. La chambre de Gregor devient un débarras, on le néglige. Quand Grete joue du **violon** pour les locataires, Gregor, attiré par la musique, rampe dans le salon ; les locataires résilient le bail, indignés."
+    },
+    {
+     "p": "Grete déclare alors qu'il faut essayer de **s'en** débarrasser — elle ne dit plus « il » mais « ça » (*es*). Dans la nuit, Gregor meurt en pensant à sa famille « avec émotion et amour ». La **femme de ménage** le trouve le matin. Soulagée, la famille part en excursion à la campagne et remarque que Grete est devenue une jeune femme épanouie."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Gregor Samsa",
+   "desc": "Représentant de commerce qui travaille pour payer les dettes de la famille. **Consciencieux et dévoué**, mais intérieurement pas libre. Après la métamorphose, il pense toujours comme un humain, mais tous ne voient plus en lui qu'un **fardeau**."
+  },
+  {
+   "name": "Grete Samsa",
+   "desc": "La sœur de 17 ans. D'abord **attentionnée**, puis de plus en plus agacée ; à la fin, elle exige qu'on se débarrasse de Gregor. Son évolution est **inverse** de celle de Gregor : elle s'émancipe pendant qu'il dépérit."
+  },
+  {
+   "name": "Le père",
+   "desc": "Au début vieux et passif, entretenu par Gregor. Après la métamorphose, il redevient **fort et autoritaire** (uniforme) et blesse Gregor deux fois. Il incarne le **pouvoir du père**, thème central chez Kafka."
+  },
+  {
+   "name": "La mère",
+   "desc": "Asthmatique et faible, partagée entre **amour** et **horreur**. Elle veut voir Gregor mais s'évanouit en le voyant."
+  },
+  {
+   "name": "Le fondé de pouvoir",
+   "desc": "Représentant du **monde du travail** : il arrive dès que Gregor est une fois en retard et incarne la méfiance et la pression de l'entreprise."
+  },
+  {
+   "name": "Les locataires",
+   "desc": "Trois sous-locataires barbus et pointilleux. Ils montrent comment la famille s'adapte au regard extérieur, et leur départ déclenche la fin."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Die Verwandlung (la métamorphose)",
+   "desc": "Image de l'**aliénation** : Gregor était déjà un « insecte » dans la machine du travail — la métamorphose ne fait que rendre sa situation visible. Elle n'est jamais expliquée."
+  },
+  {
+   "name": "Die Tür (la porte)",
+   "desc": "Frontière entre Gregor et la famille. Celui qui l'ouvre ou la ferme a le **pouvoir** ; elle montre l'**isolement** croissant."
+  },
+  {
+   "name": "Der Apfel (la pomme)",
+   "desc": "La pomme dans le dos rappelle le **péché originel** et la punition. La blessure qui pourrit mène à la lente mort de Gregor."
+  },
+  {
+   "name": "Die Musik (le violon)",
+   "desc": "Le violon de Grete éveille chez Gregor la nostalgie de quelque chose de plus haut : « War er ein Tier, da ihn Musik so ergriff? Ihm war, als zeige sich ihm der Weg zu der ersehnten unbekannten Nahrung. »"
+  },
+  {
+   "name": "Das Bild der Dame im Pelz (le tableau)",
+   "desc": "Le seul objet que Gregor défend : reste de sa vie **humaine** et de ses désirs."
+  }
+ ],
+ "context": [
+  {
+   "h": "Kafka et la modernité"
+  },
+  {
+   "list": [
+    "Kafka écrit en allemand à **Prague** (Autriche-Hongrie), au sein d'une minorité juive germanophone.",
+    "Le jour, il travaille dans une **compagnie d'assurances** et écrit la nuit — la tension entre gagne-pain et écriture se retrouve chez Gregor.",
+    "Sa relation avec un **père dominant** marque beaucoup de textes (cf. *Lettre au père*, 1919)."
+   ]
+  },
+  {
+   "h": "Typiquement « kafkaïen »"
+  },
+  {
+   "list": [
+    "L'**impossible** est raconté de façon factuelle ; personne ne demande pourquoi.",
+    "L'être humain est **impuissant** face à la famille, au travail, à la bureaucratie.",
+    "Plusieurs lectures sont possibles : **sociale** (aliénation par le travail), **psychologique** (conflit père-fils), **biographique**, **religieuse**."
+   ]
+  },
+  {
+   "tip": "Dans l'analyse : ne pas seulement résumer, mais **interpréter**. Montre sur un passage comment la famille traite Gregor de moins en moins comme un être humain (er → es)."
+  }
+ ],
+ "quiz": {
+  "vw-01": {
+   "why": "Il est représentant de commerce et paie les dettes de la famille."
+  },
+  "vw-02": {
+   "why": "Son premier souci est le travail — signe de son aliénation."
+  },
+  "vw-03": {
+   "why": "Grete s'occupe d'abord de lui avec attention."
+  },
+  "vw-04": {
+   "why": "Une pomme reste plantée dans le dos de Gregor et pourrit."
+  },
+  "vw-05": {
+   "why": "Partie I : réveil · Partie II : isolement · Partie III : mort."
+  },
+  "vw-06": {
+   "why": "« es » (ça) — Gregor n'est plus vu comme un être humain."
+  },
+  "vw-07": {
+   "why": "die Entfremdung (l'aliénation) — notion clé de l'interprétation."
+  },
+  "vw-08": {
+   "why": "Ton neutre, événements inexpliqués, personnages impuissants."
+  },
+  "vw-09": {
+   "why": "Leurs évolutions sont inverses — à la fin, Grete est une jeune femme."
+  },
+  "vw-10": {
+   "why": "die Erleichterung (le soulagement) : ils partent en excursion et font des projets."
+  }
+ }
+}
