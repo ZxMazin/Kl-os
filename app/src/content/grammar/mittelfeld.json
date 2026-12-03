@@ -1,31 +1,209 @@
 {
-  "id": "mittelfeld",
-  "module": "wortstellung",
-  "title": "TeKaMoLo et place de « nicht »",
-  "summary": "Er fährt morgen wegen der Prüfung mit dem Zug nach Bern. / Er kommt nicht.",
-  "rule": [
-    {"h": "TeKaMoLo : ordre des compléments circonstanciels"},
-    {"table": {"head": ["Te(mporal)", "Ka(usal)", "Mo(dal)", "Lo(kal)"], "rows": [
-      ["wann?", "warum?", "wie?", "wo? wohin?"],
-      ["morgen", "wegen der Prüfung", "mit dem Zug", "nach Bern"]
-    ]}},
-    {"ex": ["Ich fahre **morgen wegen der Prüfung mit dem Zug nach Bern**."]},
-    {"h": "Les objets"},
-    {"list": ["Deux noms : **datif avant accusatif** — Er gibt dem Präfekten den Brief.", "Deux pronoms : **accusatif avant datif** — Er gibt ihn ihm.", "Pronom + nom : **le pronom d'abord** — Er gibt ihm den Brief. / Er gibt ihn dem Präfekten."]},
-    {"h": "Place de nicht"},
-    {"list": ["Négation de **toute la phrase** : nicht le plus à la fin possible, mais **avant** la 2e partie du verbe (particule, infinitif, Partizip) et **avant** les compléments de lieu/direction et les verbes à préposition : Er kommt **nicht** mit. / Er fährt **nicht** nach Rom. / Er denkt **nicht** an das Reich.", "Après le COD défini et les compléments de temps précis : Er rettet das Reich **nicht**. / Er kommt heute **nicht**.", "Négation **d'un seul élément** : nicht juste **devant** cet élément (souvent avec sondern) : Nicht **Romulus**, sondern Odoaker wird König."]},
-    {"tip": "Pour un nom avec article indéfini ou sans article, on utilise **kein** : Er hat **kein** Geld (pas ~~nicht ein Geld~~)."}
-  ],
-  "exercises": [
-    {"id":"mf-01","type":"order","level":"B1","words":["Ich","fahre","morgen","mit","dem","Zug","nach","Bern"],"why":"Te (morgen) – Mo (mit dem Zug) – Lo (nach Bern).","a":["Morgen fahre ich mit dem Zug nach Bern"]},
-    {"id":"mf-02","type":"order","level":"B1","words":["Er","gibt","dem","Präfekten","den","Brief"],"why":"Deux noms : datif avant accusatif.","a":["Den Brief gibt er dem Präfekten"]},
-    {"id":"mf-03","type":"order","level":"B1","words":["Er","gibt","ihn","ihm"],"why":"Deux pronoms : accusatif avant datif."},
-    {"id":"mf-04","type":"mcq","level":"B1","q":"Quelle est la bonne négation de « Der Kaiser kommt mit » ?","options":["Der Kaiser kommt nicht mit.","Der Kaiser kommt mit nicht.","Der Kaiser nicht kommt mit.","Nicht der Kaiser kommt mit."],"a":0,"why":"nicht se place devant la particule séparable."},
-    {"id":"mf-05","type":"transform","level":"B1","task":"Mets à la forme négative (nicht ou kein).","q":"Romulus hat einen Plan.","a":["Romulus hat keinen Plan."],"why":"Article indéfini → kein."},
-    {"id":"mf-06","type":"transform","level":"B2","task":"Nie la phrase entière avec « nicht ».","q":"Der Kaiser will das Reich retten.","a":["Der Kaiser will das Reich nicht retten."],"why":"nicht après le COD défini, devant l'infinitif."},
-    {"id":"mf-07","type":"transform","level":"B2","task":"Nie la phrase entière avec « nicht ».","q":"Romulus denkt an die Zukunft.","a":["Romulus denkt nicht an die Zukunft."],"why":"Verbe à préposition : nicht devant le groupe prépositionnel."},
-    {"id":"mf-08","type":"order","level":"B2","words":["Der","Präfekt","reitet","heute","wegen","der","Germanen","eilig","nach","Rom"],"why":"Te (heute) – Ka (wegen der Germanen) – Mo (eilig) – Lo (nach Rom).","a":["Heute reitet der Präfekt wegen der Germanen eilig nach Rom"]},
-    {"id":"mf-09","type":"transform","level":"C1","task":"Nie seulement « Romulus » (avec sondern Odoaker).","q":"Romulus wird König von Italien.","a":["Nicht Romulus, sondern Odoaker wird König von Italien.","Nicht Romulus wird König von Italien, sondern Odoaker."],"why":"Négation partielle : nicht directement devant l'élément nié + sondern."},
-    {"id":"mf-10","type":"error","level":"C1","q":"Er hat ihm es gestern nicht gesagt.","a":["Er hat es ihm gestern nicht gesagt."],"why":"Deux pronoms : accusatif (es) avant datif (ihm)."}
-  ]
+ "id": "mittelfeld",
+ "module": "wortstellung",
+ "title": "TeKaMoLo et place de « nicht »",
+ "summary": "Er fährt morgen wegen der Prüfung mit dem Zug nach Bern. / Er kommt nicht.",
+ "rule": [
+  {
+   "h": "TeKaMoLo : ordre des compléments circonstanciels"
+  },
+  {
+   "table": {
+    "head": [
+     "Te(mporal)",
+     "Ka(usal)",
+     "Mo(dal)",
+     "Lo(kal)"
+    ],
+    "rows": [
+     [
+      "wann?",
+      "warum?",
+      "wie?",
+      "wo? wohin?"
+     ],
+     [
+      "morgen",
+      "wegen der Prüfung",
+      "mit dem Zug",
+      "nach Bern"
+     ]
+    ]
+   }
+  },
+  {
+   "ex": [
+    "Ich fahre **morgen wegen der Prüfung mit dem Zug nach Bern**."
+   ]
+  },
+  {
+   "h": "Les objets"
+  },
+  {
+   "list": [
+    "Deux noms : **datif avant accusatif** — Er gibt dem Präfekten den Brief.",
+    "Deux pronoms : **accusatif avant datif** — Er gibt ihn ihm.",
+    "Pronom + nom : **le pronom d'abord** — Er gibt ihm den Brief. / Er gibt ihn dem Präfekten."
+   ]
+  },
+  {
+   "h": "Place de nicht"
+  },
+  {
+   "list": [
+    "Négation de **toute la phrase** : nicht le plus à la fin possible, mais **avant** la 2e partie du verbe (particule, infinitif, Partizip) et **avant** les compléments de lieu/direction et les verbes à préposition : Er kommt **nicht** mit. / Er fährt **nicht** nach Rom. / Er denkt **nicht** an das Reich.",
+    "Après le COD défini et les compléments de temps précis : Er rettet das Reich **nicht**. / Er kommt heute **nicht**.",
+    "Négation **d'un seul élément** : nicht juste **devant** cet élément (souvent avec sondern) : Nicht **Romulus**, sondern Odoaker wird König."
+   ]
+  },
+  {
+   "tip": "Pour un nom avec article indéfini ou sans article, on utilise **kein** : Er hat **kein** Geld (pas ~~nicht ein Geld~~)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "mf-01",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "Ich",
+    "fahre",
+    "morgen",
+    "mit",
+    "dem",
+    "Zug",
+    "nach",
+    "Bern"
+   ],
+   "why": "Te (morgen) – Mo (mit dem Zug) – Lo (nach Bern).",
+   "a": [
+    "Morgen fahre ich mit dem Zug nach Bern"
+   ],
+   "task": "Remets les mots dans l’ordre. Attention à l’ordre des compléments et la place de nicht."
+  },
+  {
+   "id": "mf-02",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "Er",
+    "gibt",
+    "dem",
+    "Präfekten",
+    "den",
+    "Brief"
+   ],
+   "why": "Deux noms : datif avant accusatif.",
+   "a": [
+    "Den Brief gibt er dem Präfekten"
+   ],
+   "task": "Remets les mots dans l’ordre. Attention à l’ordre des compléments et la place de nicht."
+  },
+  {
+   "id": "mf-03",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "Er",
+    "gibt",
+    "ihn",
+    "ihm"
+   ],
+   "why": "Deux pronoms : accusatif avant datif.",
+   "task": "Remets les mots dans l’ordre. Attention à l’ordre des compléments et la place de nicht."
+  },
+  {
+   "id": "mf-04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Quelle est la bonne négation de « Der Kaiser kommt mit » ?",
+   "options": [
+    "Der Kaiser kommt nicht mit.",
+    "Der Kaiser kommt mit nicht.",
+    "Der Kaiser nicht kommt mit.",
+    "Nicht der Kaiser kommt mit."
+   ],
+   "a": 0,
+   "why": "nicht se place devant la particule séparable.",
+   "task": "Choisis la négation correcte (place de nicht)."
+  },
+  {
+   "id": "mf-05",
+   "type": "transform",
+   "level": "B1",
+   "task": "Mets à la forme négative (nicht ou kein).",
+   "q": "Romulus hat einen Plan.",
+   "a": [
+    "Romulus hat keinen Plan."
+   ],
+   "why": "Article indéfini → kein."
+  },
+  {
+   "id": "mf-06",
+   "type": "transform",
+   "level": "B2",
+   "task": "Nie la phrase entière avec « nicht ».",
+   "q": "Der Kaiser will das Reich retten.",
+   "a": [
+    "Der Kaiser will das Reich nicht retten."
+   ],
+   "why": "nicht après le COD défini, devant l'infinitif."
+  },
+  {
+   "id": "mf-07",
+   "type": "transform",
+   "level": "B2",
+   "task": "Nie la phrase entière avec « nicht ».",
+   "q": "Romulus denkt an die Zukunft.",
+   "a": [
+    "Romulus denkt nicht an die Zukunft."
+   ],
+   "why": "Verbe à préposition : nicht devant le groupe prépositionnel."
+  },
+  {
+   "id": "mf-08",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "Der",
+    "Präfekt",
+    "reitet",
+    "heute",
+    "wegen",
+    "der",
+    "Germanen",
+    "eilig",
+    "nach",
+    "Rom"
+   ],
+   "why": "Te (heute) – Ka (wegen der Germanen) – Mo (eilig) – Lo (nach Rom).",
+   "a": [
+    "Heute reitet der Präfekt wegen der Germanen eilig nach Rom"
+   ],
+   "task": "Remets les mots dans l’ordre. Attention à l’ordre des compléments et la place de nicht."
+  },
+  {
+   "id": "mf-09",
+   "type": "transform",
+   "level": "C1",
+   "task": "Nie seulement « Romulus » (avec sondern Odoaker).",
+   "q": "Romulus wird König von Italien.",
+   "a": [
+    "Nicht Romulus, sondern Odoaker wird König von Italien.",
+    "Nicht Romulus wird König von Italien, sondern Odoaker."
+   ],
+   "why": "Négation partielle : nicht directement devant l'élément nié + sondern."
+  },
+  {
+   "id": "mf-10",
+   "type": "error",
+   "level": "C1",
+   "q": "Er hat ihm es gestern nicht gesagt.",
+   "a": [
+    "Er hat es ihm gestern nicht gesagt."
+   ],
+   "why": "Deux pronoms : accusatif (es) avant datif (ihm).",
+   "task": "Un mot n’est pas à sa place (ordre des mots) : réécris la phrase corrigée."
+  }
+ ]
 }

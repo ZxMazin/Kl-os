@@ -65,7 +65,7 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
           <div className="row between">
             <div className="stat">
               <span className="v">{pct} %</span>
-              <span className="l">{result.ok} / {result.total} justes</span>
+              <span className="l">{result.ok} / {result.total} {t('justes', 'richtig')}</span>
             </div>
             <div className={`bar ${pct >= 80 ? 'ok' : pct >= 50 ? 'warn' : 'bad'}`} style={{ flex: 1, maxWidth: 360 }}>
               <span style={{ width: `${pct}%` }} />

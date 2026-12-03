@@ -1,36 +1,139 @@
 {
-  "title": "Funktionsverbgefüge",
-  "summary": "zur Sprache bringen, in Frage stellen, Abschied nehmen …",
-  "rule": [
-    {"p": "Ein **Funktionsverbgefüge** verbindet ein fast bedeutungsleeres Verb (bringen, kommen, nehmen, stellen, stehen, treffen, ziehen …) mit einem **Handlungsnomen**, das die Bedeutung trägt. Typisch für Schrift- und Verwaltungssprache; es erlaubt Nuancen (Beginn, Passiv, Dauer)."},
-    {"table": {"head": ["Funktionsverbgefüge", "einfaches Verb", "Bedeutung"], "rows": [
-      ["etwas zur Sprache bringen", "ansprechen", "ein Thema ansprechen"],
-      ["zur Sprache kommen", "angesprochen werden", "angesprochen werden (passiv)"],
-      ["etwas in Frage stellen", "bezweifeln", "anzweifeln"],
-      ["in Frage kommen", "möglich sein", "in Betracht kommen"],
-      ["eine Entscheidung treffen", "entscheiden", "entscheiden"],
-      ["Abschied nehmen von", "sich verabschieden", "sich verabschieden"],
-      ["etwas in Kauf nehmen", "akzeptieren (einen Nachteil)", "einen Nachteil akzeptieren"],
-      ["Rücksicht nehmen auf", "berücksichtigen", "beachten"],
-      ["zum Ausdruck bringen", "ausdrücken", "ausdrücken"],
-      ["in Erfüllung gehen", "sich erfüllen", "Wirklichkeit werden"],
-      ["zur Verfügung stehen / stellen", "verfügbar sein / bereitstellen", "verfügbar sein / machen"],
-      ["Kritik üben an", "kritisieren", "kritisieren"],
-      ["in Kraft treten", "gültig werden", "gültig werden"],
-      ["zu Ende gehen", "enden", "aufhören"]
-    ]}},
-    {"tip": "Oft gilt: **bringen / stellen** = aktiv (man tut etwas), **kommen / stehen** = passiv oder Zustand (zur Diskussion stellen ↔ zur Diskussion stehen)."}
-  ],
-  "ex": {
-    "c2fv-01": {"why": "zum Ausdruck bringen = ausdrücken."},
-    "c2fv-02": {"why": "in Frage stellen = anzweifeln."},
-    "c2fv-03": {"why": "zur Sprache kommen = angesprochen werden (passive Bedeutung)."},
-    "c2fv-04": {"why": "in Kauf nehmen = einen Nachteil akzeptieren."},
-    "c2fv-05": {"task": "Ersetze das Funktionsverbgefüge durch ein einfaches Verb.", "why": "eine Entscheidung treffen = entscheiden."},
-    "c2fv-06": {"task": "Ersetze das Verb durch ein Funktionsverbgefüge mit „Rücksicht“.", "why": "berücksichtigen = Rücksicht nehmen auf + Akk."},
-    "c2fv-07": {"why": "in Kraft treten."},
-    "c2fv-08": {"why": "in Erfüllung gehen = Wirklichkeit werden."},
-    "c2fv-09": {"q": "Aktive oder passive Bedeutung / Zustand?", "cats": ["aktiv", "passiv / Zustand"], "why": "stellen/bringen = man handelt; stehen/kommen = Zustand oder Passiv."},
-    "c2fv-10": {"why": "zu Ende gehen."}
+ "title": "Funktionsverbgefüge",
+ "summary": "zur Sprache bringen, in Frage stellen, Abschied nehmen …",
+ "rule": [
+  {
+   "p": "Ein **Funktionsverbgefüge** verbindet ein fast bedeutungsleeres Verb (bringen, kommen, nehmen, stellen, stehen, treffen, ziehen …) mit einem **Handlungsnomen**, das die Bedeutung trägt. Typisch für Schrift- und Verwaltungssprache; es erlaubt Nuancen (Beginn, Passiv, Dauer)."
+  },
+  {
+   "table": {
+    "head": [
+     "Funktionsverbgefüge",
+     "einfaches Verb",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "etwas zur Sprache bringen",
+      "ansprechen",
+      "ein Thema ansprechen"
+     ],
+     [
+      "zur Sprache kommen",
+      "angesprochen werden",
+      "angesprochen werden (passiv)"
+     ],
+     [
+      "etwas in Frage stellen",
+      "bezweifeln",
+      "anzweifeln"
+     ],
+     [
+      "in Frage kommen",
+      "möglich sein",
+      "in Betracht kommen"
+     ],
+     [
+      "eine Entscheidung treffen",
+      "entscheiden",
+      "entscheiden"
+     ],
+     [
+      "Abschied nehmen von",
+      "sich verabschieden",
+      "sich verabschieden"
+     ],
+     [
+      "etwas in Kauf nehmen",
+      "akzeptieren (einen Nachteil)",
+      "einen Nachteil akzeptieren"
+     ],
+     [
+      "Rücksicht nehmen auf",
+      "berücksichtigen",
+      "beachten"
+     ],
+     [
+      "zum Ausdruck bringen",
+      "ausdrücken",
+      "ausdrücken"
+     ],
+     [
+      "in Erfüllung gehen",
+      "sich erfüllen",
+      "Wirklichkeit werden"
+     ],
+     [
+      "zur Verfügung stehen / stellen",
+      "verfügbar sein / bereitstellen",
+      "verfügbar sein / machen"
+     ],
+     [
+      "Kritik üben an",
+      "kritisieren",
+      "kritisieren"
+     ],
+     [
+      "in Kraft treten",
+      "gültig werden",
+      "gültig werden"
+     ],
+     [
+      "zu Ende gehen",
+      "enden",
+      "aufhören"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Oft gilt: **bringen / stellen** = aktiv (man tut etwas), **kommen / stehen** = passiv oder Zustand (zur Diskussion stellen ↔ zur Diskussion stehen)."
   }
+ ],
+ "ex": {
+  "c2fv-01": {
+   "why": "zum Ausdruck bringen = ausdrücken.",
+   "task": "Ergänze das Funktionsverbgefüge mit dem fehlenden Nomen."
+  },
+  "c2fv-02": {
+   "why": "in Frage stellen = anzweifeln.",
+   "task": "Ergänze das Funktionsverbgefüge mit dem fehlenden Nomen."
+  },
+  "c2fv-03": {
+   "why": "zur Sprache kommen = angesprochen werden (passive Bedeutung).",
+   "task": "Wähle das Verb des Funktionsverbgefüges (im Präteritum)."
+  },
+  "c2fv-04": {
+   "why": "in Kauf nehmen = einen Nachteil akzeptieren.",
+   "task": "Wähle das Nomen, das das Funktionsverbgefüge ergänzt."
+  },
+  "c2fv-05": {
+   "task": "Ersetze das Funktionsverbgefüge durch ein einfaches Verb.",
+   "why": "eine Entscheidung treffen = entscheiden."
+  },
+  "c2fv-06": {
+   "task": "Ersetze das Verb durch ein Funktionsverbgefüge mit „Rücksicht“.",
+   "why": "berücksichtigen = Rücksicht nehmen auf + Akk."
+  },
+  "c2fv-07": {
+   "why": "in Kraft treten.",
+   "task": "Ergänze das Funktionsverbgefüge mit dem fehlenden Nomen."
+  },
+  "c2fv-08": {
+   "why": "in Erfüllung gehen = Wirklichkeit werden.",
+   "task": "Ergänze das Funktionsverbgefüge mit dem fehlenden Nomen."
+  },
+  "c2fv-09": {
+   "q": "Aktive oder passive Bedeutung / Zustand?",
+   "cats": [
+    "aktiv",
+    "passiv / Zustand"
+   ],
+   "why": "stellen/bringen = man handelt; stehen/kommen = Zustand oder Passiv."
+  },
+  "c2fv-10": {
+   "why": "zu Ende gehen.",
+   "task": "Ergänze das Funktionsverbgefüge mit dem fehlenden Nomen."
+  }
+ }
 }

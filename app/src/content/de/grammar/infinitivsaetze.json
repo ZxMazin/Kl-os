@@ -1,27 +1,92 @@
 {
-  "title": "Infinitivsätze",
-  "summary": "um … zu, ohne … zu, statt … zu; zu + Infinitiv.",
-  "rule": [
-    {"table": {"head": ["Konstruktion", "Bedeutung", "Entsprechung mit Subjunktion", "Beispiel"], "rows": [
-      ["**um … zu**", "Ziel (final)", "damit", "Er dankt ab, **um** die Welt **zu** retten."],
-      ["**ohne … zu**", "Fehlen (modal)", "ohne dass", "Er geht, **ohne** ein Wort **zu** sagen."],
-      ["**(an)statt … zu**", "Ersatz (adversativ)", "(an)statt dass", "**Statt zu** kämpfen, züchtet er Hühner."]
-    ]}},
-    {"p": "Bedingung: **dasselbe Subjekt** in beiden Sätzen. Sonst nimmt man damit / ohne dass / statt dass + Subjekt."},
-    {"ex": ["Ich lerne, **damit** **meine Eltern** zufrieden sind. (verschiedene Subjekte → damit)", "Er geht, **ohne dass** **man** ihn sieht."]},
-    {"h": "zu + Infinitiv nach bestimmten Verben und Nomen"},
-    {"p": "versuchen, beginnen, vergessen, hoffen, beschließen, sich weigern, es ist wichtig/schwer …, die Absicht, die Möglichkeit, Lust haben …: Er weigert sich, das Reich **zu** retten. Trennbares Verb: auf**zu**geben. Vergangenheit: Er behauptet, Rom **verraten zu haben**."},
-    {"tip": "Kein „zu“ nach **Modalverben**, lassen, sehen, hören, bleiben, gehen: Er will Rom nicht retten (nicht ~~zu retten~~)."}
-  ],
-  "ex": {
-    "is-01": {"why": "Ziel, gleiches Subjekt → um … zu."},
-    "is-02": {"why": "Trennbar: auf-zu-geben."},
-    "is-03": {"task": "Verbinde mit „um … zu“.", "why": "Gleiches Subjekt, Ziel → um … zu; „will“ fällt weg."},
-    "is-04": {"task": "Verbinde mit „ohne … zu“.", "why": "Fehlen, gleiches Subjekt → ohne … zu; keine → eine."},
-    "is-05": {"task": "Verbinde mit „statt … zu“.", "why": "Ersatz → statt … zu."},
-    "is-06": {"why": "Verschiedene Subjekte (ich / meine Tochter) → damit."},
-    "is-07": {"why": "Kein zu nach einem Modalverb; nicht vor dem Infinitiv."},
-    "is-08": {"task": "Infinitiv Perfekt: Beginne mit „Romulus behauptet, …“.", "why": "Vorzeitigkeit → Partizip II + zu haben."},
-    "is-09": {"task": "Ersetze die Nomengruppe durch „um … zu“.", "why": "zur Rettung → um … zu retten; des Reiches (Gen.) → das Reich (Akk.)."}
+ "title": "Infinitivsätze",
+ "summary": "um … zu, ohne … zu, statt … zu; zu + Infinitiv.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Konstruktion",
+     "Bedeutung",
+     "Entsprechung mit Subjunktion",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "**um … zu**",
+      "Ziel (final)",
+      "damit",
+      "Er dankt ab, **um** die Welt **zu** retten."
+     ],
+     [
+      "**ohne … zu**",
+      "Fehlen (modal)",
+      "ohne dass",
+      "Er geht, **ohne** ein Wort **zu** sagen."
+     ],
+     [
+      "**(an)statt … zu**",
+      "Ersatz (adversativ)",
+      "(an)statt dass",
+      "**Statt zu** kämpfen, züchtet er Hühner."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Bedingung: **dasselbe Subjekt** in beiden Sätzen. Sonst nimmt man damit / ohne dass / statt dass + Subjekt."
+  },
+  {
+   "ex": [
+    "Ich lerne, **damit** **meine Eltern** zufrieden sind. (verschiedene Subjekte → damit)",
+    "Er geht, **ohne dass** **man** ihn sieht."
+   ]
+  },
+  {
+   "h": "zu + Infinitiv nach bestimmten Verben und Nomen"
+  },
+  {
+   "p": "versuchen, beginnen, vergessen, hoffen, beschließen, sich weigern, es ist wichtig/schwer …, die Absicht, die Möglichkeit, Lust haben …: Er weigert sich, das Reich **zu** retten. Trennbares Verb: auf**zu**geben. Vergangenheit: Er behauptet, Rom **verraten zu haben**."
+  },
+  {
+   "tip": "Kein „zu“ nach **Modalverben**, lassen, sehen, hören, bleiben, gehen: Er will Rom nicht retten (nicht ~~zu retten~~)."
   }
+ ],
+ "ex": {
+  "is-01": {
+   "why": "Ziel, gleiches Subjekt → um … zu.",
+   "task": "Ergänze die Konstruktion „um … zu“ (2 Lücken)."
+  },
+  "is-02": {
+   "why": "Trennbar: auf-zu-geben.",
+   "task": "Setze das Verb in Klammern in den Infinitiv mit zu."
+  },
+  "is-03": {
+   "task": "Verbinde mit „um … zu“.",
+   "why": "Gleiches Subjekt, Ziel → um … zu; „will“ fällt weg."
+  },
+  "is-04": {
+   "task": "Verbinde mit „ohne … zu“.",
+   "why": "Fehlen, gleiches Subjekt → ohne … zu; keine → eine."
+  },
+  "is-05": {
+   "task": "Verbinde mit „statt … zu“.",
+   "why": "Ersatz → statt … zu."
+  },
+  "is-06": {
+   "why": "Verschiedene Subjekte (ich / meine Tochter) → damit.",
+   "task": "Wähle die passende Finalsubjunktion (das Subjekt wechselt)."
+  },
+  "is-07": {
+   "why": "Kein zu nach einem Modalverb; nicht vor dem Infinitiv.",
+   "task": "Finde den Fehler (kein zu nach Modalverben) und schreib den Satz richtig."
+  },
+  "is-08": {
+   "task": "Infinitiv Perfekt: Beginne mit „Romulus behauptet, …“.",
+   "why": "Vorzeitigkeit → Partizip II + zu haben."
+  },
+  "is-09": {
+   "task": "Ersetze die Nomengruppe durch „um … zu“.",
+   "why": "zur Rettung → um … zu retten; des Reiches (Gen.) → das Reich (Akk.)."
+  }
+ }
 }

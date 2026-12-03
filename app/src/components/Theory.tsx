@@ -79,7 +79,7 @@ export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; tit
     <div className="theory">
       <span className="badge lvl">🗂 {t('Nouveaux mots', 'Neue Wörter')}</span>
       <h1 className="lesson-title" style={{ marginBottom: 6 }}>{title}</h1>
-      <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>Lis ces {cards.length} mots (touche 🔊 pour les écouter), puis entraîne-toi.</p>
+      <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>{t(`Lis ces ${cards.length} mots (touche 🔊 pour les écouter), puis entraîne-toi.`, `Lies diese ${cards.length} Wörter (tippe auf 🔊, um sie zu hören) und übe dann.`)}</p>
       <div className="card raised">
         <div className="list">
           {cards.map((c) => (

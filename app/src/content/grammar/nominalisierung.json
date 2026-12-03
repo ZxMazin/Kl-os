@@ -1,45 +1,352 @@
 {
-  "id": "nominalisierung",
-  "module": "saetze",
-  "title": "Nomengruppe ↔ Nebensatz",
-  "summary": "aus Eifersucht ↔ weil er eifersüchtig war ; mangels Beweisen ↔ weil Beweise fehlten.",
-  "focus": true,
-  "rule": [
-    {"p": "Le style écrit (C1) préfère les **groupes nominaux** (Nominalstil) ; le style courant préfère les **subordonnées** (Verbalstil). Il faut savoir passer de l'un à l'autre. La préposition indique la **catégorie** du connecteur à utiliser."},
-    {"table": {"head": ["Préposition (+ nom)", "Catégorie", "Subjunktion", "Exemple Nomengruppe → Nebensatz"], "rows": [
-      ["wegen, aufgrund, aus, vor", "kausal", "weil, da", "**Aus Eifersucht** tötet er ihn. → **Weil er eifersüchtig ist**, tötet er ihn."],
-      ["mangels", "kausal (négatif)", "weil … kein / nicht", "**Mangels Beweisen** wird er freigesprochen. → **Weil es keine Beweise gibt** / **Da Beweise fehlen**, …"],
-      ["trotz", "konzessiv", "obwohl", "**Trotz des Regens** … → **Obwohl es regnet**, …"],
-      ["bei", "konditional / temporal", "wenn", "**Bei Hunger** isst er Eier. → **Wenn er Hunger hat**, isst er Eier."],
-      ["ohne", "modal (absence)", "ohne dass / ohne … zu", "**Ohne Kontrolle** arbeiten sie schlecht. → **Ohne dass man sie kontrolliert**, …"],
-      ["während", "temporal", "während", "**Während des Urlaubs** … → **Während wir Urlaub machten**, …"],
-      ["nach", "temporal", "nachdem", "**Nach den Prüfungen** … → **Nachdem wir die Prüfungen geschrieben haben**, …"],
-      ["vor", "temporal", "bevor", "**Vor der Abreise** … → **Bevor er abreiste**, …"],
-      ["seit", "temporal", "seit(dem)", "**Seit seiner Krönung** … → **Seitdem er gekrönt wurde**, …"],
-      ["zu / zur / zum, für", "final", "um … zu / damit", "**Zur Erreichung** seines Ziels … → **Um sein Ziel zu erreichen**, …"],
-      ["durch", "modal", "indem / dadurch, dass", "**Durch Untätigkeit** … → **Indem er nichts tut**, …"],
-      ["… zufolge, laut, nach", "modal (source)", "wie", "**Den Beweisen zufolge** … → **Wie die Beweise zeigen**, …"],
-      ["im Falle, bei", "konditional", "falls, wenn", "**Im Falle eines Angriffs** … → **Falls man angegriffen wird**, …"]
-    ]}},
-    {"h": "Méthode"},
-    {"list": ["1. Identifie la **préposition** → choisis la Subjunktion (tableau).", "2. Transforme le **nom** en **verbe** (Erreichung → erreichen, Kontrolle → kontrollieren) ou en **adjectif + sein** (Eifersucht → eifersüchtig sein, Hunger → Hunger haben).", "3. Trouve un **sujet** (souvent celui de la principale, sinon « man »).", "4. Accorde le **temps** avec la principale et place le **verbe à la fin**."]},
-    {"tip": "Dans l'autre sens (Nebensatz → Nomengruppe), le complément sujet devient souvent un **génitif** : Nachdem der Kaiser abgedankt hatte → Nach der Abdankung **des Kaisers**. Et l'adjectif devient un nom : weil er faul ist → wegen seiner **Faulheit**."}
-  ],
-  "exercises": [
-    {"id":"nz-01","type":"mcq","level":"B2","q":"„Aus Eifersucht“ → quelle Subjunktion ?","options":["obwohl","weil","wenn","damit"],"a":1,"why":"aus + sentiment = cause → weil/da."},
-    {"id":"nz-02","type":"mcq","level":"B2","q":"„Bei Hunger“ → quelle Subjunktion ?","options":["weil","wenn","nachdem","obwohl"],"a":1,"why":"bei = condition / circonstance → wenn."},
-    {"id":"nz-03","type":"mcq","level":"B2","q":"„Zur Erreichung des Ziels“ → quelle construction ?","options":["weil … erreicht","um … zu erreichen","nachdem … erreicht hat","indem … erreicht"],"a":1,"why":"zur + nom d'action = but → um … zu / damit."},
-    {"id":"nz-04","type":"classify","level":"B2","q":"Quelle catégorie ?","cats":["kausal","konzessiv","konditional","temporal","final","modal"],"items":[["mangels Beweisen","kausal"],["trotz des Regens","konzessiv"],["bei Hunger","konditional"],["nach den Prüfungen","temporal"],["zur Erreichung","final"],["ohne Kontrolle","modal"],["während des Urlaubs","temporal"],["aus Eifersucht","kausal"]],"why":"Voir le tableau : la préposition donne la catégorie."},
-    {"id":"nz-05","type":"transform","level":"B2","task":"Transforme la Nomengruppe en Nebensatz.","q":"Aus Eifersucht tötete er seinen Rivalen.","a":["Weil er eifersüchtig war, tötete er seinen Rivalen.","Da er eifersüchtig war, tötete er seinen Rivalen.","Er tötete seinen Rivalen, weil er eifersüchtig war."],"why":"aus → weil ; Eifersucht → eifersüchtig sein ; Präteritum comme la principale."},
-    {"id":"nz-06","type":"transform","level":"B2","task":"Transforme la Nomengruppe en Nebensatz.","q":"Bei Hunger isst Romulus Eier.","a":["Wenn Romulus Hunger hat, isst er Eier.","Wenn er Hunger hat, isst Romulus Eier."],"why":"bei → wenn ; Hunger → Hunger haben."},
-    {"id":"nz-07","type":"transform","level":"B2","task":"Transforme la Nomengruppe en Nebensatz.","q":"Während des Urlaubs las sie drei Romane.","a":["Während sie Urlaub machte, las sie drei Romane.","Während sie im Urlaub war, las sie drei Romane.","Während sie Ferien machte, las sie drei Romane."],"why":"während (Präp.) → während (Subjunktion) ; Urlaub → Urlaub machen / im Urlaub sein."},
-    {"id":"nz-08","type":"transform","level":"B2","task":"Transforme la Nomengruppe en Nebensatz.","q":"Nach den Prüfungen fahren wir in die Ferien.","a":["Nachdem wir die Prüfungen geschrieben haben, fahren wir in die Ferien.","Nachdem die Prüfungen vorbei sind, fahren wir in die Ferien.","Nachdem wir die Prüfungen abgelegt haben, fahren wir in die Ferien.","Nachdem die Prüfungen vorüber sind, fahren wir in die Ferien."],"why":"nach → nachdem + temps antérieur (Perfekt si la principale est au présent)."},
-    {"id":"nz-09","type":"transform","level":"C1","task":"Transforme la Nomengruppe en Nebensatz.","q":"Mangels Beweisen wurde der Angeklagte freigesprochen.","a":["Weil es keine Beweise gab, wurde der Angeklagte freigesprochen.","Da es keine Beweise gab, wurde der Angeklagte freigesprochen.","Weil Beweise fehlten, wurde der Angeklagte freigesprochen.","Da Beweise fehlten, wurde der Angeklagte freigesprochen.","Weil man keine Beweise hatte, wurde der Angeklagte freigesprochen."],"why":"mangels = cause négative → weil/da + es gab keine / fehlten."},
-    {"id":"nz-10","type":"transform","level":"C1","task":"Transforme la Nomengruppe en Nebensatz.","q":"Den Beweisen zufolge war der Kaiser unschuldig.","a":["Wie die Beweise zeigen, war der Kaiser unschuldig.","Wie die Beweise belegen, war der Kaiser unschuldig.","Wie aus den Beweisen hervorgeht, war der Kaiser unschuldig."],"why":"zufolge (source) → wie + verbe (zeigen, belegen)."},
-    {"id":"nz-11","type":"transform","level":"C1","task":"Transforme la Nomengruppe en Nebensatz.","q":"Zur Erreichung seines Ziels opfert Romulus das Reich.","a":["Um sein Ziel zu erreichen, opfert Romulus das Reich.","Damit er sein Ziel erreicht, opfert Romulus das Reich."],"why":"zur Erreichung → um … zu erreichen (même sujet) ; seines Ziels (Gen.) → sein Ziel (Akk.)."},
-    {"id":"nz-12","type":"transform","level":"C1","task":"Transforme la Nomengruppe en Nebensatz.","q":"Ohne Kontrolle arbeiten die Beamten nicht.","a":["Ohne dass man sie kontrolliert, arbeiten die Beamten nicht.","Wenn man sie nicht kontrolliert, arbeiten die Beamten nicht.","Wenn sie nicht kontrolliert werden, arbeiten die Beamten nicht.","Ohne dass sie kontrolliert werden, arbeiten die Beamten nicht."],"why":"ohne → ohne dass (+ man / passif) ; Kontrolle → kontrollieren."},
-    {"id":"nz-13","type":"transform","level":"C1","task":"Transforme le Nebensatz en Nomengruppe.","q":"Weil es stark regnete, wurde die Aufführung abgesagt.","a":["Wegen des starken Regens wurde die Aufführung abgesagt.","Aufgrund des starken Regens wurde die Aufführung abgesagt."],"why":"weil → wegen/aufgrund + génitif ; stark regnen → der starke Regen."},
-    {"id":"nz-14","type":"transform","level":"C1","task":"Transforme le Nebensatz en Nomengruppe.","q":"Nachdem der Kaiser abgedankt hatte, wurde Odoaker König.","a":["Nach der Abdankung des Kaisers wurde Odoaker König."],"why":"nachdem → nach + Dat. ; abdanken → die Abdankung ; le sujet devient génitif (des Kaisers)."},
-    {"id":"nz-15","type":"transform","level":"C1","task":"Transforme le Nebensatz en Nomengruppe.","q":"Obwohl er faul ist, wird er am Ende bewundert.","a":["Trotz seiner Faulheit wird er am Ende bewundert."],"why":"obwohl → trotz + génitif ; faul sein → seine Faulheit."}
-  ]
+ "id": "nominalisierung",
+ "module": "saetze",
+ "title": "Nomengruppe ↔ Nebensatz",
+ "summary": "aus Eifersucht ↔ weil er eifersüchtig war ; mangels Beweisen ↔ weil Beweise fehlten.",
+ "focus": true,
+ "rule": [
+  {
+   "p": "Le style écrit (C1) préfère les **groupes nominaux** (Nominalstil) ; le style courant préfère les **subordonnées** (Verbalstil). Il faut savoir passer de l'un à l'autre. La préposition indique la **catégorie** du connecteur à utiliser."
+  },
+  {
+   "table": {
+    "head": [
+     "Préposition (+ nom)",
+     "Catégorie",
+     "Subjunktion",
+     "Exemple Nomengruppe → Nebensatz"
+    ],
+    "rows": [
+     [
+      "wegen, aufgrund, aus, vor",
+      "kausal",
+      "weil, da",
+      "**Aus Eifersucht** tötet er ihn. → **Weil er eifersüchtig ist**, tötet er ihn."
+     ],
+     [
+      "mangels",
+      "kausal (négatif)",
+      "weil … kein / nicht",
+      "**Mangels Beweisen** wird er freigesprochen. → **Weil es keine Beweise gibt** / **Da Beweise fehlen**, …"
+     ],
+     [
+      "trotz",
+      "konzessiv",
+      "obwohl",
+      "**Trotz des Regens** … → **Obwohl es regnet**, …"
+     ],
+     [
+      "bei",
+      "konditional / temporal",
+      "wenn",
+      "**Bei Hunger** isst er Eier. → **Wenn er Hunger hat**, isst er Eier."
+     ],
+     [
+      "ohne",
+      "modal (absence)",
+      "ohne dass / ohne … zu",
+      "**Ohne Kontrolle** arbeiten sie schlecht. → **Ohne dass man sie kontrolliert**, …"
+     ],
+     [
+      "während",
+      "temporal",
+      "während",
+      "**Während des Urlaubs** … → **Während wir Urlaub machten**, …"
+     ],
+     [
+      "nach",
+      "temporal",
+      "nachdem",
+      "**Nach den Prüfungen** … → **Nachdem wir die Prüfungen geschrieben haben**, …"
+     ],
+     [
+      "vor",
+      "temporal",
+      "bevor",
+      "**Vor der Abreise** … → **Bevor er abreiste**, …"
+     ],
+     [
+      "seit",
+      "temporal",
+      "seit(dem)",
+      "**Seit seiner Krönung** … → **Seitdem er gekrönt wurde**, …"
+     ],
+     [
+      "zu / zur / zum, für",
+      "final",
+      "um … zu / damit",
+      "**Zur Erreichung** seines Ziels … → **Um sein Ziel zu erreichen**, …"
+     ],
+     [
+      "durch",
+      "modal",
+      "indem / dadurch, dass",
+      "**Durch Untätigkeit** … → **Indem er nichts tut**, …"
+     ],
+     [
+      "… zufolge, laut, nach",
+      "modal (source)",
+      "wie",
+      "**Den Beweisen zufolge** … → **Wie die Beweise zeigen**, …"
+     ],
+     [
+      "im Falle, bei",
+      "konditional",
+      "falls, wenn",
+      "**Im Falle eines Angriffs** … → **Falls man angegriffen wird**, …"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Méthode"
+  },
+  {
+   "list": [
+    "1. Identifie la **préposition** → choisis la Subjunktion (tableau).",
+    "2. Transforme le **nom** en **verbe** (Erreichung → erreichen, Kontrolle → kontrollieren) ou en **adjectif + sein** (Eifersucht → eifersüchtig sein, Hunger → Hunger haben).",
+    "3. Trouve un **sujet** (souvent celui de la principale, sinon « man »).",
+    "4. Accorde le **temps** avec la principale et place le **verbe à la fin**."
+   ]
+  },
+  {
+   "tip": "Dans l'autre sens (Nebensatz → Nomengruppe), le complément sujet devient souvent un **génitif** : Nachdem der Kaiser abgedankt hatte → Nach der Abdankung **des Kaisers**. Et l'adjectif devient un nom : weil er faul ist → wegen seiner **Faulheit**."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "nz-01",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Aus Eifersucht“ → quelle Subjunktion ?",
+   "options": [
+    "obwohl",
+    "weil",
+    "wenn",
+    "damit"
+   ],
+   "a": 1,
+   "why": "aus + sentiment = cause → weil/da.",
+   "task": "Choisis la conjonction de subordination qui remplace le groupe nominal."
+  },
+  {
+   "id": "nz-02",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Bei Hunger“ → quelle Subjunktion ?",
+   "options": [
+    "weil",
+    "wenn",
+    "nachdem",
+    "obwohl"
+   ],
+   "a": 1,
+   "why": "bei = condition / circonstance → wenn.",
+   "task": "Choisis la conjonction de subordination qui remplace le groupe nominal."
+  },
+  {
+   "id": "nz-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Zur Erreichung des Ziels“ → quelle construction ?",
+   "options": [
+    "weil … erreicht",
+    "um … zu erreichen",
+    "nachdem … erreicht hat",
+    "indem … erreicht"
+   ],
+   "a": 1,
+   "why": "zur + nom d'action = but → um … zu / damit.",
+   "task": "Choisis la construction verbale qui remplace le groupe nominal."
+  },
+  {
+   "id": "nz-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Quelle catégorie ?",
+   "cats": [
+    "kausal",
+    "konzessiv",
+    "konditional",
+    "temporal",
+    "final",
+    "modal"
+   ],
+   "items": [
+    [
+     "mangels Beweisen",
+     "kausal"
+    ],
+    [
+     "trotz des Regens",
+     "konzessiv"
+    ],
+    [
+     "bei Hunger",
+     "konditional"
+    ],
+    [
+     "nach den Prüfungen",
+     "temporal"
+    ],
+    [
+     "zur Erreichung",
+     "final"
+    ],
+    [
+     "ohne Kontrolle",
+     "modal"
+    ],
+    [
+     "während des Urlaubs",
+     "temporal"
+    ],
+    [
+     "aus Eifersucht",
+     "kausal"
+    ]
+   ],
+   "why": "Voir le tableau : la préposition donne la catégorie."
+  },
+  {
+   "id": "nz-05",
+   "type": "transform",
+   "level": "B2",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Aus Eifersucht tötete er seinen Rivalen.",
+   "a": [
+    "Weil er eifersüchtig war, tötete er seinen Rivalen.",
+    "Da er eifersüchtig war, tötete er seinen Rivalen.",
+    "Er tötete seinen Rivalen, weil er eifersüchtig war."
+   ],
+   "why": "aus → weil ; Eifersucht → eifersüchtig sein ; Präteritum comme la principale."
+  },
+  {
+   "id": "nz-06",
+   "type": "transform",
+   "level": "B2",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Bei Hunger isst Romulus Eier.",
+   "a": [
+    "Wenn Romulus Hunger hat, isst er Eier.",
+    "Wenn er Hunger hat, isst Romulus Eier."
+   ],
+   "why": "bei → wenn ; Hunger → Hunger haben."
+  },
+  {
+   "id": "nz-07",
+   "type": "transform",
+   "level": "B2",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Während des Urlaubs las sie drei Romane.",
+   "a": [
+    "Während sie Urlaub machte, las sie drei Romane.",
+    "Während sie im Urlaub war, las sie drei Romane.",
+    "Während sie Ferien machte, las sie drei Romane."
+   ],
+   "why": "während (Präp.) → während (Subjunktion) ; Urlaub → Urlaub machen / im Urlaub sein."
+  },
+  {
+   "id": "nz-08",
+   "type": "transform",
+   "level": "B2",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Nach den Prüfungen fahren wir in die Ferien.",
+   "a": [
+    "Nachdem wir die Prüfungen geschrieben haben, fahren wir in die Ferien.",
+    "Nachdem die Prüfungen vorbei sind, fahren wir in die Ferien.",
+    "Nachdem wir die Prüfungen abgelegt haben, fahren wir in die Ferien.",
+    "Nachdem die Prüfungen vorüber sind, fahren wir in die Ferien."
+   ],
+   "why": "nach → nachdem + temps antérieur (Perfekt si la principale est au présent)."
+  },
+  {
+   "id": "nz-09",
+   "type": "transform",
+   "level": "C1",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Mangels Beweisen wurde der Angeklagte freigesprochen.",
+   "a": [
+    "Weil es keine Beweise gab, wurde der Angeklagte freigesprochen.",
+    "Da es keine Beweise gab, wurde der Angeklagte freigesprochen.",
+    "Weil Beweise fehlten, wurde der Angeklagte freigesprochen.",
+    "Da Beweise fehlten, wurde der Angeklagte freigesprochen.",
+    "Weil man keine Beweise hatte, wurde der Angeklagte freigesprochen."
+   ],
+   "why": "mangels = cause négative → weil/da + es gab keine / fehlten."
+  },
+  {
+   "id": "nz-10",
+   "type": "transform",
+   "level": "C1",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Den Beweisen zufolge war der Kaiser unschuldig.",
+   "a": [
+    "Wie die Beweise zeigen, war der Kaiser unschuldig.",
+    "Wie die Beweise belegen, war der Kaiser unschuldig.",
+    "Wie aus den Beweisen hervorgeht, war der Kaiser unschuldig."
+   ],
+   "why": "zufolge (source) → wie + verbe (zeigen, belegen)."
+  },
+  {
+   "id": "nz-11",
+   "type": "transform",
+   "level": "C1",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Zur Erreichung seines Ziels opfert Romulus das Reich.",
+   "a": [
+    "Um sein Ziel zu erreichen, opfert Romulus das Reich.",
+    "Damit er sein Ziel erreicht, opfert Romulus das Reich."
+   ],
+   "why": "zur Erreichung → um … zu erreichen (même sujet) ; seines Ziels (Gen.) → sein Ziel (Akk.)."
+  },
+  {
+   "id": "nz-12",
+   "type": "transform",
+   "level": "C1",
+   "task": "Transforme la Nomengruppe en Nebensatz.",
+   "q": "Ohne Kontrolle arbeiten die Beamten nicht.",
+   "a": [
+    "Ohne dass man sie kontrolliert, arbeiten die Beamten nicht.",
+    "Wenn man sie nicht kontrolliert, arbeiten die Beamten nicht.",
+    "Wenn sie nicht kontrolliert werden, arbeiten die Beamten nicht.",
+    "Ohne dass sie kontrolliert werden, arbeiten die Beamten nicht."
+   ],
+   "why": "ohne → ohne dass (+ man / passif) ; Kontrolle → kontrollieren."
+  },
+  {
+   "id": "nz-13",
+   "type": "transform",
+   "level": "C1",
+   "task": "Transforme le Nebensatz en Nomengruppe.",
+   "q": "Weil es stark regnete, wurde die Aufführung abgesagt.",
+   "a": [
+    "Wegen des starken Regens wurde die Aufführung abgesagt.",
+    "Aufgrund des starken Regens wurde die Aufführung abgesagt."
+   ],
+   "why": "weil → wegen/aufgrund + génitif ; stark regnen → der starke Regen."
+  },
+  {
+   "id": "nz-14",
+   "type": "transform",
+   "level": "C1",
+   "task": "Transforme le Nebensatz en Nomengruppe.",
+   "q": "Nachdem der Kaiser abgedankt hatte, wurde Odoaker König.",
+   "a": [
+    "Nach der Abdankung des Kaisers wurde Odoaker König."
+   ],
+   "why": "nachdem → nach + Dat. ; abdanken → die Abdankung ; le sujet devient génitif (des Kaisers)."
+  },
+  {
+   "id": "nz-15",
+   "type": "transform",
+   "level": "C1",
+   "task": "Transforme le Nebensatz en Nomengruppe.",
+   "q": "Obwohl er faul ist, wird er am Ende bewundert.",
+   "a": [
+    "Trotz seiner Faulheit wird er am Ende bewundert."
+   ],
+   "why": "obwohl → trotz + génitif ; faul sein → seine Faulheit."
+  }
+ ]
 }

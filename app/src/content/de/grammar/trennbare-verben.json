@@ -1,29 +1,107 @@
 {
-  "title": "Trennbare und untrennbare Verben",
-  "summary": "Er steht auf / er versteht; aufgestanden / verstanden.",
-  "rule": [
-    {"table": {"head": ["", "Trennbar", "Untrennbar"], "rows": [
-      ["Präfixe", "ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, zu-, zurück-, weg-, fest-, statt-…", "be-, emp-, ent-, er-, ge-, miss-, ver-, zer-"],
-      ["Betonung", "auf der Partikel: **auf**stehen", "auf dem Stamm: ver**steh**en"],
-      ["Präsens (Hauptsatz)", "Er steht um 7 Uhr **auf**.", "Er **versteht** alles."],
-      ["Partizip II", "auf**ge**standen", "verstanden (kein ge-)"],
-      ["zu + Infinitiv", "auf**zu**stehen", "**zu** verstehen"],
-      ["Nebensatz", "…, weil er früh **aufsteht**.", "…, weil er alles **versteht**."]
-    ]}},
-    {"p": "**Doppelte Präfixe** (durch-, über-, um-, unter-, wieder-): trennbar, wenn sie ihre konkrete Bedeutung und die Betonung behalten (Er **setzt** uns ans andere Ufer **über**), untrennbar bei übertragener Bedeutung und Betonung auf dem Stamm (Er **übersetzt** den Text)."},
-    {"ex": ["Der Präfekt kommt verwundet **an**.", "Romulus **unterwirft** sich Odoaker nicht – er **gibt** das Reich **auf**."]}
-  ],
-  "ex": {
-    "tv-01": {"why": "Die trennbare Partikel (an-) steht am Ende des Hauptsatzes."},
-    "tv-02": {"why": "aufstehen: Konjugiertes Verb auf Position 2 (in der W-Frage nach dem Fragewort), Partikel am Ende."},
-    "tv-03": {"why": "ver- ist untrennbar."},
-    "tv-04": {"why": "Trennbar: ein + ge + laden."},
-    "tv-05": {"why": "er- ist untrennbar → kein ge-."},
-    "tv-06": {"task": "Beginne mit „Ich weiß, dass …“.", "why": "Im Nebensatz verbindet sich die Partikel wieder mit dem Verb am Ende: aufgibt."},
-    "tv-07": {"why": "Trennbar: auf-zu-stehen. Untrennbar: zu übersetzen."},
-    "tv-08": {"q": "Trennbar oder untrennbar?", "cats": ["trennbar", "untrennbar"], "why": "be-, emp-, ent-, er-, ge-, miss-, ver-, zer- sind immer untrennbar."},
-    "tv-09": {"why": "sich unterwerfen (übertragene Bedeutung, Betonung auf -werf-) ist untrennbar: unterworfen."},
-    "tv-10": {"q": "„Der Fährmann ___ die Reisenden ___.“ (ans andere Ufer bringen)", "why": "übersetzen = ans andere Ufer bringen (konkret): trennbar → er setzt über. übersetzen = in eine andere Sprache übertragen: untrennbar."},
-    "tv-11": {"why": "stattfinden: trennbar → stattgefunden. unterschreiben: untrennbar → unterschrieben."}
+ "title": "Trennbare und untrennbare Verben",
+ "summary": "Er steht auf / er versteht; aufgestanden / verstanden.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "",
+     "Trennbar",
+     "Untrennbar"
+    ],
+    "rows": [
+     [
+      "Präfixe",
+      "ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, zu-, zurück-, weg-, fest-, statt-…",
+      "be-, emp-, ent-, er-, ge-, miss-, ver-, zer-"
+     ],
+     [
+      "Betonung",
+      "auf der Partikel: **auf**stehen",
+      "auf dem Stamm: ver**steh**en"
+     ],
+     [
+      "Präsens (Hauptsatz)",
+      "Er steht um 7 Uhr **auf**.",
+      "Er **versteht** alles."
+     ],
+     [
+      "Partizip II",
+      "auf**ge**standen",
+      "verstanden (kein ge-)"
+     ],
+     [
+      "zu + Infinitiv",
+      "auf**zu**stehen",
+      "**zu** verstehen"
+     ],
+     [
+      "Nebensatz",
+      "…, weil er früh **aufsteht**.",
+      "…, weil er alles **versteht**."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "**Doppelte Präfixe** (durch-, über-, um-, unter-, wieder-): trennbar, wenn sie ihre konkrete Bedeutung und die Betonung behalten (Er **setzt** uns ans andere Ufer **über**), untrennbar bei übertragener Bedeutung und Betonung auf dem Stamm (Er **übersetzt** den Text)."
+  },
+  {
+   "ex": [
+    "Der Präfekt kommt verwundet **an**.",
+    "Romulus **unterwirft** sich Odoaker nicht – er **gibt** das Reich **auf**."
+   ]
   }
+ ],
+ "ex": {
+  "tv-01": {
+   "why": "Die trennbare Partikel (an-) steht am Ende des Hauptsatzes.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf die trennbare Vorsilbe am Satzende."
+  },
+  "tv-02": {
+   "why": "aufstehen: Konjugiertes Verb auf Position 2 (in der W-Frage nach dem Fragewort), Partikel am Ende.",
+   "task": "Konjugiere das trennbare Verb im Präsens: Verb an Position 2, Vorsilbe am Ende (2 Lücken)."
+  },
+  "tv-03": {
+   "why": "ver- ist untrennbar.",
+   "task": "Konjugiere das Verb im Präsens (trennbar oder nicht?)."
+  },
+  "tv-04": {
+   "why": "Trennbar: ein + ge + laden.",
+   "task": "Setze das Partizip II des Verbs in Klammern ein (Perfekt)."
+  },
+  "tv-05": {
+   "why": "er- ist untrennbar → kein ge-.",
+   "task": "Wähle das richtige Partizip II (untrennbare Vorsilbe: kein ge-)."
+  },
+  "tv-06": {
+   "task": "Beginne mit „Ich weiß, dass …“.",
+   "why": "Im Nebensatz verbindet sich die Partikel wieder mit dem Verb am Ende: aufgibt."
+  },
+  "tv-07": {
+   "why": "Trennbar: auf-zu-stehen. Untrennbar: zu übersetzen.",
+   "task": "Setze den Infinitiv mit zu ein (Achtung: Stellung von zu bei trennbaren Verben) (2 Lücken)."
+  },
+  "tv-08": {
+   "q": "Trennbar oder untrennbar?",
+   "cats": [
+    "trennbar",
+    "untrennbar"
+   ],
+   "why": "be-, emp-, ent-, er-, ge-, miss-, ver-, zer- sind immer untrennbar."
+  },
+  "tv-09": {
+   "why": "sich unterwerfen (übertragene Bedeutung, Betonung auf -werf-) ist untrennbar: unterworfen.",
+   "task": "Finde den Fehler (ein Verb mit Vorsilbe) und schreib den Satz richtig."
+  },
+  "tv-10": {
+   "q": "„Der Fährmann ___ die Reisenden ___.“ (ans andere Ufer bringen)",
+   "why": "übersetzen = ans andere Ufer bringen (konkret): trennbar → er setzt über. übersetzen = in eine andere Sprache übertragen: untrennbar.",
+   "task": "Wähle die Verbform im Präsens (trennbar oder nicht?)."
+  },
+  "tv-11": {
+   "why": "stattfinden: trennbar → stattgefunden. unterschreiben: untrennbar → unterschrieben.",
+   "task": "Setze das Partizip II der Verben in Klammern ein (Perfekt) (2 Lücken)."
+  }
+ }
 }

@@ -1,39 +1,130 @@
 {
-  "title": "Plural, Genus und Großschreibung",
-  "summary": "das Wort → die Wörter; die Freiheit; Nomen immer groß.",
-  "rule": [
-    {"h": "Großschreibung"},
-    {"p": "Im Deutschen schreibt man **alle Nomen** groß, auch **nominalisierte** Wörter: das Lesen, beim Essen, etwas Gutes, im Allgemeinen. Adjektive, Verben und Pronomen schreibt man klein (außer am Satzanfang und bei der Höflichkeitsform Sie/Ihr)."},
-    {"tip": "Typische Falle: „das wort“, „die wörter“, „das ende“. Schreib immer **das Wort, die Wörter, das Ende**."},
-    {"h": "Genus: sichere Hinweise"},
-    {"table": {"head": ["Genus", "Endungen / Gruppen"], "rows": [
-      ["**die**", "-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ie, -ei, -ur, -enz/-anz; die meisten Nomen auf -e"],
-      ["**der**", "-er (Person: der Lehrer), -ling, -ismus, -ist, -or; Tage, Monate, Jahreszeiten; die meisten Nomen auf -en (der Garten)"],
-      ["**das**", "-chen, -lein, -ment, -um, -tum (außer der Reichtum, der Irrtum); nominalisierte Infinitive (das Lesen); die meisten auf Ge- (das Gebäude)"]
-    ]}},
-    {"p": "Zusammengesetzte Nomen: Das **letzte** Wort bestimmt das Genus: die Hühner**zucht**, der Kaiser**palast**, das Theater**stück**."},
-    {"h": "Plural: 5 Haupttypen"},
-    {"table": {"head": ["Typ", "Beispiele"], "rows": [
-      ["-e (oft mit Umlaut)", "der Tag → die Tage; die Stadt → die Städte; der Sohn → die Söhne"],
-      ["-er (Umlaut, wenn möglich)", "das Wort → die **Wörter**; das Buch → die Bücher; das Haus → die Häuser; das Bild → die Bilder"],
-      ["-(e)n", "die Frau → die Frauen; die Idee → die Ideen; die Zeitung → die Zeitungen; der Mensch → die Menschen"],
-      ["— (mit oder ohne Umlaut)", "der Lehrer → die Lehrer; der Vater → die Väter; das Zimmer → die Zimmer"],
-      ["-s", "das Auto → die Autos; das Hotel → die Hotels (Fremdwörter, Abkürzungen)"]
-    ]}},
-    {"tip": "**Wort** hat zwei Plurale: die **Wörter** (einzelne Wörter, Wortschatz) und die **Worte** (Äußerungen: „die letzten Worte des Kaisers“)."},
-    {"p": "Feminina auf -ung, -heit, -keit, -schaft, -ion haben immer **-en**: die Entscheidungen, die Möglichkeiten."}
-  ],
-  "ex": {
-    "nm-01": {"why": "Einzelne Wörter (Wortschatz) → die Wörter (Plural auf -er + Umlaut). Großschreibung!"},
-    "nm-02": {"why": "das Haus → die Häuser; der Garten → die Gärten."},
-    "nm-03": {"q": "Welches Genus hat „Freiheit“?", "why": "-heit → immer feminin."},
-    "nm-04": {"q": "Welches Genus hat „Hühnerzucht“?", "why": "Zusammengesetztes Nomen: Das letzte Wort entscheidet → die Zucht."},
-    "nm-05": {"why": "Alle Nomen groß: Ende, Kaiser, Wörter."},
-    "nm-06": {"q": "der, die oder das?", "why": "-ung, -schaft, -keit → die; -chen, -ment, Infinitiv → das; -ling, -ismus → der."},
-    "nm-07": {"why": "-ung → -en; der Politiker → die Politiker (keine Endung); die Folge → die Folgen."},
-    "nm-08": {"why": "die Tochter → die Töchter; das Huhn → die Hühner."},
-    "nm-09": {"why": "Nominalisierungen: beim Lesen, viel Neues."},
-    "nm-10": {"why": "Äußerungen → die Worte. Einzelne Wörter (Wortschatz) → die Wörter."},
-    "nm-11": {"why": "Wörter lateinischer/griechischer Herkunft: das Museum → die Museen, das Thema → die Themen, das Drama → die Dramen."}
+ "title": "Plural, Genus und Großschreibung",
+ "summary": "das Wort → die Wörter; die Freiheit; Nomen immer groß.",
+ "rule": [
+  {
+   "h": "Großschreibung"
+  },
+  {
+   "p": "Im Deutschen schreibt man **alle Nomen** groß, auch **nominalisierte** Wörter: das Lesen, beim Essen, etwas Gutes, im Allgemeinen. Adjektive, Verben und Pronomen schreibt man klein (außer am Satzanfang und bei der Höflichkeitsform Sie/Ihr)."
+  },
+  {
+   "tip": "Typische Falle: „das wort“, „die wörter“, „das ende“. Schreib immer **das Wort, die Wörter, das Ende**."
+  },
+  {
+   "h": "Genus: sichere Hinweise"
+  },
+  {
+   "table": {
+    "head": [
+     "Genus",
+     "Endungen / Gruppen"
+    ],
+    "rows": [
+     [
+      "**die**",
+      "-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ie, -ei, -ur, -enz/-anz; die meisten Nomen auf -e"
+     ],
+     [
+      "**der**",
+      "-er (Person: der Lehrer), -ling, -ismus, -ist, -or; Tage, Monate, Jahreszeiten; die meisten Nomen auf -en (der Garten)"
+     ],
+     [
+      "**das**",
+      "-chen, -lein, -ment, -um, -tum (außer der Reichtum, der Irrtum); nominalisierte Infinitive (das Lesen); die meisten auf Ge- (das Gebäude)"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Zusammengesetzte Nomen: Das **letzte** Wort bestimmt das Genus: die Hühner**zucht**, der Kaiser**palast**, das Theater**stück**."
+  },
+  {
+   "h": "Plural: 5 Haupttypen"
+  },
+  {
+   "table": {
+    "head": [
+     "Typ",
+     "Beispiele"
+    ],
+    "rows": [
+     [
+      "-e (oft mit Umlaut)",
+      "der Tag → die Tage; die Stadt → die Städte; der Sohn → die Söhne"
+     ],
+     [
+      "-er (Umlaut, wenn möglich)",
+      "das Wort → die **Wörter**; das Buch → die Bücher; das Haus → die Häuser; das Bild → die Bilder"
+     ],
+     [
+      "-(e)n",
+      "die Frau → die Frauen; die Idee → die Ideen; die Zeitung → die Zeitungen; der Mensch → die Menschen"
+     ],
+     [
+      "— (mit oder ohne Umlaut)",
+      "der Lehrer → die Lehrer; der Vater → die Väter; das Zimmer → die Zimmer"
+     ],
+     [
+      "-s",
+      "das Auto → die Autos; das Hotel → die Hotels (Fremdwörter, Abkürzungen)"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**Wort** hat zwei Plurale: die **Wörter** (einzelne Wörter, Wortschatz) und die **Worte** (Äußerungen: „die letzten Worte des Kaisers“)."
+  },
+  {
+   "p": "Feminina auf -ung, -heit, -keit, -schaft, -ion haben immer **-en**: die Entscheidungen, die Möglichkeiten."
   }
+ ],
+ "ex": {
+  "nm-01": {
+   "why": "Einzelne Wörter (Wortschatz) → die Wörter (Plural auf -er + Umlaut). Großschreibung!",
+   "task": "Setze das Nomen in Klammern in den Plural."
+  },
+  "nm-02": {
+   "why": "das Haus → die Häuser; der Garten → die Gärten.",
+   "task": "Setze das Nomen in Klammern in den Plural (2 Lücken)."
+  },
+  "nm-03": {
+   "q": "Welches Genus hat „Freiheit“?",
+   "why": "-heit → immer feminin.",
+   "task": "Wähle das Genus des Nomens (der, die oder das)."
+  },
+  "nm-04": {
+   "q": "Welches Genus hat „Hühnerzucht“?",
+   "why": "Zusammengesetztes Nomen: Das letzte Wort entscheidet → die Zucht.",
+   "task": "Wähle das Genus des Nomens (der, die oder das)."
+  },
+  "nm-05": {
+   "why": "Alle Nomen groß: Ende, Kaiser, Wörter.",
+   "task": "Ein Fehler in der Groß- und Kleinschreibung: Schreib den Satz richtig."
+  },
+  "nm-06": {
+   "q": "der, die oder das?",
+   "why": "-ung, -schaft, -keit → die; -chen, -ment, Infinitiv → das; -ling, -ismus → der."
+  },
+  "nm-07": {
+   "why": "-ung → -en; der Politiker → die Politiker (keine Endung); die Folge → die Folgen.",
+   "task": "Setze das Nomen in Klammern in den Plural (3 Lücken)."
+  },
+  "nm-08": {
+   "why": "die Tochter → die Töchter; das Huhn → die Hühner.",
+   "task": "Setze das Nomen in Klammern in den Plural (2 Lücken)."
+  },
+  "nm-09": {
+   "why": "Nominalisierungen: beim Lesen, viel Neues.",
+   "task": "Ein Fehler in der Groß- und Kleinschreibung: Schreib den Satz richtig."
+  },
+  "nm-10": {
+   "why": "Äußerungen → die Worte. Einzelne Wörter (Wortschatz) → die Wörter.",
+   "task": "Wähle den passenden Plural von „das Wort“ nach der Bedeutung."
+  },
+  "nm-11": {
+   "why": "Wörter lateinischer/griechischer Herkunft: das Museum → die Museen, das Thema → die Themen, das Drama → die Dramen.",
+   "task": "Setze die Nomen in Klammern in den Plural (besondere Pluralformen) (3 Lücken)."
+  }
+ }
 }

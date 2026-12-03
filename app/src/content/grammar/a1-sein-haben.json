@@ -1,31 +1,240 @@
 {
-  "id": "a1-sein-haben",
-  "module": "bases",
-  "title": "sein, haben et pronoms personnels",
-  "summary": "ich bin, du hast, er ist… se présenter.",
-  "rule": [
-    {"table": {"head": ["Pronom", "sein (être)", "haben (avoir)"], "rows": [
-      ["ich", "bin", "habe"],
-      ["du", "bist", "hast"],
-      ["er / sie / es / man", "ist", "hat"],
-      ["wir", "sind", "haben"],
-      ["ihr", "seid", "habt"],
-      ["sie / Sie (politesse)", "sind", "haben"]
-    ]}},
-    {"p": "**du** = tutoiement (famille, amis, élèves). **Sie** (toujours avec majuscule) = vouvoiement, se conjugue comme le pluriel : Haben **Sie** Zeit ?"},
-    {"tip": "**sie** a trois sens : elle (sie ist), ils/elles (sie sind) et, avec majuscule, vous (Sie sind). C'est le verbe qui permet de distinguer elle / ils."},
-    {"ex": ["Ich bin Schülerin und ich bin 16 Jahre alt. — Je suis élève et j'ai 16 ans. (âge : **sein** !)", "Hast du Geschwister? — Ja, ich habe einen Bruder.", "Wir sind aus Lausanne. — Nous sommes de Lausanne."]}
-  ],
-  "exercises": [
-    {"id":"a1sh-01","type":"gap","level":"A1","q":"Ich ___ Lena und ich ___ 16 Jahre alt.","a":[["bin","heisse","heiße"],["bin"]],"why":"L'âge se dit avec sein : ich bin 16 Jahre alt."},
-    {"id":"a1sh-02","type":"gap","level":"A1","q":"___ du einen Hund? — Nein, aber ich ___ eine Katze.","a":[["Hast"],["habe"]],"why":"haben : du hast, ich habe."},
-    {"id":"a1sh-03","type":"gap","level":"A1","q":"Wir ___ aus der Schweiz. Woher ___ ihr?","a":[["sind","kommen"],["seid","kommt"]],"why":"sein : wir sind, ihr seid."},
-    {"id":"a1sh-04","type":"mcq","level":"A1","q":"„Frau Meier, ___ Sie heute Zeit?“","options":["hast","habt","haben","hat"],"a":2,"why":"Sie (politesse) se conjugue comme le pluriel : Sie haben."},
-    {"id":"a1sh-05","type":"gap","level":"A1","q":"Das ist Tom. ___ ist mein Freund. Und das ist Anna. ___ ist nett.","a":[["Er"],["Sie"]],"why":"Tom → er ; Anna → sie."},
-    {"id":"a1sh-06","type":"mcq","level":"A1","q":"„Die Kinder ___ müde.“","options":["ist","bist","sind","seid"],"a":2,"why":"die Kinder = sie (pluriel) → sind."},
-    {"id":"a1sh-07","type":"error","level":"A1","q":"Ich habe 16 Jahre alt.","a":["Ich bin 16 Jahre alt."],"why":"En allemand, l'âge se dit avec sein (pas avoir)."},
-    {"id":"a1sh-08","type":"order","level":"A1","words":["Hast","du","heute","Zeit"],"end":"?","why":"Question fermée : le verbe en 1re position."},
-    {"id":"a1sh-09","type":"classify","level":"A1","q":"sein ou haben ?","cats":["sein","haben"],"items":[["… 16 Jahre alt","sein"],["… Hunger","haben"],["… müde","sein"],["… Zeit","haben"],["… aus Genf","sein"],["… Angst","haben"]],"why":"Âge, état, origine → sein. Hunger, Zeit, Angst (des noms) → haben."},
-    {"id":"a1sh-10","type":"gap","level":"A1","q":"Ihr ___ (sein) sehr nett und ihr ___ (haben) viele Ideen.","a":[["seid"],["habt"]],"why":"ihr seid, ihr habt."}
-  ]
+ "id": "a1-sein-haben",
+ "module": "bases",
+ "title": "sein, haben et pronoms personnels",
+ "summary": "ich bin, du hast, er ist… se présenter.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Pronom",
+     "sein (être)",
+     "haben (avoir)"
+    ],
+    "rows": [
+     [
+      "ich",
+      "bin",
+      "habe"
+     ],
+     [
+      "du",
+      "bist",
+      "hast"
+     ],
+     [
+      "er / sie / es / man",
+      "ist",
+      "hat"
+     ],
+     [
+      "wir",
+      "sind",
+      "haben"
+     ],
+     [
+      "ihr",
+      "seid",
+      "habt"
+     ],
+     [
+      "sie / Sie (politesse)",
+      "sind",
+      "haben"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "**du** = tutoiement (famille, amis, élèves). **Sie** (toujours avec majuscule) = vouvoiement, se conjugue comme le pluriel : Haben **Sie** Zeit ?"
+  },
+  {
+   "tip": "**sie** a trois sens : elle (sie ist), ils/elles (sie sind) et, avec majuscule, vous (Sie sind). C'est le verbe qui permet de distinguer elle / ils."
+  },
+  {
+   "ex": [
+    "Ich bin Schülerin und ich bin 16 Jahre alt. — Je suis élève et j'ai 16 ans. (âge : **sein** !)",
+    "Hast du Geschwister? — Ja, ich habe einen Bruder.",
+    "Wir sind aus Lausanne. — Nous sommes de Lausanne."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "a1sh-01",
+   "type": "gap",
+   "level": "A1",
+   "q": "Ich ___ Lena und ich ___ 16 Jahre alt.",
+   "a": [
+    [
+     "bin",
+     "heisse",
+     "heiße"
+    ],
+    [
+     "bin"
+    ]
+   ],
+   "why": "L'âge se dit avec sein : ich bin 16 Jahre alt.",
+   "task": "Mets « sein » (ou « heißen ») au présent (2 trous)."
+  },
+  {
+   "id": "a1sh-02",
+   "type": "gap",
+   "level": "A1",
+   "q": "___ du einen Hund? — Nein, aber ich ___ eine Katze.",
+   "a": [
+    [
+     "Hast"
+    ],
+    [
+     "habe"
+    ]
+   ],
+   "why": "haben : du hast, ich habe.",
+   "task": "Mets « haben » au présent (2 trous)."
+  },
+  {
+   "id": "a1sh-03",
+   "type": "gap",
+   "level": "A1",
+   "q": "Wir ___ aus der Schweiz. Woher ___ ihr?",
+   "a": [
+    [
+     "sind",
+     "kommen"
+    ],
+    [
+     "seid",
+     "kommt"
+    ]
+   ],
+   "why": "sein : wir sind, ihr seid.",
+   "task": "Mets « sein » (ou « kommen ») au présent (2 trous)."
+  },
+  {
+   "id": "a1sh-04",
+   "type": "mcq",
+   "level": "A1",
+   "q": "„Frau Meier, ___ Sie heute Zeit?“",
+   "options": [
+    "hast",
+    "habt",
+    "haben",
+    "hat"
+   ],
+   "a": 2,
+   "why": "Sie (politesse) se conjugue comme le pluriel : Sie haben.",
+   "task": "Choisis « sein » ou « haben » à la bonne forme (Sie de politesse)."
+  },
+  {
+   "id": "a1sh-05",
+   "type": "gap",
+   "level": "A1",
+   "q": "Das ist Tom. ___ ist mein Freund. Und das ist Anna. ___ ist nett.",
+   "a": [
+    [
+     "Er"
+    ],
+    [
+     "Sie"
+    ]
+   ],
+   "why": "Tom → er ; Anna → sie.",
+   "task": "Mets le pronom personnel sujet qui convient (er / sie / es) (2 trous)."
+  },
+  {
+   "id": "a1sh-06",
+   "type": "mcq",
+   "level": "A1",
+   "q": "„Die Kinder ___ müde.“",
+   "options": [
+    "ist",
+    "bist",
+    "sind",
+    "seid"
+   ],
+   "a": 2,
+   "why": "die Kinder = sie (pluriel) → sind.",
+   "task": "Choisis « sein » ou « haben » à la bonne forme."
+  },
+  {
+   "id": "a1sh-07",
+   "type": "error",
+   "level": "A1",
+   "q": "Ich habe 16 Jahre alt.",
+   "a": [
+    "Ich bin 16 Jahre alt."
+   ],
+   "why": "En allemand, l'âge se dit avec sein (pas avoir).",
+   "task": "Trouve l’erreur (sein ou haben) et réécris la phrase corrigée."
+  },
+  {
+   "id": "a1sh-08",
+   "type": "order",
+   "level": "A1",
+   "words": [
+    "Hast",
+    "du",
+    "heute",
+    "Zeit"
+   ],
+   "end": "?",
+   "why": "Question fermée : le verbe en 1re position.",
+   "task": "Remets les mots dans l’ordre. Attention à la place du verbe."
+  },
+  {
+   "id": "a1sh-09",
+   "type": "classify",
+   "level": "A1",
+   "q": "sein ou haben ?",
+   "cats": [
+    "sein",
+    "haben"
+   ],
+   "items": [
+    [
+     "… 16 Jahre alt",
+     "sein"
+    ],
+    [
+     "… Hunger",
+     "haben"
+    ],
+    [
+     "… müde",
+     "sein"
+    ],
+    [
+     "… Zeit",
+     "haben"
+    ],
+    [
+     "… aus Genf",
+     "sein"
+    ],
+    [
+     "… Angst",
+     "haben"
+    ]
+   ],
+   "why": "Âge, état, origine → sein. Hunger, Zeit, Angst (des noms) → haben."
+  },
+  {
+   "id": "a1sh-10",
+   "type": "gap",
+   "level": "A1",
+   "q": "Ihr ___ (sein) sehr nett und ihr ___ (haben) viele Ideen.",
+   "a": [
+    [
+     "seid"
+    ],
+    [
+     "habt"
+    ]
+   ],
+   "why": "ihr seid, ihr habt.",
+   "task": "Conjugue le verbe entre parenthèses au présent (2 trous)."
+  }
+ ]
 }

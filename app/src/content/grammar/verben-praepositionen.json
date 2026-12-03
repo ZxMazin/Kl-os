@@ -1,42 +1,288 @@
 {
-  "id": "verben-praepositionen",
-  "module": "verbes",
-  "title": "Verbes + préposition",
-  "summary": "warten auf + Akk., sich erinnern an + Akk., denken an, darauf / worauf.",
-  "rule": [
-    {"p": "Beaucoup de verbes se construisent avec une **préposition fixe** et un **cas fixe**. Il faut les apprendre en bloc : **warten auf + Akk.**"},
-    {"table": {"head": ["Verbe", "Prép. + cas", "Exemple"], "rows": [
-      ["warten", "auf + Akk.", "Ich warte auf den Bus."],
-      ["sich erinnern", "an + Akk.", "Er erinnert sich an seine Kindheit."],
-      ["denken", "an + Akk.", "Romulus denkt nur an seine Hühner."],
-      ["sich interessieren", "für + Akk.", "Sie interessiert sich für Politik."],
-      ["sich freuen", "auf + Akk. (futur) / über + Akk. (présent)", "Ich freue mich auf die Ferien / über das Geschenk."],
-      ["teilnehmen", "an + Dat.", "Er nimmt an der Sitzung teil."],
-      ["abhängen", "von + Dat.", "Das hängt vom Wetter ab."],
-      ["sich fürchten", "vor + Dat.", "Der Hof fürchtet sich vor den Germanen."],
-      ["bestehen", "aus + Dat. / auf + Dat.", "Das Stück besteht aus vier Akten. / Er besteht auf seiner Meinung."],
-      ["sich beschäftigen", "mit + Dat.", "Der Kaiser beschäftigt sich mit Hühnerzucht."],
-      ["zweifeln", "an + Dat.", "Niemand zweifelt an seiner Schuld."],
-      ["sich verlassen", "auf + Akk.", "Man kann sich auf ihn verlassen."],
-      ["leiden", "an + Dat. / unter + Dat.", "Er leidet an einer Krankheit / unter der Situation."],
-      ["sich handeln", "um + Akk.", "Es handelt sich um eine Komödie."]
-    ]}},
-    {"h": "da- / wo- + préposition"},
-    {"p": "Pour une **chose** ou une idée : **da(r)** + prép. (darauf, daran, damit) et dans la question **wo(r)** + prép. (worauf, woran). Pour une **personne** : prép. + pronom (auf ihn, an sie) et question prép. + wen/wem (auf wen?)."},
-    {"ex": ["Woran denkst du? — Ich denke an die Prüfung. → Ich denke daran.", "An wen denkst du? — An meine Schwester. → Ich denke an sie.", "Ich freue mich darauf, dich zu sehen. (darauf annonce la subordonnée)"]}
-  ],
-  "exercises": [
-    {"id":"vp-01","type":"gap","level":"B1","q":"Wir warten ___ ___ Zug.","a":[["auf"],["den"]],"why":"warten auf + Akk. → auf den Zug."},
-    {"id":"vp-02","type":"gap","level":"B1","q":"Ich erinnere mich gern ___ ___ Urlaub in Italien.","a":[["an"],["den"]],"why":"sich erinnern an + Akk."},
-    {"id":"vp-03","type":"gap","level":"B1","q":"Sie interessiert sich sehr ___ Literatur.","a":[["für"]],"why":"sich interessieren für + Akk."},
-    {"id":"vp-04","type":"mcq","level":"B1","q":"„Das Stück handelt ___ dem Untergang Roms.“","options":["über","von","um","an"],"a":1,"why":"handeln von + Dat. (« traiter de »). Mais : es handelt sich um + Akk."},
-    {"id":"vp-05","type":"gap","level":"B1","q":"Der Hof fürchtet sich ___ ___ Germanen.","a":[["vor"],["den"]],"why":"sich fürchten vor + Dat. → vor den Germanen (Dat. pl.)."},
-    {"id":"vp-06","type":"gap","level":"B2","q":"___ denkst du? — ___ meine Prüfung. — Ach, ich denke auch ___.","a":[["Woran"],["An"],["daran"]],"why":"Chose → woran ? / daran."},
-    {"id":"vp-07","type":"gap","level":"B2","q":"___ wartest du? — Auf meinen Bruder. Ich warte schon lange auf ___.","a":[["Auf wen"],["ihn"]],"why":"Personne → auf wen ? / auf ihn (pas « darauf »)."},
-    {"id":"vp-08","type":"transform","level":"B2","task":"Remplace le groupe souligné par da- + préposition : « an die Zukunft ».","q":"Romulus denkt nicht an die Zukunft.","a":["Romulus denkt nicht daran."],"why":"Chose → daran."},
-    {"id":"vp-09","type":"error","level":"B2","q":"Rea freut sich über die Hochzeit nächste Woche.","a":["Rea freut sich auf die Hochzeit nächste Woche."],"why":"Événement futur → sich freuen auf. sich freuen über = se réjouir de quelque chose de présent/passé."},
-    {"id":"vp-10","type":"gap","level":"B2","q":"Alles hängt ___ ___ Entscheidung des Kaisers ab.","a":[["von"],["der"]],"why":"abhängen von + Dat."},
-    {"id":"vp-11","type":"transform","level":"C1","task":"Réécris avec « darauf, dass … ».","q":"Er besteht auf einer sofortigen Antwort.","a":["Er besteht darauf, dass er sofort eine Antwort bekommt.","Er besteht darauf, sofort eine Antwort zu bekommen.","Er besteht darauf, dass man ihm sofort antwortet."],"why":"Le corrélat darauf annonce la subordonnée (dass … / zu + Inf.)."},
-    {"id":"vp-12","type":"gap","level":"C1","q":"Niemand zweifelt ___ ___ Aufrichtigkeit des Kaisers; viele leiden jedoch ___ seiner Gleichgültigkeit.","a":[["an"],["der"],["unter"]],"why":"zweifeln an + Dat. ; leiden unter + Dat. (souffrir d'une situation)."}
-  ]
+ "id": "verben-praepositionen",
+ "module": "verbes",
+ "title": "Verbes + préposition",
+ "summary": "warten auf + Akk., sich erinnern an + Akk., denken an, darauf / worauf.",
+ "rule": [
+  {
+   "p": "Beaucoup de verbes se construisent avec une **préposition fixe** et un **cas fixe**. Il faut les apprendre en bloc : **warten auf + Akk.**"
+  },
+  {
+   "table": {
+    "head": [
+     "Verbe",
+     "Prép. + cas",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "warten",
+      "auf + Akk.",
+      "Ich warte auf den Bus."
+     ],
+     [
+      "sich erinnern",
+      "an + Akk.",
+      "Er erinnert sich an seine Kindheit."
+     ],
+     [
+      "denken",
+      "an + Akk.",
+      "Romulus denkt nur an seine Hühner."
+     ],
+     [
+      "sich interessieren",
+      "für + Akk.",
+      "Sie interessiert sich für Politik."
+     ],
+     [
+      "sich freuen",
+      "auf + Akk. (futur) / über + Akk. (présent)",
+      "Ich freue mich auf die Ferien / über das Geschenk."
+     ],
+     [
+      "teilnehmen",
+      "an + Dat.",
+      "Er nimmt an der Sitzung teil."
+     ],
+     [
+      "abhängen",
+      "von + Dat.",
+      "Das hängt vom Wetter ab."
+     ],
+     [
+      "sich fürchten",
+      "vor + Dat.",
+      "Der Hof fürchtet sich vor den Germanen."
+     ],
+     [
+      "bestehen",
+      "aus + Dat. / auf + Dat.",
+      "Das Stück besteht aus vier Akten. / Er besteht auf seiner Meinung."
+     ],
+     [
+      "sich beschäftigen",
+      "mit + Dat.",
+      "Der Kaiser beschäftigt sich mit Hühnerzucht."
+     ],
+     [
+      "zweifeln",
+      "an + Dat.",
+      "Niemand zweifelt an seiner Schuld."
+     ],
+     [
+      "sich verlassen",
+      "auf + Akk.",
+      "Man kann sich auf ihn verlassen."
+     ],
+     [
+      "leiden",
+      "an + Dat. / unter + Dat.",
+      "Er leidet an einer Krankheit / unter der Situation."
+     ],
+     [
+      "sich handeln",
+      "um + Akk.",
+      "Es handelt sich um eine Komödie."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "da- / wo- + préposition"
+  },
+  {
+   "p": "Pour une **chose** ou une idée : **da(r)** + prép. (darauf, daran, damit) et dans la question **wo(r)** + prép. (worauf, woran). Pour une **personne** : prép. + pronom (auf ihn, an sie) et question prép. + wen/wem (auf wen?)."
+  },
+  {
+   "ex": [
+    "Woran denkst du? — Ich denke an die Prüfung. → Ich denke daran.",
+    "An wen denkst du? — An meine Schwester. → Ich denke an sie.",
+    "Ich freue mich darauf, dich zu sehen. (darauf annonce la subordonnée)"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "vp-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Wir warten ___ ___ Zug.",
+   "a": [
+    [
+     "auf"
+    ],
+    [
+     "den"
+    ]
+   ],
+   "why": "warten auf + Akk. → auf den Zug.",
+   "task": "Complète avec la préposition que demande le verbe et l’article au bon cas."
+  },
+  {
+   "id": "vp-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Ich erinnere mich gern ___ ___ Urlaub in Italien.",
+   "a": [
+    [
+     "an"
+    ],
+    [
+     "den"
+    ]
+   ],
+   "why": "sich erinnern an + Akk.",
+   "task": "Complète avec la préposition que demande le verbe et l’article au bon cas."
+  },
+  {
+   "id": "vp-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Sie interessiert sich sehr ___ Literatur.",
+   "a": [
+    [
+     "für"
+    ]
+   ],
+   "why": "sich interessieren für + Akk.",
+   "task": "Complète avec la préposition que demande le verbe."
+  },
+  {
+   "id": "vp-04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "„Das Stück handelt ___ dem Untergang Roms.“",
+   "options": [
+    "über",
+    "von",
+    "um",
+    "an"
+   ],
+   "a": 1,
+   "why": "handeln von + Dat. (« traiter de »). Mais : es handelt sich um + Akk.",
+   "task": "Choisis la préposition que demande le verbe."
+  },
+  {
+   "id": "vp-05",
+   "type": "gap",
+   "level": "B1",
+   "q": "Der Hof fürchtet sich ___ ___ Germanen.",
+   "a": [
+    [
+     "vor"
+    ],
+    [
+     "den"
+    ]
+   ],
+   "why": "sich fürchten vor + Dat. → vor den Germanen (Dat. pl.).",
+   "task": "Complète avec la préposition que demande le verbe et l’article au bon cas."
+  },
+  {
+   "id": "vp-06",
+   "type": "gap",
+   "level": "B2",
+   "q": "___ denkst du? — ___ meine Prüfung. — Ach, ich denke auch ___.",
+   "a": [
+    [
+     "Woran"
+    ],
+    [
+     "An"
+    ],
+    [
+     "daran"
+    ]
+   ],
+   "why": "Chose → woran ? / daran.",
+   "task": "Complète avec l’adverbe interrogatif (wo + préposition), la préposition, puis da + préposition (3 trous)."
+  },
+  {
+   "id": "vp-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "___ wartest du? — Auf meinen Bruder. Ich warte schon lange auf ___.",
+   "a": [
+    [
+     "Auf wen"
+    ],
+    [
+     "ihn"
+    ]
+   ],
+   "why": "Personne → auf wen ? / auf ihn (pas « darauf »).",
+   "task": "Complète la question (préposition + wen) et le pronom à l’accusatif (2 trous)."
+  },
+  {
+   "id": "vp-08",
+   "type": "transform",
+   "level": "B2",
+   "task": "Remplace le groupe souligné par da- + préposition : « an die Zukunft ».",
+   "q": "Romulus denkt nicht an die Zukunft.",
+   "a": [
+    "Romulus denkt nicht daran."
+   ],
+   "why": "Chose → daran."
+  },
+  {
+   "id": "vp-09",
+   "type": "error",
+   "level": "B2",
+   "q": "Rea freut sich über die Hochzeit nächste Woche.",
+   "a": [
+    "Rea freut sich auf die Hochzeit nächste Woche."
+   ],
+   "why": "Événement futur → sich freuen auf. sich freuen über = se réjouir de quelque chose de présent/passé.",
+   "task": "Trouve l’erreur (la préposition qui suit le verbe) et réécris la phrase corrigée."
+  },
+  {
+   "id": "vp-10",
+   "type": "gap",
+   "level": "B2",
+   "q": "Alles hängt ___ ___ Entscheidung des Kaisers ab.",
+   "a": [
+    [
+     "von"
+    ],
+    [
+     "der"
+    ]
+   ],
+   "why": "abhängen von + Dat.",
+   "task": "Complète avec la préposition que demande le verbe et l’article au bon cas."
+  },
+  {
+   "id": "vp-11",
+   "type": "transform",
+   "level": "C1",
+   "task": "Réécris avec « darauf, dass … ».",
+   "q": "Er besteht auf einer sofortigen Antwort.",
+   "a": [
+    "Er besteht darauf, dass er sofort eine Antwort bekommt.",
+    "Er besteht darauf, sofort eine Antwort zu bekommen.",
+    "Er besteht darauf, dass man ihm sofort antwortet."
+   ],
+   "why": "Le corrélat darauf annonce la subordonnée (dass … / zu + Inf.)."
+  },
+  {
+   "id": "vp-12",
+   "type": "gap",
+   "level": "C1",
+   "q": "Niemand zweifelt ___ ___ Aufrichtigkeit des Kaisers; viele leiden jedoch ___ seiner Gleichgültigkeit.",
+   "a": [
+    [
+     "an"
+    ],
+    [
+     "der"
+    ],
+    [
+     "unter"
+    ]
+   ],
+   "why": "zweifeln an + Dat. ; leiden unter + Dat. (souffrir d'une situation).",
+   "task": "Complète avec les prépositions que demandent les verbes et l’article au bon cas (3 trous)."
+  }
+ ]
 }

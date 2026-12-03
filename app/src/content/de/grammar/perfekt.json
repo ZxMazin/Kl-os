@@ -1,36 +1,127 @@
 {
-  "title": "Perfekt (haben / sein) und Plusquamperfekt",
-  "summary": "Hilfsverb + Partizip II am Ende; hatte/war + Partizip II für die Vorzeitigkeit.",
-  "rule": [
-    {"p": "**Perfekt** = haben/sein im Präsens (Position 2) + **Partizip II** (am Satzende). **Plusquamperfekt** = haben/sein im Präteritum (hatte/war) + Partizip II: eine Handlung, die **vor** einer anderen vergangenen Handlung passiert ist."},
-    {"h": "Das Partizip II"},
-    {"table": {"head": ["Typ", "Bildung", "Beispiele"], "rows": [
-      ["schwach", "ge- + Stamm + -(e)t", "gesagt, gearbeitet, geöffnet"],
-      ["stark", "ge- + (oft veränderter) Stamm + -en", "gefunden, gesprochen, geschrieben"],
-      ["gemischt", "ge- + veränderter Stamm + -t", "gedacht, gebracht, gewusst"],
-      ["trennbar", "Partikel + ge + Verb", "angekommen, aufgestanden, eingeladen"],
-      ["untrennbar / -ieren", "**kein ge-**", "bedeutet, verstanden, erinnert, studiert"]
-    ]}},
-    {"h": "haben oder sein?"},
-    {"list": ["**sein**: Verben der **Bewegung** ohne Akkusativobjekt (gehen, fahren, kommen, fliegen), der **Zustandsänderung** (werden, sterben, einschlafen, aufwachen, passieren) sowie **sein, bleiben**.", "**haben**: alle anderen, besonders Verben mit Akkusativobjekt und reflexive Verben (sich erinnern → ich habe mich erinnert)."]},
-    {"tip": "fahren mit Akkusativobjekt → haben: Ich **habe** das Auto gefahren. Ohne Objekt → sein: Ich **bin** nach Bern gefahren. In der Schweiz hört man auch „ich bin gestanden/gesessen“: Das ist im Schweizer Hochdeutsch korrekt, in der Schule erwartet man aber oft „ich habe gestanden“."},
-    {"h": "Stellung im Satz"},
-    {"ex": ["Am Ende **hat** Odoaker die Macht **übernommen**.", "Nachdem Ämilian aus der Gefangenschaft zurückgekehrt **war**, erkannte ihn niemand."]}
-  ],
-  "ex": {
-    "prf-01": {"why": "schlafen → haben + geschlafen."},
-    "prf-02": {"why": "kommen = Bewegung → sein + gekommen."},
-    "prf-03": {"why": "nachdenken: trennbar + gemischt → nachgedacht; haben."},
-    "prf-04": {"why": "bedeuten ist untrennbar (be-): kein ge- → bedeutet."},
-    "prf-05": {"why": "werden = Zustandsänderung → sein."},
-    "prf-06": {"why": "Untrennbares Präfix ver-: kein ge-; stark → verstanden."},
-    "prf-07": {"why": "Konjugiertes Verb (hat) auf Position 2, Partizip II am Ende."},
-    "prf-08": {"why": "„Am Ende“ steht auf Position 1 → das konjugierte Verb (hat) kommt sofort danach, dann das Subjekt."},
-    "prf-09": {"task": "Setze ins Perfekt.", "why": "zurückkehren (Bewegung) → ist zurückgekehrt; erkennen (Akkusativobjekt, untrennbar) → hat erkannt."},
-    "prf-10": {"q": "haben oder sein?", "why": "sein = Bewegung / Zustandsänderung / bleiben. Reflexive Verben und Verben mit Akkusativobjekt → haben."},
-    "prf-11": {"why": "Vorzeitigkeit in der Vergangenheit → Plusquamperfekt: nachdem … gebracht hatte. Im Hauptsatz dann Präteritum."},
-    "prf-12": {"task": "Verbinde mit „nachdem“ (Plusquamperfekt + Präteritum).", "why": "nachdem + Plusquamperfekt (früher), Hauptsatz im Präteritum."},
-    "prf-13": {"why": "Zeitenfolge: Hauptsatz im Präteritum → nachdem + Plusquamperfekt (hatte verraten)."},
-    "prf-14": {"why": "-ieren → kein ge-: interessiert; züchten → gezüchtet."}
+ "title": "Perfekt (haben / sein) und Plusquamperfekt",
+ "summary": "Hilfsverb + Partizip II am Ende; hatte/war + Partizip II für die Vorzeitigkeit.",
+ "rule": [
+  {
+   "p": "**Perfekt** = haben/sein im Präsens (Position 2) + **Partizip II** (am Satzende). **Plusquamperfekt** = haben/sein im Präteritum (hatte/war) + Partizip II: eine Handlung, die **vor** einer anderen vergangenen Handlung passiert ist."
+  },
+  {
+   "h": "Das Partizip II"
+  },
+  {
+   "table": {
+    "head": [
+     "Typ",
+     "Bildung",
+     "Beispiele"
+    ],
+    "rows": [
+     [
+      "schwach",
+      "ge- + Stamm + -(e)t",
+      "gesagt, gearbeitet, geöffnet"
+     ],
+     [
+      "stark",
+      "ge- + (oft veränderter) Stamm + -en",
+      "gefunden, gesprochen, geschrieben"
+     ],
+     [
+      "gemischt",
+      "ge- + veränderter Stamm + -t",
+      "gedacht, gebracht, gewusst"
+     ],
+     [
+      "trennbar",
+      "Partikel + ge + Verb",
+      "angekommen, aufgestanden, eingeladen"
+     ],
+     [
+      "untrennbar / -ieren",
+      "**kein ge-**",
+      "bedeutet, verstanden, erinnert, studiert"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "haben oder sein?"
+  },
+  {
+   "list": [
+    "**sein**: Verben der **Bewegung** ohne Akkusativobjekt (gehen, fahren, kommen, fliegen), der **Zustandsänderung** (werden, sterben, einschlafen, aufwachen, passieren) sowie **sein, bleiben**.",
+    "**haben**: alle anderen, besonders Verben mit Akkusativobjekt und reflexive Verben (sich erinnern → ich habe mich erinnert)."
+   ]
+  },
+  {
+   "tip": "fahren mit Akkusativobjekt → haben: Ich **habe** das Auto gefahren. Ohne Objekt → sein: Ich **bin** nach Bern gefahren. In der Schweiz hört man auch „ich bin gestanden/gesessen“: Das ist im Schweizer Hochdeutsch korrekt, in der Schule erwartet man aber oft „ich habe gestanden“."
+  },
+  {
+   "h": "Stellung im Satz"
+  },
+  {
+   "ex": [
+    "Am Ende **hat** Odoaker die Macht **übernommen**.",
+    "Nachdem Ämilian aus der Gefangenschaft zurückgekehrt **war**, erkannte ihn niemand."
+   ]
   }
+ ],
+ "ex": {
+  "prf-01": {
+   "why": "schlafen → haben + geschlafen.",
+   "task": "Konjugiere das Verb in Klammern im Perfekt (Hilfsverb + Partizip II) (2 Lücken)."
+  },
+  "prf-02": {
+   "why": "kommen = Bewegung → sein + gekommen.",
+   "task": "Konjugiere das Verb in Klammern im Perfekt (Hilfsverb + Partizip II) (2 Lücken)."
+  },
+  "prf-03": {
+   "why": "nachdenken: trennbar + gemischt → nachgedacht; haben.",
+   "task": "Konjugiere das Verb in Klammern im Perfekt (Hilfsverb haben/sein + Partizip II) (2 Lücken)."
+  },
+  "prf-04": {
+   "why": "bedeuten ist untrennbar (be-): kein ge- → bedeutet.",
+   "task": "Konjugiere das Verb in Klammern im Perfekt (Hilfsverb haben/sein + Partizip II) (4 Lücken)."
+  },
+  "prf-05": {
+   "why": "werden = Zustandsänderung → sein.",
+   "task": "Wähle das Hilfsverb im Perfekt (haben oder sein)."
+  },
+  "prf-06": {
+   "why": "Untrennbares Präfix ver-: kein ge-; stark → verstanden.",
+   "task": "Wähle das richtige Partizip II."
+  },
+  "prf-07": {
+   "why": "Konjugiertes Verb (hat) auf Position 2, Partizip II am Ende.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf das Hilfsverb und das Partizip."
+  },
+  "prf-08": {
+   "why": "„Am Ende“ steht auf Position 1 → das konjugierte Verb (hat) kommt sofort danach, dann das Subjekt.",
+   "task": "Ein Wort steht an der falschen Stelle (Satzstellung): Schreib den Satz richtig."
+  },
+  "prf-09": {
+   "task": "Setze ins Perfekt.",
+   "why": "zurückkehren (Bewegung) → ist zurückgekehrt; erkennen (Akkusativobjekt, untrennbar) → hat erkannt."
+  },
+  "prf-10": {
+   "q": "haben oder sein?",
+   "why": "sein = Bewegung / Zustandsänderung / bleiben. Reflexive Verben und Verben mit Akkusativobjekt → haben."
+  },
+  "prf-11": {
+   "why": "Vorzeitigkeit in der Vergangenheit → Plusquamperfekt: nachdem … gebracht hatte. Im Hauptsatz dann Präteritum.",
+   "task": "Setze das erste Verb ins Plusquamperfekt (hatte + Partizip II) und das zweite ins Präteritum (3 Lücken)."
+  },
+  "prf-12": {
+   "task": "Verbinde mit „nachdem“ (Plusquamperfekt + Präteritum).",
+   "why": "nachdem + Plusquamperfekt (früher), Hauptsatz im Präteritum."
+  },
+  "prf-13": {
+   "why": "Zeitenfolge: Hauptsatz im Präteritum → nachdem + Plusquamperfekt (hatte verraten).",
+   "task": "Finde den Fehler (Zeitenfolge nach „nachdem“: Plusquamperfekt) und schreib den Satz richtig."
+  },
+  "prf-14": {
+   "why": "-ieren → kein ge-: interessiert; züchten → gezüchtet.",
+   "task": "Konjugiere das Verb in Klammern im Perfekt (Hilfsverb + Partizip II) (4 Lücken)."
+  }
+ }
 }

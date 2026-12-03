@@ -1,40 +1,429 @@
 {
-  "id": "konnektoren",
-  "module": "saetze",
-  "title": "Catégories de connecteurs",
-  "summary": "kausal, konsekutiv, konzessiv, adversativ, alternativ, konditional, temporal, modal, final.",
-  "focus": true,
-  "rule": [
-    {"p": "Chaque connecteur exprime une **relation logique**. Pose-toi la question de la colonne 2 pour trouver la catégorie."},
-    {"table": {"head": ["Catégorie", "Question / sens", "Konjunktion (pos. 0)", "Adverb (inversion)", "Subjunktion (NS)"], "rows": [
-      ["**kausal**", "pourquoi ? (cause)", "denn", "nämlich (pos. 3 !)", "weil, da, **zumal**"],
-      ["**konsekutiv**", "avec quelle conséquence ?", "—", "deshalb, deswegen, daher, darum, also, folglich, **infolgedessen**", "sodass, **so … dass**"],
-      ["**konzessiv**", "malgré quoi ? (obstacle sans effet)", "—", "trotzdem, dennoch, gleichwohl", "obwohl, **obgleich**, obschon, auch wenn, wenngleich"],
-      ["**adversativ**", "opposition, contraste", "**aber**, sondern, doch", "jedoch, allerdings, **stattdessen**, hingegen", "**während**, wohingegen"],
-      ["**alternativ**", "choix entre possibilités", "**oder**, entweder … oder", "**sonst**, andernfalls", "—"],
-      ["**konditional**", "à quelle condition ?", "—", "dann (corrélat)", "wenn, falls, **sofern**, soweit"],
-      ["**temporal**", "quand ?", "—", "dann, danach, vorher, inzwischen, seitdem", "als, wenn, nachdem, bevor, bis, **seitdem**, **während**, sobald, solange"],
-      ["**modal**", "comment ? par quel moyen ?", "—", "dadurch, so", "**indem**, dadurch dass, ohne dass"],
-      ["**final**", "dans quel but ?", "—", "dazu, dafür", "damit, um … zu"]
-    ]}},
-    {"h": "Les pièges de ton test"},
-    {"list": ["**denn** = kausal (pas konsekutiv !) : il donne la **cause**. → Rom fällt, denn der Kaiser tut nichts.", "**aber** = adversativ ; **oder** = alternativ.", "**stattdessen** = adversativ (« au lieu de cela ») : on remplace une chose par une autre.", "**sonst** = alternativ (« sinon ») : si la 1re chose n'a pas lieu, alors la 2e. Certains manuels le rangent en konditional ; dans Kléos on suit le classement le plus courant : alternativ.", "**infolgedessen** = konsekutiv (« par conséquent »).", "**zumal** = kausal (« d'autant plus que ») : ajoute une cause supplémentaire.", "**sofern** = konditional (« pour autant que »).", "**obgleich** = konzessiv (= obwohl, plus soutenu).", "**indem** = modal (« en faisant… ») : le moyen.", "**seitdem** = temporal (« depuis que »).", "**während** = temporal (« pendant que ») **ou** adversativ (« alors que », opposition). Regarde le sens !", "**so … dass** = konsekutiv : Er war **so** müde, **dass** er einschlief."]},
-    {"tip": "Cause ↔ conséquence : « weil/denn » introduisent la **cause** ; « deshalb/sodass/infolgedessen » introduisent la **conséquence**. Même relation, direction inverse."}
-  ],
-  "exercises": [
-    {"id":"kn-01","type":"classify","level":"B1","q":"Classe les connecteurs (série 1).","cats":["kausal","konsekutiv","konzessiv","adversativ","alternativ"],"items":[["denn","kausal"],["aber","adversativ"],["oder","alternativ"],["deshalb","konsekutiv"],["obwohl","konzessiv"],["weil","kausal"],["trotzdem","konzessiv"],["sondern","adversativ"]],"why":"denn/weil = cause ; deshalb = conséquence ; obwohl/trotzdem = concession ; aber/sondern = opposition ; oder = alternative."},
-    {"id":"kn-02","type":"classify","level":"B2","q":"Classe les connecteurs de ton test.","cats":["kausal","konsekutiv","konzessiv","adversativ","alternativ","konditional","temporal","modal"],"items":[["stattdessen","adversativ"],["sonst","alternativ"],["infolgedessen","konsekutiv"],["zumal","kausal"],["sofern","konditional"],["obgleich","konzessiv"],["indem","modal"],["seitdem","temporal"]],"why":"Voir le tableau : stattdessen (adversativ), sonst (alternativ), infolgedessen (konsekutiv), zumal (kausal), sofern (konditional), obgleich (konzessiv), indem (modal), seitdem (temporal)."},
-    {"id":"kn-03","type":"classify","level":"B2","q":"Classe les connecteurs (série 3).","cats":["kausal","konsekutiv","konditional","temporal","modal","final"],"items":[["da","kausal"],["sodass","konsekutiv"],["falls","konditional"],["nachdem","temporal"],["damit","final"],["dadurch dass","modal"],["folglich","konsekutiv"],["sobald","temporal"]],"why":"damit = but ; dadurch dass = moyen ; folglich/sodass = conséquence."},
-    {"id":"kn-04","type":"mcq","level":"B1","q":"„Rom geht unter, ___ der Kaiser nichts tut.“ — Catégorie : kausal. Quel connecteur ?","options":["denn","weil","deshalb","obwohl"],"a":1,"why":"Le verbe est à la fin → Subjunktion kausal : weil."},
-    {"id":"kn-05","type":"mcq","level":"B1","q":"Dans « Der Kaiser schläft, denn er ist müde », denn est :","options":["konsekutiv","kausal","adversativ","temporal"],"a":1,"why":"denn introduit la cause → kausal."},
-    {"id":"kn-06","type":"mcq","level":"B2","q":"„Während Romulus schläft, erobern die Germanen Italien.“ — während est ici :","options":["temporal","adversativ","konzessiv","kausal"],"a":0,"why":"Deux actions simultanées → temporal (« pendant que »)."},
-    {"id":"kn-07","type":"mcq","level":"B2","q":"„Während Julia an Rom glaubt, glaubt Romulus an nichts.“ — während est ici :","options":["temporal","adversativ","konzessiv","alternativ"],"a":1,"why":"Opposition entre deux personnes → adversativ (« alors que »)."},
-    {"id":"kn-08","type":"gap","level":"B2","q":"Er hat das Stück nicht gelesen, ___ hat er einen Film geschaut. (adversativ, adverbe)","a":[["stattdessen"]],"why":"stattdessen : au lieu de cela → adversativ, inversion."},
-    {"id":"kn-09","type":"gap","level":"B2","q":"Ich helfe dir gern, ___ ich Zeit habe. (konditional, « pour autant que »)","a":[["sofern","falls","wenn"]],"why":"sofern = konditional ; aussi possible : falls, wenn."},
-    {"id":"kn-10","type":"gap","level":"B2","q":"Wir gehen nicht spazieren, ___ es regnet und ___ wir müde sind. (kausal / kausal « d'autant plus que »)","a":[["weil","da"],["zumal"]],"why":"zumal ajoute une raison supplémentaire (kausal)."},
-    {"id":"kn-11","type":"gap","level":"C1","q":"___ (konzessiv, soutenu) die Lage hoffnungslos war, blieb der Kaiser heiter.","a":[["Obgleich","Obwohl","Obschon","Wenngleich"]],"why":"obgleich = konzessiv (registre soutenu)."},
-    {"id":"kn-12","type":"gap","level":"C1","q":"Die Kasse war leer; ___ (konsekutiv, adverbe soutenu) konnte man die Soldaten nicht bezahlen.","a":[["infolgedessen","folglich","deshalb","daher","deswegen"]],"why":"infolgedessen = konsekutiv (« en conséquence »), inversion."},
-    {"id":"kn-13","type":"gap","level":"C1","q":"Er zerstört das Reich, ___ er nichts tut. (modal)","a":[["indem","dadurch, dass","dadurch dass"]],"why":"indem = moyen (« en ne faisant rien »)."},
-    {"id":"kn-14","type":"transform","level":"C1","task":"Remplace « denn » par un connecteur konsekutiv (inverse cause et conséquence).","q":"Der Kaiser lacht, denn er kennt das Ende.","a":["Der Kaiser kennt das Ende, deshalb lacht er.","Der Kaiser kennt das Ende, daher lacht er.","Der Kaiser kennt das Ende, deswegen lacht er.","Der Kaiser kennt das Ende, also lacht er.","Der Kaiser kennt das Ende, folglich lacht er.","Der Kaiser kennt das Ende, sodass er lacht."],"why":"La cause (er kennt das Ende) passe en premier ; le connecteur konsekutiv introduit la conséquence."}
-  ]
+ "id": "konnektoren",
+ "module": "saetze",
+ "title": "Catégories de connecteurs",
+ "summary": "kausal, konsekutiv, konzessiv, adversativ, alternativ, konditional, temporal, modal, final.",
+ "focus": true,
+ "rule": [
+  {
+   "p": "Chaque connecteur exprime une **relation logique**. Pose-toi la question de la colonne 2 pour trouver la catégorie."
+  },
+  {
+   "table": {
+    "head": [
+     "Catégorie",
+     "Question / sens",
+     "Konjunktion (pos. 0)",
+     "Adverb (inversion)",
+     "Subjunktion (NS)"
+    ],
+    "rows": [
+     [
+      "**kausal**",
+      "pourquoi ? (cause)",
+      "denn",
+      "nämlich (pos. 3 !)",
+      "weil, da, **zumal**"
+     ],
+     [
+      "**konsekutiv**",
+      "avec quelle conséquence ?",
+      "—",
+      "deshalb, deswegen, daher, darum, also, folglich, **infolgedessen**",
+      "sodass, **so … dass**"
+     ],
+     [
+      "**konzessiv**",
+      "malgré quoi ? (obstacle sans effet)",
+      "—",
+      "trotzdem, dennoch, gleichwohl",
+      "obwohl, **obgleich**, obschon, auch wenn, wenngleich"
+     ],
+     [
+      "**adversativ**",
+      "opposition, contraste",
+      "**aber**, sondern, doch",
+      "jedoch, allerdings, **stattdessen**, hingegen",
+      "**während**, wohingegen"
+     ],
+     [
+      "**alternativ**",
+      "choix entre possibilités",
+      "**oder**, entweder … oder",
+      "**sonst**, andernfalls",
+      "—"
+     ],
+     [
+      "**konditional**",
+      "à quelle condition ?",
+      "—",
+      "dann (corrélat)",
+      "wenn, falls, **sofern**, soweit"
+     ],
+     [
+      "**temporal**",
+      "quand ?",
+      "—",
+      "dann, danach, vorher, inzwischen, seitdem",
+      "als, wenn, nachdem, bevor, bis, **seitdem**, **während**, sobald, solange"
+     ],
+     [
+      "**modal**",
+      "comment ? par quel moyen ?",
+      "—",
+      "dadurch, so",
+      "**indem**, dadurch dass, ohne dass"
+     ],
+     [
+      "**final**",
+      "dans quel but ?",
+      "—",
+      "dazu, dafür",
+      "damit, um … zu"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Les pièges de ton test"
+  },
+  {
+   "list": [
+    "**denn** = kausal (pas konsekutiv !) : il donne la **cause**. → Rom fällt, denn der Kaiser tut nichts.",
+    "**aber** = adversativ ; **oder** = alternativ.",
+    "**stattdessen** = adversativ (« au lieu de cela ») : on remplace une chose par une autre.",
+    "**sonst** = alternativ (« sinon ») : si la 1re chose n'a pas lieu, alors la 2e. Certains manuels le rangent en konditional ; dans Kléos on suit le classement le plus courant : alternativ.",
+    "**infolgedessen** = konsekutiv (« par conséquent »).",
+    "**zumal** = kausal (« d'autant plus que ») : ajoute une cause supplémentaire.",
+    "**sofern** = konditional (« pour autant que »).",
+    "**obgleich** = konzessiv (= obwohl, plus soutenu).",
+    "**indem** = modal (« en faisant… ») : le moyen.",
+    "**seitdem** = temporal (« depuis que »).",
+    "**während** = temporal (« pendant que ») **ou** adversativ (« alors que », opposition). Regarde le sens !",
+    "**so … dass** = konsekutiv : Er war **so** müde, **dass** er einschlief."
+   ]
+  },
+  {
+   "tip": "Cause ↔ conséquence : « weil/denn » introduisent la **cause** ; « deshalb/sodass/infolgedessen » introduisent la **conséquence**. Même relation, direction inverse."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "kn-01",
+   "type": "classify",
+   "level": "B1",
+   "q": "Classe les connecteurs (série 1).",
+   "cats": [
+    "kausal",
+    "konsekutiv",
+    "konzessiv",
+    "adversativ",
+    "alternativ"
+   ],
+   "items": [
+    [
+     "denn",
+     "kausal"
+    ],
+    [
+     "aber",
+     "adversativ"
+    ],
+    [
+     "oder",
+     "alternativ"
+    ],
+    [
+     "deshalb",
+     "konsekutiv"
+    ],
+    [
+     "obwohl",
+     "konzessiv"
+    ],
+    [
+     "weil",
+     "kausal"
+    ],
+    [
+     "trotzdem",
+     "konzessiv"
+    ],
+    [
+     "sondern",
+     "adversativ"
+    ]
+   ],
+   "why": "denn/weil = cause ; deshalb = conséquence ; obwohl/trotzdem = concession ; aber/sondern = opposition ; oder = alternative."
+  },
+  {
+   "id": "kn-02",
+   "type": "classify",
+   "level": "B2",
+   "q": "Classe les connecteurs de ton test.",
+   "cats": [
+    "kausal",
+    "konsekutiv",
+    "konzessiv",
+    "adversativ",
+    "alternativ",
+    "konditional",
+    "temporal",
+    "modal"
+   ],
+   "items": [
+    [
+     "stattdessen",
+     "adversativ"
+    ],
+    [
+     "sonst",
+     "alternativ"
+    ],
+    [
+     "infolgedessen",
+     "konsekutiv"
+    ],
+    [
+     "zumal",
+     "kausal"
+    ],
+    [
+     "sofern",
+     "konditional"
+    ],
+    [
+     "obgleich",
+     "konzessiv"
+    ],
+    [
+     "indem",
+     "modal"
+    ],
+    [
+     "seitdem",
+     "temporal"
+    ]
+   ],
+   "why": "Voir le tableau : stattdessen (adversativ), sonst (alternativ), infolgedessen (konsekutiv), zumal (kausal), sofern (konditional), obgleich (konzessiv), indem (modal), seitdem (temporal)."
+  },
+  {
+   "id": "kn-03",
+   "type": "classify",
+   "level": "B2",
+   "q": "Classe les connecteurs (série 3).",
+   "cats": [
+    "kausal",
+    "konsekutiv",
+    "konditional",
+    "temporal",
+    "modal",
+    "final"
+   ],
+   "items": [
+    [
+     "da",
+     "kausal"
+    ],
+    [
+     "sodass",
+     "konsekutiv"
+    ],
+    [
+     "falls",
+     "konditional"
+    ],
+    [
+     "nachdem",
+     "temporal"
+    ],
+    [
+     "damit",
+     "final"
+    ],
+    [
+     "dadurch dass",
+     "modal"
+    ],
+    [
+     "folglich",
+     "konsekutiv"
+    ],
+    [
+     "sobald",
+     "temporal"
+    ]
+   ],
+   "why": "damit = but ; dadurch dass = moyen ; folglich/sodass = conséquence."
+  },
+  {
+   "id": "kn-04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "„Rom geht unter, ___ der Kaiser nichts tut.“ — Catégorie : kausal. Quel connecteur ?",
+   "options": [
+    "denn",
+    "weil",
+    "deshalb",
+    "obwohl"
+   ],
+   "a": 1,
+   "why": "Le verbe est à la fin → Subjunktion kausal : weil.",
+   "task": "Choisis le connecteur qui convient."
+  },
+  {
+   "id": "kn-05",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Dans « Der Kaiser schläft, denn er ist müde », denn est :",
+   "options": [
+    "konsekutiv",
+    "kausal",
+    "adversativ",
+    "temporal"
+   ],
+   "a": 1,
+   "why": "denn introduit la cause → kausal.",
+   "task": "Choisis la catégorie logique du connecteur."
+  },
+  {
+   "id": "kn-06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Während Romulus schläft, erobern die Germanen Italien.“ — während est ici :",
+   "options": [
+    "temporal",
+    "adversativ",
+    "konzessiv",
+    "kausal"
+   ],
+   "a": 0,
+   "why": "Deux actions simultanées → temporal (« pendant que »).",
+   "task": "Choisis la catégorie logique du connecteur."
+  },
+  {
+   "id": "kn-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Während Julia an Rom glaubt, glaubt Romulus an nichts.“ — während est ici :",
+   "options": [
+    "temporal",
+    "adversativ",
+    "konzessiv",
+    "alternativ"
+   ],
+   "a": 1,
+   "why": "Opposition entre deux personnes → adversativ (« alors que »).",
+   "task": "Choisis la catégorie logique du connecteur."
+  },
+  {
+   "id": "kn-08",
+   "type": "gap",
+   "level": "B2",
+   "q": "Er hat das Stück nicht gelesen, ___ hat er einen Film geschaut. (adversativ, adverbe)",
+   "a": [
+    [
+     "stattdessen"
+    ]
+   ],
+   "why": "stattdessen : au lieu de cela → adversativ, inversion.",
+   "task": "Mets le connecteur qui convient (indice entre parenthèses)."
+  },
+  {
+   "id": "kn-09",
+   "type": "gap",
+   "level": "B2",
+   "q": "Ich helfe dir gern, ___ ich Zeit habe. (konditional, « pour autant que »)",
+   "a": [
+    [
+     "sofern",
+     "falls",
+     "wenn"
+    ]
+   ],
+   "why": "sofern = konditional ; aussi possible : falls, wenn.",
+   "task": "Mets le connecteur qui convient (indice entre parenthèses)."
+  },
+  {
+   "id": "kn-10",
+   "type": "gap",
+   "level": "B2",
+   "q": "Wir gehen nicht spazieren, ___ es regnet und ___ wir müde sind. (kausal / kausal « d'autant plus que »)",
+   "a": [
+    [
+     "weil",
+     "da"
+    ],
+    [
+     "zumal"
+    ]
+   ],
+   "why": "zumal ajoute une raison supplémentaire (kausal).",
+   "task": "Mets les connecteurs qui correspondent aux indices (2 trous)."
+  },
+  {
+   "id": "kn-11",
+   "type": "gap",
+   "level": "C1",
+   "q": "___ (konzessiv, soutenu) die Lage hoffnungslos war, blieb der Kaiser heiter.",
+   "a": [
+    [
+     "Obgleich",
+     "Obwohl",
+     "Obschon",
+     "Wenngleich"
+    ]
+   ],
+   "why": "obgleich = konzessiv (registre soutenu).",
+   "task": "Mets le connecteur qui convient (indice entre parenthèses)."
+  },
+  {
+   "id": "kn-12",
+   "type": "gap",
+   "level": "C1",
+   "q": "Die Kasse war leer; ___ (konsekutiv, adverbe soutenu) konnte man die Soldaten nicht bezahlen.",
+   "a": [
+    [
+     "infolgedessen",
+     "folglich",
+     "deshalb",
+     "daher",
+     "deswegen"
+    ]
+   ],
+   "why": "infolgedessen = konsekutiv (« en conséquence »), inversion.",
+   "task": "Mets le connecteur qui convient (indice entre parenthèses)."
+  },
+  {
+   "id": "kn-13",
+   "type": "gap",
+   "level": "C1",
+   "q": "Er zerstört das Reich, ___ er nichts tut. (modal)",
+   "a": [
+    [
+     "indem",
+     "dadurch, dass",
+     "dadurch dass"
+    ]
+   ],
+   "why": "indem = moyen (« en ne faisant rien »).",
+   "task": "Mets le connecteur qui convient (indice entre parenthèses)."
+  },
+  {
+   "id": "kn-14",
+   "type": "transform",
+   "level": "C1",
+   "task": "Remplace « denn » par un connecteur konsekutiv (inverse cause et conséquence).",
+   "q": "Der Kaiser lacht, denn er kennt das Ende.",
+   "a": [
+    "Der Kaiser kennt das Ende, deshalb lacht er.",
+    "Der Kaiser kennt das Ende, daher lacht er.",
+    "Der Kaiser kennt das Ende, deswegen lacht er.",
+    "Der Kaiser kennt das Ende, also lacht er.",
+    "Der Kaiser kennt das Ende, folglich lacht er.",
+    "Der Kaiser kennt das Ende, sodass er lacht."
+   ],
+   "why": "La cause (er kennt das Ende) passe en premier ; le connecteur konsekutiv introduit la conséquence."
+  }
+ ]
 }

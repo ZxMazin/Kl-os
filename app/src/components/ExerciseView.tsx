@@ -299,7 +299,7 @@ function TextBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'tr
         <div className="ex-actions check-actions">
           <button className="btn primary" type="submit">{t('Vérifier', 'Prüfen')}</button>
           {ex.type === 'error' && (
-            <button type="button" className="btn ghost" onClick={() => setV(ex.q)}>Rétablir la phrase</button>
+            <button type="button" className="btn ghost" onClick={() => setV(ex.q)}>{t('Rétablir la phrase', 'Satz zurücksetzen')}</button>
           )}
         </div>
       )}

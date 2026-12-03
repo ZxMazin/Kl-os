@@ -1,35 +1,243 @@
 {
-  "id": "passiv",
-  "module": "verbes",
-  "title": "Passif (Vorgangs- et Zustandspassiv)",
-  "summary": "Das Reich wird verraten (action) / Das Reich ist verraten (état).",
-  "rule": [
-    {"h": "Vorgangspassiv : werden + Partizip II (l'action)"},
-    {"table": {"head": ["Temps", "Forme", "Exemple"], "rows": [
-      ["Präsens", "wird + P II", "Das Reich **wird** verraten."],
-      ["Präteritum", "wurde + P II", "Das Reich **wurde** verraten."],
-      ["Perfekt", "ist + P II + **worden**", "Das Reich **ist** verraten **worden**."],
-      ["Plusquamp.", "war + P II + worden", "Das Reich **war** verraten **worden**."],
-      ["avec modal", "modal + P II + werden", "Das Reich **muss** gerettet **werden**."]
-    ]}},
-    {"tip": "Au Perfekt passif, on écrit **worden** (pas ~~geworden~~) : Er ist gewählt worden."},
-    {"p": "L'**agent** : von + Dat. (personne) — Die Stadt wurde **von den Germanen** erobert. / durch + Akk. (moyen) — **durch einen Brand** zerstört."},
-    {"h": "Zustandspassiv : sein + Partizip II (l'état, le résultat)"},
-    {"ex": ["Die Tür **wird** geschlossen. — On ferme la porte (action).", "Die Tür **ist** geschlossen. — La porte est fermée (état).", "Ämilian **ist** geschändet. — Émilien est déshonoré (résultat)."]},
-    {"h": "Passif sans sujet et équivalents (C1)"},
-    {"list": ["Es wird getanzt. / Hier wird nicht geraucht. (« es » disparaît si autre chose occupe la position 1)", "man : Man verrät das Reich.", "sein + zu + Inf. : Das Problem **ist** nicht **zu lösen**. (= kann nicht gelöst werden)", "-bar : Das Problem ist **unlösbar**.", "sich lassen : Das **lässt sich** nicht ändern."]}
-  ],
-  "exercises": [
-    {"id":"pa-01","type":"gap","level":"B1","q":"Das Buch ___ von vielen Schülern ___ (lesen – Präsens).","a":[["wird"],["gelesen"]],"why":"Vorgangspassiv : werden + Partizip II."},
-    {"id":"pa-02","type":"gap","level":"B1","q":"Rom ___ 476 von den Germanen ___ (erobern – Präteritum).","a":[["wurde"],["erobert"]],"why":"Präteritum passif : wurde + P II."},
-    {"id":"pa-03","type":"transform","level":"B2","task":"Mets au passif (garde le temps).","q":"Die Germanen erobern Italien.","a":["Italien wird von den Germanen erobert."],"why":"COD → sujet ; agent avec von + Dat."},
-    {"id":"pa-04","type":"transform","level":"B2","task":"Mets au passif (Perfekt).","q":"Man hat den Kaiser abgesetzt.","a":["Der Kaiser ist abgesetzt worden."],"why":"Perfekt passif : ist + P II + worden ; man disparaît."},
-    {"id":"pa-05","type":"error","level":"B2","q":"Der Präfekt ist von den Germanen verwundet geworden.","a":["Der Präfekt ist von den Germanen verwundet worden."],"why":"Au passif : worden, pas geworden."},
-    {"id":"pa-06","type":"mcq","level":"B2","q":"„Die Kasse ___ leer.“ (état : il n'y a plus d'argent)","options":["wird geleert","ist geleert","wurde geleert","ist geleert worden"],"a":1,"why":"État → Zustandspassiv : sein + P II."},
-    {"id":"pa-07","type":"gap","level":"B2","q":"Das Reich muss ___ ___ (retten – passif avec modal).","a":[["gerettet"],["werden"]],"why":"Modal + P II + werden."},
-    {"id":"pa-08","type":"transform","level":"C1","task":"Remplace par « sein + zu + infinitif ».","q":"Das Problem kann nicht gelöst werden.","a":["Das Problem ist nicht zu lösen."],"why":"kann nicht + passif = ist nicht zu + Inf."},
-    {"id":"pa-09","type":"transform","level":"C1","task":"Remplace par un adjectif en -bar.","q":"Das Problem kann nicht gelöst werden.","a":["Das Problem ist unlösbar."],"why":"-bar = « peut être … » ; un- pour la négation."},
-    {"id":"pa-10","type":"transform","level":"C1","task":"Passif sans sujet : commence par « Am Hof … ».","q":"Am Hof tanzt man die ganze Nacht.","a":["Am Hof wird die ganze Nacht getanzt."],"why":"Verbe sans COD → passif impersonnel ; « es » disparaît car « Am Hof » occupe la position 1."},
-    {"id":"pa-11","type":"classify","level":"B2","q":"Action ou état ?","cats":["Vorgangspassiv","Zustandspassiv"],"items":[["Das Fenster wird geöffnet.","Vorgangspassiv"],["Das Fenster ist geöffnet.","Zustandspassiv"],["Der Brief wurde geschrieben.","Vorgangspassiv"],["Der Brief war geschrieben.","Zustandspassiv"],["Er ist gewählt worden.","Vorgangspassiv"],["Die Stadt ist zerstört.","Zustandspassiv"]],"why":"werden = processus ; sein + P II = état résultant. « ist … worden » est le Perfekt du Vorgangspassiv."}
-  ]
+ "id": "passiv",
+ "module": "verbes",
+ "title": "Passif (Vorgangs- et Zustandspassiv)",
+ "summary": "Das Reich wird verraten (action) / Das Reich ist verraten (état).",
+ "rule": [
+  {
+   "h": "Vorgangspassiv : werden + Partizip II (l'action)"
+  },
+  {
+   "table": {
+    "head": [
+     "Temps",
+     "Forme",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Präsens",
+      "wird + P II",
+      "Das Reich **wird** verraten."
+     ],
+     [
+      "Präteritum",
+      "wurde + P II",
+      "Das Reich **wurde** verraten."
+     ],
+     [
+      "Perfekt",
+      "ist + P II + **worden**",
+      "Das Reich **ist** verraten **worden**."
+     ],
+     [
+      "Plusquamp.",
+      "war + P II + worden",
+      "Das Reich **war** verraten **worden**."
+     ],
+     [
+      "avec modal",
+      "modal + P II + werden",
+      "Das Reich **muss** gerettet **werden**."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Au Perfekt passif, on écrit **worden** (pas ~~geworden~~) : Er ist gewählt worden."
+  },
+  {
+   "p": "L'**agent** : von + Dat. (personne) — Die Stadt wurde **von den Germanen** erobert. / durch + Akk. (moyen) — **durch einen Brand** zerstört."
+  },
+  {
+   "h": "Zustandspassiv : sein + Partizip II (l'état, le résultat)"
+  },
+  {
+   "ex": [
+    "Die Tür **wird** geschlossen. — On ferme la porte (action).",
+    "Die Tür **ist** geschlossen. — La porte est fermée (état).",
+    "Ämilian **ist** geschändet. — Émilien est déshonoré (résultat)."
+   ]
+  },
+  {
+   "h": "Passif sans sujet et équivalents (C1)"
+  },
+  {
+   "list": [
+    "Es wird getanzt. / Hier wird nicht geraucht. (« es » disparaît si autre chose occupe la position 1)",
+    "man : Man verrät das Reich.",
+    "sein + zu + Inf. : Das Problem **ist** nicht **zu lösen**. (= kann nicht gelöst werden)",
+    "-bar : Das Problem ist **unlösbar**.",
+    "sich lassen : Das **lässt sich** nicht ändern."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pa-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Das Buch ___ von vielen Schülern ___ (lesen – Präsens).",
+   "a": [
+    [
+     "wird"
+    ],
+    [
+     "gelesen"
+    ]
+   ],
+   "why": "Vorgangspassiv : werden + Partizip II.",
+   "task": "Conjugue le verbe entre parenthèses au passif, présent (2 trous)."
+  },
+  {
+   "id": "pa-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Rom ___ 476 von den Germanen ___ (erobern – Präteritum).",
+   "a": [
+    [
+     "wurde"
+    ],
+    [
+     "erobert"
+    ]
+   ],
+   "why": "Präteritum passif : wurde + P II.",
+   "task": "Conjugue le verbe entre parenthèses au passif, Präteritum (2 trous)."
+  },
+  {
+   "id": "pa-03",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au passif (garde le temps).",
+   "q": "Die Germanen erobern Italien.",
+   "a": [
+    "Italien wird von den Germanen erobert."
+   ],
+   "why": "COD → sujet ; agent avec von + Dat."
+  },
+  {
+   "id": "pa-04",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au passif (Perfekt).",
+   "q": "Man hat den Kaiser abgesetzt.",
+   "a": [
+    "Der Kaiser ist abgesetzt worden."
+   ],
+   "why": "Perfekt passif : ist + P II + worden ; man disparaît."
+  },
+  {
+   "id": "pa-05",
+   "type": "error",
+   "level": "B2",
+   "q": "Der Präfekt ist von den Germanen verwundet geworden.",
+   "a": [
+    "Der Präfekt ist von den Germanen verwundet worden."
+   ],
+   "why": "Au passif : worden, pas geworden.",
+   "task": "Trouve l’erreur (une forme du passif) et réécris la phrase corrigée."
+  },
+  {
+   "id": "pa-06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Die Kasse ___ leer.“ (état : il n'y a plus d'argent)",
+   "options": [
+    "wird geleert",
+    "ist geleert",
+    "wurde geleert",
+    "ist geleert worden"
+   ],
+   "a": 1,
+   "why": "État → Zustandspassiv : sein + P II.",
+   "task": "Choisis la forme qui exprime un état (Zustandspassiv : sein + Partizip II)."
+  },
+  {
+   "id": "pa-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "Das Reich muss ___ ___ (retten – passif avec modal).",
+   "a": [
+    [
+     "gerettet"
+    ],
+    [
+     "werden"
+    ]
+   ],
+   "why": "Modal + P II + werden.",
+   "task": "Mets le passif avec verbe de modalité : Partizip II + werden (2 trous)."
+  },
+  {
+   "id": "pa-08",
+   "type": "transform",
+   "level": "C1",
+   "task": "Remplace par « sein + zu + infinitif ».",
+   "q": "Das Problem kann nicht gelöst werden.",
+   "a": [
+    "Das Problem ist nicht zu lösen."
+   ],
+   "why": "kann nicht + passif = ist nicht zu + Inf."
+  },
+  {
+   "id": "pa-09",
+   "type": "transform",
+   "level": "C1",
+   "task": "Remplace par un adjectif en -bar.",
+   "q": "Das Problem kann nicht gelöst werden.",
+   "a": [
+    "Das Problem ist unlösbar."
+   ],
+   "why": "-bar = « peut être … » ; un- pour la négation."
+  },
+  {
+   "id": "pa-10",
+   "type": "transform",
+   "level": "C1",
+   "task": "Passif sans sujet : commence par « Am Hof … ».",
+   "q": "Am Hof tanzt man die ganze Nacht.",
+   "a": [
+    "Am Hof wird die ganze Nacht getanzt."
+   ],
+   "why": "Verbe sans COD → passif impersonnel ; « es » disparaît car « Am Hof » occupe la position 1."
+  },
+  {
+   "id": "pa-11",
+   "type": "classify",
+   "level": "B2",
+   "q": "Action ou état ?",
+   "cats": [
+    "Vorgangspassiv",
+    "Zustandspassiv"
+   ],
+   "items": [
+    [
+     "Das Fenster wird geöffnet.",
+     "Vorgangspassiv"
+    ],
+    [
+     "Das Fenster ist geöffnet.",
+     "Zustandspassiv"
+    ],
+    [
+     "Der Brief wurde geschrieben.",
+     "Vorgangspassiv"
+    ],
+    [
+     "Der Brief war geschrieben.",
+     "Zustandspassiv"
+    ],
+    [
+     "Er ist gewählt worden.",
+     "Vorgangspassiv"
+    ],
+    [
+     "Die Stadt ist zerstört.",
+     "Zustandspassiv"
+    ]
+   ],
+   "why": "werden = processus ; sein + P II = état résultant. « ist … worden » est le Perfekt du Vorgangspassiv."
+  }
+ ]
 }

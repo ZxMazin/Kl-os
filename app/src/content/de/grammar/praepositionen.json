@@ -1,37 +1,126 @@
 {
-  "title": "Präpositionen und Fälle",
-  "summary": "mit dem Ende, für den Kaiser, in die / in der Stadt, wegen des Krieges.",
-  "rule": [
-    {"table": {"head": ["Fall", "Präpositionen"], "rows": [
-      ["Akkusativ", "durch, für, gegen, ohne, um, bis, entlang (nach dem Nomen)"],
-      ["Dativ", "aus, bei, mit, nach, seit, von, zu, gegenüber, außer, ab"],
-      ["Wechselpräpositionen", "an, auf, hinter, in, neben, über, unter, vor, zwischen → **wohin?** = Akk. / **wo?** = Dat."],
-      ["Genitiv", "wegen, trotz, während, statt/anstatt, innerhalb, außerhalb, aufgrund, mangels, infolge, anlässlich, bezüglich, zufolge (nach dem Nomen, + Dat.)"]
-    ]}},
-    {"tip": "**mit + Dativ, immer**: mit **dem** Ende, mit **einem** anderen Bild, mit **den** Germanen. Typischer Fehler: ~~mit das Ende~~."},
-    {"h": "Wechselpräpositionen"},
-    {"ex": ["Ich lege das Buch **auf den** Tisch. (wohin? → Akk.)", "Das Buch liegt **auf dem** Tisch. (wo? → Dat.)", "Die Germanen marschieren **in die** Stadt. / Sie sind **in der** Stadt."]},
-    {"p": "Verbpaare: legen/liegen, stellen/stehen, setzen/sitzen, hängen (transitiv)/hängen (intransitiv). Zeit: **vor**, **in**, **an** + Dat. (vor dem Krieg, in der Nacht, am Montag)."},
-    {"h": "Verschmelzungen"},
-    {"p": "an dem → **am**, in dem → **im**, bei dem → **beim**, von dem → **vom**, zu dem → **zum**, zu der → **zur**, in das → **ins**, an das → **ans**."},
-    {"h": "Präpositionen mit Genitiv (Schriftsprache)"},
-    {"ex": ["**Wegen des** Krieges / **Trotz der** Gefahr / **Während des** Urlaubs", "**Mangels** Beweisen (im Plural ohne Artikel → oft Dativ)", "**Den Beweisen zufolge** war er unschuldig. (zufolge nach dem Nomen + Dativ)"]}
-  ],
-  "ex": {
-    "pp-01": {"why": "mit + Dativ → dem Ende."},
-    "pp-02": {"why": "für, gegen + Akkusativ."},
-    "pp-03": {"why": "nach, zu + Dativ: der Prüfung, meiner Freundin."},
-    "pp-04": {"why": "wohin? → Akk. (den); wo? → Dat. (dem)."},
-    "pp-05": {"why": "seit + Dativ → einem Jahr."},
-    "pp-06": {"why": "mit + Dativ: mit dem Gefühl."},
-    "pp-07": {"why": "ohne + Akkusativ."},
-    "pp-08": {"why": "wohin? → Akk.: in die Ferien; wo? → Dativ Plural: in den Ferien."},
-    "pp-09": {"q": "Welcher Fall nach der Präposition?", "why": "Akkusativ: durch, für, gegen, ohne, um. Dativ: aus, bei, mit, nach, seit, von, zu, gegenüber. Genitiv: trotz, innerhalb, mangels …"},
-    "pp-10": {"why": "trotz, wegen + Genitiv."},
-    "pp-11": {"why": "während + Genitiv → des Urlaubs."},
-    "pp-12": {"why": "hängen (transitiv, wohin?) → Akk.; hängen (intransitiv, wo?) → Dat."},
-    "pp-13": {"why": "aufgrund + Genitiv (der fehlenden Beweise). zufolge steht nach dem Nomen und verlangt den Dativ: den Zeugen zufolge."},
-    "pp-14": {"why": "mangels = weil … fehlt (+ Gen.; im Plural ohne Artikel Dativ: mangels Beweisen)."},
-    "pp-15": {"why": "innerhalb + Genitiv → eines Jahres."}
+ "title": "Präpositionen und Fälle",
+ "summary": "mit dem Ende, für den Kaiser, in die / in der Stadt, wegen des Krieges.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Fall",
+     "Präpositionen"
+    ],
+    "rows": [
+     [
+      "Akkusativ",
+      "durch, für, gegen, ohne, um, bis, entlang (nach dem Nomen)"
+     ],
+     [
+      "Dativ",
+      "aus, bei, mit, nach, seit, von, zu, gegenüber, außer, ab"
+     ],
+     [
+      "Wechselpräpositionen",
+      "an, auf, hinter, in, neben, über, unter, vor, zwischen → **wohin?** = Akk. / **wo?** = Dat."
+     ],
+     [
+      "Genitiv",
+      "wegen, trotz, während, statt/anstatt, innerhalb, außerhalb, aufgrund, mangels, infolge, anlässlich, bezüglich, zufolge (nach dem Nomen, + Dat.)"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**mit + Dativ, immer**: mit **dem** Ende, mit **einem** anderen Bild, mit **den** Germanen. Typischer Fehler: ~~mit das Ende~~."
+  },
+  {
+   "h": "Wechselpräpositionen"
+  },
+  {
+   "ex": [
+    "Ich lege das Buch **auf den** Tisch. (wohin? → Akk.)",
+    "Das Buch liegt **auf dem** Tisch. (wo? → Dat.)",
+    "Die Germanen marschieren **in die** Stadt. / Sie sind **in der** Stadt."
+   ]
+  },
+  {
+   "p": "Verbpaare: legen/liegen, stellen/stehen, setzen/sitzen, hängen (transitiv)/hängen (intransitiv). Zeit: **vor**, **in**, **an** + Dat. (vor dem Krieg, in der Nacht, am Montag)."
+  },
+  {
+   "h": "Verschmelzungen"
+  },
+  {
+   "p": "an dem → **am**, in dem → **im**, bei dem → **beim**, von dem → **vom**, zu dem → **zum**, zu der → **zur**, in das → **ins**, an das → **ans**."
+  },
+  {
+   "h": "Präpositionen mit Genitiv (Schriftsprache)"
+  },
+  {
+   "ex": [
+    "**Wegen des** Krieges / **Trotz der** Gefahr / **Während des** Urlaubs",
+    "**Mangels** Beweisen (im Plural ohne Artikel → oft Dativ)",
+    "**Den Beweisen zufolge** war er unschuldig. (zufolge nach dem Nomen + Dativ)"
+   ]
   }
+ ],
+ "ex": {
+  "pp-01": {
+   "why": "mit + Dativ → dem Ende.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus."
+  },
+  "pp-02": {
+   "why": "für, gegen + Akkusativ.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus (2 Lücken)."
+  },
+  "pp-03": {
+   "why": "nach, zu + Dativ: der Prüfung, meiner Freundin.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus (2 Lücken)."
+  },
+  "pp-04": {
+   "why": "wohin? → Akk. (den); wo? → Dat. (dem).",
+   "task": "Setze den Artikel im richtigen Kasus ein: Akkusativ (Richtung, wohin?) oder Dativ (Ort, wo?) (2 Lücken)."
+  },
+  "pp-05": {
+   "why": "seit + Dativ → einem Jahr.",
+   "task": "Wähle den Artikel im Dativ (nach seit)."
+  },
+  "pp-06": {
+   "why": "mit + Dativ: mit dem Gefühl.",
+   "task": "Finde den Fehler (der Kasus nach einer Präposition) und schreib den Satz richtig."
+  },
+  "pp-07": {
+   "why": "ohne + Akkusativ.",
+   "task": "Finde den Fehler (der Kasus nach einer Präposition) und schreib den Satz richtig."
+  },
+  "pp-08": {
+   "why": "wohin? → Akk.: in die Ferien; wo? → Dativ Plural: in den Ferien.",
+   "task": "Setze den Artikel im richtigen Kasus ein: Akkusativ (wohin?) oder Dativ (wo?) (2 Lücken)."
+  },
+  "pp-09": {
+   "q": "Welcher Fall nach der Präposition?",
+   "why": "Akkusativ: durch, für, gegen, ohne, um. Dativ: aus, bei, mit, nach, seit, von, zu, gegenüber. Genitiv: trotz, innerhalb, mangels …"
+  },
+  "pp-10": {
+   "why": "trotz, wegen + Genitiv.",
+   "task": "Setze den Artikel im Genitiv nach trotz und wegen ein (2 Lücken)."
+  },
+  "pp-11": {
+   "why": "während + Genitiv → des Urlaubs.",
+   "task": "Setze den Artikel in Klammern in den Genitiv (nach während)."
+  },
+  "pp-12": {
+   "why": "hängen (transitiv, wohin?) → Akk.; hängen (intransitiv, wo?) → Dat.",
+   "task": "Setze den Artikel im richtigen Kasus ein: Akkusativ (wohin?) oder Dativ (wo?) (2 Lücken)."
+  },
+  "pp-13": {
+   "why": "aufgrund + Genitiv (der fehlenden Beweise). zufolge steht nach dem Nomen und verlangt den Dativ: den Zeugen zufolge.",
+   "task": "Setze den Artikel in den Kasus, den die Präposition verlangt (Genitiv / Dativ) (2 Lücken)."
+  },
+  "pp-14": {
+   "why": "mangels = weil … fehlt (+ Gen.; im Plural ohne Artikel Dativ: mangels Beweisen).",
+   "task": "Wähle die passende Präposition (+ Genitiv)."
+  },
+  "pp-15": {
+   "why": "innerhalb + Genitiv → eines Jahres.",
+   "task": "Finde den Fehler (der Kasus nach einer Präposition) und schreib den Satz richtig."
+  }
+ }
 }

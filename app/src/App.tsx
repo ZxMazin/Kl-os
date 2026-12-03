@@ -231,7 +231,7 @@ function renderPage(r: string[], store: Store) {
     case 'pratique':
       return <PracticePage store={store} />;
     case 'grammaire':
-      return r[2] ? <GrammarPractice id={r[1]} level={r[2] as Level} /> : r[1] ? <TopicPage id={r[1]} store={store} /> : <GrammarIndex store={store} />;
+      return r[2] ? <GrammarPractice key={r[1] + r[2]} id={r[1]} level={r[2] as Level} /> : r[1] ? <TopicPage id={r[1]} store={store} /> : <GrammarIndex store={store} />;
     case 'drill':
       return store.loaded ? <DrillRun key={r[1]} id={r[1]} seconds={store.settings.drillSeconds} /> : null;
     case 'vocabulaire':

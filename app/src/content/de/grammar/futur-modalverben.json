@@ -1,39 +1,174 @@
 {
-  "title": "Futur I und Modalverben",
-  "summary": "werden + Infinitiv; können, müssen, dürfen, sollen, wollen, mögen.",
-  "rule": [
-    {"h": "Futur I"},
-    {"p": "**werden** (konjugiert, Position 2) + **Infinitiv** (am Ende). Man drückt damit die Zukunft aus (oft ersetzt durch Präsens + Zeitangabe) oder eine **Vermutung**: Er wird wohl krank sein. (= Er ist wahrscheinlich krank.)"},
-    {"ex": ["Das Reich wird untergehen.", "Ich weiß, dass das Reich untergehen wird. (Nebensatz: werden am Ende)"]},
-    {"h": "Modalverben"},
-    {"table": {"head": ["", "können", "müssen", "dürfen", "sollen", "wollen", "mögen (möchte)"], "rows": [
-      ["ich/er", "kann", "muss", "darf", "soll", "will", "mag (möchte)"],
-      ["du", "kannst", "musst", "darfst", "sollst", "willst", "magst (möchtest)"],
-      ["wir/sie", "können", "müssen", "dürfen", "sollen", "wollen", "mögen (möchten)"],
-      ["Präteritum", "konnte", "musste", "durfte", "sollte", "wollte", "mochte"]
-    ]}},
-    {"table": {"head": ["Verb", "Bedeutung"], "rows": [
-      ["können", "Fähigkeit, Möglichkeit"],
-      ["müssen", "Notwendigkeit, Pflicht (nicht müssen = nicht nötig sein)"],
-      ["dürfen", "Erlaubnis (nicht dürfen = Verbot!)"],
-      ["sollen", "Auftrag von einer anderen Person, moralische Pflicht"],
-      ["wollen", "Wille, Absicht"],
-      ["mögen / möchte", "Vorliebe / höflicher Wunsch"]
-    ]}},
-    {"tip": "Im Perfekt mit einem Infinitiv benutzt man den **Ersatzinfinitiv** (doppelter Infinitiv): Er hat nicht kommen **können** (nicht ~~gekonnt~~). Im Nebensatz steht das Hilfsverb **vor** den beiden Infinitiven: …, weil er nicht hat kommen können."},
-    {"p": "**Subjektive Bedeutung (C1)**: Er **soll** reich sein (man sagt, er ist reich). Er **will** alles gewusst haben (er behauptet, alles gewusst zu haben). Sie **muss** krank sein (sie ist sicher krank)."}
-  ],
-  "ex": {
-    "fm-01": {"why": "Futur I: konjugiertes werden + Infinitiv am Ende."},
-    "fm-02": {"why": "müssen → du musst; dürfen → du darfst."},
-    "fm-03": {"why": "Modalverben: er kann, er will (kein -t)."},
-    "fm-04": {"q": "„Hier ___ man nicht rauchen.“ (= Es ist verboten.)", "why": "Verbot = nicht dürfen. „nicht müssen“ bedeutet „nicht nötig sein“."},
-    "fm-05": {"why": "werden auf Position 2, Infinitiv am Ende."},
-    "fm-06": {"task": "Setze ins Perfekt.", "why": "Modalverb + Infinitiv im Perfekt → Ersatzinfinitiv: hat … retten wollen."},
-    "fm-07": {"task": "Beginne mit „Ich glaube, dass …“.", "why": "Mit Ersatzinfinitiv steht das konjugierte Hilfsverb im Nebensatz vor den beiden Infinitiven."},
-    "fm-08": {"why": "Präteritum der Modalverben: ohne Umlaut → durfte, musste."},
-    "fm-09": {"q": "„Der Kaiser soll sehr faul gewesen sein.“ bedeutet:", "options": ["Der Kaiser musste faul sein.", "Man sagt, dass der Kaiser sehr faul war.", "Der Kaiser will faul sein.", "Der Kaiser wird faul sein."], "why": "sollen + Infinitiv Perfekt = Gerücht: „man sagt, dass …“."},
-    "fm-10": {"q": "„Er will nichts davon gewusst haben.“ bedeutet:", "options": ["Er will nichts wissen.", "Er behauptet, nichts davon gewusst zu haben.", "Er wollte es nicht wissen.", "Er wird es bald wissen."], "why": "wollen + Infinitiv Perfekt = Behauptung des Subjekts, an der man zweifelt: „er behauptet“."},
-    "fm-11": {"q": "Er ___ wohl schon zu Hause ___ (sein – Vermutung im Futur I).", "why": "Futur I für eine Vermutung über die Gegenwart: er wird wohl … sein."}
+ "title": "Futur I und Modalverben",
+ "summary": "werden + Infinitiv; können, müssen, dürfen, sollen, wollen, mögen.",
+ "rule": [
+  {
+   "h": "Futur I"
+  },
+  {
+   "p": "**werden** (konjugiert, Position 2) + **Infinitiv** (am Ende). Man drückt damit die Zukunft aus (oft ersetzt durch Präsens + Zeitangabe) oder eine **Vermutung**: Er wird wohl krank sein. (= Er ist wahrscheinlich krank.)"
+  },
+  {
+   "ex": [
+    "Das Reich wird untergehen.",
+    "Ich weiß, dass das Reich untergehen wird. (Nebensatz: werden am Ende)"
+   ]
+  },
+  {
+   "h": "Modalverben"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "können",
+     "müssen",
+     "dürfen",
+     "sollen",
+     "wollen",
+     "mögen (möchte)"
+    ],
+    "rows": [
+     [
+      "ich/er",
+      "kann",
+      "muss",
+      "darf",
+      "soll",
+      "will",
+      "mag (möchte)"
+     ],
+     [
+      "du",
+      "kannst",
+      "musst",
+      "darfst",
+      "sollst",
+      "willst",
+      "magst (möchtest)"
+     ],
+     [
+      "wir/sie",
+      "können",
+      "müssen",
+      "dürfen",
+      "sollen",
+      "wollen",
+      "mögen (möchten)"
+     ],
+     [
+      "Präteritum",
+      "konnte",
+      "musste",
+      "durfte",
+      "sollte",
+      "wollte",
+      "mochte"
+     ]
+    ]
+   }
+  },
+  {
+   "table": {
+    "head": [
+     "Verb",
+     "Bedeutung"
+    ],
+    "rows": [
+     [
+      "können",
+      "Fähigkeit, Möglichkeit"
+     ],
+     [
+      "müssen",
+      "Notwendigkeit, Pflicht (nicht müssen = nicht nötig sein)"
+     ],
+     [
+      "dürfen",
+      "Erlaubnis (nicht dürfen = Verbot!)"
+     ],
+     [
+      "sollen",
+      "Auftrag von einer anderen Person, moralische Pflicht"
+     ],
+     [
+      "wollen",
+      "Wille, Absicht"
+     ],
+     [
+      "mögen / möchte",
+      "Vorliebe / höflicher Wunsch"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Im Perfekt mit einem Infinitiv benutzt man den **Ersatzinfinitiv** (doppelter Infinitiv): Er hat nicht kommen **können** (nicht ~~gekonnt~~). Im Nebensatz steht das Hilfsverb **vor** den beiden Infinitiven: …, weil er nicht hat kommen können."
+  },
+  {
+   "p": "**Subjektive Bedeutung (C1)**: Er **soll** reich sein (man sagt, er ist reich). Er **will** alles gewusst haben (er behauptet, alles gewusst zu haben). Sie **muss** krank sein (sie ist sicher krank)."
   }
+ ],
+ "ex": {
+  "fm-01": {
+   "why": "Futur I: konjugiertes werden + Infinitiv am Ende.",
+   "task": "Konjugiere das Verb in Klammern im Futur I (werden + Infinitiv) (2 Lücken)."
+  },
+  "fm-02": {
+   "why": "müssen → du musst; dürfen → du darfst.",
+   "task": "Konjugiere das Modalverb in Klammern im Präsens (2 Lücken)."
+  },
+  "fm-03": {
+   "why": "Modalverben: er kann, er will (kein -t).",
+   "task": "Konjugiere das Modalverb in Klammern im Präsens (2 Lücken)."
+  },
+  "fm-04": {
+   "q": "„Hier ___ man nicht rauchen.“ (= Es ist verboten.)",
+   "why": "Verbot = nicht dürfen. „nicht müssen“ bedeutet „nicht nötig sein“.",
+   "task": "Wähle das passende Modalverb im Präsens."
+  },
+  "fm-05": {
+   "why": "werden auf Position 2, Infinitiv am Ende.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf das konjugierte Verb an Position 2 und den Infinitiv am Ende."
+  },
+  "fm-06": {
+   "task": "Setze ins Perfekt.",
+   "why": "Modalverb + Infinitiv im Perfekt → Ersatzinfinitiv: hat … retten wollen."
+  },
+  "fm-07": {
+   "task": "Beginne mit „Ich glaube, dass …“.",
+   "why": "Mit Ersatzinfinitiv steht das konjugierte Hilfsverb im Nebensatz vor den beiden Infinitiven."
+  },
+  "fm-08": {
+   "why": "Präteritum der Modalverben: ohne Umlaut → durfte, musste.",
+   "task": "Konjugiere das Modalverb in Klammern im Präteritum (2 Lücken)."
+  },
+  "fm-09": {
+   "q": "„Der Kaiser soll sehr faul gewesen sein.“ bedeutet:",
+   "options": [
+    "Der Kaiser musste faul sein.",
+    "Man sagt, dass der Kaiser sehr faul war.",
+    "Der Kaiser will faul sein.",
+    "Der Kaiser wird faul sein."
+   ],
+   "why": "sollen + Infinitiv Perfekt = Gerücht: „man sagt, dass …“.",
+   "task": "Wähle die richtige Bedeutung."
+  },
+  "fm-10": {
+   "q": "„Er will nichts davon gewusst haben.“ bedeutet:",
+   "options": [
+    "Er will nichts wissen.",
+    "Er behauptet, nichts davon gewusst zu haben.",
+    "Er wollte es nicht wissen.",
+    "Er wird es bald wissen."
+   ],
+   "why": "wollen + Infinitiv Perfekt = Behauptung des Subjekts, an der man zweifelt: „er behauptet“.",
+   "task": "Wähle die richtige Bedeutung."
+  },
+  "fm-11": {
+   "q": "Er ___ wohl schon zu Hause ___ (sein – Vermutung im Futur I).",
+   "why": "Futur I für eine Vermutung über die Gegenwart: er wird wohl … sein.",
+   "task": "Drück eine Vermutung im Futur I aus: werden + Infinitiv (2 Lücken)."
+  }
+ }
 }

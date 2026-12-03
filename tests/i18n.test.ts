@@ -62,3 +62,10 @@ describe('contenu en allemand', () => {
     expect(bad(found)).toEqual([]);
   });
 });
+
+describe('consignes', () => {
+  it('chaque exercice de grammaire (hors classement) a une consigne précise', () => {
+    for (const t of TOPICS)
+      for (const e of t.exercises) if (e.type !== 'classify') expect(e.task, `${t.id} ${e.id}`).toBeTruthy();
+  });
+});

@@ -1,49 +1,218 @@
 {
-  "title": "Adjektivdeklination",
-  "summary": "der alte Mann / ein anderes Bild / mit kaltem Wasser.",
-  "rule": [
-    {"p": "Grundprinzip: **Fall und Genus müssen einmal sichtbar sein**. Zeigt sie schon der Artikel, bekommt das Adjektiv **-e** oder **-en**. Sonst trägt das Adjektiv das Signal."},
-    {"h": "1. Nach der / dieser / jeder / welcher (schwache Deklination)"},
-    {"table": {"head": ["", "m", "f", "n", "Pl."], "rows": [
-      ["Nom.", "der alt**e** Mann", "die alt**e** Frau", "das alt**e** Bild", "die alt**en** Bilder"],
-      ["Akk.", "den alt**en** Mann", "die alt**e** Frau", "das alt**e** Bild", "die alt**en** Bilder"],
-      ["Dat.", "dem alt**en** Mann", "der alt**en** Frau", "dem alt**en** Bild", "den alt**en** Bildern"],
-      ["Gen.", "des alt**en** Mannes", "der alt**en** Frau", "des alt**en** Bildes", "der alt**en** Bilder"]
-    ]}},
-    {"p": "Tipp: **-e** nur in den 5 Feldern „Nom. Sg. + Akk. f/n“; überall sonst **-en**."},
-    {"h": "2. Nach ein / kein / mein … (gemischte Deklination)"},
-    {"table": {"head": ["", "m", "f", "n", "Pl. (kein/mein)"], "rows": [
-      ["Nom.", "ein alt**er** Mann", "eine alt**e** Frau", "ein **anderes** Bild", "keine alt**en** Bilder"],
-      ["Akk.", "einen alt**en** Mann", "eine alt**e** Frau", "ein **anderes** Bild", "keine alt**en** Bilder"],
-      ["Dat.", "einem alt**en** Mann", "einer alt**en** Frau", "einem alt**en** Bild", "keinen alt**en** Bildern"],
-      ["Gen.", "eines alt**en** Mannes", "einer alt**en** Frau", "eines alt**en** Bildes", "keiner alt**en** Bilder"]
-    ]}},
-    {"tip": "Wenn **ein** keine Endung hat (Nom. m, Nom./Akk. n), zeigt das Adjektiv das Genus: ein ander**er** Kaiser, ein ander**es** Bild (nicht ~~ein andere Bild~~)."},
-    {"h": "3. Ohne Artikel (starke Deklination)"},
-    {"table": {"head": ["", "m", "f", "n", "Pl."], "rows": [
-      ["Nom.", "kalt**er** Wein", "kalt**e** Milch", "kalt**es** Wasser", "kalt**e** Getränke"],
-      ["Akk.", "kalt**en** Wein", "kalt**e** Milch", "kalt**es** Wasser", "kalt**e** Getränke"],
-      ["Dat.", "kalt**em** Wein", "kalt**er** Milch", "kalt**em** Wasser", "kalt**en** Getränken"],
-      ["Gen.", "kalt**en** Weines", "kalt**er** Milch", "kalt**en** Wassers", "kalt**er** Getränke"]
-    ]}},
-    {"p": "Die starken Endungen = die Endungen des bestimmten Artikels (der → -er, dem → -em …), außer im Genitiv m/n (-en). Dieselbe Regel nach Zahlen, viele, einige, wenige, mehrere: viele **neue** Ideen."},
-    {"h": "Sonderfälle"},
-    {"list": ["hoch → ein ho**h**er Turm; dunkel → ein dunk**l**es Zimmer; teuer → ein teu**r**es Auto.", "Unveränderliche Adjektive: lila, rosa, prima und Adjektive auf -er von Städtenamen: die Berner Altstadt.", "Mehrere Adjektive bekommen dieselbe Endung: ein alter, müder Mann."]}
-  ],
-  "ex": {
-    "ad-01": {"why": "ein + Neutrum (Akk.): ein zeigt das Genus nicht → starke Endung am Adjektiv: ein anderes Bild."},
-    "ad-02": {"why": "Nach der/die im Nominativ Singular → -e."},
-    "ad-03": {"why": "Dativ nach dem → -en."},
-    "ad-04": {"why": "Akk. maskulin: einen … -en."},
-    "ad-05": {"why": "ein + Nom. maskulin → -er; ein + Neutrum → -es."},
-    "ad-06": {"why": "Ohne Artikel, Dativ Plural → -en."},
-    "ad-07": {"why": "ein + Neutrum → das Adjektiv zeigt das Neutrum: anderes."},
-    "ad-08": {"why": "Gen. nach des → -en; mit + Dat.: unserem kleinen Hund."},
-    "ad-09": {"why": "Ohne Artikel: -es (n, Akk.), mit + Dat. maskulin → -em."},
-    "ad-10": {"why": "viele = ohne Artikel → stark: junge; nach keine (Pl.) → -en."},
-    "ad-11": {"q": "Welche Endung fehlt?", "why": "Denk an das Grundprinzip: Das Fallsignal erscheint einmal (am Artikel oder am Adjektiv)."},
-    "ad-12": {"why": "vor (wo?) + Dat.: einer leeren Kasse."},
-    "ad-13": {"why": "hoch → hoh-; dunkel → dunkl- (das -e- fällt weg)."},
-    "ad-14": {"why": "der katastrophalen (Gen. f); zahlreicher Warnungen (Gen. Pl. ohne Artikel → -er); der letzte weströmische Kaiser (Nom.)."}
+ "title": "Adjektivdeklination",
+ "summary": "der alte Mann / ein anderes Bild / mit kaltem Wasser.",
+ "rule": [
+  {
+   "p": "Grundprinzip: **Fall und Genus müssen einmal sichtbar sein**. Zeigt sie schon der Artikel, bekommt das Adjektiv **-e** oder **-en**. Sonst trägt das Adjektiv das Signal."
+  },
+  {
+   "h": "1. Nach der / dieser / jeder / welcher (schwache Deklination)"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "Pl."
+    ],
+    "rows": [
+     [
+      "Nom.",
+      "der alt**e** Mann",
+      "die alt**e** Frau",
+      "das alt**e** Bild",
+      "die alt**en** Bilder"
+     ],
+     [
+      "Akk.",
+      "den alt**en** Mann",
+      "die alt**e** Frau",
+      "das alt**e** Bild",
+      "die alt**en** Bilder"
+     ],
+     [
+      "Dat.",
+      "dem alt**en** Mann",
+      "der alt**en** Frau",
+      "dem alt**en** Bild",
+      "den alt**en** Bildern"
+     ],
+     [
+      "Gen.",
+      "des alt**en** Mannes",
+      "der alt**en** Frau",
+      "des alt**en** Bildes",
+      "der alt**en** Bilder"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Tipp: **-e** nur in den 5 Feldern „Nom. Sg. + Akk. f/n“; überall sonst **-en**."
+  },
+  {
+   "h": "2. Nach ein / kein / mein … (gemischte Deklination)"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "Pl. (kein/mein)"
+    ],
+    "rows": [
+     [
+      "Nom.",
+      "ein alt**er** Mann",
+      "eine alt**e** Frau",
+      "ein **anderes** Bild",
+      "keine alt**en** Bilder"
+     ],
+     [
+      "Akk.",
+      "einen alt**en** Mann",
+      "eine alt**e** Frau",
+      "ein **anderes** Bild",
+      "keine alt**en** Bilder"
+     ],
+     [
+      "Dat.",
+      "einem alt**en** Mann",
+      "einer alt**en** Frau",
+      "einem alt**en** Bild",
+      "keinen alt**en** Bildern"
+     ],
+     [
+      "Gen.",
+      "eines alt**en** Mannes",
+      "einer alt**en** Frau",
+      "eines alt**en** Bildes",
+      "keiner alt**en** Bilder"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Wenn **ein** keine Endung hat (Nom. m, Nom./Akk. n), zeigt das Adjektiv das Genus: ein ander**er** Kaiser, ein ander**es** Bild (nicht ~~ein andere Bild~~)."
+  },
+  {
+   "h": "3. Ohne Artikel (starke Deklination)"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "Pl."
+    ],
+    "rows": [
+     [
+      "Nom.",
+      "kalt**er** Wein",
+      "kalt**e** Milch",
+      "kalt**es** Wasser",
+      "kalt**e** Getränke"
+     ],
+     [
+      "Akk.",
+      "kalt**en** Wein",
+      "kalt**e** Milch",
+      "kalt**es** Wasser",
+      "kalt**e** Getränke"
+     ],
+     [
+      "Dat.",
+      "kalt**em** Wein",
+      "kalt**er** Milch",
+      "kalt**em** Wasser",
+      "kalt**en** Getränken"
+     ],
+     [
+      "Gen.",
+      "kalt**en** Weines",
+      "kalt**er** Milch",
+      "kalt**en** Wassers",
+      "kalt**er** Getränke"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Die starken Endungen = die Endungen des bestimmten Artikels (der → -er, dem → -em …), außer im Genitiv m/n (-en). Dieselbe Regel nach Zahlen, viele, einige, wenige, mehrere: viele **neue** Ideen."
+  },
+  {
+   "h": "Sonderfälle"
+  },
+  {
+   "list": [
+    "hoch → ein ho**h**er Turm; dunkel → ein dunk**l**es Zimmer; teuer → ein teu**r**es Auto.",
+    "Unveränderliche Adjektive: lila, rosa, prima und Adjektive auf -er von Städtenamen: die Berner Altstadt.",
+    "Mehrere Adjektive bekommen dieselbe Endung: ein alter, müder Mann."
+   ]
   }
+ ],
+ "ex": {
+  "ad-01": {
+   "why": "ein + Neutrum (Akk.): ein zeigt das Genus nicht → starke Endung am Adjektiv: ein anderes Bild.",
+   "task": "Ergänze die Adjektivendung."
+  },
+  "ad-02": {
+   "why": "Nach der/die im Nominativ Singular → -e.",
+   "task": "Ergänze die Adjektivendung (2 Lücken)."
+  },
+  "ad-03": {
+   "why": "Dativ nach dem → -en.",
+   "task": "Ergänze die Adjektivendung."
+  },
+  "ad-04": {
+   "why": "Akk. maskulin: einen … -en.",
+   "task": "Ergänze die Adjektivendung."
+  },
+  "ad-05": {
+   "why": "ein + Nom. maskulin → -er; ein + Neutrum → -es.",
+   "task": "Ergänze die Adjektivendung (2 Lücken)."
+  },
+  "ad-06": {
+   "why": "Ohne Artikel, Dativ Plural → -en.",
+   "task": "Wähle das Adjektiv mit der richtigen Endung."
+  },
+  "ad-07": {
+   "why": "ein + Neutrum → das Adjektiv zeigt das Neutrum: anderes.",
+   "task": "Finde den Fehler (eine Adjektivendung) und schreib den Satz richtig."
+  },
+  "ad-08": {
+   "why": "Gen. nach des → -en; mit + Dat.: unserem kleinen Hund.",
+   "task": "Ergänze die Adjektivendung (3 Lücken)."
+  },
+  "ad-09": {
+   "why": "Ohne Artikel: -es (n, Akk.), mit + Dat. maskulin → -em.",
+   "task": "Ergänze die Adjektivendung (3 Lücken)."
+  },
+  "ad-10": {
+   "why": "viele = ohne Artikel → stark: junge; nach keine (Pl.) → -en.",
+   "task": "Ergänze die Adjektivendung (2 Lücken)."
+  },
+  "ad-11": {
+   "q": "Welche Endung fehlt?",
+   "why": "Denk an das Grundprinzip: Das Fallsignal erscheint einmal (am Artikel oder am Adjektiv)."
+  },
+  "ad-12": {
+   "why": "vor (wo?) + Dat.: einer leeren Kasse.",
+   "task": "Finde den Fehler (eine Adjektivendung) und schreib den Satz richtig."
+  },
+  "ad-13": {
+   "why": "hoch → hoh-; dunkel → dunkl- (das -e- fällt weg).",
+   "task": "Setze das Adjektiv (hoch, dunkel) mit der richtigen Endung vor das Nomen — Achtung, Sonderformen (2 Lücken)."
+  },
+  "ad-14": {
+   "why": "der katastrophalen (Gen. f); zahlreicher Warnungen (Gen. Pl. ohne Artikel → -er); der letzte weströmische Kaiser (Nom.).",
+   "task": "Ergänze die Adjektivendung (4 Lücken)."
+  }
+ }
 }

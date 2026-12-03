@@ -150,8 +150,8 @@ export function PlacementTest({ store }: { store: Store }) {
   return (
     <LessonFrame onClose={() => confirm(t('Quitter le test de niveau ? Il faudra le recommencer.', 'Einstufungstest beenden? Du musst ihn dann neu beginnen.')) && close()} progress={progress}>
       <div className="row between" style={{ marginBottom: 8 }}>
-        <span className="badge lvl">Niveau testé : {level}</span>
-        <span className="muted" style={{ fontWeight: 800 }}>Question {i + 1}/{items.length}</span>
+        <span className="badge lvl">{t('Niveau testé', 'Getestetes Niveau')}: {level}</span>
+        <span className="muted" style={{ fontWeight: 800 }}>{t('Question', 'Frage')} {i + 1}/{items.length}</span>
       </div>
       <ExerciseView key={`${level}-${i}`} ex={ex} silent onDone={(o) => answer(o.correct, o.given)} />
       <div className="row" style={{ justifyContent: 'center', marginTop: 18 }}>

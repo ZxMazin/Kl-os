@@ -1,36 +1,153 @@
 {
-  "title": "Regelmäßiges Präsens und Fragen",
-  "summary": "ich wohne, du spielst; Wo wohnst du? Kommst du mit?",
-  "rule": [
-    {"table": {"head": ["", "wohnen", "spielen", "Endung"], "rows": [
-      ["ich", "wohne", "spiele", "-e"],
-      ["du", "wohnst", "spielst", "-st"],
-      ["er/sie/es", "wohnt", "spielt", "-t"],
-      ["wir", "wohnen", "spielen", "-en"],
-      ["ihr", "wohnt", "spielt", "-t"],
-      ["sie/Sie", "wohnen", "spielen", "-en"]
-    ]}},
-    {"h": "Fragen"},
-    {"list": ["**W-Frage**: Fragewort + Verb + Subjekt — **Wo wohnst du?**", "**Ja/Nein-Frage**: Das Verb steht auf Position 1 — **Wohnst du in Bern?**"]},
-    {"table": {"head": ["Fragewort", "fragt nach …", "Fragewort", "fragt nach …"], "rows": [
-      ["wer?", "einer Person", "was?", "einer Sache"],
-      ["wo?", "dem Ort", "woher?", "der Herkunft"],
-      ["wohin?", "der Richtung", "wann?", "der Zeit"],
-      ["wie?", "der Art und Weise", "warum?", "dem Grund"],
-      ["wie viel?", "der Menge", "welcher/-e/-es?", "der Auswahl"]
-    ]}},
-    {"ex": ["Woher **kommst** du? — Ich **komme** aus Neuenburg.", "**Spielst** du Fussball? — Ja, ich **spiele** jeden Mittwoch."]}
-  ],
-  "ex": {
-    "a1pf-01": {"why": "du -st, ich -e."},
-    "a1pf-02": {"why": "er/sie -t."},
-    "a1pf-03": {"why": "wir -en, ihr -t."},
-    "a1pf-04": {"why": "Herkunft → woher."},
-    "a1pf-05": {"why": "Wie heisst du? = Frage nach dem Namen."},
-    "a1pf-06": {"why": "Fragewort + Verb + Subjekt."},
-    "a1pf-07": {"why": "Ja/Nein-Frage: Verb am Anfang, Partikel (mit) am Ende."},
-    "a1pf-08": {"task": "Bilde die Ja/Nein-Frage.", "why": "Das Verb steht auf Position 1."},
-    "a1pf-09": {"why": "Frage: Fragewort, dann Verb, dann Subjekt."},
-    "a1pf-10": {"why": "Person → wer; Sache → was."}
+ "title": "Regelmäßiges Präsens und Fragen",
+ "summary": "ich wohne, du spielst; Wo wohnst du? Kommst du mit?",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "",
+     "wohnen",
+     "spielen",
+     "Endung"
+    ],
+    "rows": [
+     [
+      "ich",
+      "wohne",
+      "spiele",
+      "-e"
+     ],
+     [
+      "du",
+      "wohnst",
+      "spielst",
+      "-st"
+     ],
+     [
+      "er/sie/es",
+      "wohnt",
+      "spielt",
+      "-t"
+     ],
+     [
+      "wir",
+      "wohnen",
+      "spielen",
+      "-en"
+     ],
+     [
+      "ihr",
+      "wohnt",
+      "spielt",
+      "-t"
+     ],
+     [
+      "sie/Sie",
+      "wohnen",
+      "spielen",
+      "-en"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Fragen"
+  },
+  {
+   "list": [
+    "**W-Frage**: Fragewort + Verb + Subjekt — **Wo wohnst du?**",
+    "**Ja/Nein-Frage**: Das Verb steht auf Position 1 — **Wohnst du in Bern?**"
+   ]
+  },
+  {
+   "table": {
+    "head": [
+     "Fragewort",
+     "fragt nach …",
+     "Fragewort",
+     "fragt nach …"
+    ],
+    "rows": [
+     [
+      "wer?",
+      "einer Person",
+      "was?",
+      "einer Sache"
+     ],
+     [
+      "wo?",
+      "dem Ort",
+      "woher?",
+      "der Herkunft"
+     ],
+     [
+      "wohin?",
+      "der Richtung",
+      "wann?",
+      "der Zeit"
+     ],
+     [
+      "wie?",
+      "der Art und Weise",
+      "warum?",
+      "dem Grund"
+     ],
+     [
+      "wie viel?",
+      "der Menge",
+      "welcher/-e/-es?",
+      "der Auswahl"
+     ]
+    ]
+   }
+  },
+  {
+   "ex": [
+    "Woher **kommst** du? — Ich **komme** aus Neuenburg.",
+    "**Spielst** du Fussball? — Ja, ich **spiele** jeden Mittwoch."
+   ]
   }
+ ],
+ "ex": {
+  "a1pf-01": {
+   "why": "du -st, ich -e.",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "a1pf-02": {
+   "why": "er/sie -t.",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "a1pf-03": {
+   "why": "wir -en, ihr -t.",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "a1pf-04": {
+   "why": "Herkunft → woher.",
+   "task": "Wähle das passende Fragewort."
+  },
+  "a1pf-05": {
+   "why": "Wie heisst du? = Frage nach dem Namen.",
+   "task": "Wähle das passende Fragewort."
+  },
+  "a1pf-06": {
+   "why": "Fragewort + Verb + Subjekt.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf die Stellung des Verbs in der Frage."
+  },
+  "a1pf-07": {
+   "why": "Ja/Nein-Frage: Verb am Anfang, Partikel (mit) am Ende.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf die Stellung des Verbs in der Frage."
+  },
+  "a1pf-08": {
+   "task": "Bilde die Ja/Nein-Frage.",
+   "why": "Das Verb steht auf Position 1."
+  },
+  "a1pf-09": {
+   "why": "Frage: Fragewort, dann Verb, dann Subjekt.",
+   "task": "Ein Wort steht an der falschen Stelle (Satzstellung): Schreib den Satz richtig."
+  },
+  "a1pf-10": {
+   "why": "Person → wer; Sache → was.",
+   "task": "Setze das passende Fragewort ein (2 Lücken)."
+  }
+ }
 }

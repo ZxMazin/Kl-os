@@ -1,52 +1,405 @@
 {
-  "id": "adjektivdeklination",
-  "module": "cas",
-  "title": "Déclinaison des adjectifs",
-  "summary": "der alte Mann / ein anderes Bild / mit kaltem Wasser.",
-  "focus": true,
-  "rule": [
-    {"p": "Principe : **le cas et le genre doivent être visibles une fois**. Si l'article les montre déjà, l'adjectif prend **-e** ou **-en**. Sinon, c'est l'adjectif qui porte la marque."},
-    {"h": "1. Après der / dieser / jeder / welcher (déclinaison faible)"},
-    {"table": {"head": ["", "m", "f", "n", "pl"], "rows": [
-      ["Nom.", "der alt**e** Mann", "die alt**e** Frau", "das alt**e** Bild", "die alt**en** Bilder"],
-      ["Akk.", "den alt**en** Mann", "die alt**e** Frau", "das alt**e** Bild", "die alt**en** Bilder"],
-      ["Dat.", "dem alt**en** Mann", "der alt**en** Frau", "dem alt**en** Bild", "den alt**en** Bildern"],
-      ["Gen.", "des alt**en** Mannes", "der alt**en** Frau", "des alt**en** Bildes", "der alt**en** Bilder"]
-    ]}},
-    {"p": "Astuce : **-e** seulement aux 5 cases « Nom. sg. + Akk. f/n » ; partout ailleurs **-en**."},
-    {"h": "2. Après ein / kein / mein… (déclinaison mixte)"},
-    {"table": {"head": ["", "m", "f", "n", "pl (kein/mein)"], "rows": [
-      ["Nom.", "ein alt**er** Mann", "eine alt**e** Frau", "ein **anderes** Bild", "keine alt**en** Bilder"],
-      ["Akk.", "einen alt**en** Mann", "eine alt**e** Frau", "ein **anderes** Bild", "keine alt**en** Bilder"],
-      ["Dat.", "einem alt**en** Mann", "einer alt**en** Frau", "einem alt**en** Bild", "keinen alt**en** Bildern"],
-      ["Gen.", "eines alt**en** Mannes", "einer alt**en** Frau", "eines alt**en** Bildes", "keiner alt**en** Bilder"]
-    ]}},
-    {"tip": "Quand **ein** n'a pas de terminaison (Nom. m, Nom./Akk. n), c'est l'adjectif qui montre le genre : ein ander**er** Kaiser, ein ander**es** Bild (pas ~~ein andere Bild~~)."},
-    {"h": "3. Sans article (déclinaison forte)"},
-    {"table": {"head": ["", "m", "f", "n", "pl"], "rows": [
-      ["Nom.", "kalt**er** Wein", "kalt**e** Milch", "kalt**es** Wasser", "kalt**e** Getränke"],
-      ["Akk.", "kalt**en** Wein", "kalt**e** Milch", "kalt**es** Wasser", "kalt**e** Getränke"],
-      ["Dat.", "kalt**em** Wein", "kalt**er** Milch", "kalt**em** Wasser", "kalt**en** Getränken"],
-      ["Gen.", "kalt**en** Weines", "kalt**er** Milch", "kalt**en** Wassers", "kalt**er** Getränke"]
-    ]}},
-    {"p": "Les terminaisons fortes = celles de l'article défini (der → -er, dem → -em…), sauf au génitif m/n (-en). Même règle après des nombres, viele, einige, wenige, mehrere : viele **neue** Ideen."},
-    {"h": "Cas particuliers"},
-    {"list": ["hoch → ein ho**h**er Turm ; dunkel → ein dunk**l**es Zimmer ; teuer → ein teu**r**es Auto.", "Adjectifs invariables : lila, rosa, prima, et ceux en -er tirés de villes : die Berner Altstadt.", "Plusieurs adjectifs prennent la même terminaison : ein alter, müder Mann."]}
-  ],
-  "exercises": [
-    {"id":"ad-01","type":"gap","level":"B1","q":"Romulus zeichnet ein ander___ Bild der Geschichte.","a":[["es"]],"why":"ein + neutre (Akk.) : ein ne montre pas le genre → adjectif fort : ein anderes Bild."},
-    {"id":"ad-02","type":"gap","level":"B1","q":"Der alt___ Kaiser schläft, die jung___ Kaiserin nicht.","a":[["e"],["e"]],"why":"Après der/die au nominatif singulier → -e."},
-    {"id":"ad-03","type":"gap","level":"B1","q":"Er spricht mit dem römisch___ Präfekten.","a":[["en"]],"why":"Datif après dem → -en."},
-    {"id":"ad-04","type":"gap","level":"B1","q":"Ich habe einen interessant___ Roman gelesen.","a":[["en"]],"why":"Akk. masculin : einen … -en."},
-    {"id":"ad-05","type":"gap","level":"B1","q":"Das ist ein schön___ Tag und ein gut___ Ende.","a":[["er"],["es"]],"why":"ein + Nom. masculin → -er ; ein + neutre → -es."},
-    {"id":"ad-06","type":"mcq","level":"B1","q":"„Mit ___ Grüßen“","options":["freundliche","freundlichen","freundlicher","freundlichem"],"a":1,"why":"Sans article, datif pluriel → -en."},
-    {"id":"ad-07","type":"error","level":"B1","q":"Dürrenmatt gibt uns ein andere Bild von Rom.","a":["Dürrenmatt gibt uns ein anderes Bild von Rom."],"why":"ein + neutre → l'adjectif marque le neutre : anderes."},
-    {"id":"ad-08","type":"gap","level":"B2","q":"Trotz des schlecht___ Wetters gehen wir mit unser___ klein___ Hund spazieren.","a":[["en"],["em"],["en"]],"why":"Gen. après des → -en ; mit + Dat. : unserem kleinen Hund."},
-    {"id":"ad-09","type":"gap","level":"B2","q":"Er trinkt nur kalt___ Wasser und isst frisch___ Brot mit italienisch___ Käse.","a":[["es"],["es"],["em"]],"why":"Sans article : -es (n, Akk.), mit + Dat. masculin → -em."},
-    {"id":"ad-10","type":"gap","level":"B2","q":"Viele jung___ Leute lesen keine alt___ Bücher mehr.","a":[["e"],["en"]],"why":"viele = sans article → fort : junge ; après keine (pl.) → -en."},
-    {"id":"ad-11","type":"classify","level":"B2","q":"Quelle terminaison manque ?","cats":["-e","-en","-er","-es","-em"],"items":[["ein klug___ Mann","-er"],["den klug___ Mann","-en"],["mit warm___ Tee","-em"],["ein neu___ Buch","-es"],["die neu___ Idee","-e"],["meiner alt___ Freundin","-en"]],"why":"Pense au principe : la marque du cas apparaît une fois (article ou adjectif)."},
-    {"id":"ad-12","type":"error","level":"B2","q":"Am Ende des Stückes steht ein tragischer Held mit einem lächerlichen Gesicht vor einer leere Kasse.","a":["Am Ende des Stückes steht ein tragischer Held mit einem lächerlichen Gesicht vor einer leeren Kasse."],"why":"vor (wo?) + Dat. : einer leeren Kasse."},
-    {"id":"ad-13","type":"gap","level":"C1","q":"Der Turm ist hoch; das ist ein ___ Turm. Das Zimmer ist dunkel; ich mag keine ___ Zimmer.","a":[["hoher"],["dunklen"]],"why":"hoch → hoh- ; dunkel → dunkl- (on perd le -e-)."},
-    {"id":"ad-14","type":"gap","level":"C1","q":"Angesichts der katastrophal___ Lage und trotz zahlreich___ Warnungen tut der letzt___ weströmisch___ Kaiser nichts.","a":[["en"],["er"],["e"],["e"]],"why":"der katastrophalen (Gen. f) ; zahlreicher Warnungen (Gen. pl. sans article → -er) ; der letzte weströmische Kaiser (Nom.)."}
-  ]
+ "id": "adjektivdeklination",
+ "module": "cas",
+ "title": "Déclinaison des adjectifs",
+ "summary": "der alte Mann / ein anderes Bild / mit kaltem Wasser.",
+ "focus": true,
+ "rule": [
+  {
+   "p": "Principe : **le cas et le genre doivent être visibles une fois**. Si l'article les montre déjà, l'adjectif prend **-e** ou **-en**. Sinon, c'est l'adjectif qui porte la marque."
+  },
+  {
+   "h": "1. Après der / dieser / jeder / welcher (déclinaison faible)"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "pl"
+    ],
+    "rows": [
+     [
+      "Nom.",
+      "der alt**e** Mann",
+      "die alt**e** Frau",
+      "das alt**e** Bild",
+      "die alt**en** Bilder"
+     ],
+     [
+      "Akk.",
+      "den alt**en** Mann",
+      "die alt**e** Frau",
+      "das alt**e** Bild",
+      "die alt**en** Bilder"
+     ],
+     [
+      "Dat.",
+      "dem alt**en** Mann",
+      "der alt**en** Frau",
+      "dem alt**en** Bild",
+      "den alt**en** Bildern"
+     ],
+     [
+      "Gen.",
+      "des alt**en** Mannes",
+      "der alt**en** Frau",
+      "des alt**en** Bildes",
+      "der alt**en** Bilder"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Astuce : **-e** seulement aux 5 cases « Nom. sg. + Akk. f/n » ; partout ailleurs **-en**."
+  },
+  {
+   "h": "2. Après ein / kein / mein… (déclinaison mixte)"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "pl (kein/mein)"
+    ],
+    "rows": [
+     [
+      "Nom.",
+      "ein alt**er** Mann",
+      "eine alt**e** Frau",
+      "ein **anderes** Bild",
+      "keine alt**en** Bilder"
+     ],
+     [
+      "Akk.",
+      "einen alt**en** Mann",
+      "eine alt**e** Frau",
+      "ein **anderes** Bild",
+      "keine alt**en** Bilder"
+     ],
+     [
+      "Dat.",
+      "einem alt**en** Mann",
+      "einer alt**en** Frau",
+      "einem alt**en** Bild",
+      "keinen alt**en** Bildern"
+     ],
+     [
+      "Gen.",
+      "eines alt**en** Mannes",
+      "einer alt**en** Frau",
+      "eines alt**en** Bildes",
+      "keiner alt**en** Bilder"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Quand **ein** n'a pas de terminaison (Nom. m, Nom./Akk. n), c'est l'adjectif qui montre le genre : ein ander**er** Kaiser, ein ander**es** Bild (pas ~~ein andere Bild~~)."
+  },
+  {
+   "h": "3. Sans article (déclinaison forte)"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "pl"
+    ],
+    "rows": [
+     [
+      "Nom.",
+      "kalt**er** Wein",
+      "kalt**e** Milch",
+      "kalt**es** Wasser",
+      "kalt**e** Getränke"
+     ],
+     [
+      "Akk.",
+      "kalt**en** Wein",
+      "kalt**e** Milch",
+      "kalt**es** Wasser",
+      "kalt**e** Getränke"
+     ],
+     [
+      "Dat.",
+      "kalt**em** Wein",
+      "kalt**er** Milch",
+      "kalt**em** Wasser",
+      "kalt**en** Getränken"
+     ],
+     [
+      "Gen.",
+      "kalt**en** Weines",
+      "kalt**er** Milch",
+      "kalt**en** Wassers",
+      "kalt**er** Getränke"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Les terminaisons fortes = celles de l'article défini (der → -er, dem → -em…), sauf au génitif m/n (-en). Même règle après des nombres, viele, einige, wenige, mehrere : viele **neue** Ideen."
+  },
+  {
+   "h": "Cas particuliers"
+  },
+  {
+   "list": [
+    "hoch → ein ho**h**er Turm ; dunkel → ein dunk**l**es Zimmer ; teuer → ein teu**r**es Auto.",
+    "Adjectifs invariables : lila, rosa, prima, et ceux en -er tirés de villes : die Berner Altstadt.",
+    "Plusieurs adjectifs prennent la même terminaison : ein alter, müder Mann."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ad-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Romulus zeichnet ein ander___ Bild der Geschichte.",
+   "a": [
+    [
+     "es"
+    ]
+   ],
+   "why": "ein + neutre (Akk.) : ein ne montre pas le genre → adjectif fort : ein anderes Bild.",
+   "task": "Complète la terminaison de l’adjectif."
+  },
+  {
+   "id": "ad-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Der alt___ Kaiser schläft, die jung___ Kaiserin nicht.",
+   "a": [
+    [
+     "e"
+    ],
+    [
+     "e"
+    ]
+   ],
+   "why": "Après der/die au nominatif singulier → -e.",
+   "task": "Complète la terminaison de l’adjectif (2 trous)."
+  },
+  {
+   "id": "ad-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Er spricht mit dem römisch___ Präfekten.",
+   "a": [
+    [
+     "en"
+    ]
+   ],
+   "why": "Datif après dem → -en.",
+   "task": "Complète la terminaison de l’adjectif."
+  },
+  {
+   "id": "ad-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "Ich habe einen interessant___ Roman gelesen.",
+   "a": [
+    [
+     "en"
+    ]
+   ],
+   "why": "Akk. masculin : einen … -en.",
+   "task": "Complète la terminaison de l’adjectif."
+  },
+  {
+   "id": "ad-05",
+   "type": "gap",
+   "level": "B1",
+   "q": "Das ist ein schön___ Tag und ein gut___ Ende.",
+   "a": [
+    [
+     "er"
+    ],
+    [
+     "es"
+    ]
+   ],
+   "why": "ein + Nom. masculin → -er ; ein + neutre → -es.",
+   "task": "Complète la terminaison de l’adjectif (2 trous)."
+  },
+  {
+   "id": "ad-06",
+   "type": "mcq",
+   "level": "B1",
+   "q": "„Mit ___ Grüßen“",
+   "options": [
+    "freundliche",
+    "freundlichen",
+    "freundlicher",
+    "freundlichem"
+   ],
+   "a": 1,
+   "why": "Sans article, datif pluriel → -en.",
+   "task": "Choisis l’adjectif avec la bonne terminaison."
+  },
+  {
+   "id": "ad-07",
+   "type": "error",
+   "level": "B1",
+   "q": "Dürrenmatt gibt uns ein andere Bild von Rom.",
+   "a": [
+    "Dürrenmatt gibt uns ein anderes Bild von Rom."
+   ],
+   "why": "ein + neutre → l'adjectif marque le neutre : anderes.",
+   "task": "Trouve l’erreur (une terminaison d’adjectif) et réécris la phrase corrigée."
+  },
+  {
+   "id": "ad-08",
+   "type": "gap",
+   "level": "B2",
+   "q": "Trotz des schlecht___ Wetters gehen wir mit unser___ klein___ Hund spazieren.",
+   "a": [
+    [
+     "en"
+    ],
+    [
+     "em"
+    ],
+    [
+     "en"
+    ]
+   ],
+   "why": "Gen. après des → -en ; mit + Dat. : unserem kleinen Hund.",
+   "task": "Complète la terminaison de l’adjectif (3 trous)."
+  },
+  {
+   "id": "ad-09",
+   "type": "gap",
+   "level": "B2",
+   "q": "Er trinkt nur kalt___ Wasser und isst frisch___ Brot mit italienisch___ Käse.",
+   "a": [
+    [
+     "es"
+    ],
+    [
+     "es"
+    ],
+    [
+     "em"
+    ]
+   ],
+   "why": "Sans article : -es (n, Akk.), mit + Dat. masculin → -em.",
+   "task": "Complète la terminaison de l’adjectif (3 trous)."
+  },
+  {
+   "id": "ad-10",
+   "type": "gap",
+   "level": "B2",
+   "q": "Viele jung___ Leute lesen keine alt___ Bücher mehr.",
+   "a": [
+    [
+     "e"
+    ],
+    [
+     "en"
+    ]
+   ],
+   "why": "viele = sans article → fort : junge ; après keine (pl.) → -en.",
+   "task": "Complète la terminaison de l’adjectif (2 trous)."
+  },
+  {
+   "id": "ad-11",
+   "type": "classify",
+   "level": "B2",
+   "q": "Quelle terminaison manque ?",
+   "cats": [
+    "-e",
+    "-en",
+    "-er",
+    "-es",
+    "-em"
+   ],
+   "items": [
+    [
+     "ein klug___ Mann",
+     "-er"
+    ],
+    [
+     "den klug___ Mann",
+     "-en"
+    ],
+    [
+     "mit warm___ Tee",
+     "-em"
+    ],
+    [
+     "ein neu___ Buch",
+     "-es"
+    ],
+    [
+     "die neu___ Idee",
+     "-e"
+    ],
+    [
+     "meiner alt___ Freundin",
+     "-en"
+    ]
+   ],
+   "why": "Pense au principe : la marque du cas apparaît une fois (article ou adjectif)."
+  },
+  {
+   "id": "ad-12",
+   "type": "error",
+   "level": "B2",
+   "q": "Am Ende des Stückes steht ein tragischer Held mit einem lächerlichen Gesicht vor einer leere Kasse.",
+   "a": [
+    "Am Ende des Stückes steht ein tragischer Held mit einem lächerlichen Gesicht vor einer leeren Kasse."
+   ],
+   "why": "vor (wo?) + Dat. : einer leeren Kasse.",
+   "task": "Trouve l’erreur (une terminaison d’adjectif) et réécris la phrase corrigée."
+  },
+  {
+   "id": "ad-13",
+   "type": "gap",
+   "level": "C1",
+   "q": "Der Turm ist hoch; das ist ein ___ Turm. Das Zimmer ist dunkel; ich mag keine ___ Zimmer.",
+   "a": [
+    [
+     "hoher"
+    ],
+    [
+     "dunklen"
+    ]
+   ],
+   "why": "hoch → hoh- ; dunkel → dunkl- (on perd le -e-).",
+   "task": "Mets l’adjectif (hoch, dunkel) devant le nom avec la bonne terminaison — attention aux formes spéciales (2 trous)."
+  },
+  {
+   "id": "ad-14",
+   "type": "gap",
+   "level": "C1",
+   "q": "Angesichts der katastrophal___ Lage und trotz zahlreich___ Warnungen tut der letzt___ weströmisch___ Kaiser nichts.",
+   "a": [
+    [
+     "en"
+    ],
+    [
+     "er"
+    ],
+    [
+     "e"
+    ],
+    [
+     "e"
+    ]
+   ],
+   "why": "der katastrophalen (Gen. f) ; zahlreicher Warnungen (Gen. pl. sans article → -er) ; der letzte weströmische Kaiser (Nom.).",
+   "task": "Complète la terminaison de l’adjectif (4 trous)."
+  }
+ ]
 }

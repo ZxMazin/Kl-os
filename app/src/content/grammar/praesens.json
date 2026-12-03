@@ -1,59 +1,473 @@
 {
-  "id": "praesens",
-  "module": "verbes",
-  "title": "Présent (verbes irréguliers)",
-  "summary": "er denkt, er findet, das bedeutet, du nimmst, er weiß.",
-  "focus": true,
-  "rule": [
-    {"p": "Au présent, on ajoute au **radical** (infinitif sans -en) les terminaisons **-e, -st, -t, -en, -t, -en**."},
-    {"table": {"head": ["", "denken", "finden", "bedeuten", "nehmen", "fahren"], "rows": [
-      ["ich", "denke", "finde", "bedeute", "nehme", "fahre"],
-      ["du", "denk**st**", "find**est**", "bedeut**est**", "n**imm**st", "f**ä**hrst"],
-      ["er/sie/es", "denk**t**", "find**et**", "bedeut**et**", "n**imm**t", "f**ä**hrt"],
-      ["wir", "denken", "finden", "bedeuten", "nehmen", "fahren"],
-      ["ihr", "denkt", "find**et**", "bedeut**et**", "nehmt", "fahrt"],
-      ["sie/Sie", "denken", "finden", "bedeuten", "nehmen", "fahren"]
-    ]}},
-    {"h": "1. Le -e- de liaison (find**e**t, bedeut**e**t)"},
-    {"p": "Si le radical finit par **-d** ou **-t** (find-, bedeut-, arbeit-, wart-) ou par **consonne + m/n** (öffn-, rechn-), on insère un **-e-** devant -st et -t : du findest, er arbeitet, es öffnet."},
-    {"tip": "**er denkt** n'a pas de -e- : le radical denk- finit par -k. Mais **er findet**, **das bedeutet** en ont un. Erreurs fréquentes : ~~er findt~~, ~~das bedeutt~~. Et attention : er **denkt** (penser) ≠ er **dankt** (remercier)."},
-    {"h": "2. Changement de voyelle (verbes forts) à du / er"},
-    {"table": {"head": ["Changement", "Exemples"], "rows": [
-      ["e → i", "geben → du gibst, er gibt ; sprechen → spricht ; helfen → hilft ; treffen → trifft ; nehmen → nimmt"],
-      ["e → ie", "lesen → liest ; sehen → sieht ; empfehlen → empfiehlt"],
-      ["a → ä", "fahren → fährt ; tragen → trägt ; schlafen → schläft ; halten → hält ; lassen → lässt"],
-      ["au → äu", "laufen → läuft"]
-    ]}},
-    {"tip": "Si le radical finit par -t et que la voyelle change, pas de terminaison en plus à er : **er hält**, **er rät** (pas ~~er hältet~~)."},
-    {"h": "3. Verbes à part"},
-    {"table": {"head": ["", "sein", "haben", "werden", "wissen", "modaux (können)"], "rows": [
-      ["ich", "bin", "habe", "werde", "weiß", "kann"],
-      ["du", "bist", "hast", "wirst", "weißt", "kannst"],
-      ["er", "ist", "hat", "wird", "weiß", "kann"],
-      ["wir", "sind", "haben", "werden", "wissen", "können"]
-    ]}},
-    {"p": "Pour les verbes de modalité et **wissen**, ich et er ont la **même forme**, sans -t : ich/er kann, will, muss, darf, weiß."},
-    {"ex": ["Am Ende denkt Romulus nur an seine Hühner. — À la fin, Romulus ne pense qu'à ses poules.", "Was bedeutet dieser Satz? — Que signifie cette phrase ?", "Er findet das Ende tragisch. — Il trouve la fin tragique."]}
-  ],
-  "exercises": [
-    {"id":"prs-01","type":"gap","level":"B1","q":"Romulus ___ (denken) nur an seine Hühner.","a":[["denkt"]],"why":"denken → er denkt : radical denk- + t, sans -e- (le radical ne finit pas par -d/-t)."},
-    {"id":"prs-02","type":"gap","level":"B1","q":"Er ___ (finden) das Ende des Stücks tragisch.","a":[["findet"]],"why":"Radical find- en -d → -e- de liaison : er findet."},
-    {"id":"prs-03","type":"gap","level":"B1","q":"Was ___ (bedeuten) das Wort „geschändet“?","a":[["bedeutet"]],"why":"Radical bedeut- en -t → es bedeutet."},
-    {"id":"prs-04","type":"gap","level":"B1","q":"Du ___ (nehmen) immer den Zug, oder?","a":[["nimmst"]],"why":"nehmen : e → i et -hm- devient -mm- : du nimmst, er nimmt."},
-    {"id":"prs-05","type":"gap","level":"B1","q":"Die Kaiserin ___ (sprechen) mit dem Präfekten.","a":[["spricht"]],"why":"sprechen : e → i à du/er : sie spricht."},
-    {"id":"prs-06","type":"gap","level":"B1","q":"___ (wissen) du, wann der Test ist? — Nein, das ___ (wissen) ich nicht.","a":[["Weißt","Weisst"],["weiß","weiss"]],"why":"wissen : ich weiß, du weißt, er weiß (ich = er, comme les modaux)."},
-    {"id":"prs-07","type":"mcq","level":"B1","q":"Welche Form ist richtig?","options":["er findt","er findet","er fendet","er findest"],"a":1,"why":"Radical en -d : on insère -e- → er findet."},
-    {"id":"prs-08","type":"mcq","level":"B1","q":"„Der Germane ___ nach Rom.“","options":["fahrt","fährt","fähren","fahret"],"a":1,"why":"fahren : a → ä à du/er : er fährt."},
-    {"id":"prs-09","type":"error","level":"B1","q":"Am Ende denkt er, dass das Reich keine Zukunft hat, und findt das richtig.","a":["Am Ende denkt er, dass das Reich keine Zukunft hat, und findet das richtig."],"why":"finden → er findet (-e- de liaison après -d)."},
-    {"id":"prs-10","type":"error","level":"B1","q":"Das bedeutt, dass der Kaiser nichts tut.","a":["Das bedeutet, dass der Kaiser nichts tut."],"why":"bedeuten → es bedeutet."},
-    {"id":"prs-11","type":"gap","level":"B1","q":"Der Präfekt ___ (arbeiten) Tag und Nacht, aber Romulus ___ (schlafen).","a":[["arbeitet"],["schläft"]],"why":"arbeiten → er arbeitet (-e-) ; schlafen → er schläft (a → ä)."},
-    {"id":"prs-12","type":"gap","level":"B1","q":"Rea ___ (lesen) eine Tragödie und ___ (vergessen) die Zeit.","a":[["liest"],["vergisst"]],"why":"lesen → er liest (e → ie, -s- + t) ; vergessen → er vergisst (e → i)."},
-    {"id":"prs-13","type":"classify","level":"B2","q":"Classe selon la particularité à la 3e personne (er).","cats":["-e- de liaison","changement de voyelle","régulier"],"items":[["finden","-e- de liaison"],["öffnen","-e- de liaison"],["bedeuten","-e- de liaison"],["treffen","changement de voyelle"],["laufen","changement de voyelle"],["empfehlen","changement de voyelle"],["denken","régulier"],["erinnern","régulier"]],"why":"-d/-t/consonne+n → er findet, öffnet, bedeutet. Verbes forts → er trifft, läuft, empfiehlt. denken, erinnern → er denkt, erinnert."},
-    {"id":"prs-14","type":"gap","level":"B2","q":"Der Schauspieler ___ (halten) eine Rede und ___ (raten) dem Publikum zu lachen.","a":[["hält"],["rät"]],"why":"halten → er hält, raten → er rät : radical en -t + changement de voyelle → pas de -t supplémentaire."},
-    {"id":"prs-15","type":"gap","level":"B2","q":"Ihr ___ (finden) den Text schwierig? Du ___ (öffnen) bitte das Fenster.","a":[["findet"],["öffnest"]],"why":"ihr findet, du öffnest : -e- de liaison aussi à ihr et du."},
-    {"id":"prs-16","type":"transform","level":"B2","task":"Mets la phrase à la 3e personne du singulier (er).","q":"Ich empfehle das Buch und lese es noch einmal.","a":["Er empfiehlt das Buch und liest es noch einmal."],"why":"empfehlen → er empfiehlt (e → ie) ; lesen → er liest."},
-    {"id":"prs-17","type":"error","level":"B2","q":"Der Kaiser lasst die Germanen kommen und haltet eine Rede.","a":["Der Kaiser lässt die Germanen kommen und hält eine Rede."],"why":"lassen → er lässt ; halten → er hält."},
-    {"id":"prs-18","type":"gap","level":"C1","q":"Was ___ (gelten) als Wendepunkt? Der Autor ___ (werfen) eine Frage auf, die das Stück ___ (durchziehen).","a":[["gilt"],["wirft"],["durchzieht"]],"why":"gelten → es gilt ; aufwerfen → er wirft … auf ; durchziehen (inséparable) → es durchzieht."},
-    {"id":"prs-19","type":"error","level":"C1","q":"Odoaker will sich Romulus unterwerfen, doch Romulus empfehlt ihm, König zu werden.","a":["Odoaker will sich Romulus unterwerfen, doch Romulus empfiehlt ihm, König zu werden."],"why":"empfehlen → er empfiehlt (e → ie)."}
-  ]
+ "id": "praesens",
+ "module": "verbes",
+ "title": "Présent (verbes irréguliers)",
+ "summary": "er denkt, er findet, das bedeutet, du nimmst, er weiß.",
+ "focus": true,
+ "rule": [
+  {
+   "p": "Au présent, on ajoute au **radical** (infinitif sans -en) les terminaisons **-e, -st, -t, -en, -t, -en**."
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "denken",
+     "finden",
+     "bedeuten",
+     "nehmen",
+     "fahren"
+    ],
+    "rows": [
+     [
+      "ich",
+      "denke",
+      "finde",
+      "bedeute",
+      "nehme",
+      "fahre"
+     ],
+     [
+      "du",
+      "denk**st**",
+      "find**est**",
+      "bedeut**est**",
+      "n**imm**st",
+      "f**ä**hrst"
+     ],
+     [
+      "er/sie/es",
+      "denk**t**",
+      "find**et**",
+      "bedeut**et**",
+      "n**imm**t",
+      "f**ä**hrt"
+     ],
+     [
+      "wir",
+      "denken",
+      "finden",
+      "bedeuten",
+      "nehmen",
+      "fahren"
+     ],
+     [
+      "ihr",
+      "denkt",
+      "find**et**",
+      "bedeut**et**",
+      "nehmt",
+      "fahrt"
+     ],
+     [
+      "sie/Sie",
+      "denken",
+      "finden",
+      "bedeuten",
+      "nehmen",
+      "fahren"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "1. Le -e- de liaison (find**e**t, bedeut**e**t)"
+  },
+  {
+   "p": "Si le radical finit par **-d** ou **-t** (find-, bedeut-, arbeit-, wart-) ou par **consonne + m/n** (öffn-, rechn-), on insère un **-e-** devant -st et -t : du findest, er arbeitet, es öffnet."
+  },
+  {
+   "tip": "**er denkt** n'a pas de -e- : le radical denk- finit par -k. Mais **er findet**, **das bedeutet** en ont un. Erreurs fréquentes : ~~er findt~~, ~~das bedeutt~~. Et attention : er **denkt** (penser) ≠ er **dankt** (remercier)."
+  },
+  {
+   "h": "2. Changement de voyelle (verbes forts) à du / er"
+  },
+  {
+   "table": {
+    "head": [
+     "Changement",
+     "Exemples"
+    ],
+    "rows": [
+     [
+      "e → i",
+      "geben → du gibst, er gibt ; sprechen → spricht ; helfen → hilft ; treffen → trifft ; nehmen → nimmt"
+     ],
+     [
+      "e → ie",
+      "lesen → liest ; sehen → sieht ; empfehlen → empfiehlt"
+     ],
+     [
+      "a → ä",
+      "fahren → fährt ; tragen → trägt ; schlafen → schläft ; halten → hält ; lassen → lässt"
+     ],
+     [
+      "au → äu",
+      "laufen → läuft"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Si le radical finit par -t et que la voyelle change, pas de terminaison en plus à er : **er hält**, **er rät** (pas ~~er hältet~~)."
+  },
+  {
+   "h": "3. Verbes à part"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "sein",
+     "haben",
+     "werden",
+     "wissen",
+     "modaux (können)"
+    ],
+    "rows": [
+     [
+      "ich",
+      "bin",
+      "habe",
+      "werde",
+      "weiß",
+      "kann"
+     ],
+     [
+      "du",
+      "bist",
+      "hast",
+      "wirst",
+      "weißt",
+      "kannst"
+     ],
+     [
+      "er",
+      "ist",
+      "hat",
+      "wird",
+      "weiß",
+      "kann"
+     ],
+     [
+      "wir",
+      "sind",
+      "haben",
+      "werden",
+      "wissen",
+      "können"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Pour les verbes de modalité et **wissen**, ich et er ont la **même forme**, sans -t : ich/er kann, will, muss, darf, weiß."
+  },
+  {
+   "ex": [
+    "Am Ende denkt Romulus nur an seine Hühner. — À la fin, Romulus ne pense qu'à ses poules.",
+    "Was bedeutet dieser Satz? — Que signifie cette phrase ?",
+    "Er findet das Ende tragisch. — Il trouve la fin tragique."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "prs-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Romulus ___ (denken) nur an seine Hühner.",
+   "a": [
+    [
+     "denkt"
+    ]
+   ],
+   "why": "denken → er denkt : radical denk- + t, sans -e- (le radical ne finit pas par -d/-t).",
+   "task": "Conjugue le verbe entre parenthèses au présent."
+  },
+  {
+   "id": "prs-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Er ___ (finden) das Ende des Stücks tragisch.",
+   "a": [
+    [
+     "findet"
+    ]
+   ],
+   "why": "Radical find- en -d → -e- de liaison : er findet.",
+   "task": "Conjugue le verbe entre parenthèses au présent."
+  },
+  {
+   "id": "prs-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Was ___ (bedeuten) das Wort „geschändet“?",
+   "a": [
+    [
+     "bedeutet"
+    ]
+   ],
+   "why": "Radical bedeut- en -t → es bedeutet.",
+   "task": "Conjugue le verbe entre parenthèses au présent."
+  },
+  {
+   "id": "prs-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "Du ___ (nehmen) immer den Zug, oder?",
+   "a": [
+    [
+     "nimmst"
+    ]
+   ],
+   "why": "nehmen : e → i et -hm- devient -mm- : du nimmst, er nimmt.",
+   "task": "Conjugue le verbe entre parenthèses au présent."
+  },
+  {
+   "id": "prs-05",
+   "type": "gap",
+   "level": "B1",
+   "q": "Die Kaiserin ___ (sprechen) mit dem Präfekten.",
+   "a": [
+    [
+     "spricht"
+    ]
+   ],
+   "why": "sprechen : e → i à du/er : sie spricht.",
+   "task": "Conjugue le verbe entre parenthèses au présent."
+  },
+  {
+   "id": "prs-06",
+   "type": "gap",
+   "level": "B1",
+   "q": "___ (wissen) du, wann der Test ist? — Nein, das ___ (wissen) ich nicht.",
+   "a": [
+    [
+     "Weißt",
+     "Weisst"
+    ],
+    [
+     "weiß",
+     "weiss"
+    ]
+   ],
+   "why": "wissen : ich weiß, du weißt, er weiß (ich = er, comme les modaux).",
+   "task": "Conjugue le verbe entre parenthèses au présent (2 trous)."
+  },
+  {
+   "id": "prs-07",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Welche Form ist richtig?",
+   "options": [
+    "er findt",
+    "er findet",
+    "er fendet",
+    "er findest"
+   ],
+   "a": 1,
+   "why": "Radical en -d : on insère -e- → er findet.",
+   "task": "Choisis la bonne forme du verbe au présent."
+  },
+  {
+   "id": "prs-08",
+   "type": "mcq",
+   "level": "B1",
+   "q": "„Der Germane ___ nach Rom.“",
+   "options": [
+    "fahrt",
+    "fährt",
+    "fähren",
+    "fahret"
+   ],
+   "a": 1,
+   "why": "fahren : a → ä à du/er : er fährt.",
+   "task": "Choisis la bonne forme du verbe au présent."
+  },
+  {
+   "id": "prs-09",
+   "type": "error",
+   "level": "B1",
+   "q": "Am Ende denkt er, dass das Reich keine Zukunft hat, und findt das richtig.",
+   "a": [
+    "Am Ende denkt er, dass das Reich keine Zukunft hat, und findet das richtig."
+   ],
+   "why": "finden → er findet (-e- de liaison après -d).",
+   "task": "Trouve l’erreur (une forme du verbe au présent) et réécris la phrase corrigée."
+  },
+  {
+   "id": "prs-10",
+   "type": "error",
+   "level": "B1",
+   "q": "Das bedeutt, dass der Kaiser nichts tut.",
+   "a": [
+    "Das bedeutet, dass der Kaiser nichts tut."
+   ],
+   "why": "bedeuten → es bedeutet.",
+   "task": "Trouve l’erreur (une forme du verbe au présent) et réécris la phrase corrigée."
+  },
+  {
+   "id": "prs-11",
+   "type": "gap",
+   "level": "B1",
+   "q": "Der Präfekt ___ (arbeiten) Tag und Nacht, aber Romulus ___ (schlafen).",
+   "a": [
+    [
+     "arbeitet"
+    ],
+    [
+     "schläft"
+    ]
+   ],
+   "why": "arbeiten → er arbeitet (-e-) ; schlafen → er schläft (a → ä).",
+   "task": "Conjugue le verbe entre parenthèses au présent (2 trous)."
+  },
+  {
+   "id": "prs-12",
+   "type": "gap",
+   "level": "B1",
+   "q": "Rea ___ (lesen) eine Tragödie und ___ (vergessen) die Zeit.",
+   "a": [
+    [
+     "liest"
+    ],
+    [
+     "vergisst"
+    ]
+   ],
+   "why": "lesen → er liest (e → ie, -s- + t) ; vergessen → er vergisst (e → i).",
+   "task": "Conjugue le verbe entre parenthèses au présent (2 trous)."
+  },
+  {
+   "id": "prs-13",
+   "type": "classify",
+   "level": "B2",
+   "q": "Classe selon la particularité à la 3e personne (er).",
+   "cats": [
+    "-e- de liaison",
+    "changement de voyelle",
+    "régulier"
+   ],
+   "items": [
+    [
+     "finden",
+     "-e- de liaison"
+    ],
+    [
+     "öffnen",
+     "-e- de liaison"
+    ],
+    [
+     "bedeuten",
+     "-e- de liaison"
+    ],
+    [
+     "treffen",
+     "changement de voyelle"
+    ],
+    [
+     "laufen",
+     "changement de voyelle"
+    ],
+    [
+     "empfehlen",
+     "changement de voyelle"
+    ],
+    [
+     "denken",
+     "régulier"
+    ],
+    [
+     "erinnern",
+     "régulier"
+    ]
+   ],
+   "why": "-d/-t/consonne+n → er findet, öffnet, bedeutet. Verbes forts → er trifft, läuft, empfiehlt. denken, erinnern → er denkt, erinnert."
+  },
+  {
+   "id": "prs-14",
+   "type": "gap",
+   "level": "B2",
+   "q": "Der Schauspieler ___ (halten) eine Rede und ___ (raten) dem Publikum zu lachen.",
+   "a": [
+    [
+     "hält"
+    ],
+    [
+     "rät"
+    ]
+   ],
+   "why": "halten → er hält, raten → er rät : radical en -t + changement de voyelle → pas de -t supplémentaire.",
+   "task": "Conjugue le verbe entre parenthèses au présent (2 trous)."
+  },
+  {
+   "id": "prs-15",
+   "type": "gap",
+   "level": "B2",
+   "q": "Ihr ___ (finden) den Text schwierig? Du ___ (öffnen) bitte das Fenster.",
+   "a": [
+    [
+     "findet"
+    ],
+    [
+     "öffnest"
+    ]
+   ],
+   "why": "ihr findet, du öffnest : -e- de liaison aussi à ihr et du.",
+   "task": "Conjugue le verbe entre parenthèses au présent (2 trous)."
+  },
+  {
+   "id": "prs-16",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets la phrase à la 3e personne du singulier (er).",
+   "q": "Ich empfehle das Buch und lese es noch einmal.",
+   "a": [
+    "Er empfiehlt das Buch und liest es noch einmal."
+   ],
+   "why": "empfehlen → er empfiehlt (e → ie) ; lesen → er liest."
+  },
+  {
+   "id": "prs-17",
+   "type": "error",
+   "level": "B2",
+   "q": "Der Kaiser lasst die Germanen kommen und haltet eine Rede.",
+   "a": [
+    "Der Kaiser lässt die Germanen kommen und hält eine Rede."
+   ],
+   "why": "lassen → er lässt ; halten → er hält.",
+   "task": "Trouve l’erreur (une forme du verbe au présent) et réécris la phrase corrigée."
+  },
+  {
+   "id": "prs-18",
+   "type": "gap",
+   "level": "C1",
+   "q": "Was ___ (gelten) als Wendepunkt? Der Autor ___ (werfen) eine Frage auf, die das Stück ___ (durchziehen).",
+   "a": [
+    [
+     "gilt"
+    ],
+    [
+     "wirft"
+    ],
+    [
+     "durchzieht"
+    ]
+   ],
+   "why": "gelten → es gilt ; aufwerfen → er wirft … auf ; durchziehen (inséparable) → es durchzieht.",
+   "task": "Conjugue le verbe entre parenthèses au présent (3 trous)."
+  },
+  {
+   "id": "prs-19",
+   "type": "error",
+   "level": "C1",
+   "q": "Odoaker will sich Romulus unterwerfen, doch Romulus empfehlt ihm, König zu werden.",
+   "a": [
+    "Odoaker will sich Romulus unterwerfen, doch Romulus empfiehlt ihm, König zu werden."
+   ],
+   "why": "empfehlen → er empfiehlt (e → ie).",
+   "task": "Trouve l’erreur (une forme du verbe au présent) et réécris la phrase corrigée."
+  }
+ ]
 }

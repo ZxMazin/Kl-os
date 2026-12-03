@@ -1,32 +1,114 @@
 {
-  "title": "Einen Konsekutivsatz schreiben (HS-HS und HS-NS)",
-  "summary": "deshalb / infolgedessen (HS-HS); sodass / so … dass (HS-NS).",
-  "rule": [
-    {"p": "Ein Konsekutivsatz drückt die **Folge** eines Sachverhalts aus. Logische Reihenfolge: **Grund → Folge**."},
-    {"table": {"head": ["Struktur", "Konnektor", "Beispiel"], "rows": [
-      ["HS-HS (Adverb, Inversion)", "deshalb, deswegen, daher, darum, also, folglich, infolgedessen, somit", "Die Kasse ist leer, **deshalb kann** der Kaiser die Soldaten nicht bezahlen."],
-      ["HS-NS (sodass)", "sodass / so dass", "Die Kasse ist leer, **sodass** der Kaiser die Soldaten nicht bezahlen **kann**."],
-      ["HS-NS (so … dass)", "so + Adjektiv/Adverb … dass", "Die Kasse ist **so** leer, **dass** der Kaiser nicht einmal seine Köche bezahlen **kann**."],
-      ["HS-NS (Intensität)", "derart … dass, solch- … dass, zu … als dass (Konj. II)", "Die Lage ist **zu** ernst, **als dass** man lachen **könnte**."]
-    ]}},
-    {"tip": "„sodass“ steht **immer nach** dem Grund: Man kann den Satz nicht mit sodass beginnen. „so … dass“: **so** steht im Hauptsatz vor dem Adjektiv, **dass** leitet den Nebensatz ein."},
-    {"h": "So schreibst du deinen eigenen Satz"},
-    {"list": ["1. Finde einen Grund (A) und seine Folge (B).", "2. HS-HS: A, **deshalb/infolgedessen + Verb + Subjekt** … B.", "3. HS-NS: A, **sodass** Subjekt … **Verb**. — oder: Subjekt Verb **so** Adjektiv, **dass** … **Verb**."]},
-    {"ex": ["Romulus will Rom bestrafen, **folglich** **unternimmt** er nichts gegen die Germanen.", "Romulus ist **so** gleichgültig, **dass** sogar seine Frau ihn **verlässt**."]}
-  ],
-  "ex": {
-    "ks2-01": {"q": "Es regnet stark, ___ bleiben wir zu Hause. (konsekutiv, Adverb)", "why": "Konsekutives Adverb → Inversion: deshalb bleiben wir."},
-    "ks2-02": {"why": "sodass → Verb am Ende."},
-    "ks2-03": {"why": "so + Adjektiv … dass + Verb am Ende."},
-    "ks2-04": {"why": "deshalb (Position 1) → Verb → Subjekt."},
-    "ks2-05": {"why": "sodass → Verb am Ende."},
-    "ks2-06": {"why": "deshalb → Inversion."},
-    "ks2-07": {"why": "sodass ist eine Subjunktion → Verb am Ende."},
-    "ks2-08": {"task": "Schreibe einen Konsekutivsatz HS-HS mit „infolgedessen“.", "why": "infolgedessen = Adverb → Verb (verlieren), dann Subjekt."},
-    "ks2-09": {"task": "Derselbe Gedanke als HS-NS mit „sodass“.", "why": "sodass → konjugiertes Verb am Ende."},
-    "ks2-10": {"task": "Formuliere mit „so … dass“ um.", "why": "so ersetzt sehr vor dem Adjektiv; dass + Verb am Ende."},
-    "ks2-11": {"task": "Mach aus dem Grund (weil) eine Folge mit „deshalb“.", "why": "Der Grund (Rom braucht Geld) kommt zuerst; deshalb + Inversion."},
-    "ks2-12": {"task": "Formuliere mit „zu … als dass“ um (Konjunktiv II).", "why": "zu + Adjektiv, als dass + Konj. II: eine Folge, die nicht eintritt."},
-    "ks2-13": {"task": "Formuliere mit „derart …, dass“ um.", "why": "derart = so (gehoben); dass + Verb am Ende."}
+ "title": "Einen Konsekutivsatz schreiben (HS-HS und HS-NS)",
+ "summary": "deshalb / infolgedessen (HS-HS); sodass / so … dass (HS-NS).",
+ "rule": [
+  {
+   "p": "Ein Konsekutivsatz drückt die **Folge** eines Sachverhalts aus. Logische Reihenfolge: **Grund → Folge**."
+  },
+  {
+   "table": {
+    "head": [
+     "Struktur",
+     "Konnektor",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "HS-HS (Adverb, Inversion)",
+      "deshalb, deswegen, daher, darum, also, folglich, infolgedessen, somit",
+      "Die Kasse ist leer, **deshalb kann** der Kaiser die Soldaten nicht bezahlen."
+     ],
+     [
+      "HS-NS (sodass)",
+      "sodass / so dass",
+      "Die Kasse ist leer, **sodass** der Kaiser die Soldaten nicht bezahlen **kann**."
+     ],
+     [
+      "HS-NS (so … dass)",
+      "so + Adjektiv/Adverb … dass",
+      "Die Kasse ist **so** leer, **dass** der Kaiser nicht einmal seine Köche bezahlen **kann**."
+     ],
+     [
+      "HS-NS (Intensität)",
+      "derart … dass, solch- … dass, zu … als dass (Konj. II)",
+      "Die Lage ist **zu** ernst, **als dass** man lachen **könnte**."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "„sodass“ steht **immer nach** dem Grund: Man kann den Satz nicht mit sodass beginnen. „so … dass“: **so** steht im Hauptsatz vor dem Adjektiv, **dass** leitet den Nebensatz ein."
+  },
+  {
+   "h": "So schreibst du deinen eigenen Satz"
+  },
+  {
+   "list": [
+    "1. Finde einen Grund (A) und seine Folge (B).",
+    "2. HS-HS: A, **deshalb/infolgedessen + Verb + Subjekt** … B.",
+    "3. HS-NS: A, **sodass** Subjekt … **Verb**. — oder: Subjekt Verb **so** Adjektiv, **dass** … **Verb**."
+   ]
+  },
+  {
+   "ex": [
+    "Romulus will Rom bestrafen, **folglich** **unternimmt** er nichts gegen die Germanen.",
+    "Romulus ist **so** gleichgültig, **dass** sogar seine Frau ihn **verlässt**."
+   ]
   }
+ ],
+ "ex": {
+  "ks2-01": {
+   "q": "Es regnet stark, ___ bleiben wir zu Hause. (konsekutiv, Adverb)",
+   "why": "Konsekutives Adverb → Inversion: deshalb bleiben wir.",
+   "task": "Setze ein konsekutives Adverb ein (das Verb folgt direkt danach)."
+  },
+  "ks2-02": {
+   "why": "sodass → Verb am Ende.",
+   "task": "Setze die konsekutive Subjunktion ein (das Verb steht am Ende)."
+  },
+  "ks2-03": {
+   "why": "so + Adjektiv … dass + Verb am Ende.",
+   "task": "Ergänze die Konstruktion „so … dass“ (2 Lücken)."
+  },
+  "ks2-04": {
+   "why": "deshalb (Position 1) → Verb → Subjekt.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf die Stellung des Verbs nach dem Konnektor."
+  },
+  "ks2-05": {
+   "why": "sodass → Verb am Ende.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf die Stellung des Verbs nach dem Konnektor."
+  },
+  "ks2-06": {
+   "why": "deshalb → Inversion.",
+   "task": "Ein Wort steht an der falschen Stelle (Satzstellung): Schreib den Satz richtig."
+  },
+  "ks2-07": {
+   "why": "sodass ist eine Subjunktion → Verb am Ende.",
+   "task": "Ein Wort steht an der falschen Stelle (Satzstellung): Schreib den Satz richtig."
+  },
+  "ks2-08": {
+   "task": "Schreibe einen Konsekutivsatz HS-HS mit „infolgedessen“.",
+   "why": "infolgedessen = Adverb → Verb (verlieren), dann Subjekt."
+  },
+  "ks2-09": {
+   "task": "Derselbe Gedanke als HS-NS mit „sodass“.",
+   "why": "sodass → konjugiertes Verb am Ende."
+  },
+  "ks2-10": {
+   "task": "Formuliere mit „so … dass“ um.",
+   "why": "so ersetzt sehr vor dem Adjektiv; dass + Verb am Ende."
+  },
+  "ks2-11": {
+   "task": "Mach aus dem Grund (weil) eine Folge mit „deshalb“.",
+   "why": "Der Grund (Rom braucht Geld) kommt zuerst; deshalb + Inversion."
+  },
+  "ks2-12": {
+   "task": "Formuliere mit „zu … als dass“ um (Konjunktiv II).",
+   "why": "zu + Adjektiv, als dass + Konj. II: eine Folge, die nicht eintritt."
+  },
+  "ks2-13": {
+   "task": "Formuliere mit „derart …, dass“ um.",
+   "why": "derart = so (gehoben); dass + Verb am Ende."
+  }
+ }
 }

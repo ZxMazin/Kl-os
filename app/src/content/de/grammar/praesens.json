@@ -1,56 +1,254 @@
 {
-  "title": "Präsens (unregelmäßige Verben)",
-  "summary": "er denkt, er findet, das bedeutet, du nimmst, er weiß.",
-  "rule": [
-    {"p": "Im Präsens hängt man an den **Stamm** (Infinitiv ohne -en) die Endungen **-e, -st, -t, -en, -t, -en**."},
-    {"table": {"head": ["", "denken", "finden", "bedeuten", "nehmen", "fahren"], "rows": [
-      ["ich", "denke", "finde", "bedeute", "nehme", "fahre"],
-      ["du", "denk**st**", "find**est**", "bedeut**est**", "n**imm**st", "f**ä**hrst"],
-      ["er/sie/es", "denk**t**", "find**et**", "bedeut**et**", "n**imm**t", "f**ä**hrt"],
-      ["wir", "denken", "finden", "bedeuten", "nehmen", "fahren"],
-      ["ihr", "denkt", "find**et**", "bedeut**et**", "nehmt", "fahrt"],
-      ["sie/Sie", "denken", "finden", "bedeuten", "nehmen", "fahren"]
-    ]}},
-    {"h": "1. Das Binde-e (find**e**t, bedeut**e**t)"},
-    {"p": "Endet der Stamm auf **-d** oder **-t** (find-, bedeut-, arbeit-, wart-) oder auf **Konsonant + m/n** (öffn-, rechn-), steht vor -st und -t ein **-e-**: du findest, er arbeitet, es öffnet."},
-    {"tip": "**er denkt** hat kein -e-: Der Stamm denk- endet auf -k. Aber **er findet** und **das bedeutet** haben eins. Typische Fehler: ~~er findt~~, ~~das bedeutt~~. Und Achtung: er **denkt** (denken) ≠ er **dankt** (danken)."},
-    {"h": "2. Vokalwechsel bei starken Verben (du / er)"},
-    {"table": {"head": ["Wechsel", "Beispiele"], "rows": [
-      ["e → i", "geben → du gibst, er gibt; sprechen → spricht; helfen → hilft; treffen → trifft; nehmen → nimmt"],
-      ["e → ie", "lesen → liest; sehen → sieht; empfehlen → empfiehlt"],
-      ["a → ä", "fahren → fährt; tragen → trägt; schlafen → schläft; halten → hält; lassen → lässt"],
-      ["au → äu", "laufen → läuft"]
-    ]}},
-    {"tip": "Endet der Stamm auf -t und wechselt der Vokal, bekommt er keine zusätzliche Endung: **er hält**, **er rät** (nicht ~~er hältet~~)."},
-    {"h": "3. Besondere Verben"},
-    {"table": {"head": ["", "sein", "haben", "werden", "wissen", "Modalverben (können)"], "rows": [
-      ["ich", "bin", "habe", "werde", "weiß", "kann"],
-      ["du", "bist", "hast", "wirst", "weißt", "kannst"],
-      ["er", "ist", "hat", "wird", "weiß", "kann"],
-      ["wir", "sind", "haben", "werden", "wissen", "können"]
-    ]}},
-    {"p": "Bei den Modalverben und bei **wissen** haben ich und er **dieselbe Form**, ohne -t: ich/er kann, will, muss, darf, weiß."},
-    {"ex": ["Am Ende denkt Romulus nur an seine Hühner.", "Was bedeutet dieser Satz?", "Er findet das Ende tragisch."]}
-  ],
-  "ex": {
-    "prs-01": {"why": "denken → er denkt: Stamm denk- + t, ohne -e- (der Stamm endet nicht auf -d/-t)."},
-    "prs-02": {"why": "Stamm find- endet auf -d → Binde-e: er findet."},
-    "prs-03": {"why": "Stamm bedeut- endet auf -t → es bedeutet."},
-    "prs-04": {"why": "nehmen: e → i, und -hm- wird zu -mm-: du nimmst, er nimmt."},
-    "prs-05": {"why": "sprechen: e → i bei du/er: sie spricht."},
-    "prs-06": {"why": "wissen: ich weiß, du weißt, er weiß (ich = er, wie bei den Modalverben)."},
-    "prs-07": {"why": "Stamm auf -d: Binde-e → er findet."},
-    "prs-08": {"why": "fahren: a → ä bei du/er: er fährt."},
-    "prs-09": {"why": "finden → er findet (Binde-e nach -d)."},
-    "prs-10": {"why": "bedeuten → es bedeutet."},
-    "prs-11": {"why": "arbeiten → er arbeitet (Binde-e); schlafen → er schläft (a → ä)."},
-    "prs-12": {"why": "lesen → er liest (e → ie, -s- + t); vergessen → er vergisst (e → i)."},
-    "prs-13": {"q": "Ordne nach der Besonderheit in der 3. Person (er).", "cats": ["Binde-e", "Vokalwechsel", "regelmäßig"], "why": "-d/-t/Konsonant+n → er findet, öffnet, bedeutet. Starke Verben → er trifft, läuft, empfiehlt. denken, erinnern → er denkt, erinnert."},
-    "prs-14": {"why": "halten → er hält, raten → er rät: Stamm auf -t + Vokalwechsel → keine zusätzliche Endung."},
-    "prs-15": {"why": "ihr findet, du öffnest: Das Binde-e gibt es auch bei ihr und du."},
-    "prs-16": {"task": "Setze den Satz in die 3. Person Singular (er).", "why": "empfehlen → er empfiehlt (e → ie); lesen → er liest."},
-    "prs-17": {"why": "lassen → er lässt; halten → er hält."},
-    "prs-18": {"why": "gelten → es gilt; aufwerfen → er wirft … auf; durchziehen (untrennbar) → es durchzieht."},
-    "prs-19": {"why": "empfehlen → er empfiehlt (e → ie)."}
+ "title": "Präsens (unregelmäßige Verben)",
+ "summary": "er denkt, er findet, das bedeutet, du nimmst, er weiß.",
+ "rule": [
+  {
+   "p": "Im Präsens hängt man an den **Stamm** (Infinitiv ohne -en) die Endungen **-e, -st, -t, -en, -t, -en**."
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "denken",
+     "finden",
+     "bedeuten",
+     "nehmen",
+     "fahren"
+    ],
+    "rows": [
+     [
+      "ich",
+      "denke",
+      "finde",
+      "bedeute",
+      "nehme",
+      "fahre"
+     ],
+     [
+      "du",
+      "denk**st**",
+      "find**est**",
+      "bedeut**est**",
+      "n**imm**st",
+      "f**ä**hrst"
+     ],
+     [
+      "er/sie/es",
+      "denk**t**",
+      "find**et**",
+      "bedeut**et**",
+      "n**imm**t",
+      "f**ä**hrt"
+     ],
+     [
+      "wir",
+      "denken",
+      "finden",
+      "bedeuten",
+      "nehmen",
+      "fahren"
+     ],
+     [
+      "ihr",
+      "denkt",
+      "find**et**",
+      "bedeut**et**",
+      "nehmt",
+      "fahrt"
+     ],
+     [
+      "sie/Sie",
+      "denken",
+      "finden",
+      "bedeuten",
+      "nehmen",
+      "fahren"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "1. Das Binde-e (find**e**t, bedeut**e**t)"
+  },
+  {
+   "p": "Endet der Stamm auf **-d** oder **-t** (find-, bedeut-, arbeit-, wart-) oder auf **Konsonant + m/n** (öffn-, rechn-), steht vor -st und -t ein **-e-**: du findest, er arbeitet, es öffnet."
+  },
+  {
+   "tip": "**er denkt** hat kein -e-: Der Stamm denk- endet auf -k. Aber **er findet** und **das bedeutet** haben eins. Typische Fehler: ~~er findt~~, ~~das bedeutt~~. Und Achtung: er **denkt** (denken) ≠ er **dankt** (danken)."
+  },
+  {
+   "h": "2. Vokalwechsel bei starken Verben (du / er)"
+  },
+  {
+   "table": {
+    "head": [
+     "Wechsel",
+     "Beispiele"
+    ],
+    "rows": [
+     [
+      "e → i",
+      "geben → du gibst, er gibt; sprechen → spricht; helfen → hilft; treffen → trifft; nehmen → nimmt"
+     ],
+     [
+      "e → ie",
+      "lesen → liest; sehen → sieht; empfehlen → empfiehlt"
+     ],
+     [
+      "a → ä",
+      "fahren → fährt; tragen → trägt; schlafen → schläft; halten → hält; lassen → lässt"
+     ],
+     [
+      "au → äu",
+      "laufen → läuft"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Endet der Stamm auf -t und wechselt der Vokal, bekommt er keine zusätzliche Endung: **er hält**, **er rät** (nicht ~~er hältet~~)."
+  },
+  {
+   "h": "3. Besondere Verben"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "sein",
+     "haben",
+     "werden",
+     "wissen",
+     "Modalverben (können)"
+    ],
+    "rows": [
+     [
+      "ich",
+      "bin",
+      "habe",
+      "werde",
+      "weiß",
+      "kann"
+     ],
+     [
+      "du",
+      "bist",
+      "hast",
+      "wirst",
+      "weißt",
+      "kannst"
+     ],
+     [
+      "er",
+      "ist",
+      "hat",
+      "wird",
+      "weiß",
+      "kann"
+     ],
+     [
+      "wir",
+      "sind",
+      "haben",
+      "werden",
+      "wissen",
+      "können"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Bei den Modalverben und bei **wissen** haben ich und er **dieselbe Form**, ohne -t: ich/er kann, will, muss, darf, weiß."
+  },
+  {
+   "ex": [
+    "Am Ende denkt Romulus nur an seine Hühner.",
+    "Was bedeutet dieser Satz?",
+    "Er findet das Ende tragisch."
+   ]
   }
+ ],
+ "ex": {
+  "prs-01": {
+   "why": "denken → er denkt: Stamm denk- + t, ohne -e- (der Stamm endet nicht auf -d/-t).",
+   "task": "Konjugiere das Verb in Klammern im Präsens."
+  },
+  "prs-02": {
+   "why": "Stamm find- endet auf -d → Binde-e: er findet.",
+   "task": "Konjugiere das Verb in Klammern im Präsens."
+  },
+  "prs-03": {
+   "why": "Stamm bedeut- endet auf -t → es bedeutet.",
+   "task": "Konjugiere das Verb in Klammern im Präsens."
+  },
+  "prs-04": {
+   "why": "nehmen: e → i, und -hm- wird zu -mm-: du nimmst, er nimmt.",
+   "task": "Konjugiere das Verb in Klammern im Präsens."
+  },
+  "prs-05": {
+   "why": "sprechen: e → i bei du/er: sie spricht.",
+   "task": "Konjugiere das Verb in Klammern im Präsens."
+  },
+  "prs-06": {
+   "why": "wissen: ich weiß, du weißt, er weiß (ich = er, wie bei den Modalverben).",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "prs-07": {
+   "why": "Stamm auf -d: Binde-e → er findet.",
+   "task": "Wähle die richtige Verbform im Präsens."
+  },
+  "prs-08": {
+   "why": "fahren: a → ä bei du/er: er fährt.",
+   "task": "Wähle die richtige Verbform im Präsens."
+  },
+  "prs-09": {
+   "why": "finden → er findet (Binde-e nach -d).",
+   "task": "Finde den Fehler (eine Verbform im Präsens) und schreib den Satz richtig."
+  },
+  "prs-10": {
+   "why": "bedeuten → es bedeutet.",
+   "task": "Finde den Fehler (eine Verbform im Präsens) und schreib den Satz richtig."
+  },
+  "prs-11": {
+   "why": "arbeiten → er arbeitet (Binde-e); schlafen → er schläft (a → ä).",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "prs-12": {
+   "why": "lesen → er liest (e → ie, -s- + t); vergessen → er vergisst (e → i).",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "prs-13": {
+   "q": "Ordne nach der Besonderheit in der 3. Person (er).",
+   "cats": [
+    "Binde-e",
+    "Vokalwechsel",
+    "regelmäßig"
+   ],
+   "why": "-d/-t/Konsonant+n → er findet, öffnet, bedeutet. Starke Verben → er trifft, läuft, empfiehlt. denken, erinnern → er denkt, erinnert."
+  },
+  "prs-14": {
+   "why": "halten → er hält, raten → er rät: Stamm auf -t + Vokalwechsel → keine zusätzliche Endung.",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "prs-15": {
+   "why": "ihr findet, du öffnest: Das Binde-e gibt es auch bei ihr und du.",
+   "task": "Konjugiere das Verb in Klammern im Präsens (2 Lücken)."
+  },
+  "prs-16": {
+   "task": "Setze den Satz in die 3. Person Singular (er).",
+   "why": "empfehlen → er empfiehlt (e → ie); lesen → er liest."
+  },
+  "prs-17": {
+   "why": "lassen → er lässt; halten → er hält.",
+   "task": "Finde den Fehler (eine Verbform im Präsens) und schreib den Satz richtig."
+  },
+  "prs-18": {
+   "why": "gelten → es gilt; aufwerfen → er wirft … auf; durchziehen (untrennbar) → es durchzieht.",
+   "task": "Konjugiere das Verb in Klammern im Präsens (3 Lücken)."
+  },
+  "prs-19": {
+   "why": "empfehlen → er empfiehlt (e → ie).",
+   "task": "Finde den Fehler (eine Verbform im Präsens) und schreib den Satz richtig."
+  }
+ }
 }

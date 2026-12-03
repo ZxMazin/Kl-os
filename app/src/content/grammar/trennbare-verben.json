@@ -1,31 +1,249 @@
 {
-  "id": "trennbare-verben",
-  "module": "verbes",
-  "title": "Particules séparables et inséparables",
-  "summary": "Er steht auf / er versteht ; aufgestanden / verstanden.",
-  "rule": [
-    {"table": {"head": ["", "Séparables", "Inséparables"], "rows": [
-      ["Préfixes", "ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, zu-, zurück-, weg-, fest-, statt-…", "be-, emp-, ent-, er-, ge-, miss-, ver-, zer-"],
-      ["Accent", "sur la particule : **auf**stehen", "sur le radical : ver**steh**en"],
-      ["Présent (HS)", "Er steht um 7 Uhr **auf**.", "Er **versteht** alles."],
-      ["Partizip II", "auf**ge**standen", "verstanden (pas de ge-)"],
-      ["zu + infinitif", "auf**zu**stehen", "**zu** verstehen"],
-      ["Subordonnée", "…, weil er früh **aufsteht**.", "…, weil er alles **versteht**."]
-    ]}},
-    {"p": "**Préfixes doubles** (durch-, über-, um-, unter-, wieder-) : séparables quand ils gardent un sens concret et l'accent (Er **setzt** uns ans andere Ufer **über** – il nous fait traverser), inséparables quand le sens est figuré et l'accent sur le radical (Er **übersetzt** den Text – il traduit)."},
-    {"ex": ["Der Präfekt kommt verwundet **an**. — Le préfet arrive blessé.", "Romulus **unterwirft** sich Odoaker nicht – er **gibt** das Reich **auf**. — Romulus ne se soumet pas à Odoacre, il renonce à l'empire."]}
-  ],
-  "exercises": [
-    {"id":"tv-01","type":"order","level":"B1","words":["Der","Präfekt","kommt","um","Mitternacht","an"],"why":"Particule séparable (an-) à la fin de la principale.","a":["Um Mitternacht kommt der Präfekt an"]},
-    {"id":"tv-02","type":"gap","level":"B1","q":"Wann ___ du morgen ___ (aufstehen)?","a":[["stehst"],["auf"]],"why":"aufstehen : verbe conjugué en position 2 (question : 1), particule à la fin."},
-    {"id":"tv-03","type":"gap","level":"B1","q":"Ich ___ (verstehen) den Text nicht.","a":[["verstehe"]],"why":"ver- est inséparable."},
-    {"id":"tv-04","type":"gap","level":"B1","q":"Sie hat ihre Freunde ___ (einladen).","a":[["eingeladen"]],"why":"Séparable : ein + ge + laden."},
-    {"id":"tv-05","type":"mcq","level":"B1","q":"Partizip II von „erzählen“ :","options":["geerzählt","ergezählt","erzählt","erzählen"],"a":2,"why":"er- est inséparable → pas de ge-."},
-    {"id":"tv-06","type":"transform","level":"B2","task":"Commence par « Ich weiß, dass … ».","q":"Der Kaiser gibt das Reich auf.","a":["Ich weiß, dass der Kaiser das Reich aufgibt."],"why":"Dans la subordonnée, la particule se recolle au verbe à la fin : aufgibt."},
-    {"id":"tv-07","type":"gap","level":"B2","q":"Er versucht, früh ___ (aufstehen) und den Text zu ___ (übersetzen).","a":[["aufzustehen"],["übersetzen"]],"why":"Séparable : auf-zu-stehen. Inséparable : zu übersetzen."},
-    {"id":"tv-08","type":"classify","level":"B2","q":"Séparable ou inséparable ?","cats":["séparable","inséparable"],"items":[["anfangen","séparable"],["bekommen","inséparable"],["zurückkehren","séparable"],["entscheiden","inséparable"],["zerstören","inséparable"],["vorschlagen","séparable"],["missverstehen","inséparable"],["festhalten","séparable"]],"why":"be-, emp-, ent-, er-, ge-, miss-, ver-, zer- sont toujours inséparables."},
-    {"id":"tv-09","type":"error","level":"B2","q":"Odoaker hat sich dem Kaiser untergeworfen.","a":["Odoaker hat sich dem Kaiser unterworfen."],"why":"sich unterwerfen (sens figuré, accent sur -werf-) est inséparable : unterworfen."},
-    {"id":"tv-10","type":"mcq","level":"C1","q":"„Der Fährmann ___ die Reisenden ___.“ (faire traverser)","options":["übersetzt / —","setzt / über","übersetzte / —","hat / übersetzt"],"a":1,"why":"übersetzen = faire traverser (concret) : séparable → er setzt über. übersetzen = traduire : inséparable."},
-    {"id":"tv-11","type":"gap","level":"C1","q":"Die Verhandlungen haben ___ (stattfinden), aber man hat den Vertrag nicht ___ (unterschreiben).","a":[["stattgefunden"],["unterschrieben"]],"why":"stattfinden : séparable → stattgefunden. unterschreiben : inséparable → unterschrieben."}
-  ]
+ "id": "trennbare-verben",
+ "module": "verbes",
+ "title": "Particules séparables et inséparables",
+ "summary": "Er steht auf / er versteht ; aufgestanden / verstanden.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "",
+     "Séparables",
+     "Inséparables"
+    ],
+    "rows": [
+     [
+      "Préfixes",
+      "ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, zu-, zurück-, weg-, fest-, statt-…",
+      "be-, emp-, ent-, er-, ge-, miss-, ver-, zer-"
+     ],
+     [
+      "Accent",
+      "sur la particule : **auf**stehen",
+      "sur le radical : ver**steh**en"
+     ],
+     [
+      "Présent (HS)",
+      "Er steht um 7 Uhr **auf**.",
+      "Er **versteht** alles."
+     ],
+     [
+      "Partizip II",
+      "auf**ge**standen",
+      "verstanden (pas de ge-)"
+     ],
+     [
+      "zu + infinitif",
+      "auf**zu**stehen",
+      "**zu** verstehen"
+     ],
+     [
+      "Subordonnée",
+      "…, weil er früh **aufsteht**.",
+      "…, weil er alles **versteht**."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "**Préfixes doubles** (durch-, über-, um-, unter-, wieder-) : séparables quand ils gardent un sens concret et l'accent (Er **setzt** uns ans andere Ufer **über** – il nous fait traverser), inséparables quand le sens est figuré et l'accent sur le radical (Er **übersetzt** den Text – il traduit)."
+  },
+  {
+   "ex": [
+    "Der Präfekt kommt verwundet **an**. — Le préfet arrive blessé.",
+    "Romulus **unterwirft** sich Odoaker nicht – er **gibt** das Reich **auf**. — Romulus ne se soumet pas à Odoacre, il renonce à l'empire."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "tv-01",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "Der",
+    "Präfekt",
+    "kommt",
+    "um",
+    "Mitternacht",
+    "an"
+   ],
+   "why": "Particule séparable (an-) à la fin de la principale.",
+   "a": [
+    "Um Mitternacht kommt der Präfekt an"
+   ],
+   "task": "Remets les mots dans l’ordre. Attention à la particule séparable à la fin."
+  },
+  {
+   "id": "tv-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Wann ___ du morgen ___ (aufstehen)?",
+   "a": [
+    [
+     "stehst"
+    ],
+    [
+     "auf"
+    ]
+   ],
+   "why": "aufstehen : verbe conjugué en position 2 (question : 1), particule à la fin.",
+   "task": "Conjugue le verbe séparable au présent : verbe en 2e position, particule à la fin (2 trous)."
+  },
+  {
+   "id": "tv-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Ich ___ (verstehen) den Text nicht.",
+   "a": [
+    [
+     "verstehe"
+    ]
+   ],
+   "why": "ver- est inséparable.",
+   "task": "Conjugue le verbe au présent (séparable ou non ?)."
+  },
+  {
+   "id": "tv-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "Sie hat ihre Freunde ___ (einladen).",
+   "a": [
+    [
+     "eingeladen"
+    ]
+   ],
+   "why": "Séparable : ein + ge + laden.",
+   "task": "Mets le Partizip II du verbe entre parenthèses (Perfekt)."
+  },
+  {
+   "id": "tv-05",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Partizip II von „erzählen“ :",
+   "options": [
+    "geerzählt",
+    "ergezählt",
+    "erzählt",
+    "erzählen"
+   ],
+   "a": 2,
+   "why": "er- est inséparable → pas de ge-.",
+   "task": "Choisis le bon Partizip II (préfixe inséparable : pas de ge-)."
+  },
+  {
+   "id": "tv-06",
+   "type": "transform",
+   "level": "B2",
+   "task": "Commence par « Ich weiß, dass … ».",
+   "q": "Der Kaiser gibt das Reich auf.",
+   "a": [
+    "Ich weiß, dass der Kaiser das Reich aufgibt."
+   ],
+   "why": "Dans la subordonnée, la particule se recolle au verbe à la fin : aufgibt."
+  },
+  {
+   "id": "tv-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "Er versucht, früh ___ (aufstehen) und den Text zu ___ (übersetzen).",
+   "a": [
+    [
+     "aufzustehen"
+    ],
+    [
+     "übersetzen"
+    ]
+   ],
+   "why": "Séparable : auf-zu-stehen. Inséparable : zu übersetzen.",
+   "task": "Mets l’infinitif avec zu (attention à la place de zu dans les verbes séparables) (2 trous)."
+  },
+  {
+   "id": "tv-08",
+   "type": "classify",
+   "level": "B2",
+   "q": "Séparable ou inséparable ?",
+   "cats": [
+    "séparable",
+    "inséparable"
+   ],
+   "items": [
+    [
+     "anfangen",
+     "séparable"
+    ],
+    [
+     "bekommen",
+     "inséparable"
+    ],
+    [
+     "zurückkehren",
+     "séparable"
+    ],
+    [
+     "entscheiden",
+     "inséparable"
+    ],
+    [
+     "zerstören",
+     "inséparable"
+    ],
+    [
+     "vorschlagen",
+     "séparable"
+    ],
+    [
+     "missverstehen",
+     "inséparable"
+    ],
+    [
+     "festhalten",
+     "séparable"
+    ]
+   ],
+   "why": "be-, emp-, ent-, er-, ge-, miss-, ver-, zer- sont toujours inséparables."
+  },
+  {
+   "id": "tv-09",
+   "type": "error",
+   "level": "B2",
+   "q": "Odoaker hat sich dem Kaiser untergeworfen.",
+   "a": [
+    "Odoaker hat sich dem Kaiser unterworfen."
+   ],
+   "why": "sich unterwerfen (sens figuré, accent sur -werf-) est inséparable : unterworfen.",
+   "task": "Trouve l’erreur (un verbe à particule) et réécris la phrase corrigée."
+  },
+  {
+   "id": "tv-10",
+   "type": "mcq",
+   "level": "C1",
+   "q": "„Der Fährmann ___ die Reisenden ___.“ (faire traverser)",
+   "options": [
+    "übersetzt / —",
+    "setzt / über",
+    "übersetzte / —",
+    "hat / übersetzt"
+   ],
+   "a": 1,
+   "why": "übersetzen = faire traverser (concret) : séparable → er setzt über. übersetzen = traduire : inséparable.",
+   "task": "Choisis la forme du verbe au présent (séparable ou non ?)."
+  },
+  {
+   "id": "tv-11",
+   "type": "gap",
+   "level": "C1",
+   "q": "Die Verhandlungen haben ___ (stattfinden), aber man hat den Vertrag nicht ___ (unterschreiben).",
+   "a": [
+    [
+     "stattgefunden"
+    ],
+    [
+     "unterschrieben"
+    ]
+   ],
+   "why": "stattfinden : séparable → stattgefunden. unterschreiben : inséparable → unterschrieben.",
+   "task": "Mets le Partizip II des verbes entre parenthèses (Perfekt) (2 trous)."
+  }
+ ]
 }

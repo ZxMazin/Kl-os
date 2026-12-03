@@ -1,29 +1,170 @@
 {
-  "id": "infinitivsaetze",
-  "module": "saetze",
-  "title": "Propositions infinitives",
-  "summary": "um … zu, ohne … zu, statt … zu ; zu + infinitif.",
-  "rule": [
-    {"table": {"head": ["Construction", "Sens", "Équivalent avec Subjunktion", "Exemple"], "rows": [
-      ["**um … zu**", "but (final)", "damit", "Er dankt ab, **um** die Welt **zu** retten."],
-      ["**ohne … zu**", "absence (modal)", "ohne dass", "Er geht, **ohne** ein Wort **zu** sagen."],
-      ["**(an)statt … zu**", "substitution (adversativ)", "(an)statt dass", "**Statt zu** kämpfen, züchtet er Hühner."]
-    ]}},
-    {"p": "Condition : **même sujet** dans les deux propositions. Sinon, on utilise damit / ohne dass / statt dass + sujet."},
-    {"ex": ["Ich lerne, **damit** **meine Eltern** zufrieden sind. (sujets différents → damit)", "Er geht, **ohne dass** **man** ihn sieht."]},
-    {"h": "zu + infinitif après certains verbes et noms"},
-    {"p": "versuchen, beginnen, vergessen, hoffen, beschließen, sich weigern, es ist wichtig/schwer…, die Absicht, die Möglichkeit, Lust haben… : Er weigert sich, das Reich **zu** retten. Verbe séparable : auf**zu**geben. Passé : Er behauptet, Rom **verraten zu haben**."},
-    {"tip": "Pas de « zu » après les **modaux**, lassen, sehen, hören, bleiben, gehen : Er will Rom nicht retten (pas ~~zu retten~~)."}
-  ],
-  "exercises": [
-    {"id":"is-01","type":"gap","level":"B1","q":"Ich lerne viel, ___ die Prüfung ___ bestehen.","a":[["um"],["zu"]],"why":"But, même sujet → um … zu."},
-    {"id":"is-02","type":"gap","level":"B1","q":"Er versucht, das Reich ___ (aufgeben).","a":[["aufzugeben"]],"why":"Séparable : auf-zu-geben."},
-    {"id":"is-03","type":"transform","level":"B1","task":"Relie avec « um … zu ».","q":"Der Präfekt reitet nach Rom. Er will den Kaiser warnen.","a":["Der Präfekt reitet nach Rom, um den Kaiser zu warnen."],"why":"Même sujet, but → um … zu ; « will » disparaît."},
-    {"id":"is-04","type":"transform","level":"B2","task":"Relie avec « ohne … zu ».","q":"Romulus regiert. Er trifft keine Entscheidung.","a":["Romulus regiert, ohne eine Entscheidung zu treffen."],"why":"Absence, même sujet → ohne … zu ; keine → eine."},
-    {"id":"is-05","type":"transform","level":"B2","task":"Relie avec « statt … zu ».","q":"Er kämpft nicht gegen die Germanen. Er züchtet Hühner.","a":["Statt gegen die Germanen zu kämpfen, züchtet er Hühner.","Er züchtet Hühner, statt gegen die Germanen zu kämpfen.","Anstatt gegen die Germanen zu kämpfen, züchtet er Hühner."],"why":"Substitution → statt … zu."},
-    {"id":"is-06","type":"mcq","level":"B2","q":"„Ich spare Geld, ___ meine Tochter studieren kann.“","options":["um","damit","ohne","statt"],"a":1,"why":"Sujets différents (ich / meine Tochter) → damit."},
-    {"id":"is-07","type":"error","level":"B2","q":"Der Kaiser will nicht das Reich zu retten.","a":["Der Kaiser will das Reich nicht retten."],"why":"Pas de zu après un modal ; nicht devant l'infinitif."},
-    {"id":"is-08","type":"transform","level":"C1","task":"Infinitif passé : commence par « Romulus behauptet, … ».","q":"Romulus behauptet: „Ich habe Rom absichtlich verraten.“","a":["Romulus behauptet, Rom absichtlich verraten zu haben."],"why":"Antériorité → Partizip II + zu haben."},
-    {"id":"is-09","type":"transform","level":"C1","task":"Remplace la Nomengruppe par « um … zu ».","q":"Zur Rettung des Reiches soll Rea einen Fabrikanten heiraten.","a":["Um das Reich zu retten, soll Rea einen Fabrikanten heiraten."],"why":"zur Rettung → um … zu retten ; des Reiches (Gen.) → das Reich (Akk.)."}
-  ]
+ "id": "infinitivsaetze",
+ "module": "saetze",
+ "title": "Propositions infinitives",
+ "summary": "um … zu, ohne … zu, statt … zu ; zu + infinitif.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Construction",
+     "Sens",
+     "Équivalent avec Subjunktion",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "**um … zu**",
+      "but (final)",
+      "damit",
+      "Er dankt ab, **um** die Welt **zu** retten."
+     ],
+     [
+      "**ohne … zu**",
+      "absence (modal)",
+      "ohne dass",
+      "Er geht, **ohne** ein Wort **zu** sagen."
+     ],
+     [
+      "**(an)statt … zu**",
+      "substitution (adversativ)",
+      "(an)statt dass",
+      "**Statt zu** kämpfen, züchtet er Hühner."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Condition : **même sujet** dans les deux propositions. Sinon, on utilise damit / ohne dass / statt dass + sujet."
+  },
+  {
+   "ex": [
+    "Ich lerne, **damit** **meine Eltern** zufrieden sind. (sujets différents → damit)",
+    "Er geht, **ohne dass** **man** ihn sieht."
+   ]
+  },
+  {
+   "h": "zu + infinitif après certains verbes et noms"
+  },
+  {
+   "p": "versuchen, beginnen, vergessen, hoffen, beschließen, sich weigern, es ist wichtig/schwer…, die Absicht, die Möglichkeit, Lust haben… : Er weigert sich, das Reich **zu** retten. Verbe séparable : auf**zu**geben. Passé : Er behauptet, Rom **verraten zu haben**."
+  },
+  {
+   "tip": "Pas de « zu » après les **modaux**, lassen, sehen, hören, bleiben, gehen : Er will Rom nicht retten (pas ~~zu retten~~)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "is-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Ich lerne viel, ___ die Prüfung ___ bestehen.",
+   "a": [
+    [
+     "um"
+    ],
+    [
+     "zu"
+    ]
+   ],
+   "why": "But, même sujet → um … zu.",
+   "task": "Complète la construction « um … zu » (2 trous)."
+  },
+  {
+   "id": "is-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Er versucht, das Reich ___ (aufgeben).",
+   "a": [
+    [
+     "aufzugeben"
+    ]
+   ],
+   "why": "Séparable : auf-zu-geben.",
+   "task": "Mets le verbe entre parenthèses à l’infinitif avec zu."
+  },
+  {
+   "id": "is-03",
+   "type": "transform",
+   "level": "B1",
+   "task": "Relie avec « um … zu ».",
+   "q": "Der Präfekt reitet nach Rom. Er will den Kaiser warnen.",
+   "a": [
+    "Der Präfekt reitet nach Rom, um den Kaiser zu warnen."
+   ],
+   "why": "Même sujet, but → um … zu ; « will » disparaît."
+  },
+  {
+   "id": "is-04",
+   "type": "transform",
+   "level": "B2",
+   "task": "Relie avec « ohne … zu ».",
+   "q": "Romulus regiert. Er trifft keine Entscheidung.",
+   "a": [
+    "Romulus regiert, ohne eine Entscheidung zu treffen."
+   ],
+   "why": "Absence, même sujet → ohne … zu ; keine → eine."
+  },
+  {
+   "id": "is-05",
+   "type": "transform",
+   "level": "B2",
+   "task": "Relie avec « statt … zu ».",
+   "q": "Er kämpft nicht gegen die Germanen. Er züchtet Hühner.",
+   "a": [
+    "Statt gegen die Germanen zu kämpfen, züchtet er Hühner.",
+    "Er züchtet Hühner, statt gegen die Germanen zu kämpfen.",
+    "Anstatt gegen die Germanen zu kämpfen, züchtet er Hühner."
+   ],
+   "why": "Substitution → statt … zu."
+  },
+  {
+   "id": "is-06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Ich spare Geld, ___ meine Tochter studieren kann.“",
+   "options": [
+    "um",
+    "damit",
+    "ohne",
+    "statt"
+   ],
+   "a": 1,
+   "why": "Sujets différents (ich / meine Tochter) → damit.",
+   "task": "Choisis la conjonction de but qui convient (le sujet change)."
+  },
+  {
+   "id": "is-07",
+   "type": "error",
+   "level": "B2",
+   "q": "Der Kaiser will nicht das Reich zu retten.",
+   "a": [
+    "Der Kaiser will das Reich nicht retten."
+   ],
+   "why": "Pas de zu après un modal ; nicht devant l'infinitif.",
+   "task": "Trouve l’erreur (pas de zu après un verbe de modalité) et réécris la phrase."
+  },
+  {
+   "id": "is-08",
+   "type": "transform",
+   "level": "C1",
+   "task": "Infinitif passé : commence par « Romulus behauptet, … ».",
+   "q": "Romulus behauptet: „Ich habe Rom absichtlich verraten.“",
+   "a": [
+    "Romulus behauptet, Rom absichtlich verraten zu haben."
+   ],
+   "why": "Antériorité → Partizip II + zu haben."
+  },
+  {
+   "id": "is-09",
+   "type": "transform",
+   "level": "C1",
+   "task": "Remplace la Nomengruppe par « um … zu ».",
+   "q": "Zur Rettung des Reiches soll Rea einen Fabrikanten heiraten.",
+   "a": [
+    "Um das Reich zu retten, soll Rea einen Fabrikanten heiraten."
+   ],
+   "why": "zur Rettung → um … zu retten ; des Reiches (Gen.) → das Reich (Akk.)."
+  }
+ ]
 }

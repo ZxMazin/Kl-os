@@ -1,44 +1,323 @@
 {
-  "id": "praeteritum",
-  "module": "verbes",
-  "title": "Präteritum",
-  "summary": "Le temps du récit écrit : er dachte, er fand, sie wurde.",
-  "rule": [
-    {"p": "Le **Präteritum** est le temps du **récit écrit** (romans, résumés au passé, comptes rendus). À l'oral, on utilise surtout le Perfekt — sauf pour **sein, haben, werden** et les **modaux** (war, hatte, wurde, konnte), qu'on emploie aussi à l'oral."},
-    {"h": "Verbes faibles : radical + -te"},
-    {"table": {"head": ["", "sagen", "arbeiten", "terminaisons"], "rows": [
-      ["ich", "sagte", "arbeit**e**te", "-te"],
-      ["du", "sagtest", "arbeitetest", "-test"],
-      ["er/sie/es", "sagte", "arbeitete", "-te"],
-      ["wir", "sagten", "arbeiteten", "-ten"],
-      ["ihr", "sagtet", "arbeitetet", "-tet"],
-      ["sie/Sie", "sagten", "arbeiteten", "-ten"]
-    ]}},
-    {"h": "Verbes forts : radical modifié, pas de terminaison à ich/er"},
-    {"table": {"head": ["Infinitif", "Präteritum (er)", "Infinitif", "Präteritum (er)"], "rows": [
-      ["finden", "fand", "gehen", "ging"],
-      ["sprechen", "sprach", "kommen", "kam"],
-      ["schreiben", "schrieb", "bleiben", "blieb"],
-      ["nehmen", "nahm", "stehen", "stand"],
-      ["sein", "war", "werden", "wurde"]
-    ]}},
-    {"h": "Verbes mixtes : changement de voyelle + -te"},
-    {"p": "denken → **dachte**, bringen → **brachte**, kennen → **kannte**, nennen → **nannte**, wissen → **wusste**."},
-    {"tip": "À la 1re et 3e personne du singulier, les verbes forts n'ont **pas** de terminaison : ich fand, er fand (pas ~~er fande~~)."},
-    {"ex": ["Romulus züchtete Hühner, während das Reich zerfiel. — Romulus élevait des poules pendant que l'empire s'effondrait.", "Odoaker kam nicht als Feind. — Odoacre ne venait pas en ennemi."]}
-  ],
-  "exercises": [
-    {"id":"prt-01","type":"gap","level":"B1","q":"Gestern ___ (denken) ich lange an den Test.","a":[["dachte"]],"why":"denken est un verbe mixte : dachte."},
-    {"id":"prt-02","type":"gap","level":"B1","q":"Er ___ (finden) den Schlüssel nicht.","a":[["fand"]],"why":"finden – fand – gefunden."},
-    {"id":"prt-03","type":"gap","level":"B1","q":"Wir ___ (sein) müde, denn wir ___ (haben) viel Arbeit.","a":[["waren"],["hatten"]],"why":"sein → waren ; haben → hatten."},
-    {"id":"prt-04","type":"gap","level":"B1","q":"Der Kaiser ___ (züchten) Hühner und ___ (arbeiten) nie.","a":[["züchtete"],["arbeitete"]],"why":"Verbes faibles en -t : -e- de liaison → züchtete, arbeitete."},
-    {"id":"prt-05","type":"mcq","level":"B1","q":"„Odoaker ___ mit seinem Neffen nach Rom.“","options":["kommte","kam","kamte","kommt"],"a":1,"why":"kommen – kam – gekommen (fort, sans terminaison à er)."},
-    {"id":"prt-06","type":"gap","level":"B1","q":"Sie ___ (gehen) nach Hause und ___ (schreiben) einen Brief.","a":[["ging"],["schrieb"]],"why":"gehen – ging ; schreiben – schrieb."},
-    {"id":"prt-07","type":"transform","level":"B2","task":"Mets au Präteritum.","q":"Rea liebt Ämilian, aber sie soll Cäsar Rupf heiraten.","a":["Rea liebte Ämilian, aber sie sollte Cäsar Rupf heiraten."],"why":"lieben → liebte (faible) ; sollen → sollte (modal)."},
-    {"id":"prt-08","type":"transform","level":"B2","task":"Mets au Präteritum.","q":"Der Präfekt bringt schlechte Nachrichten, doch Romulus weiß schon alles.","a":["Der Präfekt brachte schlechte Nachrichten, doch Romulus wusste schon alles."],"why":"bringen → brachte, wissen → wusste (mixtes)."},
-    {"id":"prt-09","type":"error","level":"B2","q":"Als der Krieg begann, fliehte die Familie.","a":["Als der Krieg begann, floh die Familie."],"why":"fliehen est fort : fliehen – floh – ist geflohen."},
-    {"id":"prt-10","type":"classify","level":"B2","q":"Faible, fort ou mixte ?","cats":["faible","fort","mixte"],"items":[["sagen","faible"],["öffnen","faible"],["sprechen","fort"],["bleiben","fort"],["nennen","mixte"],["denken","mixte"],["bringen","mixte"],["treffen","fort"]],"why":"Mixte = voyelle change + -te (nannte, dachte, brachte). Fort = voyelle change, pas de -te (sprach, blieb, traf)."},
-    {"id":"prt-11","type":"gap","level":"C1","q":"Der Untergang des Reiches ___ (gelten) als unvermeidlich; niemand ___ (begreifen), dass der Kaiser ihn herbeiführen ___ (wollen).","a":[["galt"],["begriff"],["wollte"]],"why":"gelten – galt ; begreifen – begriff ; wollen – wollte (verbe conjugué à la fin de la subordonnée)."},
-    {"id":"prt-12","type":"error","level":"C1","q":"Er verschwand, ohne dass jemand es merkte, und hinterliß keinen Brief.","a":["Er verschwand, ohne dass jemand es merkte, und hinterließ keinen Brief.","Er verschwand, ohne dass jemand es merkte, und hinterliess keinen Brief."],"why":"hinterlassen – hinterließ – hinterlassen."}
-  ]
+ "id": "praeteritum",
+ "module": "verbes",
+ "title": "Präteritum",
+ "summary": "Le temps du récit écrit : er dachte, er fand, sie wurde.",
+ "rule": [
+  {
+   "p": "Le **Präteritum** est le temps du **récit écrit** (romans, résumés au passé, comptes rendus). À l'oral, on utilise surtout le Perfekt — sauf pour **sein, haben, werden** et les **modaux** (war, hatte, wurde, konnte), qu'on emploie aussi à l'oral."
+  },
+  {
+   "h": "Verbes faibles : radical + -te"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "sagen",
+     "arbeiten",
+     "terminaisons"
+    ],
+    "rows": [
+     [
+      "ich",
+      "sagte",
+      "arbeit**e**te",
+      "-te"
+     ],
+     [
+      "du",
+      "sagtest",
+      "arbeitetest",
+      "-test"
+     ],
+     [
+      "er/sie/es",
+      "sagte",
+      "arbeitete",
+      "-te"
+     ],
+     [
+      "wir",
+      "sagten",
+      "arbeiteten",
+      "-ten"
+     ],
+     [
+      "ihr",
+      "sagtet",
+      "arbeitetet",
+      "-tet"
+     ],
+     [
+      "sie/Sie",
+      "sagten",
+      "arbeiteten",
+      "-ten"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Verbes forts : radical modifié, pas de terminaison à ich/er"
+  },
+  {
+   "table": {
+    "head": [
+     "Infinitif",
+     "Präteritum (er)",
+     "Infinitif",
+     "Präteritum (er)"
+    ],
+    "rows": [
+     [
+      "finden",
+      "fand",
+      "gehen",
+      "ging"
+     ],
+     [
+      "sprechen",
+      "sprach",
+      "kommen",
+      "kam"
+     ],
+     [
+      "schreiben",
+      "schrieb",
+      "bleiben",
+      "blieb"
+     ],
+     [
+      "nehmen",
+      "nahm",
+      "stehen",
+      "stand"
+     ],
+     [
+      "sein",
+      "war",
+      "werden",
+      "wurde"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Verbes mixtes : changement de voyelle + -te"
+  },
+  {
+   "p": "denken → **dachte**, bringen → **brachte**, kennen → **kannte**, nennen → **nannte**, wissen → **wusste**."
+  },
+  {
+   "tip": "À la 1re et 3e personne du singulier, les verbes forts n'ont **pas** de terminaison : ich fand, er fand (pas ~~er fande~~)."
+  },
+  {
+   "ex": [
+    "Romulus züchtete Hühner, während das Reich zerfiel. — Romulus élevait des poules pendant que l'empire s'effondrait.",
+    "Odoaker kam nicht als Feind. — Odoacre ne venait pas en ennemi."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "prt-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Gestern ___ (denken) ich lange an den Test.",
+   "a": [
+    [
+     "dachte"
+    ]
+   ],
+   "why": "denken est un verbe mixte : dachte.",
+   "task": "Conjugue le verbe entre parenthèses au Präteritum."
+  },
+  {
+   "id": "prt-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Er ___ (finden) den Schlüssel nicht.",
+   "a": [
+    [
+     "fand"
+    ]
+   ],
+   "why": "finden – fand – gefunden.",
+   "task": "Conjugue le verbe entre parenthèses au Präteritum."
+  },
+  {
+   "id": "prt-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Wir ___ (sein) müde, denn wir ___ (haben) viel Arbeit.",
+   "a": [
+    [
+     "waren"
+    ],
+    [
+     "hatten"
+    ]
+   ],
+   "why": "sein → waren ; haben → hatten.",
+   "task": "Conjugue le verbe entre parenthèses au Präteritum (2 trous)."
+  },
+  {
+   "id": "prt-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "Der Kaiser ___ (züchten) Hühner und ___ (arbeiten) nie.",
+   "a": [
+    [
+     "züchtete"
+    ],
+    [
+     "arbeitete"
+    ]
+   ],
+   "why": "Verbes faibles en -t : -e- de liaison → züchtete, arbeitete.",
+   "task": "Conjugue le verbe entre parenthèses au Präteritum (2 trous)."
+  },
+  {
+   "id": "prt-05",
+   "type": "mcq",
+   "level": "B1",
+   "q": "„Odoaker ___ mit seinem Neffen nach Rom.“",
+   "options": [
+    "kommte",
+    "kam",
+    "kamte",
+    "kommt"
+   ],
+   "a": 1,
+   "why": "kommen – kam – gekommen (fort, sans terminaison à er).",
+   "task": "Choisis la bonne forme du verbe au Präteritum."
+  },
+  {
+   "id": "prt-06",
+   "type": "gap",
+   "level": "B1",
+   "q": "Sie ___ (gehen) nach Hause und ___ (schreiben) einen Brief.",
+   "a": [
+    [
+     "ging"
+    ],
+    [
+     "schrieb"
+    ]
+   ],
+   "why": "gehen – ging ; schreiben – schrieb.",
+   "task": "Conjugue le verbe entre parenthèses au Präteritum (2 trous)."
+  },
+  {
+   "id": "prt-07",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au Präteritum.",
+   "q": "Rea liebt Ämilian, aber sie soll Cäsar Rupf heiraten.",
+   "a": [
+    "Rea liebte Ämilian, aber sie sollte Cäsar Rupf heiraten."
+   ],
+   "why": "lieben → liebte (faible) ; sollen → sollte (modal)."
+  },
+  {
+   "id": "prt-08",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au Präteritum.",
+   "q": "Der Präfekt bringt schlechte Nachrichten, doch Romulus weiß schon alles.",
+   "a": [
+    "Der Präfekt brachte schlechte Nachrichten, doch Romulus wusste schon alles."
+   ],
+   "why": "bringen → brachte, wissen → wusste (mixtes)."
+  },
+  {
+   "id": "prt-09",
+   "type": "error",
+   "level": "B2",
+   "q": "Als der Krieg begann, fliehte die Familie.",
+   "a": [
+    "Als der Krieg begann, floh die Familie."
+   ],
+   "why": "fliehen est fort : fliehen – floh – ist geflohen.",
+   "task": "Trouve l’erreur (une forme du Präteritum) et réécris la phrase corrigée."
+  },
+  {
+   "id": "prt-10",
+   "type": "classify",
+   "level": "B2",
+   "q": "Faible, fort ou mixte ?",
+   "cats": [
+    "faible",
+    "fort",
+    "mixte"
+   ],
+   "items": [
+    [
+     "sagen",
+     "faible"
+    ],
+    [
+     "öffnen",
+     "faible"
+    ],
+    [
+     "sprechen",
+     "fort"
+    ],
+    [
+     "bleiben",
+     "fort"
+    ],
+    [
+     "nennen",
+     "mixte"
+    ],
+    [
+     "denken",
+     "mixte"
+    ],
+    [
+     "bringen",
+     "mixte"
+    ],
+    [
+     "treffen",
+     "fort"
+    ]
+   ],
+   "why": "Mixte = voyelle change + -te (nannte, dachte, brachte). Fort = voyelle change, pas de -te (sprach, blieb, traf)."
+  },
+  {
+   "id": "prt-11",
+   "type": "gap",
+   "level": "C1",
+   "q": "Der Untergang des Reiches ___ (gelten) als unvermeidlich; niemand ___ (begreifen), dass der Kaiser ihn herbeiführen ___ (wollen).",
+   "a": [
+    [
+     "galt"
+    ],
+    [
+     "begriff"
+    ],
+    [
+     "wollte"
+    ]
+   ],
+   "why": "gelten – galt ; begreifen – begriff ; wollen – wollte (verbe conjugué à la fin de la subordonnée).",
+   "task": "Conjugue le verbe entre parenthèses au Präteritum (3 trous)."
+  },
+  {
+   "id": "prt-12",
+   "type": "error",
+   "level": "C1",
+   "q": "Er verschwand, ohne dass jemand es merkte, und hinterliß keinen Brief.",
+   "a": [
+    "Er verschwand, ohne dass jemand es merkte, und hinterließ keinen Brief.",
+    "Er verschwand, ohne dass jemand es merkte, und hinterliess keinen Brief."
+   ],
+   "why": "hinterlassen – hinterließ – hinterlassen.",
+   "task": "Trouve l’erreur (une forme du Präteritum) et réécris la phrase corrigée."
+  }
+ ]
 }

@@ -1,31 +1,121 @@
 {
-  "title": "Relativsätze",
-  "summary": "der Kaiser, der … / dem … / dessen …; was, wo(r)- + Präposition.",
-  "rule": [
-    {"p": "Das Relativpronomen übernimmt **Genus und Numerus** vom Bezugswort, sein **Kasus** hängt aber von seiner **Funktion im Relativsatz** ab. Verb am Ende, Kommas davor und danach."},
-    {"table": {"head": ["", "m", "f", "n", "Pl."], "rows": [
-      ["Nom.", "der", "die", "das", "die"],
-      ["Akk.", "den", "die", "das", "die"],
-      ["Dat.", "dem", "der", "dem", "**denen**"],
-      ["Gen.", "**dessen**", "**deren**", "**dessen**", "**deren**"]
-    ]}},
-    {"ex": ["Der Kaiser, **der** Hühner züchtet, … (Subjekt → Nom.)", "Der Kaiser, **den** alle verachten, … (Akkusativobjekt → Akk.)", "Der Kaiser, **dem** niemand gehorcht, … (gehorchen + Dat.)", "Der Kaiser, **dessen** Reich zerfällt, … (das Reich des Kaisers → Gen.)", "Der Kaiser, **mit dem** Odoaker spricht, … (Präposition + Relativpronomen)"]},
-    {"h": "was / wo"},
-    {"list": ["**was** nach alles, nichts, etwas, vieles, das (Pronomen), einem neutralen Superlativ oder einem ganzen Satz: Alles, **was** er sagt, ist ironisch. / Er dankt ab, **was** niemand erwartet hat.", "**wo** für einen Ort (die Stadt, **wo** / **in der** er lebt); **wo(r)- + Präposition**, wenn das Bezugswort was/alles ist: Das ist alles, **worüber** er spricht."]},
-    {"tip": "Nach **dessen / deren** wird das folgende Nomen normal dekliniert, ohne Artikel: der Kaiser, dessen **letzte** Hoffnung …"}
-  ],
-  "ex": {
-    "rs-01": {"why": "Subjekt, maskulin → der."},
-    "rs-02": {"why": "Akkusativobjekt, feminin → die."},
-    "rs-03": {"why": "vor + Dat. Plural → denen."},
-    "rs-04": {"why": "helfen + Dat. → dem."},
-    "rs-05": {"why": "Genitiv (das Reich des Kaisers), maskulin → dessen."},
-    "rs-06": {"why": "Genitiv feminin → deren."},
-    "rs-07": {"why": "Nach alles → was."},
-    "rs-08": {"task": "Verbinde mit einem Relativpronomen.", "why": "ihn (Akk. m) → den."},
-    "rs-09": {"task": "Verbinde mit Präposition + Relativpronomen.", "why": "in + Dat. f → in der (oder wo)."},
-    "rs-10": {"why": "jdm geben → Dativ Plural: denen."},
-    "rs-11": {"why": "Relativsatz bezogen auf den ganzen Satz → was; stolz sein auf + Bezugswort das Einzige → worauf."},
-    "rs-12": {"task": "Verbinde mit einem Relativpronomen im Genitiv.", "why": "seine → dessen; das Adjektiv wird stark dekliniert: dessen letzte Hoffnung."}
+ "title": "Relativsätze",
+ "summary": "der Kaiser, der … / dem … / dessen …; was, wo(r)- + Präposition.",
+ "rule": [
+  {
+   "p": "Das Relativpronomen übernimmt **Genus und Numerus** vom Bezugswort, sein **Kasus** hängt aber von seiner **Funktion im Relativsatz** ab. Verb am Ende, Kommas davor und danach."
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "Pl."
+    ],
+    "rows": [
+     [
+      "Nom.",
+      "der",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Akk.",
+      "den",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Dat.",
+      "dem",
+      "der",
+      "dem",
+      "**denen**"
+     ],
+     [
+      "Gen.",
+      "**dessen**",
+      "**deren**",
+      "**dessen**",
+      "**deren**"
+     ]
+    ]
+   }
+  },
+  {
+   "ex": [
+    "Der Kaiser, **der** Hühner züchtet, … (Subjekt → Nom.)",
+    "Der Kaiser, **den** alle verachten, … (Akkusativobjekt → Akk.)",
+    "Der Kaiser, **dem** niemand gehorcht, … (gehorchen + Dat.)",
+    "Der Kaiser, **dessen** Reich zerfällt, … (das Reich des Kaisers → Gen.)",
+    "Der Kaiser, **mit dem** Odoaker spricht, … (Präposition + Relativpronomen)"
+   ]
+  },
+  {
+   "h": "was / wo"
+  },
+  {
+   "list": [
+    "**was** nach alles, nichts, etwas, vieles, das (Pronomen), einem neutralen Superlativ oder einem ganzen Satz: Alles, **was** er sagt, ist ironisch. / Er dankt ab, **was** niemand erwartet hat.",
+    "**wo** für einen Ort (die Stadt, **wo** / **in der** er lebt); **wo(r)- + Präposition**, wenn das Bezugswort was/alles ist: Das ist alles, **worüber** er spricht."
+   ]
+  },
+  {
+   "tip": "Nach **dessen / deren** wird das folgende Nomen normal dekliniert, ohne Artikel: der Kaiser, dessen **letzte** Hoffnung …"
   }
+ ],
+ "ex": {
+  "rs-01": {
+   "why": "Subjekt, maskulin → der.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus)."
+  },
+  "rs-02": {
+   "why": "Akkusativobjekt, feminin → die.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus)."
+  },
+  "rs-03": {
+   "why": "vor + Dat. Plural → denen.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus)."
+  },
+  "rs-04": {
+   "why": "helfen + Dat. → dem.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus)."
+  },
+  "rs-05": {
+   "why": "Genitiv (das Reich des Kaisers), maskulin → dessen.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus)."
+  },
+  "rs-06": {
+   "why": "Genitiv feminin → deren.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus)."
+  },
+  "rs-07": {
+   "why": "Nach alles → was.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus)."
+  },
+  "rs-08": {
+   "task": "Verbinde mit einem Relativpronomen.",
+   "why": "ihn (Akk. m) → den."
+  },
+  "rs-09": {
+   "task": "Verbinde mit Präposition + Relativpronomen.",
+   "why": "in + Dat. f → in der (oder wo)."
+  },
+  "rs-10": {
+   "why": "jdm geben → Dativ Plural: denen.",
+   "task": "Finde den Fehler (ein Relativpronomen) und schreib den Satz richtig."
+  },
+  "rs-11": {
+   "why": "Relativsatz bezogen auf den ganzen Satz → was; stolz sein auf + Bezugswort das Einzige → worauf.",
+   "task": "Setze das passende Relativpronomen ein (Genus und Kasus) (2 Lücken)."
+  },
+  "rs-12": {
+   "task": "Verbinde mit einem Relativpronomen im Genitiv.",
+   "why": "seine → dessen; das Adjektiv wird stark dekliniert: dessen letzte Hoffnung."
+  }
+ }
 }

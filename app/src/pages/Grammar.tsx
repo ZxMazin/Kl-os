@@ -166,7 +166,7 @@ export function GrammarPractice({ id, level }: { id: string; level: Level }) {
     return (
       <div>
         <a className="back" href={`#/grammaire/${t.id}`}>← {t.title}</a>
-        <TheoryPager topic={t} onDone={() => setLearn(false)} intro={`${t.summary} — palier ${level}`} />
+        <TheoryPager topic={t} onDone={() => setLearn(false)} intro={`${t.summary} — ${tr('palier', 'Stufe')} ${level}`} />
       </div>
     );
   return (

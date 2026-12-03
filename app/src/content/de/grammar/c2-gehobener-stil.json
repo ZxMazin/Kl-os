@@ -1,31 +1,126 @@
 {
-  "title": "Konnektoren und Wendungen der gehobenen Sprache",
-  "summary": "insofern als, geschweige denn, es sei denn, wenngleich, ungeachtet, angesichts.",
-  "rule": [
-    {"table": {"head": ["Konnektor", "Kategorie", "Bedeutung", "Beispiel"], "rows": [
-      ["**insofern / insoweit, als**", "kausal / einschränkend", "in dem Maß, wie", "Das Stück ist modern, **insofern als** es Heldentum entlarvt."],
-      ["**geschweige denn**", "aufzählend (negativ)", "und noch viel weniger", "Er kann das Reich nicht verwalten, **geschweige denn** retten."],
-      ["**es sei denn, (dass)**", "konditional (einschränkend)", "außer wenn", "Rom fällt, **es sei denn**, ein Wunder geschieht."],
-      ["**wenngleich / wiewohl**", "konzessiv", "obwohl (gehoben)", "**Wenngleich** er faul wirkt, handelt er konsequent."],
-      ["**zumal (da)**", "kausal", "vor allem weil", "…, **zumal** niemand ihn ernst nimmt."],
-      ["**ungeachtet** + Gen.", "konzessiv", "trotz", "**Ungeachtet** aller Warnungen …"],
-      ["**angesichts** + Gen.", "kausal", "im Hinblick auf", "**Angesichts** der Lage …"],
-      ["**sofern nicht**", "konditional", "außer wenn", "**Sofern nicht** anders angegeben …"],
-      ["**als dass** + Konj. II", "konsekutiv (negativ)", "(nach zu …): so dass nicht", "Er ist zu klug, **als dass** er kämpfen **würde**."],
-      ["**ohne dass** + Konj. II", "modal (irreal)", "und dabei nicht", "Er sprach, **ohne dass** jemand zugehört **hätte**."]
-    ]}},
-    {"tip": "Nach „**es sei denn**“ folgt ein Hauptsatz (Verb auf Position 2) oder „dass“ + Verb am Ende: …, es sei denn, ein Wunder **geschieht** / …, es sei denn, dass ein Wunder **geschieht**."}
-  ],
-  "ex": {
-    "c2gs-01": {"why": "geschweige denn = und noch viel weniger (nach einer Verneinung)."},
-    "c2gs-02": {"why": "es sei denn = außer wenn."},
-    "c2gs-03": {"q": "Der Kaiser ist ein Held, ___ ___ er die Lüge des Heldentums entlarvt. (= in dem Maß, wie)", "why": "insofern, als …"},
-    "c2gs-04": {"q": "___ der drohenden Katastrophe bleibt der Hof erstaunlich ruhig. (= im Hinblick auf)", "why": "angesichts + Genitiv."},
-    "c2gs-05": {"q": "___ aller Einwände hielt er an seinem Plan fest. (= trotz, gehoben)", "why": "ungeachtet + Genitiv (gehoben)."},
-    "c2gs-06": {"task": "Formuliere mit „zu …, als dass“ um (Konjunktiv II).", "why": "zu + Adjektiv, als dass + Konj. II."},
-    "c2gs-07": {"task": "Formuliere mit „wenngleich“ um.", "why": "wenngleich = obwohl (gehoben), Verb am Ende."},
-    "c2gs-08": {"why": "Gehobene Sprache: ohne dass + Konjunktiv II (die Handlung hat nicht stattgefunden)."},
-    "c2gs-09": {"q": "Welche Kategorie?", "why": "Siehe Tabelle der Lerneinheit."},
-    "c2gs-10": {"why": "insofern als = in dem Maß, wie."}
+ "title": "Konnektoren und Wendungen der gehobenen Sprache",
+ "summary": "insofern als, geschweige denn, es sei denn, wenngleich, ungeachtet, angesichts.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Konnektor",
+     "Kategorie",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "**insofern / insoweit, als**",
+      "kausal / einschränkend",
+      "in dem Maß, wie",
+      "Das Stück ist modern, **insofern als** es Heldentum entlarvt."
+     ],
+     [
+      "**geschweige denn**",
+      "aufzählend (negativ)",
+      "und noch viel weniger",
+      "Er kann das Reich nicht verwalten, **geschweige denn** retten."
+     ],
+     [
+      "**es sei denn, (dass)**",
+      "konditional (einschränkend)",
+      "außer wenn",
+      "Rom fällt, **es sei denn**, ein Wunder geschieht."
+     ],
+     [
+      "**wenngleich / wiewohl**",
+      "konzessiv",
+      "obwohl (gehoben)",
+      "**Wenngleich** er faul wirkt, handelt er konsequent."
+     ],
+     [
+      "**zumal (da)**",
+      "kausal",
+      "vor allem weil",
+      "…, **zumal** niemand ihn ernst nimmt."
+     ],
+     [
+      "**ungeachtet** + Gen.",
+      "konzessiv",
+      "trotz",
+      "**Ungeachtet** aller Warnungen …"
+     ],
+     [
+      "**angesichts** + Gen.",
+      "kausal",
+      "im Hinblick auf",
+      "**Angesichts** der Lage …"
+     ],
+     [
+      "**sofern nicht**",
+      "konditional",
+      "außer wenn",
+      "**Sofern nicht** anders angegeben …"
+     ],
+     [
+      "**als dass** + Konj. II",
+      "konsekutiv (negativ)",
+      "(nach zu …): so dass nicht",
+      "Er ist zu klug, **als dass** er kämpfen **würde**."
+     ],
+     [
+      "**ohne dass** + Konj. II",
+      "modal (irreal)",
+      "und dabei nicht",
+      "Er sprach, **ohne dass** jemand zugehört **hätte**."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Nach „**es sei denn**“ folgt ein Hauptsatz (Verb auf Position 2) oder „dass“ + Verb am Ende: …, es sei denn, ein Wunder **geschieht** / …, es sei denn, dass ein Wunder **geschieht**."
   }
+ ],
+ "ex": {
+  "c2gs-01": {
+   "why": "geschweige denn = und noch viel weniger (nach einer Verneinung).",
+   "task": "Wähle den passenden Konnektor (gehobene Sprache)."
+  },
+  "c2gs-02": {
+   "why": "es sei denn = außer wenn.",
+   "task": "Wähle den passenden Konnektor (gehobene Sprache)."
+  },
+  "c2gs-03": {
+   "q": "Der Kaiser ist ein Held, ___ ___ er die Lüge des Heldentums entlarvt. (= in dem Maß, wie)",
+   "why": "insofern, als …",
+   "task": "Setze den zweiteiligen Konnektor ein, der zum Hinweis passt (2 Lücken)."
+  },
+  "c2gs-04": {
+   "q": "___ der drohenden Katastrophe bleibt der Hof erstaunlich ruhig. (= im Hinblick auf)",
+   "why": "angesichts + Genitiv.",
+   "task": "Setze die gehobene Präposition (+ Genitiv) ein, die zum Hinweis passt."
+  },
+  "c2gs-05": {
+   "q": "___ aller Einwände hielt er an seinem Plan fest. (= trotz, gehoben)",
+   "why": "ungeachtet + Genitiv (gehoben).",
+   "task": "Setze die gehobene Präposition (+ Genitiv) ein, die zum Hinweis passt."
+  },
+  "c2gs-06": {
+   "task": "Formuliere mit „zu …, als dass“ um (Konjunktiv II).",
+   "why": "zu + Adjektiv, als dass + Konj. II."
+  },
+  "c2gs-07": {
+   "task": "Formuliere mit „wenngleich“ um.",
+   "why": "wenngleich = obwohl (gehoben), Verb am Ende."
+  },
+  "c2gs-08": {
+   "why": "Gehobene Sprache: ohne dass + Konjunktiv II (die Handlung hat nicht stattgefunden).",
+   "task": "Finde den Fehler (Modus des Verbs nach „ohne dass“ in der Vergangenheit) und schreib den Satz richtig."
+  },
+  "c2gs-09": {
+   "q": "Welche Kategorie?",
+   "why": "Siehe Tabelle der Lerneinheit."
+  },
+  "c2gs-10": {
+   "why": "insofern als = in dem Maß, wie.",
+   "task": "Wähle den passenden Konnektor (gehobene Sprache)."
+  }
+ }
 }

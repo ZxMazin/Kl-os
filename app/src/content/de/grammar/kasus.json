@@ -1,37 +1,166 @@
 {
-  "title": "Die vier Fälle: Artikel und Pronomen",
-  "summary": "Nominativ, Akkusativ, Dativ, Genitiv — Artikel, Personal- und Possessivpronomen.",
-  "rule": [
-    {"table": {"head": ["Fall", "Funktion / Frage", "m", "f", "n", "Plural"], "rows": [
-      ["Nominativ", "Subjekt — wer? was?", "der / ein", "die / eine", "das / ein", "die / —"],
-      ["Akkusativ", "direktes Objekt — wen? was?", "**den / einen**", "die / eine", "das / ein", "die / —"],
-      ["Dativ", "indirektes Objekt — wem?", "**dem / einem**", "**der / einer**", "**dem / einem**", "**den** / — (+ **-n** am Nomen)"],
-      ["Genitiv", "Attribut — wessen?", "**des / eines** (+ -s/-es)", "der / einer", "des / eines (+ -s/-es)", "der / —"]
-    ]}},
-    {"p": "Im Akkusativ ändert sich nur das **Maskulinum**. Im **Dativ Plural** bekommt das Nomen ein **-n** (mit den Kinder**n**), außer es endet schon auf -n oder -s (den Autos)."},
-    {"h": "Personalpronomen"},
-    {"table": {"head": ["Nom.", "ich", "du", "er", "sie", "es", "wir", "ihr", "sie/Sie"], "rows": [
-      ["Akk.", "mich", "dich", "**ihn**", "sie", "es", "uns", "euch", "sie/Sie"],
-      ["Dat.", "mir", "dir", "**ihm**", "**ihr**", "ihm", "uns", "euch", "**ihnen**/Ihnen"]
-    ]}},
-    {"h": "Wichtige Verben mit Dativ"},
-    {"p": "helfen, danken, gefallen, gehören, folgen, antworten, glauben (jdm), gratulieren, vertrauen, widersprechen, sich unterwerfen (jdm): Er hilft **dem** Kaiser. Odoaker will sich **ihm** unterwerfen."},
-    {"h": "N-Deklination (schwache Maskulina)"},
-    {"p": "Einige Maskulina bekommen in allen Fällen außer dem Nominativ Singular **-(e)n**: der Mensch → den/dem/des Mensch**en**; der Junge, der Kollege, der Student, der Präsident, der Held, der Herr (dem Herr**n**), der Name (des Namens)."},
-    {"ex": ["Der Kaiser gibt **dem Präfekten** (Dat.) **einen Befehl** (Akk.).", "Das ist die Tochter **des Kaisers** (Gen.)."]}
-  ],
-  "ex": {
-    "ks-01": {"why": "Direktes Objekt, maskulin → Akkusativ: den."},
-    "ks-02": {"why": "helfen + Dativ; Dativ feminin: der."},
-    "ks-03": {"why": "Genitiv neutrum: des Stück(e)s."},
-    "ks-04": {"why": "Dativ Plural: den Kindern; direktes Objekt neutrum: ein Buch."},
-    "ks-05": {"why": "kennen + Akk. → ihn; jdm schreiben → Dat. → ihm."},
-    "ks-06": {"q": "„Das Haus gehört ___.“ (sie, Singular)", "why": "gehören + Dativ; sie → ihr."},
-    "ks-07": {"why": "Indirektes Objekt im Dativ (dem) + N-Deklination: dem Präfekten."},
-    "ks-08": {"q": "Welcher Fall? „Ich danke dem Lehrer“ usw.", "why": "danken, folgen, gefallen + Dat.; fragen, besuchen + Akk."},
-    "ks-09": {"why": "mit + Dat. → seinem Neffen (N-Deklination); Genitiv → des Germanenfürsten."},
-    "ks-10": {"why": "N-Deklination: den Herrn (Akk.), meinem Kollegen (Dat.)."},
-    "ks-11": {"why": "sich jdm unterwerfen → Dativ: dem Kaiser."},
-    "ks-12": {"why": "misstrauen, widersprechen + Dativ."}
+ "title": "Die vier Fälle: Artikel und Pronomen",
+ "summary": "Nominativ, Akkusativ, Dativ, Genitiv — Artikel, Personal- und Possessivpronomen.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Fall",
+     "Funktion / Frage",
+     "m",
+     "f",
+     "n",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "Subjekt — wer? was?",
+      "der / ein",
+      "die / eine",
+      "das / ein",
+      "die / —"
+     ],
+     [
+      "Akkusativ",
+      "direktes Objekt — wen? was?",
+      "**den / einen**",
+      "die / eine",
+      "das / ein",
+      "die / —"
+     ],
+     [
+      "Dativ",
+      "indirektes Objekt — wem?",
+      "**dem / einem**",
+      "**der / einer**",
+      "**dem / einem**",
+      "**den** / — (+ **-n** am Nomen)"
+     ],
+     [
+      "Genitiv",
+      "Attribut — wessen?",
+      "**des / eines** (+ -s/-es)",
+      "der / einer",
+      "des / eines (+ -s/-es)",
+      "der / —"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Im Akkusativ ändert sich nur das **Maskulinum**. Im **Dativ Plural** bekommt das Nomen ein **-n** (mit den Kinder**n**), außer es endet schon auf -n oder -s (den Autos)."
+  },
+  {
+   "h": "Personalpronomen"
+  },
+  {
+   "table": {
+    "head": [
+     "Nom.",
+     "ich",
+     "du",
+     "er",
+     "sie",
+     "es",
+     "wir",
+     "ihr",
+     "sie/Sie"
+    ],
+    "rows": [
+     [
+      "Akk.",
+      "mich",
+      "dich",
+      "**ihn**",
+      "sie",
+      "es",
+      "uns",
+      "euch",
+      "sie/Sie"
+     ],
+     [
+      "Dat.",
+      "mir",
+      "dir",
+      "**ihm**",
+      "**ihr**",
+      "ihm",
+      "uns",
+      "euch",
+      "**ihnen**/Ihnen"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Wichtige Verben mit Dativ"
+  },
+  {
+   "p": "helfen, danken, gefallen, gehören, folgen, antworten, glauben (jdm), gratulieren, vertrauen, widersprechen, sich unterwerfen (jdm): Er hilft **dem** Kaiser. Odoaker will sich **ihm** unterwerfen."
+  },
+  {
+   "h": "N-Deklination (schwache Maskulina)"
+  },
+  {
+   "p": "Einige Maskulina bekommen in allen Fällen außer dem Nominativ Singular **-(e)n**: der Mensch → den/dem/des Mensch**en**; der Junge, der Kollege, der Student, der Präsident, der Held, der Herr (dem Herr**n**), der Name (des Namens)."
+  },
+  {
+   "ex": [
+    "Der Kaiser gibt **dem Präfekten** (Dat.) **einen Befehl** (Akk.).",
+    "Das ist die Tochter **des Kaisers** (Gen.)."
+   ]
   }
+ ],
+ "ex": {
+  "ks-01": {
+   "why": "Direktes Objekt, maskulin → Akkusativ: den.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus."
+  },
+  "ks-02": {
+   "why": "helfen + Dativ; Dativ feminin: der.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus."
+  },
+  "ks-03": {
+   "why": "Genitiv neutrum: des Stück(e)s.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus."
+  },
+  "ks-04": {
+   "why": "Dativ Plural: den Kindern; direktes Objekt neutrum: ein Buch.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus (2 Lücken)."
+  },
+  "ks-05": {
+   "why": "kennen + Akk. → ihn; jdm schreiben → Dat. → ihm.",
+   "task": "Setze das passende Pronomen im richtigen Kasus ein (2 Lücken)."
+  },
+  "ks-06": {
+   "q": "„Das Haus gehört ___.“ (sie, Singular)",
+   "why": "gehören + Dativ; sie → ihr.",
+   "task": "Wähle das Pronomen im richtigen Kasus."
+  },
+  "ks-07": {
+   "why": "Indirektes Objekt im Dativ (dem) + N-Deklination: dem Präfekten.",
+   "task": "Finde den Fehler (ein Kasus (Artikel oder Endung)) und schreib den Satz richtig."
+  },
+  "ks-08": {
+   "q": "Welcher Fall? „Ich danke dem Lehrer“ usw.",
+   "why": "danken, folgen, gefallen + Dat.; fragen, besuchen + Akk."
+  },
+  "ks-09": {
+   "why": "mit + Dat. → seinem Neffen (N-Deklination); Genitiv → des Germanenfürsten.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus (2 Lücken)."
+  },
+  "ks-10": {
+   "why": "N-Deklination: den Herrn (Akk.), meinem Kollegen (Dat.).",
+   "task": "Setze die Begleiter in Klammern in den richtigen Kasus (Akkusativ / Dativ) (2 Lücken)."
+  },
+  "ks-11": {
+   "why": "sich jdm unterwerfen → Dativ: dem Kaiser.",
+   "task": "Finde den Fehler (ein Kasus (Artikel oder Endung)) und schreib den Satz richtig."
+  },
+  "ks-12": {
+   "why": "misstrauen, widersprechen + Dativ.",
+   "task": "Setze die Begleiter in Klammern in den Dativ (beide Verben verlangen ihn) (2 Lücken)."
+  }
+ }
 }

@@ -1,35 +1,240 @@
 {
-  "id": "konjunktiv-2",
-  "module": "verbes",
-  "title": "Konjunktiv II",
-  "summary": "Irréel, souhait, politesse : wäre, hätte, würde + Inf., wäre gekommen.",
-  "rule": [
-    {"p": "Le Konjunktiv II exprime l'**irréel** (hypothèse, condition, souhait) et la **politesse**."},
-    {"h": "Présent (irréel du présent)"},
-    {"table": {"head": ["", "sein", "haben", "werden", "können", "verbes forts courants"], "rows": [
-      ["ich/er", "wäre", "hätte", "würde", "könnte", "käme, ginge, wüsste, gäbe, ließe"],
-      ["du", "wärst", "hättest", "würdest", "könntest", "kämst"],
-      ["wir/sie", "wären", "hätten", "würden", "könnten", "kämen"]
-    ]}},
-    {"p": "Pour la plupart des autres verbes : **würde + infinitif** (Ich würde gern reisen). Formation des formes synthétiques : Präteritum + Umlaut si possible (kam → käme, war → wäre)."},
-    {"h": "Passé (irréel du passé)"},
-    {"p": "**wäre / hätte + Partizip II** : Wenn er gekämpft **hätte**, **wäre** Rom nicht untergegangen. Avec un modal : hätte + infinitif + modal (Er hätte kämpfen **müssen**)."},
-    {"h": "Emplois"},
-    {"list": ["Condition irréelle : Wenn ich Zeit **hätte**, **würde** ich mehr lesen. / Hätte ich Zeit, würde ich mehr lesen. (sans wenn : verbe en tête)", "Souhait : Wenn ich doch Kaiser **wäre**! / Wäre ich doch …!", "Comparaison irréelle : Er tut so, **als ob** er nichts **wüsste**. / …, **als wüsste** er nichts.", "Politesse : **Könnten** Sie mir helfen? **Hätten** Sie Zeit?", "Conseil : An deiner Stelle **würde** ich … / Du **solltest** …"]},
-    {"tip": "Dans la proposition en « wenn », évite « würde » avec sein, haben et les modaux : Wenn ich Zeit **hätte** (pas ~~haben würde~~)."}
-  ],
-  "exercises": [
-    {"id":"k2-01","type":"gap","level":"B1","q":"Wenn ich mehr Zeit ___ (haben), ___ ich mehr lesen.","a":[["hätte"],["würde"]],"why":"Irréel du présent : wenn + hätte, principale avec würde + Inf."},
-    {"id":"k2-02","type":"gap","level":"B1","q":"___ (können) Sie mir bitte helfen?","a":[["Könnten"]],"why":"Politesse : Konjunktiv II des modaux → könnten."},
-    {"id":"k2-03","type":"gap","level":"B1","q":"Wenn ich Kaiser ___ (sein), ___ (gehen) ich nie in den Krieg.","a":[["wäre"],["ginge","würde"]],"why":"sein → wäre ; gehen → ginge (ou würde … gehen)."},
-    {"id":"k2-04","type":"mcq","level":"B1","q":"„An deiner Stelle ___ ich früher anfangen.“","options":["werde","würde","wurde","wäre"],"a":1,"why":"Conseil : würde + infinitif. (wurde = Präteritum, pas de Umlaut !)"},
-    {"id":"k2-05","type":"transform","level":"B2","task":"Exprime l'irréel : commence par « Wenn … ».","q":"Ich habe kein Geld. Ich kaufe das Haus nicht.","a":["Wenn ich Geld hätte, würde ich das Haus kaufen.","Wenn ich Geld hätte, kaufte ich das Haus."],"why":"La réalité est niée : pas d'argent → « wenn ich Geld hätte ». "},
-    {"id":"k2-06","type":"transform","level":"B2","task":"Mets à l'irréel du passé.","q":"Wenn er kämpft, geht Rom nicht unter.","a":["Wenn er gekämpft hätte, wäre Rom nicht untergegangen."],"why":"hätte gekämpft ; untergehen (changement d'état) → wäre untergegangen."},
-    {"id":"k2-07","type":"gap","level":"B2","q":"Er tut so, als ob er nichts ___ (wissen).","a":[["wüsste"]],"why":"als ob + Konjunktiv II : wüsste."},
-    {"id":"k2-08","type":"transform","level":"B2","task":"Réécris sans « als ob » (als + verbe).","q":"Er tut so, als ob er nichts wüsste.","a":["Er tut so, als wüsste er nichts."],"why":"als + verbe conjugué directement après : als wüsste er."},
-    {"id":"k2-09","type":"error","level":"B2","q":"Wenn ich das gewusst haben würde, wäre ich gekommen.","a":["Wenn ich das gewusst hätte, wäre ich gekommen."],"why":"Irréel du passé : hätte + Partizip II."},
-    {"id":"k2-10","type":"transform","level":"C1","task":"Supprime « wenn » (verbe en tête).","q":"Wenn der Kaiser sich gewehrt hätte, wäre alles anders gekommen.","a":["Hätte der Kaiser sich gewehrt, wäre alles anders gekommen.","Hätte sich der Kaiser gewehrt, wäre alles anders gekommen."],"why":"Sans « wenn », le verbe conjugué passe en tête de la subordonnée."},
-    {"id":"k2-11","type":"gap","level":"C1","q":"Er ___ das Reich retten ___ (können, irréel du passé), aber er wollte nicht.","a":[["hätte"],["können"]],"why":"Modal au passé du Konj. II : hätte + Inf. + Inf. du modal (double infinitif)."},
-    {"id":"k2-12","type":"mcq","level":"C1","q":"„Beinahe ___ er den Thron verloren.“","options":["hat","hätte","würde","wäre"],"a":1,"why":"beinahe / fast + Konj. II passé : l'événement n'a pas eu lieu → hätte … verloren."}
-  ]
+ "id": "konjunktiv-2",
+ "module": "verbes",
+ "title": "Konjunktiv II",
+ "summary": "Irréel, souhait, politesse : wäre, hätte, würde + Inf., wäre gekommen.",
+ "rule": [
+  {
+   "p": "Le Konjunktiv II exprime l'**irréel** (hypothèse, condition, souhait) et la **politesse**."
+  },
+  {
+   "h": "Présent (irréel du présent)"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "sein",
+     "haben",
+     "werden",
+     "können",
+     "verbes forts courants"
+    ],
+    "rows": [
+     [
+      "ich/er",
+      "wäre",
+      "hätte",
+      "würde",
+      "könnte",
+      "käme, ginge, wüsste, gäbe, ließe"
+     ],
+     [
+      "du",
+      "wärst",
+      "hättest",
+      "würdest",
+      "könntest",
+      "kämst"
+     ],
+     [
+      "wir/sie",
+      "wären",
+      "hätten",
+      "würden",
+      "könnten",
+      "kämen"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Pour la plupart des autres verbes : **würde + infinitif** (Ich würde gern reisen). Formation des formes synthétiques : Präteritum + Umlaut si possible (kam → käme, war → wäre)."
+  },
+  {
+   "h": "Passé (irréel du passé)"
+  },
+  {
+   "p": "**wäre / hätte + Partizip II** : Wenn er gekämpft **hätte**, **wäre** Rom nicht untergegangen. Avec un modal : hätte + infinitif + modal (Er hätte kämpfen **müssen**)."
+  },
+  {
+   "h": "Emplois"
+  },
+  {
+   "list": [
+    "Condition irréelle : Wenn ich Zeit **hätte**, **würde** ich mehr lesen. / Hätte ich Zeit, würde ich mehr lesen. (sans wenn : verbe en tête)",
+    "Souhait : Wenn ich doch Kaiser **wäre**! / Wäre ich doch …!",
+    "Comparaison irréelle : Er tut so, **als ob** er nichts **wüsste**. / …, **als wüsste** er nichts.",
+    "Politesse : **Könnten** Sie mir helfen? **Hätten** Sie Zeit?",
+    "Conseil : An deiner Stelle **würde** ich … / Du **solltest** …"
+   ]
+  },
+  {
+   "tip": "Dans la proposition en « wenn », évite « würde » avec sein, haben et les modaux : Wenn ich Zeit **hätte** (pas ~~haben würde~~)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "k2-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Wenn ich mehr Zeit ___ (haben), ___ ich mehr lesen.",
+   "a": [
+    [
+     "hätte"
+    ],
+    [
+     "würde"
+    ]
+   ],
+   "why": "Irréel du présent : wenn + hätte, principale avec würde + Inf.",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv II (2 trous)."
+  },
+  {
+   "id": "k2-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "___ (können) Sie mir bitte helfen?",
+   "a": [
+    [
+     "Könnten"
+    ]
+   ],
+   "why": "Politesse : Konjunktiv II des modaux → könnten.",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv II."
+  },
+  {
+   "id": "k2-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Wenn ich Kaiser ___ (sein), ___ (gehen) ich nie in den Krieg.",
+   "a": [
+    [
+     "wäre"
+    ],
+    [
+     "ginge",
+     "würde"
+    ]
+   ],
+   "why": "sein → wäre ; gehen → ginge (ou würde … gehen).",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv II (2 trous)."
+  },
+  {
+   "id": "k2-04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "„An deiner Stelle ___ ich früher anfangen.“",
+   "options": [
+    "werde",
+    "würde",
+    "wurde",
+    "wäre"
+   ],
+   "a": 1,
+   "why": "Conseil : würde + infinitif. (wurde = Präteritum, pas de Umlaut !)",
+   "task": "Choisis la bonne forme du verbe au Konjunktiv II."
+  },
+  {
+   "id": "k2-05",
+   "type": "transform",
+   "level": "B2",
+   "task": "Exprime l'irréel : commence par « Wenn … ».",
+   "q": "Ich habe kein Geld. Ich kaufe das Haus nicht.",
+   "a": [
+    "Wenn ich Geld hätte, würde ich das Haus kaufen.",
+    "Wenn ich Geld hätte, kaufte ich das Haus."
+   ],
+   "why": "La réalité est niée : pas d'argent → « wenn ich Geld hätte ». "
+  },
+  {
+   "id": "k2-06",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets à l'irréel du passé.",
+   "q": "Wenn er kämpft, geht Rom nicht unter.",
+   "a": [
+    "Wenn er gekämpft hätte, wäre Rom nicht untergegangen."
+   ],
+   "why": "hätte gekämpft ; untergehen (changement d'état) → wäre untergegangen."
+  },
+  {
+   "id": "k2-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "Er tut so, als ob er nichts ___ (wissen).",
+   "a": [
+    [
+     "wüsste"
+    ]
+   ],
+   "why": "als ob + Konjunktiv II : wüsste.",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv II."
+  },
+  {
+   "id": "k2-08",
+   "type": "transform",
+   "level": "B2",
+   "task": "Réécris sans « als ob » (als + verbe).",
+   "q": "Er tut so, als ob er nichts wüsste.",
+   "a": [
+    "Er tut so, als wüsste er nichts."
+   ],
+   "why": "als + verbe conjugué directement après : als wüsste er."
+  },
+  {
+   "id": "k2-09",
+   "type": "error",
+   "level": "B2",
+   "q": "Wenn ich das gewusst haben würde, wäre ich gekommen.",
+   "a": [
+    "Wenn ich das gewusst hätte, wäre ich gekommen."
+   ],
+   "why": "Irréel du passé : hätte + Partizip II.",
+   "task": "Trouve l’erreur (une forme du Konjunktiv II) et réécris la phrase corrigée."
+  },
+  {
+   "id": "k2-10",
+   "type": "transform",
+   "level": "C1",
+   "task": "Supprime « wenn » (verbe en tête).",
+   "q": "Wenn der Kaiser sich gewehrt hätte, wäre alles anders gekommen.",
+   "a": [
+    "Hätte der Kaiser sich gewehrt, wäre alles anders gekommen.",
+    "Hätte sich der Kaiser gewehrt, wäre alles anders gekommen."
+   ],
+   "why": "Sans « wenn », le verbe conjugué passe en tête de la subordonnée."
+  },
+  {
+   "id": "k2-11",
+   "type": "gap",
+   "level": "C1",
+   "q": "Er ___ das Reich retten ___ (können, irréel du passé), aber er wollte nicht.",
+   "a": [
+    [
+     "hätte"
+    ],
+    [
+     "können"
+    ]
+   ],
+   "why": "Modal au passé du Konj. II : hätte + Inf. + Inf. du modal (double infinitif).",
+   "task": "Mets le Konjunktiv II du passé avec un verbe de modalité : hätte + infinitif + können (2 trous)."
+  },
+  {
+   "id": "k2-12",
+   "type": "mcq",
+   "level": "C1",
+   "q": "„Beinahe ___ er den Thron verloren.“",
+   "options": [
+    "hat",
+    "hätte",
+    "würde",
+    "wäre"
+   ],
+   "a": 1,
+   "why": "beinahe / fast + Konj. II passé : l'événement n'a pas eu lieu → hätte … verloren.",
+   "task": "Choisis l’auxiliaire au Konjunktiv II du passé."
+  }
+ ]
 }

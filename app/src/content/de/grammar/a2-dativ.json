@@ -1,29 +1,122 @@
 {
-  "title": "Der Dativ: die Grundlagen",
-  "summary": "mit dem Bus, bei meiner Oma, Das gefällt mir.",
-  "rule": [
-    {"p": "Der **Dativ** antwortet auf die Frage **wem?**. Man braucht ihn für das indirekte Objekt, nach bestimmten **Präpositionen** und nach bestimmten **Verben**."},
-    {"table": {"head": ["", "m", "f", "n", "Pl."], "rows": [
-      ["Dativ", "dem / einem", "der / einer", "dem / einem", "den / — (+ -n)"],
-      ["Possessiv", "meinem", "meiner", "meinem", "meinen"]
-    ]}},
-    {"p": "**Präpositionen immer mit Dativ**: aus, bei, mit, nach, seit, von, zu (+ gegenüber)."},
-    {"table": {"head": ["Pronomen", "ich", "du", "er", "sie", "es", "wir", "ihr", "sie/Sie"], "rows": [
-      ["Dativ", "mir", "dir", "ihm", "ihr", "ihm", "uns", "euch", "ihnen/Ihnen"]
-    ]}},
-    {"p": "Häufige Verben mit Dativ: **helfen, danken, gefallen, gehören, antworten, schmecken**: Das Buch gefällt **mir**. Ich helfe **dem** Lehrer."},
-    {"ex": ["Ich fahre **mit dem** Bus **zu meiner** Oma.", "Er wohnt **bei seinen** Eltern.", "Wie geht es **dir**? — Danke, **mir** geht es gut."]}
-  ],
-  "ex": {
-    "a2dt-01": {"why": "mit + Dativ → dem Zug."},
-    "a2dt-02": {"why": "nach, zu + Dativ: der Schule, meiner Freundin."},
-    "a2dt-03": {"q": "Wie geht es ___? (du) — Danke, ___ (ich) geht es gut.", "why": "es geht + Dativ: dir, mir."},
-    "a2dt-04": {"q": "„Das Buch gefällt ___.“ (er)", "why": "gefallen + Dativ; er → ihm."},
-    "a2dt-05": {"why": "helfen + Dativ; Plural: den Kindern (+ -n)."},
-    "a2dt-06": {"why": "aus, seit + Dativ."},
-    "a2dt-07": {"why": "mit + Dativ Plural: meinen Freunden (-n)."},
-    "a2dt-08": {"q": "Akkusativ oder Dativ nach der Präposition?", "why": "für, ohne, gegen + Akk.; mit, bei, zu + Dat."},
-    "a2dt-09": {"q": "Wem gehört das Handy? — Es gehört ___. (sie, Singular)", "why": "gehören + Dativ; sie → ihr."},
-    "a2dt-10": {"why": "Dativobjekt vor dem Akkusativobjekt: meiner Mutter Blumen."}
+ "title": "Der Dativ: die Grundlagen",
+ "summary": "mit dem Bus, bei meiner Oma, Das gefällt mir.",
+ "rule": [
+  {
+   "p": "Der **Dativ** antwortet auf die Frage **wem?**. Man braucht ihn für das indirekte Objekt, nach bestimmten **Präpositionen** und nach bestimmten **Verben**."
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "m",
+     "f",
+     "n",
+     "Pl."
+    ],
+    "rows": [
+     [
+      "Dativ",
+      "dem / einem",
+      "der / einer",
+      "dem / einem",
+      "den / — (+ -n)"
+     ],
+     [
+      "Possessiv",
+      "meinem",
+      "meiner",
+      "meinem",
+      "meinen"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "**Präpositionen immer mit Dativ**: aus, bei, mit, nach, seit, von, zu (+ gegenüber)."
+  },
+  {
+   "table": {
+    "head": [
+     "Pronomen",
+     "ich",
+     "du",
+     "er",
+     "sie",
+     "es",
+     "wir",
+     "ihr",
+     "sie/Sie"
+    ],
+    "rows": [
+     [
+      "Dativ",
+      "mir",
+      "dir",
+      "ihm",
+      "ihr",
+      "ihm",
+      "uns",
+      "euch",
+      "ihnen/Ihnen"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Häufige Verben mit Dativ: **helfen, danken, gefallen, gehören, antworten, schmecken**: Das Buch gefällt **mir**. Ich helfe **dem** Lehrer."
+  },
+  {
+   "ex": [
+    "Ich fahre **mit dem** Bus **zu meiner** Oma.",
+    "Er wohnt **bei seinen** Eltern.",
+    "Wie geht es **dir**? — Danke, **mir** geht es gut."
+   ]
   }
+ ],
+ "ex": {
+  "a2dt-01": {
+   "why": "mit + Dativ → dem Zug.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus."
+  },
+  "a2dt-02": {
+   "why": "nach, zu + Dativ: der Schule, meiner Freundin.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus (2 Lücken)."
+  },
+  "a2dt-03": {
+   "q": "Wie geht es ___? (du) — Danke, ___ (ich) geht es gut.",
+   "why": "es geht + Dativ: dir, mir.",
+   "task": "Setze das passende Pronomen im richtigen Kasus ein (2 Lücken)."
+  },
+  "a2dt-04": {
+   "q": "„Das Buch gefällt ___.“ (er)",
+   "why": "gefallen + Dativ; er → ihm.",
+   "task": "Wähle das Personalpronomen im Dativ."
+  },
+  "a2dt-05": {
+   "why": "helfen + Dativ; Plural: den Kindern (+ -n).",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus (2 Lücken)."
+  },
+  "a2dt-06": {
+   "why": "aus, seit + Dativ.",
+   "task": "Setze den Artikel bzw. Begleiter in Klammern in den richtigen Kasus (2 Lücken)."
+  },
+  "a2dt-07": {
+   "why": "mit + Dativ Plural: meinen Freunden (-n).",
+   "task": "Finde den Fehler (ein Kasus (Dativ)) und schreib den Satz richtig."
+  },
+  "a2dt-08": {
+   "q": "Akkusativ oder Dativ nach der Präposition?",
+   "why": "für, ohne, gegen + Akk.; mit, bei, zu + Dat."
+  },
+  "a2dt-09": {
+   "q": "Wem gehört das Handy? — Es gehört ___. (sie, Singular)",
+   "why": "gehören + Dativ; sie → ihr.",
+   "task": "Setze das Pronomen in Klammern in den Dativ."
+  },
+  "a2dt-10": {
+   "why": "Dativobjekt vor dem Akkusativobjekt: meiner Mutter Blumen.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf die Stellung des Verbs."
+  }
+ }
 }

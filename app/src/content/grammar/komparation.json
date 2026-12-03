@@ -1,35 +1,222 @@
 {
-  "id": "komparation",
-  "module": "cas",
-  "title": "Comparatif, superlatif, adjectifs substantivés",
-  "summary": "älter als, am ältesten, der älteste ; der Deutsche, ein Deutscher, das Gute.",
-  "rule": [
-    {"table": {"head": ["Positif", "Comparatif (+ als)", "Superlatif"], "rows": [
-      ["klein", "kleiner", "am kleinsten / der kleinste"],
-      ["alt", "**ä**lter", "am **ä**ltesten (-est après -t, -d, -s, -z)"],
-      ["groß", "größer", "am größten"],
-      ["gut", "**besser**", "am **besten**"],
-      ["viel", "**mehr**", "am **meisten**"],
-      ["gern", "**lieber**", "am **liebsten**"],
-      ["hoch", "**höher**", "am **höchsten**"],
-      ["nah", "**näher**", "am **nächsten**"]
-    ]}},
-    {"p": "Égalité : **so** … **wie** (Er ist so faul wie sein Vater). Inégalité : comparatif + **als** (Odoaker ist klüger **als** der Präfekt)."},
-    {"tip": "Devant un nom, le comparatif et le superlatif se déclinent : ein **älterer** Mann, der **klügste** Plan, mit dem **besseren** Argument."},
-    {"h": "Adjectifs substantivés"},
-    {"p": "Un adjectif employé comme nom prend une **majuscule** mais garde la **déclinaison de l'adjectif** : der Deutsche / ein Deutscher / die Deutschen ; der Angeklagte, der Verwandte, der Bekannte, der Erwachsene."},
-    {"ex": ["Das Gute siegt nicht immer. — Le bien ne triomphe pas toujours.", "etwas **Neues**, nichts **Besonderes**, viel **Interessantes** (après etwas/nichts/viel : neutre fort, majuscule)", "alles **Gute** (après alles : faible)"]}
-  ],
-  "exercises": [
-    {"id":"kp-01","type":"gap","level":"B1","q":"Odoaker ist ___ (klug) ___ der Präfekt.","a":[["klüger"],["als"]],"why":"Comparatif + als ; klug → klüger."},
-    {"id":"kp-02","type":"gap","level":"B1","q":"Romulus isst ___ (gern) Eier als Fleisch. Am ___ (gern) isst er die Eier seiner eigenen Hühner.","a":[["lieber"],["liebsten"]],"why":"gern – lieber – am liebsten."},
-    {"id":"kp-03","type":"gap","level":"B1","q":"Das ist der ___ (gut) Plan von allen.","a":[["beste"]],"why":"Superlatif décliné : der beste Plan."},
-    {"id":"kp-04","type":"mcq","level":"B1","q":"„Rea ist so alt ___ Ämilian.“","options":["als","wie","dann","von"],"a":1,"why":"Égalité : so … wie."},
-    {"id":"kp-05","type":"gap","level":"B2","q":"Er hat einen ___ (alt) Bruder und eine ___ (jung) Schwester.","a":[["älteren"],["jüngere"]],"why":"Comparatif décliné : einen älteren (Akk. m), eine jüngere."},
-    {"id":"kp-06","type":"error","level":"B2","q":"Das ist das interessanteste Buch, das ich je gelesen habe, aber es ist mehr schwer als das andere.","a":["Das ist das interessanteste Buch, das ich je gelesen habe, aber es ist schwerer als das andere."],"why":"Pas de « mehr » + adjectif : schwerer als."},
-    {"id":"kp-07","type":"gap","level":"B2","q":"Der Angeklagt___ wurde freigesprochen. Ein Bekannt___ von mir war im Gericht.","a":[["e"],["er"]],"why":"Adjectifs substantivés : der Angeklagte ; ein Bekannter (déclinaison mixte)."},
-    {"id":"kp-08","type":"gap","level":"B2","q":"Ich wünsche dir alles ___ (gut)! Gibt es etwas ___ (neu)?","a":[["Gute"],["Neues"]],"why":"alles Gute (faible) ; etwas Neues (fort). Majuscule : ce sont des noms."},
-    {"id":"kp-09","type":"error","level":"C1","q":"Die Deutsche lieben Ordnung, sagt ein Deutsche im Stück.","a":["Die Deutschen lieben Ordnung, sagt ein Deutscher im Stück."],"why":"Adjectif substantivé : die Deutschen (pl.) ; ein Deutscher (mixte, Nom. m)."},
-    {"id":"kp-10","type":"transform","level":"C1","task":"Réécris avec « je … desto » (voir aussi la fiche Connecteurs doubles).","q":"Wenn die Lage schlimmer wird, wird der Kaiser ruhiger.","a":["Je schlimmer die Lage wird, desto ruhiger wird der Kaiser.","Je schlimmer die Lage wird, umso ruhiger wird der Kaiser."],"why":"je + comparatif (NS, verbe à la fin), desto + comparatif + verbe (inversion)."}
-  ]
+ "id": "komparation",
+ "module": "cas",
+ "title": "Comparatif, superlatif, adjectifs substantivés",
+ "summary": "älter als, am ältesten, der älteste ; der Deutsche, ein Deutscher, das Gute.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Positif",
+     "Comparatif (+ als)",
+     "Superlatif"
+    ],
+    "rows": [
+     [
+      "klein",
+      "kleiner",
+      "am kleinsten / der kleinste"
+     ],
+     [
+      "alt",
+      "**ä**lter",
+      "am **ä**ltesten (-est après -t, -d, -s, -z)"
+     ],
+     [
+      "groß",
+      "größer",
+      "am größten"
+     ],
+     [
+      "gut",
+      "**besser**",
+      "am **besten**"
+     ],
+     [
+      "viel",
+      "**mehr**",
+      "am **meisten**"
+     ],
+     [
+      "gern",
+      "**lieber**",
+      "am **liebsten**"
+     ],
+     [
+      "hoch",
+      "**höher**",
+      "am **höchsten**"
+     ],
+     [
+      "nah",
+      "**näher**",
+      "am **nächsten**"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Égalité : **so** … **wie** (Er ist so faul wie sein Vater). Inégalité : comparatif + **als** (Odoaker ist klüger **als** der Präfekt)."
+  },
+  {
+   "tip": "Devant un nom, le comparatif et le superlatif se déclinent : ein **älterer** Mann, der **klügste** Plan, mit dem **besseren** Argument."
+  },
+  {
+   "h": "Adjectifs substantivés"
+  },
+  {
+   "p": "Un adjectif employé comme nom prend une **majuscule** mais garde la **déclinaison de l'adjectif** : der Deutsche / ein Deutscher / die Deutschen ; der Angeklagte, der Verwandte, der Bekannte, der Erwachsene."
+  },
+  {
+   "ex": [
+    "Das Gute siegt nicht immer. — Le bien ne triomphe pas toujours.",
+    "etwas **Neues**, nichts **Besonderes**, viel **Interessantes** (après etwas/nichts/viel : neutre fort, majuscule)",
+    "alles **Gute** (après alles : faible)"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "kp-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Odoaker ist ___ (klug) ___ der Präfekt.",
+   "a": [
+    [
+     "klüger"
+    ],
+    [
+     "als"
+    ]
+   ],
+   "why": "Comparatif + als ; klug → klüger.",
+   "task": "Mets l’adjectif entre parenthèses au comparatif ou au superlatif (et ajoute « als » / « wie » si besoin) (2 trous)."
+  },
+  {
+   "id": "kp-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Romulus isst ___ (gern) Eier als Fleisch. Am ___ (gern) isst er die Eier seiner eigenen Hühner.",
+   "a": [
+    [
+     "lieber"
+    ],
+    [
+     "liebsten"
+    ]
+   ],
+   "why": "gern – lieber – am liebsten.",
+   "task": "Mets l’adjectif entre parenthèses au comparatif ou au superlatif (et ajoute « als » / « wie » si besoin) (2 trous)."
+  },
+  {
+   "id": "kp-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Das ist der ___ (gut) Plan von allen.",
+   "a": [
+    [
+     "beste"
+    ]
+   ],
+   "why": "Superlatif décliné : der beste Plan.",
+   "task": "Mets l’adjectif entre parenthèses au comparatif ou au superlatif (et ajoute « als » / « wie » si besoin)."
+  },
+  {
+   "id": "kp-04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "„Rea ist so alt ___ Ämilian.“",
+   "options": [
+    "als",
+    "wie",
+    "dann",
+    "von"
+   ],
+   "a": 1,
+   "why": "Égalité : so … wie.",
+   "task": "Choisis le mot de comparaison (als ou wie)."
+  },
+  {
+   "id": "kp-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "Er hat einen ___ (alt) Bruder und eine ___ (jung) Schwester.",
+   "a": [
+    [
+     "älteren"
+    ],
+    [
+     "jüngere"
+    ]
+   ],
+   "why": "Comparatif décliné : einen älteren (Akk. m), eine jüngere.",
+   "task": "Mets l’adjectif entre parenthèses au comparatif ou au superlatif (et ajoute « als » / « wie » si besoin) (2 trous)."
+  },
+  {
+   "id": "kp-06",
+   "type": "error",
+   "level": "B2",
+   "q": "Das ist das interessanteste Buch, das ich je gelesen habe, aber es ist mehr schwer als das andere.",
+   "a": [
+    "Das ist das interessanteste Buch, das ich je gelesen habe, aber es ist schwerer als das andere."
+   ],
+   "why": "Pas de « mehr » + adjectif : schwerer als.",
+   "task": "Trouve l’erreur (un comparatif ou une forme d’adjectif) et réécris la phrase corrigée."
+  },
+  {
+   "id": "kp-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "Der Angeklagt___ wurde freigesprochen. Ein Bekannt___ von mir war im Gericht.",
+   "a": [
+    [
+     "e"
+    ],
+    [
+     "er"
+    ]
+   ],
+   "why": "Adjectifs substantivés : der Angeklagte ; ein Bekannter (déclinaison mixte).",
+   "task": "Complète la terminaison de l’adjectif employé comme nom (2 trous)."
+  },
+  {
+   "id": "kp-08",
+   "type": "gap",
+   "level": "B2",
+   "q": "Ich wünsche dir alles ___ (gut)! Gibt es etwas ___ (neu)?",
+   "a": [
+    [
+     "Gute"
+    ],
+    [
+     "Neues"
+    ]
+   ],
+   "why": "alles Gute (faible) ; etwas Neues (fort). Majuscule : ce sont des noms.",
+   "task": "Transforme l’adjectif entre parenthèses en nom (majuscule + terminaison) (2 trous)."
+  },
+  {
+   "id": "kp-09",
+   "type": "error",
+   "level": "C1",
+   "q": "Die Deutsche lieben Ordnung, sagt ein Deutsche im Stück.",
+   "a": [
+    "Die Deutschen lieben Ordnung, sagt ein Deutscher im Stück."
+   ],
+   "why": "Adjectif substantivé : die Deutschen (pl.) ; ein Deutscher (mixte, Nom. m).",
+   "task": "Trouve l’erreur (adjectif employé comme nom) et réécris la phrase corrigée."
+  },
+  {
+   "id": "kp-10",
+   "type": "transform",
+   "level": "C1",
+   "task": "Réécris avec « je … desto » (voir aussi la fiche Connecteurs doubles).",
+   "q": "Wenn die Lage schlimmer wird, wird der Kaiser ruhiger.",
+   "a": [
+    "Je schlimmer die Lage wird, desto ruhiger wird der Kaiser.",
+    "Je schlimmer die Lage wird, umso ruhiger wird der Kaiser."
+   ],
+   "why": "je + comparatif (NS, verbe à la fin), desto + comparatif + verbe (inversion)."
+  }
+ ]
 }

@@ -1,42 +1,175 @@
 {
-  "title": "Präteritum",
-  "summary": "Die Zeit des schriftlichen Erzählens: er dachte, er fand, sie wurde.",
-  "rule": [
-    {"p": "Das **Präteritum** ist die Zeit des **schriftlichen Erzählens** (Romane, Zusammenfassungen in der Vergangenheit, Berichte). Mündlich benutzt man meistens das Perfekt — außer bei **sein, haben, werden** und den **Modalverben** (war, hatte, wurde, konnte)."},
-    {"h": "Schwache Verben: Stamm + -te"},
-    {"table": {"head": ["", "sagen", "arbeiten", "Endungen"], "rows": [
-      ["ich", "sagte", "arbeit**e**te", "-te"],
-      ["du", "sagtest", "arbeitetest", "-test"],
-      ["er/sie/es", "sagte", "arbeitete", "-te"],
-      ["wir", "sagten", "arbeiteten", "-ten"],
-      ["ihr", "sagtet", "arbeitetet", "-tet"],
-      ["sie/Sie", "sagten", "arbeiteten", "-ten"]
-    ]}},
-    {"h": "Starke Verben: veränderter Stamm, keine Endung bei ich/er"},
-    {"table": {"head": ["Infinitiv", "Präteritum (er)", "Infinitiv", "Präteritum (er)"], "rows": [
-      ["finden", "fand", "gehen", "ging"],
-      ["sprechen", "sprach", "kommen", "kam"],
-      ["schreiben", "schrieb", "bleiben", "blieb"],
-      ["nehmen", "nahm", "stehen", "stand"],
-      ["sein", "war", "werden", "wurde"]
-    ]}},
-    {"h": "Gemischte Verben: Vokalwechsel + -te"},
-    {"p": "denken → **dachte**, bringen → **brachte**, kennen → **kannte**, nennen → **nannte**, wissen → **wusste**."},
-    {"tip": "In der 1. und 3. Person Singular haben starke Verben **keine** Endung: ich fand, er fand (nicht ~~er fande~~)."},
-    {"ex": ["Romulus züchtete Hühner, während das Reich zerfiel.", "Odoaker kam nicht als Feind."]}
-  ],
-  "ex": {
-    "prt-01": {"why": "denken ist ein gemischtes Verb: dachte."},
-    "prt-02": {"why": "finden – fand – gefunden."},
-    "prt-03": {"why": "sein → waren; haben → hatten."},
-    "prt-04": {"why": "Schwache Verben auf -t: Binde-e → züchtete, arbeitete."},
-    "prt-05": {"why": "kommen – kam – gekommen (stark, keine Endung bei er)."},
-    "prt-06": {"why": "gehen – ging; schreiben – schrieb."},
-    "prt-07": {"task": "Setze ins Präteritum.", "why": "lieben → liebte (schwach); sollen → sollte (Modalverb)."},
-    "prt-08": {"task": "Setze ins Präteritum.", "why": "bringen → brachte, wissen → wusste (gemischt)."},
-    "prt-09": {"why": "fliehen ist stark: fliehen – floh – ist geflohen."},
-    "prt-10": {"q": "Schwach, stark oder gemischt?", "cats": ["schwach", "stark", "gemischt"], "why": "Gemischt = Vokalwechsel + -te (nannte, dachte, brachte). Stark = Vokalwechsel, kein -te (sprach, blieb, traf)."},
-    "prt-11": {"why": "gelten – galt; begreifen – begriff; wollen – wollte (konjugiertes Verb am Ende des Nebensatzes)."},
-    "prt-12": {"why": "hinterlassen – hinterließ – hinterlassen."}
+ "title": "Präteritum",
+ "summary": "Die Zeit des schriftlichen Erzählens: er dachte, er fand, sie wurde.",
+ "rule": [
+  {
+   "p": "Das **Präteritum** ist die Zeit des **schriftlichen Erzählens** (Romane, Zusammenfassungen in der Vergangenheit, Berichte). Mündlich benutzt man meistens das Perfekt — außer bei **sein, haben, werden** und den **Modalverben** (war, hatte, wurde, konnte)."
+  },
+  {
+   "h": "Schwache Verben: Stamm + -te"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "sagen",
+     "arbeiten",
+     "Endungen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "sagte",
+      "arbeit**e**te",
+      "-te"
+     ],
+     [
+      "du",
+      "sagtest",
+      "arbeitetest",
+      "-test"
+     ],
+     [
+      "er/sie/es",
+      "sagte",
+      "arbeitete",
+      "-te"
+     ],
+     [
+      "wir",
+      "sagten",
+      "arbeiteten",
+      "-ten"
+     ],
+     [
+      "ihr",
+      "sagtet",
+      "arbeitetet",
+      "-tet"
+     ],
+     [
+      "sie/Sie",
+      "sagten",
+      "arbeiteten",
+      "-ten"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Starke Verben: veränderter Stamm, keine Endung bei ich/er"
+  },
+  {
+   "table": {
+    "head": [
+     "Infinitiv",
+     "Präteritum (er)",
+     "Infinitiv",
+     "Präteritum (er)"
+    ],
+    "rows": [
+     [
+      "finden",
+      "fand",
+      "gehen",
+      "ging"
+     ],
+     [
+      "sprechen",
+      "sprach",
+      "kommen",
+      "kam"
+     ],
+     [
+      "schreiben",
+      "schrieb",
+      "bleiben",
+      "blieb"
+     ],
+     [
+      "nehmen",
+      "nahm",
+      "stehen",
+      "stand"
+     ],
+     [
+      "sein",
+      "war",
+      "werden",
+      "wurde"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Gemischte Verben: Vokalwechsel + -te"
+  },
+  {
+   "p": "denken → **dachte**, bringen → **brachte**, kennen → **kannte**, nennen → **nannte**, wissen → **wusste**."
+  },
+  {
+   "tip": "In der 1. und 3. Person Singular haben starke Verben **keine** Endung: ich fand, er fand (nicht ~~er fande~~)."
+  },
+  {
+   "ex": [
+    "Romulus züchtete Hühner, während das Reich zerfiel.",
+    "Odoaker kam nicht als Feind."
+   ]
   }
+ ],
+ "ex": {
+  "prt-01": {
+   "why": "denken ist ein gemischtes Verb: dachte.",
+   "task": "Konjugiere das Verb in Klammern im Präteritum."
+  },
+  "prt-02": {
+   "why": "finden – fand – gefunden.",
+   "task": "Konjugiere das Verb in Klammern im Präteritum."
+  },
+  "prt-03": {
+   "why": "sein → waren; haben → hatten.",
+   "task": "Konjugiere das Verb in Klammern im Präteritum (2 Lücken)."
+  },
+  "prt-04": {
+   "why": "Schwache Verben auf -t: Binde-e → züchtete, arbeitete.",
+   "task": "Konjugiere das Verb in Klammern im Präteritum (2 Lücken)."
+  },
+  "prt-05": {
+   "why": "kommen – kam – gekommen (stark, keine Endung bei er).",
+   "task": "Wähle die richtige Verbform im Präteritum."
+  },
+  "prt-06": {
+   "why": "gehen – ging; schreiben – schrieb.",
+   "task": "Konjugiere das Verb in Klammern im Präteritum (2 Lücken)."
+  },
+  "prt-07": {
+   "task": "Setze ins Präteritum.",
+   "why": "lieben → liebte (schwach); sollen → sollte (Modalverb)."
+  },
+  "prt-08": {
+   "task": "Setze ins Präteritum.",
+   "why": "bringen → brachte, wissen → wusste (gemischt)."
+  },
+  "prt-09": {
+   "why": "fliehen ist stark: fliehen – floh – ist geflohen.",
+   "task": "Finde den Fehler (eine Präteritumform) und schreib den Satz richtig."
+  },
+  "prt-10": {
+   "q": "Schwach, stark oder gemischt?",
+   "cats": [
+    "schwach",
+    "stark",
+    "gemischt"
+   ],
+   "why": "Gemischt = Vokalwechsel + -te (nannte, dachte, brachte). Stark = Vokalwechsel, kein -te (sprach, blieb, traf)."
+  },
+  "prt-11": {
+   "why": "gelten – galt; begreifen – begriff; wollen – wollte (konjugiertes Verb am Ende des Nebensatzes).",
+   "task": "Konjugiere das Verb in Klammern im Präteritum (3 Lücken)."
+  },
+  "prt-12": {
+   "why": "hinterlassen – hinterließ – hinterlassen.",
+   "task": "Finde den Fehler (eine Präteritumform) und schreib den Satz richtig."
+  }
+ }
 }

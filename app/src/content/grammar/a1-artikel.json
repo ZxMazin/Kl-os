@@ -1,29 +1,232 @@
 {
-  "id": "a1-artikel",
-  "module": "bases",
-  "title": "Articles, genre et accusatif",
-  "summary": "der/die/das, ein/eine, kein ; ich habe einen Bruder.",
-  "rule": [
-    {"p": "Chaque nom a un **genre** (masculin, féminin, neutre) qu'il faut apprendre avec le mot. Les noms prennent toujours une **majuscule**."},
-    {"table": {"head": ["", "masculin", "féminin", "neutre", "pluriel"], "rows": [
-      ["défini (Nom.)", "der Tisch", "die Lampe", "das Buch", "die Bücher"],
-      ["indéfini (Nom.)", "ein Tisch", "eine Lampe", "ein Buch", "— Bücher"],
-      ["négation", "kein Tisch", "keine Lampe", "kein Buch", "keine Bücher"],
-      ["**Accusatif** (COD)", "**den / einen / keinen** Tisch", "die / eine Lampe", "das / ein Buch", "die / keine Bücher"]
-    ]}},
-    {"p": "À l'accusatif (complément d'objet direct), **seul le masculin change** : der → **den**, ein → **einen**, kein → **keinen**."},
-    {"ex": ["Ich habe **einen** Bruder und **eine** Schwester.", "Ich sehe **den** Lehrer. (der Lehrer → den Lehrer)", "Wir haben **keine** Zeit."]}
-  ],
-  "exercises": [
-    {"id":"a1ar-01","type":"mcq","level":"A1","q":"___ Buch ist interessant.","options":["Der","Die","Das"],"a":2,"why":"das Buch (neutre)."},
-    {"id":"a1ar-02","type":"mcq","level":"A1","q":"___ Lehrerin ist nett.","options":["Der","Die","Das"],"a":1,"why":"-in = féminin : die Lehrerin."},
-    {"id":"a1ar-03","type":"gap","level":"A1","q":"Ich habe ___ Bruder und ___ Schwester. (ein / eine)","a":[["einen"],["eine"]],"why":"COD masculin : einen Bruder ; féminin : eine Schwester."},
-    {"id":"a1ar-04","type":"gap","level":"A1","q":"Siehst du ___ Hund dort? (der)","a":[["den"]],"why":"sehen + accusatif ; der → den."},
-    {"id":"a1ar-05","type":"gap","level":"A1","q":"Hast du ein Auto? — Nein, ich habe ___ Auto.","a":[["kein"]],"why":"Négation d'un nom avec ein → kein (neutre, Akk. : kein)."},
-    {"id":"a1ar-06","type":"gap","level":"A1","q":"Ich brauche ___ Stift. Hast du ___ Stift für mich? (der / ein)","a":[["den"],["einen"]],"why":"der Stift → Akk. den / einen."},
-    {"id":"a1ar-07","type":"classify","level":"A1","q":"der, die ou das ?","cats":["der","die","das"],"items":[["Vater","der"],["Mutter","die"],["Kind","das"],["Schule","die"],["Tisch","der"],["Haus","das"],["Zeitung","die"],["Brötchen","das"]],"why":"-ung → die ; -chen → das ; la plupart des noms en -e → die."},
-    {"id":"a1ar-08","type":"error","level":"A1","q":"Ich habe ein Bruder.","a":["Ich habe einen Bruder."],"why":"COD masculin → einen."},
-    {"id":"a1ar-09","type":"error","level":"A1","q":"Ich trinke einen wasser.","a":["Ich trinke ein Wasser.","Ich trinke Wasser."],"why":"das Wasser (neutre, majuscule) → ein Wasser / Wasser."},
-    {"id":"a1ar-10","type":"gap","level":"A1","q":"Wir haben ___ Hausaufgaben! (pas de)","a":[["keine"]],"why":"Pluriel : keine."}
-  ]
+ "id": "a1-artikel",
+ "module": "bases",
+ "title": "Articles, genre et accusatif",
+ "summary": "der/die/das, ein/eine, kein ; ich habe einen Bruder.",
+ "rule": [
+  {
+   "p": "Chaque nom a un **genre** (masculin, féminin, neutre) qu'il faut apprendre avec le mot. Les noms prennent toujours une **majuscule**."
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "masculin",
+     "féminin",
+     "neutre",
+     "pluriel"
+    ],
+    "rows": [
+     [
+      "défini (Nom.)",
+      "der Tisch",
+      "die Lampe",
+      "das Buch",
+      "die Bücher"
+     ],
+     [
+      "indéfini (Nom.)",
+      "ein Tisch",
+      "eine Lampe",
+      "ein Buch",
+      "— Bücher"
+     ],
+     [
+      "négation",
+      "kein Tisch",
+      "keine Lampe",
+      "kein Buch",
+      "keine Bücher"
+     ],
+     [
+      "**Accusatif** (COD)",
+      "**den / einen / keinen** Tisch",
+      "die / eine Lampe",
+      "das / ein Buch",
+      "die / keine Bücher"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "À l'accusatif (complément d'objet direct), **seul le masculin change** : der → **den**, ein → **einen**, kein → **keinen**."
+  },
+  {
+   "ex": [
+    "Ich habe **einen** Bruder und **eine** Schwester.",
+    "Ich sehe **den** Lehrer. (der Lehrer → den Lehrer)",
+    "Wir haben **keine** Zeit."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "a1ar-01",
+   "type": "mcq",
+   "level": "A1",
+   "q": "___ Buch ist interessant.",
+   "options": [
+    "Der",
+    "Die",
+    "Das"
+   ],
+   "a": 2,
+   "why": "das Buch (neutre).",
+   "task": "Choisis l’article qui convient (genre et cas)."
+  },
+  {
+   "id": "a1ar-02",
+   "type": "mcq",
+   "level": "A1",
+   "q": "___ Lehrerin ist nett.",
+   "options": [
+    "Der",
+    "Die",
+    "Das"
+   ],
+   "a": 1,
+   "why": "-in = féminin : die Lehrerin.",
+   "task": "Choisis l’article qui convient (genre et cas)."
+  },
+  {
+   "id": "a1ar-03",
+   "type": "gap",
+   "level": "A1",
+   "q": "Ich habe ___ Bruder und ___ Schwester. (ein / eine)",
+   "a": [
+    [
+     "einen"
+    ],
+    [
+     "eine"
+    ]
+   ],
+   "why": "COD masculin : einen Bruder ; féminin : eine Schwester.",
+   "task": "Mets l’article ou le déterminant entre parenthèses au bon cas (2 trous)."
+  },
+  {
+   "id": "a1ar-04",
+   "type": "gap",
+   "level": "A1",
+   "q": "Siehst du ___ Hund dort? (der)",
+   "a": [
+    [
+     "den"
+    ]
+   ],
+   "why": "sehen + accusatif ; der → den.",
+   "task": "Mets l’article ou le déterminant entre parenthèses au bon cas."
+  },
+  {
+   "id": "a1ar-05",
+   "type": "gap",
+   "level": "A1",
+   "q": "Hast du ein Auto? — Nein, ich habe ___ Auto.",
+   "a": [
+    [
+     "kein"
+    ]
+   ],
+   "why": "Négation d'un nom avec ein → kein (neutre, Akk. : kein).",
+   "task": "Mets l’article qui convient, au bon cas."
+  },
+  {
+   "id": "a1ar-06",
+   "type": "gap",
+   "level": "A1",
+   "q": "Ich brauche ___ Stift. Hast du ___ Stift für mich? (der / ein)",
+   "a": [
+    [
+     "den"
+    ],
+    [
+     "einen"
+    ]
+   ],
+   "why": "der Stift → Akk. den / einen.",
+   "task": "Mets l’article ou le déterminant entre parenthèses au bon cas (2 trous)."
+  },
+  {
+   "id": "a1ar-07",
+   "type": "classify",
+   "level": "A1",
+   "q": "der, die ou das ?",
+   "cats": [
+    "der",
+    "die",
+    "das"
+   ],
+   "items": [
+    [
+     "Vater",
+     "der"
+    ],
+    [
+     "Mutter",
+     "die"
+    ],
+    [
+     "Kind",
+     "das"
+    ],
+    [
+     "Schule",
+     "die"
+    ],
+    [
+     "Tisch",
+     "der"
+    ],
+    [
+     "Haus",
+     "das"
+    ],
+    [
+     "Zeitung",
+     "die"
+    ],
+    [
+     "Brötchen",
+     "das"
+    ]
+   ],
+   "why": "-ung → die ; -chen → das ; la plupart des noms en -e → die."
+  },
+  {
+   "id": "a1ar-08",
+   "type": "error",
+   "level": "A1",
+   "q": "Ich habe ein Bruder.",
+   "a": [
+    "Ich habe einen Bruder."
+   ],
+   "why": "COD masculin → einen.",
+   "task": "Trouve l’erreur (un article) et réécris la phrase corrigée."
+  },
+  {
+   "id": "a1ar-09",
+   "type": "error",
+   "level": "A1",
+   "q": "Ich trinke einen wasser.",
+   "a": [
+    "Ich trinke ein Wasser.",
+    "Ich trinke Wasser."
+   ],
+   "why": "das Wasser (neutre, majuscule) → ein Wasser / Wasser.",
+   "task": "Trouve l’erreur (un article) et réécris la phrase corrigée."
+  },
+  {
+   "id": "a1ar-10",
+   "type": "gap",
+   "level": "A1",
+   "q": "Wir haben ___ Hausaufgaben! (pas de)",
+   "a": [
+    [
+     "keine"
+    ]
+   ],
+   "why": "Pluriel : keine.",
+   "task": "Mets l’article de la négation (kein) au bon cas."
+  }
+ ]
 }

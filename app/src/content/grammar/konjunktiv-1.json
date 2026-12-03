@@ -1,40 +1,243 @@
 {
-  "id": "konjunktiv-1",
-  "module": "verbes",
-  "title": "Konjunktiv I (discours indirect)",
-  "summary": "Er sagt, er sei müde / er habe keine Zeit / er werde kommen.",
-  "rule": [
-    {"p": "Le Konjunktiv I sert au **discours indirect** (presse, résumés, analyses : « le personnage affirme que… »). On garde de la distance : ce n'est pas l'avis de celui qui écrit."},
-    {"h": "Formation : radical de l'infinitif + -e, -est, -e, -en, -et, -en"},
-    {"table": {"head": ["", "sein", "haben", "werden", "können", "kommen"], "rows": [
-      ["ich", "sei", "(hätte)", "(würde)", "könne", "(käme)"],
-      ["du", "sei(e)st", "habest", "werdest", "könnest", "kommest"],
-      ["er/sie/es", "**sei**", "**habe**", "**werde**", "**könne**", "**komme**"],
-      ["wir", "seien", "(hätten)", "(würden)", "(könnten)", "(kämen)"],
-      ["sie/Sie", "**seien**", "(hätten)", "(würden)", "(könnten)", "(kämen)"]
-    ]}},
-    {"p": "En pratique, on utilise surtout la **3e personne du singulier**. Quand le Konj. I est **identique à l'indicatif** (sie haben, wir kommen), on le remplace par le **Konjunktiv II** (sie hätten, wir kämen)."},
-    {"h": "Temps"},
-    {"table": {"head": ["Discours direct", "Discours indirect"], "rows": [
-      ["„Ich bin müde.“", "Er sagt, er **sei** müde."],
-      ["„Ich war / bin gewesen müde.“", "Er sagt, er **sei** müde **gewesen**."],
-      ["„Ich habe es gesehen.“", "Er sagt, er **habe** es **gesehen**."],
-      ["„Ich werde kommen.“", "Er sagt, er **werde** kommen."],
-      ["„Kommen Sie!“", "Er sagt, sie **sollten** kommen / sie **möchten** kommen."],
-      ["„Kommst du?“", "Er fragt, **ob** ich **komme**."]
-    ]}},
-    {"tip": "Pense aussi aux pronoms : „Ich liebe dich“, sagt Ämilian zu Rea. → Ämilian sagt, **er** liebe **sie**."}
-  ],
-  "exercises": [
-    {"id":"k1-01","type":"gap","level":"B2","q":"Der Präfekt berichtet, die Germanen ___ (sein) schon in Pavia.","a":[["seien"]],"why":"sein → sie seien (Konj. I, différent de l'indicatif sind)."},
-    {"id":"k1-02","type":"gap","level":"B2","q":"Romulus behauptet, er ___ (haben) keine Angst.","a":[["habe"]],"why":"haben → er habe."},
-    {"id":"k1-03","type":"gap","level":"B2","q":"Der Kaiser sagt, er ___ (sein) Hühnerzüchter und kein Politiker.","a":[["sei"]],"why":"sein → er sei."},
-    {"id":"k1-04","type":"transform","level":"B2","task":"Mets au discours indirect : « Romulus sagt, … »","q":"Romulus sagt: „Ich habe das Reich nie geliebt.“","a":["Romulus sagt, er habe das Reich nie geliebt.","Romulus sagt, dass er das Reich nie geliebt habe."],"why":"Passé → Konj. I passé : habe + Partizip II. ich → er."},
-    {"id":"k1-05","type":"transform","level":"B2","task":"Mets au discours indirect : « Der Präfekt meldet, … »","q":"Der Präfekt meldet: „Die Germanen kommen.“","a":["Der Präfekt meldet, die Germanen kämen.","Der Präfekt meldet, dass die Germanen kämen.","Der Präfekt meldet, die Germanen würden kommen."],"why":"sie kommen (Konj. I) = indicatif → on remplace par le Konj. II : kämen (ou würden kommen)."},
-    {"id":"k1-06","type":"mcq","level":"B2","q":"„Sie sagten, sie ___ keine Zeit.“","options":["haben","habe","hätten","hatten"],"a":2,"why":"sie haben (Konj. I) = indicatif → Konj. II : hätten."},
-    {"id":"k1-07","type":"transform","level":"C1","task":"Mets au discours indirect : « Odoaker erklärt, … »","q":"Odoaker erklärt: „Ich werde mich dem Kaiser unterwerfen.“","a":["Odoaker erklärt, er werde sich dem Kaiser unterwerfen.","Odoaker erklärt, dass er sich dem Kaiser unterwerfen werde."],"why":"Futur → er werde + Inf."},
-    {"id":"k1-08","type":"transform","level":"C1","task":"Mets au discours indirect : « Ämilian fragt Rea, … »","q":"Ämilian fragt Rea: „Liebst du mich noch?“","a":["Ämilian fragt Rea, ob sie ihn noch liebe."],"why":"Question fermée → ob ; du → sie, mich → ihn ; lieben → sie liebe."},
-    {"id":"k1-09","type":"error","level":"C1","q":"Der Autor betont, dass das Stück eine Komödie ist, und die Tragik nur scheinbar sei.","a":["Der Autor betont, dass das Stück eine Komödie sei und die Tragik nur scheinbar sei.","Der Autor betont, dass das Stück eine Komödie sei, und die Tragik nur scheinbar sei."],"why":"Discours indirect cohérent : sei dans les deux propositions."},
-    {"id":"k1-10","type":"gap","level":"C1","q":"Laut Bericht ___ (können) der Kaiser das Reich nicht mehr retten; er ___ (wollen) es auch nicht.","a":[["könne"],["wolle"]],"why":"Modaux au Konj. I : er könne, er wolle."}
-  ]
+ "id": "konjunktiv-1",
+ "module": "verbes",
+ "title": "Konjunktiv I (discours indirect)",
+ "summary": "Er sagt, er sei müde / er habe keine Zeit / er werde kommen.",
+ "rule": [
+  {
+   "p": "Le Konjunktiv I sert au **discours indirect** (presse, résumés, analyses : « le personnage affirme que… »). On garde de la distance : ce n'est pas l'avis de celui qui écrit."
+  },
+  {
+   "h": "Formation : radical de l'infinitif + -e, -est, -e, -en, -et, -en"
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "sein",
+     "haben",
+     "werden",
+     "können",
+     "kommen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "sei",
+      "(hätte)",
+      "(würde)",
+      "könne",
+      "(käme)"
+     ],
+     [
+      "du",
+      "sei(e)st",
+      "habest",
+      "werdest",
+      "könnest",
+      "kommest"
+     ],
+     [
+      "er/sie/es",
+      "**sei**",
+      "**habe**",
+      "**werde**",
+      "**könne**",
+      "**komme**"
+     ],
+     [
+      "wir",
+      "seien",
+      "(hätten)",
+      "(würden)",
+      "(könnten)",
+      "(kämen)"
+     ],
+     [
+      "sie/Sie",
+      "**seien**",
+      "(hätten)",
+      "(würden)",
+      "(könnten)",
+      "(kämen)"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "En pratique, on utilise surtout la **3e personne du singulier**. Quand le Konj. I est **identique à l'indicatif** (sie haben, wir kommen), on le remplace par le **Konjunktiv II** (sie hätten, wir kämen)."
+  },
+  {
+   "h": "Temps"
+  },
+  {
+   "table": {
+    "head": [
+     "Discours direct",
+     "Discours indirect"
+    ],
+    "rows": [
+     [
+      "„Ich bin müde.“",
+      "Er sagt, er **sei** müde."
+     ],
+     [
+      "„Ich war / bin gewesen müde.“",
+      "Er sagt, er **sei** müde **gewesen**."
+     ],
+     [
+      "„Ich habe es gesehen.“",
+      "Er sagt, er **habe** es **gesehen**."
+     ],
+     [
+      "„Ich werde kommen.“",
+      "Er sagt, er **werde** kommen."
+     ],
+     [
+      "„Kommen Sie!“",
+      "Er sagt, sie **sollten** kommen / sie **möchten** kommen."
+     ],
+     [
+      "„Kommst du?“",
+      "Er fragt, **ob** ich **komme**."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Pense aussi aux pronoms : „Ich liebe dich“, sagt Ämilian zu Rea. → Ämilian sagt, **er** liebe **sie**."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "k1-01",
+   "type": "gap",
+   "level": "B2",
+   "q": "Der Präfekt berichtet, die Germanen ___ (sein) schon in Pavia.",
+   "a": [
+    [
+     "seien"
+    ]
+   ],
+   "why": "sein → sie seien (Konj. I, différent de l'indicatif sind).",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv I (discours indirect)."
+  },
+  {
+   "id": "k1-02",
+   "type": "gap",
+   "level": "B2",
+   "q": "Romulus behauptet, er ___ (haben) keine Angst.",
+   "a": [
+    [
+     "habe"
+    ]
+   ],
+   "why": "haben → er habe.",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv I (discours indirect)."
+  },
+  {
+   "id": "k1-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "Der Kaiser sagt, er ___ (sein) Hühnerzüchter und kein Politiker.",
+   "a": [
+    [
+     "sei"
+    ]
+   ],
+   "why": "sein → er sei.",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv I (discours indirect)."
+  },
+  {
+   "id": "k1-04",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au discours indirect : « Romulus sagt, … »",
+   "q": "Romulus sagt: „Ich habe das Reich nie geliebt.“",
+   "a": [
+    "Romulus sagt, er habe das Reich nie geliebt.",
+    "Romulus sagt, dass er das Reich nie geliebt habe."
+   ],
+   "why": "Passé → Konj. I passé : habe + Partizip II. ich → er."
+  },
+  {
+   "id": "k1-05",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au discours indirect : « Der Präfekt meldet, … »",
+   "q": "Der Präfekt meldet: „Die Germanen kommen.“",
+   "a": [
+    "Der Präfekt meldet, die Germanen kämen.",
+    "Der Präfekt meldet, dass die Germanen kämen.",
+    "Der Präfekt meldet, die Germanen würden kommen."
+   ],
+   "why": "sie kommen (Konj. I) = indicatif → on remplace par le Konj. II : kämen (ou würden kommen)."
+  },
+  {
+   "id": "k1-06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "„Sie sagten, sie ___ keine Zeit.“",
+   "options": [
+    "haben",
+    "habe",
+    "hätten",
+    "hatten"
+   ],
+   "a": 2,
+   "why": "sie haben (Konj. I) = indicatif → Konj. II : hätten.",
+   "task": "Choisis la forme du discours indirect (Konjunktiv I, ou II si le I ressemble à l’indicatif)."
+  },
+  {
+   "id": "k1-07",
+   "type": "transform",
+   "level": "C1",
+   "task": "Mets au discours indirect : « Odoaker erklärt, … »",
+   "q": "Odoaker erklärt: „Ich werde mich dem Kaiser unterwerfen.“",
+   "a": [
+    "Odoaker erklärt, er werde sich dem Kaiser unterwerfen.",
+    "Odoaker erklärt, dass er sich dem Kaiser unterwerfen werde."
+   ],
+   "why": "Futur → er werde + Inf."
+  },
+  {
+   "id": "k1-08",
+   "type": "transform",
+   "level": "C1",
+   "task": "Mets au discours indirect : « Ämilian fragt Rea, … »",
+   "q": "Ämilian fragt Rea: „Liebst du mich noch?“",
+   "a": [
+    "Ämilian fragt Rea, ob sie ihn noch liebe."
+   ],
+   "why": "Question fermée → ob ; du → sie, mich → ihn ; lieben → sie liebe."
+  },
+  {
+   "id": "k1-09",
+   "type": "error",
+   "level": "C1",
+   "q": "Der Autor betont, dass das Stück eine Komödie ist, und die Tragik nur scheinbar sei.",
+   "a": [
+    "Der Autor betont, dass das Stück eine Komödie sei und die Tragik nur scheinbar sei.",
+    "Der Autor betont, dass das Stück eine Komödie sei, und die Tragik nur scheinbar sei."
+   ],
+   "why": "Discours indirect cohérent : sei dans les deux propositions.",
+   "task": "Trouve l’erreur (un verbe qui devrait être au Konjunktiv I) et réécris la phrase corrigée."
+  },
+  {
+   "id": "k1-10",
+   "type": "gap",
+   "level": "C1",
+   "q": "Laut Bericht ___ (können) der Kaiser das Reich nicht mehr retten; er ___ (wollen) es auch nicht.",
+   "a": [
+    [
+     "könne"
+    ],
+    [
+     "wolle"
+    ]
+   ],
+   "why": "Modaux au Konj. I : er könne, er wolle.",
+   "task": "Conjugue le verbe entre parenthèses au Konjunktiv I (discours indirect) (2 trous)."
+  }
+ ]
 }

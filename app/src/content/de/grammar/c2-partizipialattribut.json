@@ -1,28 +1,103 @@
 {
-  "title": "Erweiterte Partizipialattribute",
-  "summary": "der vom Kaiser verratene Staat ↔ der Staat, der vom Kaiser verraten wurde.",
-  "rule": [
-    {"p": "Die gehobene Sprache (Presse, Essays, Analysen) stellt oft einen **ganzen Relativsatz vor das Nomen**, in Form eines Partizips, das wie ein Adjektiv dekliniert wird. Du musst ihn lesen und selbst bilden können."},
-    {"table": {"head": ["Partizip", "Bedeutung", "Beispiel"], "rows": [
-      ["Partizip I (-end)", "Handlung **läuft gerade**, **aktiv**", "die **schlafende** Stadt = die Stadt, die schläft"],
-      ["Partizip II", "Handlung **abgeschlossen**, oft **passiv**", "das **verratene** Reich = das Reich, das verraten wurde"],
-      ["zu + Partizip I", "**Notwendigkeit / Möglichkeit** (passiv)", "die **zu lösende** Aufgabe = die Aufgabe, die gelöst werden muss"]
-    ]}},
-    {"h": "So liest du ein Partizipialattribut"},
-    {"list": ["1. Finde den **Artikel** (der, ein …) und spring zum **Nomen**, das er ankündigt.", "2. Das **Partizip** direkt vor dem Nomen nennt das Verb.", "3. Alles zwischen Artikel und Partizip = Ergänzungen des Relativsatzes."]},
-    {"ex": ["**der seit Jahren von allen verachtete** Kaiser → der Kaiser, **der seit Jahren von allen verachtet wird**", "**die in der Villa wartenden** Germanen → die Germanen, **die in der Villa warten**", "**eine nicht zu unterschätzende** Gefahr → eine Gefahr, **die man nicht unterschätzen darf**"]},
-    {"tip": "Das Partizip wird wie ein Adjektiv dekliniert: ein verraten**es** Reich, mit dem verraten**en** Reich."}
-  ],
-  "ex": {
-    "c2pa-01": {"why": "Partizip I = laufende Handlung, aktiv."},
-    "c2pa-02": {"why": "Partizip II = abgeschlossen, passiv."},
-    "c2pa-03": {"task": "Forme das Partizipialattribut in einen Relativsatz um.", "why": "verlassene (P II, passiv) → der … verlassen wurde."},
-    "c2pa-04": {"task": "Forme den Relativsatz in ein Partizipialattribut um.", "why": "Aktiv, laufend → dekliniertes Partizip I: stehenden."},
-    "c2pa-05": {"task": "Forme den Relativsatz in ein Partizipialattribut um (zu + Partizip I).", "why": "kann nicht gelöst werden → nicht zu lösend-; Neutrum nach ein → -es."},
-    "c2pa-06": {"why": "die … Katastrophe (Nom. f, nach die) → -e."},
-    "c2pa-07": {"why": "mit dem … Ende (Dat.) → -en."},
-    "c2pa-08": {"why": "Artikel … Ergänzungen … Partizip … Nomen."},
-    "c2pa-09": {"options": ["die getroffene Entscheidung", "die Entscheidung, die getroffen werden muss", "die Entscheidung, die selbst trifft", "die fast getroffene Entscheidung"], "why": "zu + Partizip I = Notwendigkeit (passiv)."},
-    "c2pa-10": {"why": "der Bericht (Nom. m) → der … veröffentlichte Bericht."}
+ "title": "Erweiterte Partizipialattribute",
+ "summary": "der vom Kaiser verratene Staat ↔ der Staat, der vom Kaiser verraten wurde.",
+ "rule": [
+  {
+   "p": "Die gehobene Sprache (Presse, Essays, Analysen) stellt oft einen **ganzen Relativsatz vor das Nomen**, in Form eines Partizips, das wie ein Adjektiv dekliniert wird. Du musst ihn lesen und selbst bilden können."
+  },
+  {
+   "table": {
+    "head": [
+     "Partizip",
+     "Bedeutung",
+     "Beispiel"
+    ],
+    "rows": [
+     [
+      "Partizip I (-end)",
+      "Handlung **läuft gerade**, **aktiv**",
+      "die **schlafende** Stadt = die Stadt, die schläft"
+     ],
+     [
+      "Partizip II",
+      "Handlung **abgeschlossen**, oft **passiv**",
+      "das **verratene** Reich = das Reich, das verraten wurde"
+     ],
+     [
+      "zu + Partizip I",
+      "**Notwendigkeit / Möglichkeit** (passiv)",
+      "die **zu lösende** Aufgabe = die Aufgabe, die gelöst werden muss"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "So liest du ein Partizipialattribut"
+  },
+  {
+   "list": [
+    "1. Finde den **Artikel** (der, ein …) und spring zum **Nomen**, das er ankündigt.",
+    "2. Das **Partizip** direkt vor dem Nomen nennt das Verb.",
+    "3. Alles zwischen Artikel und Partizip = Ergänzungen des Relativsatzes."
+   ]
+  },
+  {
+   "ex": [
+    "**der seit Jahren von allen verachtete** Kaiser → der Kaiser, **der seit Jahren von allen verachtet wird**",
+    "**die in der Villa wartenden** Germanen → die Germanen, **die in der Villa warten**",
+    "**eine nicht zu unterschätzende** Gefahr → eine Gefahr, **die man nicht unterschätzen darf**"
+   ]
+  },
+  {
+   "tip": "Das Partizip wird wie ein Adjektiv dekliniert: ein verraten**es** Reich, mit dem verraten**en** Reich."
   }
+ ],
+ "ex": {
+  "c2pa-01": {
+   "why": "Partizip I = laufende Handlung, aktiv.",
+   "task": "Wähle den Relativsatz mit derselben Bedeutung."
+  },
+  "c2pa-02": {
+   "why": "Partizip II = abgeschlossen, passiv.",
+   "task": "Wähle den Relativsatz mit derselben Bedeutung."
+  },
+  "c2pa-03": {
+   "task": "Forme das Partizipialattribut in einen Relativsatz um.",
+   "why": "verlassene (P II, passiv) → der … verlassen wurde."
+  },
+  "c2pa-04": {
+   "task": "Forme den Relativsatz in ein Partizipialattribut um.",
+   "why": "Aktiv, laufend → dekliniertes Partizip I: stehenden."
+  },
+  "c2pa-05": {
+   "task": "Forme den Relativsatz in ein Partizipialattribut um (zu + Partizip I).",
+   "why": "kann nicht gelöst werden → nicht zu lösend-; Neutrum nach ein → -es."
+  },
+  "c2pa-06": {
+   "why": "die … Katastrophe (Nom. f, nach die) → -e.",
+   "task": "Ergänze die Adjektivendung."
+  },
+  "c2pa-07": {
+   "why": "mit dem … Ende (Dat.) → -en.",
+   "task": "Ergänze die Adjektivendung."
+  },
+  "c2pa-08": {
+   "why": "Artikel … Ergänzungen … Partizip … Nomen.",
+   "task": "Bring die Wörter in die richtige Reihenfolge. Achte auf die Nominalgruppe mit dem Partizip."
+  },
+  "c2pa-09": {
+   "options": [
+    "die getroffene Entscheidung",
+    "die Entscheidung, die getroffen werden muss",
+    "die Entscheidung, die selbst trifft",
+    "die fast getroffene Entscheidung"
+   ],
+   "why": "zu + Partizip I = Notwendigkeit (passiv).",
+   "task": "Wähle die richtige Übersetzung."
+  },
+  "c2pa-10": {
+   "why": "der Bericht (Nom. m) → der … veröffentlichte Bericht.",
+   "task": "Finde den Fehler (eine Endung) und schreib den Satz richtig."
+  }
+ }
 }
