@@ -43,8 +43,8 @@ export default defineConfig({
         display: 'standalone',
         display_override: ['window-controls-overlay', 'standalone'],
         orientation: 'any',
-        background_color: '#0e1621',
-        theme_color: '#0e1621',
+        background_color: '#f4f5f7',
+        theme_color: '#1f4fd8',
         categories: ['education'],
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },

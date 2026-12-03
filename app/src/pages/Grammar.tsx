@@ -102,7 +102,7 @@ export function TopicPage({ id, store }: { id: string; store: Store }) {
   const mod = MODULES.find((m) => m.id === t.module);
   return (
     <div>
-      <a className="back" href="#/grammaire">← Grammaire{mod ? ` · ${mod.title}` : ''}</a>
+      <a className="back" href="#/grammaire">← {tr('Grammaire', 'Grammatik')}{mod ? ` · ${mod.title}` : ''}</a>
       <div className="page-head">
         <div className="row" style={{ gap: 8 }}>
           <h1 style={{ margin: 0 }}>{t.title}</h1>

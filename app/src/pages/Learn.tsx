@@ -1,197 +1,167 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { Store } from '../lib/hooks';
 import { go } from '../lib/hooks';
-import { CURRICULUM, type Lesson, type Section } from '../lib/content';
-import { cefrProgress, currentLessonIndex, lessonStatus, sectionLessons } from '../lib/path';
-import { ALL_LESSONS } from '../lib/content';
+import { ALL_LESSONS, CURRICULUM, type Lesson, type Section } from '../lib/content';
+import { cefrProgress, currentLessonIndex, lessonStatus, sectionLessons, type LessonStatus } from '../lib/path';
 import { KIND_ICON, KIND_LABEL } from '../lib/lessons';
-import { LEVELS } from '../lib/types';
+import { LEVELS, type Level } from '../lib/types';
 import { CefrLadder } from '../components/Widgets';
 import { t } from '../lib/i18n';
 
-const OFFSETS = [0, 52, 84, 52, 0, -52, -84, -52];
-
+/** Parcours présenté comme la table des matières d'un manuel : un niveau à la fois, leçons au choix. */
 export function Learn({ store }: { store: Store }) {
   const map = store.lessons;
-  const [open, setOpen] = useState<string | null>(null);
-  const curRef = useRef<HTMLDivElement>(null);
   const cur = currentLessonIndex(map);
   const curLesson = ALL_LESSONS[cur];
   const c = cefrProgress(map);
-
-  useEffect(() => {
-    if (!store.loaded) return;
-    const t = setTimeout(() => curRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
-    return () => clearTimeout(t);
-  }, [store.loaded]);
-
-  useEffect(() => {
-    const close = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest('.node-wrap')) setOpen(null);
-    };
-    document.addEventListener('click', close);
-    return () => document.removeEventListener('click', close);
-  }, []);
-
-  const curSectionIdx = curLesson ? CURRICULUM.findIndex((s) => s.id === curLesson.sec.id) : CURRICULUM.length;
+  const curLevel: Level = curLesson ? curLesson.sec.id : 'C2';
+  const [view, setView] = useState<Level | null>(null);
+  const shown = CURRICULUM.find((s) => s.id === (view ?? curLevel))!;
+  const shownIdx = LEVELS.indexOf(shown.id);
+  const curIdx = LEVELS.indexOf(curLevel);
 
   return (
-    <div>
-      <div className="card raised" style={{ marginTop: 12 }}>
-        <div className="row between" style={{ marginBottom: 10 }}>
+    <div className="learn">
+      <section className="level-summary">
+        <div className="level-summary-head">
           <div>
-            <div style={{ fontWeight: 900, fontSize: '1.1rem' }}>{t('Ton niveau', 'Dein Niveau')}: {c.level} · {c.pct} %</div>
-            <div className="muted" style={{ fontSize: '0.88rem', fontWeight: 700 }}>
-              {c.done} / {c.total} {t('leçons du parcours A1 → C2', 'Lektionen im Lernpfad A1 → C2')}
-            </div>
+            <h1>{t('Ton niveau', 'Dein Niveau')} {c.level}</h1>
+            <p className="muted">
+              {c.pct} % {t('du niveau', 'des Niveaus')} · {c.done} / {c.total} {t('leçons au total', 'Lektionen insgesamt')}
+            </p>
           </div>
           {curLesson && (
             <button className="btn primary" onClick={() => go(`/lecon/${curLesson.id}`)}>
-              {t('Continuer', 'Weiter')} ▸
+              {t('Continuer', 'Weiter')}
             </button>
           )}
         </div>
+        {curLesson && (
+          <p className="next-hint">
+            {t('Conseillé ensuite', 'Als Nächstes empfohlen')}: <strong>{curLesson.title}</strong>. {t('Tu peux aussi choisir n’importe quelle leçon du niveau ci-dessous.', 'Du kannst aber jede Lektion dieses Niveaus unten frei wählen.')}
+          </p>
+        )}
         <CefrLadder map={map} />
-      </div>
+      </section>
 
       {(!store.placement || store.placement.skipped) && c.done < 10 && (
-        <a className="card" href="#/niveau" style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 14, borderColor: 'var(--blue)' }}>
-          <span style={{ fontSize: '2rem' }}>🎯</span>
+        <a className="callout" href="#/niveau">
+          <span className="callout-ic">🎯</span>
           <span style={{ flex: 1 }}>
             <strong>{t('Tu n’es pas débutant ?', 'Kein Anfänger?')}</strong>
-            <div className="muted" style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('Fais le test de niveau (5–8 min) pour commencer directement au bon endroit.', 'Mach den Einstufungstest (5–8 Min.), um direkt an der richtigen Stelle zu beginnen.')}</div>
+            <span className="muted"> {t('Fais le test de niveau (5–8 min) pour commencer directement au bon endroit.', 'Mach den Einstufungstest (5–8 Min.), um direkt an der richtigen Stelle zu beginnen.')}</span>
           </span>
-          <span className="btn blue small">{t('Tester', 'Testen')}</span>
+          <span className="chev">›</span>
         </a>
       )}
 
-      <div className="path">
-        {CURRICULUM.map((s, si) => (
-          <SectionView
+      <div className="segmented" role="tablist" aria-label={t('Niveaux', 'Niveaus')}>
+        {CURRICULUM.map((s, i) => (
+          <button
             key={s.id}
-            s={s}
-            locked={si > curSectionIdx}
-            canJump={si > curSectionIdx}
-            map={map}
-            open={open}
-            setOpen={setOpen}
-            curRef={curRef}
-          />
-        ))}
-        {!curLesson && (
-          <div className="card raised" style={{ textAlign: 'center', marginTop: 30, width: '100%' }}>
-            <div style={{ fontSize: '3rem' }}>👑</div>
-            <h2>{t('Parcours terminé — niveau C2 !', 'Lernpfad abgeschlossen — Niveau C2!')}</h2>
-            <p className="muted">{t('Continue avec les révisions, les jeux et l’oral pour garder ton niveau.', 'Mach weiter mit Wiederholungen, Spielen und Sprechübungen, um dein Niveau zu halten.')}</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function SectionView({
-  s,
-  locked,
-  canJump,
-  map,
-  open,
-  setOpen,
-  curRef,
-}: {
-  s: Section;
-  locked: boolean;
-  canJump: boolean;
-  map: Store['lessons'];
-  open: string | null;
-  setOpen: (id: string | null) => void;
-  curRef: React.RefObject<HTMLDivElement>;
-}) {
-  const ls = sectionLessons(s);
-  const done = ls.filter((l) => map[l.id]?.done).length;
-  let k = 0;
-  return (
-    <>
-      <div className={`section-head ${locked ? 'locked' : ''}`} style={{ background: s.color }}>
-        <div className="lvl">{s.id}</div>
-        <div style={{ flex: 1 }}>
-          <div className="t">{s.title}</div>
-          <div className="s">{s.subtitle} · {done}/{ls.length}</div>
-        </div>
-        {canJump && LEVELS.indexOf(s.id) > 0 && (
-          <button className="btn small" style={{ background: '#fff', color: '#0b1520', borderColor: 'rgba(0,0,0,.2)' }} onClick={() => go(`/saut/${s.id}`)}>
-            {t('Sauter ici', 'Hierher springen')}
+            role="tab"
+            aria-selected={s.id === shown.id}
+            className={`${s.id === shown.id ? 'on' : ''} ${i < curIdx ? 'past' : i > curIdx ? 'future' : ''}`}
+            onClick={() => setView(s.id)}
+          >
+            <span className="dot" style={{ background: s.color }} />
+            {s.id}
           </button>
-        )}
+        ))}
       </div>
-      {s.units.map((u) => {
-        const uLocked = u.lessons.every((l) => lessonStatus(l, map) === 'locked');
-        return (
-          <div key={u.id} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div className={`unit-banner ${uLocked ? 'locked' : ''}`} style={{ background: s.color }}>
-              <div style={{ flex: 1 }}>
-                <div className="t">{u.title}</div>
-                <div className="d">{u.desc}</div>
-              </div>
-            </div>
-            {u.lessons.map((l) => {
-              const off = OFFSETS[k++ % OFFSETS.length];
-              const st = lessonStatus(l, map);
-              return (
-                <div
-                  key={l.id}
-                  className="node-wrap"
-                  style={{ transform: `translateX(${off}px)` }}
-                  ref={st === 'current' ? curRef : undefined}
-                >
-                  {st === 'current' && open !== l.id && <div className="bubble">{t('Commencer', 'Start')}</div>}
-                  <button
-                    className={`node ${st}`}
-                    style={{ background: st === 'locked' ? undefined : s.color, boxShadow: st === 'current' ? `0 7px 0 ${shade(s.color)}` : undefined }}
-                    aria-label={`${l.title} (${st === 'done' ? t('terminée', 'abgeschlossen') : st === 'current' ? t('en cours', 'aktuell') : t('verrouillée', 'gesperrt')})`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setOpen(open === l.id ? null : l.id);
-                    }}
-                  >
-                    {st === 'done' ? '✓' : st === 'locked' ? '🔒' : KIND_ICON[l.kind]}
-                  </button>
-                  {open === l.id && <NodePop l={l} st={st} color={s.color} best={map[l.id]?.best} />}
-                </div>
-              );
-            })}
-          </div>
-        );
-      })}
-    </>
-  );
-}
 
-function NodePop({ l, st, color, best }: { l: Lesson; st: string; color: string; best?: number }) {
-  return (
-    <div className={`node-pop ${st === 'locked' ? 'locked' : ''}`} style={{ background: color }} onClick={(e) => e.stopPropagation()}>
-      <div className="t">{l.title}</div>
-      <div className="d">
-        {KIND_ICON[l.kind]} {KIND_LABEL[l.kind]}
-        {st === 'done' && best !== undefined ? ` · ${t('meilleur score', 'Bestwert')} ${Math.round(best * 100)} %` : ''}
-        {st === 'locked' ? t(' · termine d’abord les leçons précédentes.', ' · schliesse zuerst die vorherigen Lektionen ab.') : ''}
-      </div>
-      {st !== 'locked' ? (
-        <button className="btn" onClick={() => go(`/lecon/${l.id}`)}>
-          {st === 'done' ? t('Refaire (+5 XP)', 'Wiederholen (+5 XP)') : t('Commencer (+15 XP)', 'Starten (+15 XP)')}
-        </button>
-      ) : (
-        <button className="btn" disabled>{t('Verrouillé', 'Gesperrt')}</button>
+      <SectionView s={shown} map={map} future={shownIdx > curIdx} />
+
+      {!curLesson && (
+        <div className="card" style={{ textAlign: 'center', marginTop: 24 }}>
+          <div style={{ fontSize: '2.6rem' }}>🎓</div>
+          <h2>{t('Parcours terminé — niveau C2 !', 'Lernpfad abgeschlossen — Niveau C2!')}</h2>
+          <p className="muted">{t('Continue avec les révisions, les jeux et l’oral pour garder ton niveau.', 'Mach weiter mit Wiederholungen, Spielen und Sprechübungen, um dein Niveau zu halten.')}</p>
+        </div>
       )}
     </div>
   );
 }
 
-/** Assombrit une couleur hexadécimale (ombre 3D des boutons). */
-export function shade(hex: string, f = 0.72): string {
-  const n = parseInt(hex.slice(1), 16);
-  const r = Math.round(((n >> 16) & 255) * f);
-  const g = Math.round(((n >> 8) & 255) * f);
-  const b = Math.round((n & 255) * f);
-  return `rgb(${r},${g},${b})`;
+function SectionView({ s, map, future }: { s: Section; map: Store['lessons']; future: boolean }) {
+  const ls = sectionLessons(s);
+  const done = ls.filter((l) => map[l.id]?.done).length;
+  return (
+    <section className="toc">
+      <header className="toc-head">
+        <div className="toc-level" style={{ color: s.color }}>{s.id}</div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <h2>{s.title}</h2>
+          <p className="muted">{s.subtitle}</p>
+          <div className="bar thin" style={{ marginTop: 8 }}>
+            <span style={{ width: `${(done / ls.length) * 100}%`, background: s.color }} />
+          </div>
+        </div>
+        <div className="toc-count">
+          {done}/{ls.length}
+        </div>
+      </header>
+
+      {future && (
+        <div className="callout quiet">
+          <span className="callout-ic">🔒</span>
+          <span style={{ flex: 1 }}>
+            {t('Ce niveau s’ouvre quand le précédent est validé. Tu le maîtrises déjà ?', 'Dieses Niveau öffnet sich, wenn das vorherige abgeschlossen ist. Kannst du es schon?')}
+          </span>
+          <button className="btn small" onClick={() => go(`/saut/${s.id}`)}>
+            {t('Test d’accès', 'Zugangstest')}
+          </button>
+        </div>
+      )}
+
+      {s.units.map((u, ui) => {
+        const ud = u.lessons.filter((l) => map[l.id]?.done).length;
+        return (
+          <div className="group" key={u.id}>
+            <div className="group-head">
+              <span className="group-n">{ui + 1}</span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h3>{u.title}</h3>
+                <p>{u.desc}</p>
+              </div>
+              <span className="group-count">{ud}/{u.lessons.length}</span>
+            </div>
+            <div className="group-list">
+              {u.lessons.map((l) => (
+                <LessonRow key={l.id} l={l} st={lessonStatus(l, map)} best={map[l.id]?.best} color={s.color} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+function LessonRow({ l, st, best, color }: { l: Lesson; st: LessonStatus; best?: number; color: string }) {
+  const locked = st === 'locked';
+  const sub =
+    st === 'done'
+      ? `${KIND_LABEL[l.kind]}${best !== undefined ? ` · ${Math.round(best * 100)} %` : ''}`
+      : locked && l.kind === 'checkpoint'
+        ? t('S’ouvre quand toutes les leçons du niveau sont faites', 'Öffnet sich nach allen Lektionen des Niveaus')
+        : KIND_LABEL[l.kind];
+  return (
+    <button
+      className={`lesson-row ${st}`}
+      disabled={locked}
+      onClick={() => go(`/lecon/${l.id}`)}
+      aria-label={`${l.title} — ${st === 'done' ? t('terminée', 'abgeschlossen') : st === 'current' ? t('conseillée', 'empfohlen') : locked ? t('verrouillée', 'gesperrt') : t('disponible', 'verfügbar')}`}
+    >
+      <span className="lesson-ic" style={st === 'done' ? { background: color, color: '#fff' } : undefined}>
+        {st === 'done' ? '✓' : locked ? '🔒' : KIND_ICON[l.kind]}
+      </span>
+      <span className="lesson-txt">
+        <span className="lesson-title-row">{l.title}</span>
+        <span className="lesson-sub">{sub}</span>
+      </span>
+      {st === 'current' && <span className="badge lvl">{t('Conseillé', 'Empfohlen')}</span>}
+      {!locked && <span className="chev">›</span>}
+    </button>
+  );
 }

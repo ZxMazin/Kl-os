@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { execSync } from 'node:child_process';
 import { ALL_LESSONS, BOOK_BY_ID, CURRICULUM, DECK_BY_ID, PRONUNCIATION, SCENARIOS, TOPIC_BY_ID, VOCAB_SETS } from '../app/src/lib/content';
 import { DRILLS } from '../app/src/lib/drills';
-import { cefrProgress, currentLessonIndex, lessonStatus, recordLesson, skipTo, type LessonMap } from '../app/src/lib/path';
+import { cefrProgress, currentLessonIndex, lessonStatus, recordLesson, sectionLessons, skipTo, type LessonMap } from '../app/src/lib/path';
 import { isoWeekId, totalXp, weekStart } from '../app/src/lib/xp';
 import { analyzeAnswer, compareSpeech } from '../app/src/lib/speech';
 import { LEVELS } from '../app/src/lib/types';
@@ -59,17 +59,31 @@ describe('parcours', () => {
       expect(ls[ls.length - 1].kind, s.id).toBe('checkpoint');
     }
   });
-  it('déverrouille les leçons une par une', () => {
+  it('toutes les leçons du niveau en cours sont au choix', () => {
     let map: LessonMap = {};
     const [a, b, c] = ALL_LESSONS;
     expect(lessonStatus(a, map)).toBe('current');
-    expect(lessonStatus(b, map)).toBe('locked');
+    expect(lessonStatus(b, map)).toBe('open');
+    expect(lessonStatus(c, map)).toBe('open');
+    map = recordLesson(map, b.id, 0.9, true);
+    expect(lessonStatus(b, map)).toBe('done');
+    expect(lessonStatus(a, map)).toBe('current');
     map = recordLesson(map, a.id, 0.5, false);
     expect(lessonStatus(a, map)).toBe('current');
     map = recordLesson(map, a.id, 0.9, true);
     expect(lessonStatus(a, map)).toBe('done');
-    expect(lessonStatus(b, map)).toBe('current');
-    expect(lessonStatus(c, map)).toBe('locked');
+    expect(lessonStatus(c, map)).toBe('current');
+  });
+  it('niveau suivant et contrôle restent fermés', () => {
+    let map: LessonMap = {};
+    const a1 = sectionLessons(CURRICULUM[0]);
+    const check = a1[a1.length - 1];
+    expect(lessonStatus(check, map)).toBe('locked');
+    expect(lessonStatus(sectionLessons(CURRICULUM[1])[0], map)).toBe('locked');
+    for (const l of a1.slice(0, -1)) map = recordLesson(map, l.id, 1, true);
+    expect(lessonStatus(check, map)).toBe('current');
+    map = recordLesson(map, check.id, 1, true);
+    expect(lessonStatus(sectionLessons(CURRICULUM[1])[0], map)).toBe('current');
   });
   it('« sauter ici » valide les niveaux précédents', () => {
     const map = skipTo({}, 'B1');

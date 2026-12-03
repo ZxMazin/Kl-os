@@ -12,18 +12,36 @@ export type LessonMap = Record<string, LessonProgress>;
 
 export const LESSON_PASS = 0.8;
 
-export type LessonStatus = 'done' | 'current' | 'locked';
+/**
+ * done : terminée · current : leçon recommandée (la première non terminée) ·
+ * open : libre, dans le niveau en cours (l'élève choisit ce qu'il travaille) ·
+ * locked : niveau suivant, ou contrôle de niveau tant que les autres leçons ne sont pas faites.
+ */
+export type LessonStatus = 'done' | 'current' | 'open' | 'locked';
 
-/** La première leçon non terminée est la leçon « en cours » ; les suivantes sont verrouillées. */
+/** La première leçon non terminée = la leçon recommandée. */
 export function currentLessonIndex(map: LessonMap): number {
   const i = ALL_LESSONS.findIndex((l) => !map[l.id]?.done);
   return i === -1 ? ALL_LESSONS.length : i;
 }
 
+/** Niveau en cours : la section de la première leçon non terminée. */
+export function currentSection(map: LessonMap): Section | undefined {
+  return ALL_LESSONS[currentLessonIndex(map)]?.sec;
+}
+
 export function lessonStatus(lesson: Lesson, map: LessonMap): LessonStatus {
   if (map[lesson.id]?.done) return 'done';
-  const idx = ALL_LESSONS.findIndex((l) => l.id === lesson.id);
-  return idx === currentLessonIndex(map) ? 'current' : 'locked';
+  const cur = ALL_LESSONS[currentLessonIndex(map)];
+  if (!cur) return 'done';
+  if (cur.id === lesson.id) return 'current';
+  if (!sectionLessons(cur.sec).some((l) => l.id === lesson.id)) return 'locked';
+  if (lesson.kind === 'checkpoint') {
+    // le contrôle s'ouvre quand toutes les autres leçons du niveau sont faites
+    const others = sectionLessons(cur.sec).filter((l) => l.kind !== 'checkpoint');
+    return others.every((l) => map[l.id]?.done) ? 'open' : 'locked';
+  }
+  return 'open';
 }
 
 export interface CefrProgress {

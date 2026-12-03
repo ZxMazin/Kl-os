@@ -1,5 +1,5 @@
 [
-  {"id":"A1","title":"Premiers pas","subtitle":"Se présenter, articles, présent","color":"#58cc6a","units":[
+  {"id":"A1","title":"Premiers pas","subtitle":"Se présenter, articles, présent","color":"#2f9e5f","units":[
     {"id":"a1u1","title":"Se présenter","desc":"sein, haben, pronoms et premières phrases.","lessons":[
       {"id":"a1u1-1","kind":"grammar","topic":"a1-sein-haben","level":"A1","title":"sein et haben"},
       {"id":"a1u1-2","kind":"vocab","deck":"grundwortschatz","level":"A1","title":"Mots de base"},
@@ -14,7 +14,7 @@
       {"id":"a1u2-5","kind":"checkpoint","section":"A1","title":"Contrôle A1"}
     ]}
   ]},
-  {"id":"A2","title":"Fondations","subtitle":"Datif, passé, subordonnées","color":"#3fb6f0","units":[
+  {"id":"A2","title":"Fondations","subtitle":"Datif, passé, subordonnées","color":"#1f7fd1","units":[
     {"id":"a2u1","title":"Le datif","desc":"mit dem Bus, Das gefällt mir.","lessons":[
       {"id":"a2u1-1","kind":"grammar","topic":"a2-dativ","level":"A2","title":"Datif : les bases"},
       {"id":"a2u1-2","kind":"grammar","topic":"kasus","level":"B1","title":"Les 4 cas"},
@@ -29,7 +29,7 @@
       {"id":"a2u2-5","kind":"checkpoint","section":"A2","title":"Contrôle A2"}
     ]}
   ]},
-  {"id":"B1","title":"Autonomie","subtitle":"Tes points faibles d'abord","color":"#ffb020","units":[
+  {"id":"B1","title":"Autonomie","subtitle":"Tes points faibles d'abord","color":"#d4870a","units":[
     {"id":"b1u1","title":"Le verbe sans faute","desc":"er denkt, er findet, das bedeutet ; modaux et particules.","lessons":[
       {"id":"b1u1-1","kind":"grammar","topic":"praesens","level":"B1","title":"Présent irrégulier"},
       {"id":"b1u1-2","kind":"drill","drill":"praesens","title":"Drill : présent"},
@@ -65,7 +65,7 @@
       {"id":"b1u5-4","kind":"checkpoint","section":"B1","title":"Contrôle B1"}
     ]}
   ]},
-  {"id":"B2","title":"Aisance","subtitle":"Phrases complexes et lecture","color":"#ff7a59","units":[
+  {"id":"B2","title":"Aisance","subtitle":"Phrases complexes et lecture","color":"#e0583a","units":[
     {"id":"b2u1","title":"Connecteurs II","desc":"Nominalisation et conséquence.","lessons":[
       {"id":"b2u1-1","kind":"grammar","topic":"hs-ns","level":"B2","title":"HS-HS / HS-NS (B2)"},
       {"id":"b2u1-2","kind":"grammar","topic":"konnektoren","level":"B2","title":"Connecteurs (B2)"},
@@ -100,7 +100,7 @@
       {"id":"b2u5-5","kind":"checkpoint","section":"B2","title":"Contrôle B2"}
     ]}
   ]},
-  {"id":"C1","title":"Maîtrise","subtitle":"Style écrit et analyse","color":"#c27cff","units":[
+  {"id":"C1","title":"Maîtrise","subtitle":"Style écrit et analyse","color":"#7a4fd0","units":[
     {"id":"c1u1","title":"Style écrit","desc":"Nominalstil, connecteurs soutenus.","lessons":[
       {"id":"c1u1-1","kind":"grammar","topic":"nominalisierung","level":"C1","title":"Nominalisation (C1)"},
       {"id":"c1u1-2","kind":"grammar","topic":"konnektoren","level":"C1","title":"Connecteurs (C1)"},
@@ -128,7 +128,7 @@
       {"id":"c1u4-5","kind":"checkpoint","section":"C1","title":"Contrôle C1"}
     ]}
   ]},
-  {"id":"C2","title":"Excellence","subtitle":"Le registre soutenu","color":"#ff5c8a","units":[
+  {"id":"C2","title":"Excellence","subtitle":"Le registre soutenu","color":"#c22f6b","units":[
     {"id":"c2u1","title":"Style soutenu","desc":"Participes étendus, Funktionsverbgefüge.","lessons":[
       {"id":"c2u1-1","kind":"grammar","topic":"c2-partizipialattribut","level":"C2","title":"Participes étendus"},
       {"id":"c2u1-2","kind":"grammar","topic":"c2-funktionsverbgefuege","level":"C2","title":"Funktionsverbgefüge"},

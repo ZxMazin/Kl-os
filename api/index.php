@@ -312,7 +312,7 @@ function leaderboard(): array {
     $sql = "SELECT u.id, u.display_name, u.username, u.avatar, COALESCE(s.cefr,'A1') AS cefr, COALESCE(s.cefr_pct,0) AS cefr_pct,
                    COALESCE(s.streak,0) AS streak, COALESCE($xp, 0) AS xp
             FROM users u LEFT JOIN stats s ON s.user_id = u.id
-            WHERE u.disabled = 0
+            WHERE u.disabled = 0 AND u.role <> 'admin'
             ORDER BY xp DESC, u.display_name ASC";
     $q = db()->prepare($sql);
     $q->execute($scope === 'week' ? [$week] : []);

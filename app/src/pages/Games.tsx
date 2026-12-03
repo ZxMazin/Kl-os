@@ -10,11 +10,11 @@ import type { Finish } from './Lesson';
 import { t } from '../lib/i18n';
 
 export const GAMES = [
-  { id: 'artikel', icon: '⚡', title: 'Artikel-Blitz', desc: t('der, die ou das ? Le plus vite possible, avec des combos.', 'der, die oder das? So schnell wie möglich, mit Combos.'), color: '#3fb6f0' },
-  { id: 'memory', icon: '🧠', title: 'Memory', desc: t('Retrouve les paires mot allemand ↔ traduction.', 'Finde die Paare: deutsches Wort ↔ französische Übersetzung.'), color: '#c27cff' },
-  { id: 'konnektor', icon: '🔗', title: 'Konnektor-Sprint', desc: t('Kausal, konsekutiv, konzessiv… classe les connecteurs.', 'Kausal, konsekutiv, konzessiv … ordne die Konnektoren zu.'), color: '#ffb020' },
-  { id: 'anagramm', icon: '🔤', title: 'Buchstabensalat', desc: t('Remets les lettres dans l’ordre pour retrouver le mot.', 'Bring die Buchstaben in die richtige Reihenfolge.'), color: '#58cc6a' },
-  { id: 'satzbau', icon: '🧱', title: 'Satzbau-Turbo', desc: t('Construis un maximum de phrases correctes en 90 s.', 'Bilde in 90 s so viele richtige Sätze wie möglich.'), color: '#ff7a59' },
+  { id: 'artikel', icon: '⚡', title: 'Artikel-Blitz', desc: t('der, die ou das ? Le plus vite possible, avec des combos.', 'der, die oder das? So schnell wie möglich, mit Combos.'), color: '#1f7fd1' },
+  { id: 'memory', icon: '🧠', title: 'Memory', desc: t('Retrouve les paires mot allemand ↔ traduction.', 'Finde die Paare: deutsches Wort ↔ französische Übersetzung.'), color: '#7a4fd0' },
+  { id: 'konnektor', icon: '🔗', title: 'Konnektor-Sprint', desc: t('Kausal, konsekutiv, konzessiv… classe les connecteurs.', 'Kausal, konsekutiv, konzessiv … ordne die Konnektoren zu.'), color: '#d4870a' },
+  { id: 'anagramm', icon: '🔤', title: 'Buchstabensalat', desc: t('Remets les lettres dans l’ordre pour retrouver le mot.', 'Bring die Buchstaben in die richtige Reihenfolge.'), color: '#2f9e5f' },
+  { id: 'satzbau', icon: '🧱', title: 'Satzbau-Turbo', desc: t('Construis un maximum de phrases correctes en 90 s.', 'Bilde in 90 s so viele richtige Sätze wie möglich.'), color: '#e0583a' },
 ];
 
 const KONNEKTOREN: [string, string][] = [
@@ -185,9 +185,9 @@ function ArtikelBlitz({ store, onEnd }: GameProps) {
       <div className="muted" style={{ marginTop: -10, marginBottom: 18, fontWeight: 700 }}>{c.fr}</div>
       {st.combo >= 3 && <div className="combo">🔥 Combo ×{st.combo} {st.combo >= 5 ? `(points ×${1 + Math.floor(st.combo / 5)})` : ''}</div>}
       <div className="game-buttons" style={{ marginTop: 12 }}>
-        <button className="btn lg" style={{ background: '#5aa9ff', borderColor: '#3a7ccc', color: '#062040' }} onClick={() => answer('der')}>der</button>
-        <button className="btn lg" style={{ background: '#ff6f9c', borderColor: '#c94a72', color: '#3a0a1a' }} onClick={() => answer('die')}>die</button>
-        <button className="btn lg" style={{ background: '#58cc6a', borderColor: '#3c9e4c', color: '#0c2410' }} onClick={() => answer('das')}>das</button>
+        <button className="btn lg" style={{ background: '#2563eb', color: '#fff' }} onClick={() => answer('der')}>der</button>
+        <button className="btn lg" style={{ background: '#d0336b', color: '#fff' }} onClick={() => answer('die')}>die</button>
+        <button className="btn lg" style={{ background: '#15803d', color: '#fff' }} onClick={() => answer('das')}>das</button>
       </div>
     </div>
   );

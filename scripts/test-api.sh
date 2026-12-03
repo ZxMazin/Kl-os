@@ -39,7 +39,9 @@ check "progress invalide" 'invalide' "$(j PUT progress "$TL" '{"data":"{\"app\":
 j PUT stats "$TA" "{\"stats\":{\"xpTotal\":80,\"xpWeek\":80,\"weekId\":\"$WEEK\",\"cefr\":\"A2\"}}" >/dev/null
 LB=$(j GET leaderboard "$TA")
 check "classement ordre" '"rank":1,"id":2' "$LB"
-check "classement moi" '"me":{"rank":2' "$LB"
+check "admin masqué" '"me":null' "$LB"
+check "admin absent" '"total":1' "$LB"
+check "classement moi" '"me":{"rank":1' "$(j GET leaderboard "$TL")"
 check "user pas admin" 'Réservé' "$(j GET admin/users "$TL")"
 check "admin users" '"username":"lea"' "$(j GET admin/users "$TA")"
 check "admin stats" '"users":2' "$(j GET admin/stats "$TA")"

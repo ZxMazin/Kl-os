@@ -3,12 +3,12 @@ import { DrillList } from './Grammar';
 import { t } from '../lib/i18n';
 
 const TILES = [
-  { href: '#/grammaire', icon: '📘', title: t('Grammaire', 'Grammatik'), desc: t('Toutes les fiches de règle et leurs exercices par palier.', 'Alle Regelblätter und ihre Übungen nach Stufen.'), color: '#3fb6f0' },
-  { href: '#/vocabulaire', icon: '🗂', title: t('Vocabulaire', 'Wortschatz'), desc: t('Cartes en répétition espacée, exercices, tes propres mots.', 'Karteikarten mit verteilter Wiederholung, Übungen, eigene Wörter.'), color: '#58cc6a' },
-  { href: '#/erreurs', icon: '🔁', title: t('Carnet d’erreurs', 'Fehlerheft'), desc: t('Tes erreurs reviennent jusqu’à ce qu’elles soient acquises.', 'Deine Fehler kommen wieder, bis du sie beherrschst.'), color: '#ff5f5f' },
-  { href: '#/test', icon: '📝', title: t('Test de la semaine', 'Wochentest'), desc: t('20 questions ciblées sur tes points faibles.', '20 Fragen gezielt zu deinen Schwächen.'), color: '#ffb020' },
-  { href: '#/lectures', icon: '📖', title: t('Lectures', 'Lektüre'), desc: 'Bahnwärter Thiel, Romulus der Große.', color: '#ff9b3c' },
-  { href: '#/oral', icon: '🎙', title: t('Oral', 'Sprechen'), desc: t('Prononciation et discussions avec reconnaissance vocale.', 'Aussprache und Gespräche mit Spracherkennung.'), color: '#c27cff' },
+  { href: '#/grammaire', icon: '📘', title: t('Grammaire', 'Grammatik'), desc: t('Toutes les fiches de règle et leurs exercices par palier.', 'Alle Regelblätter und ihre Übungen nach Stufen.'), color: '#1f7fd1' },
+  { href: '#/vocabulaire', icon: '🗂', title: t('Vocabulaire', 'Wortschatz'), desc: t('Cartes en répétition espacée, exercices, tes propres mots.', 'Karteikarten mit verteilter Wiederholung, Übungen, eigene Wörter.'), color: '#2f9e5f' },
+  { href: '#/erreurs', icon: '🔁', title: t('Carnet d’erreurs', 'Fehlerheft'), desc: t('Tes erreurs reviennent jusqu’à ce qu’elles soient acquises.', 'Deine Fehler kommen wieder, bis du sie beherrschst.'), color: '#d21f3c' },
+  { href: '#/test', icon: '📝', title: t('Test de la semaine', 'Wochentest'), desc: t('20 questions ciblées sur tes points faibles.', '20 Fragen gezielt zu deinen Schwächen.'), color: '#d4870a' },
+  { href: '#/lectures', icon: '📖', title: t('Lectures', 'Lektüre'), desc: 'Bahnwärter Thiel, Romulus der Große.', color: '#e0680f' },
+  { href: '#/oral', icon: '🎙', title: t('Oral', 'Sprechen'), desc: t('Prononciation et discussions avec reconnaissance vocale.', 'Aussprache und Gespräche mit Spracherkennung.'), color: '#7a4fd0' },
 ];
 
 export function PracticePage({ store }: { store: Store }) {

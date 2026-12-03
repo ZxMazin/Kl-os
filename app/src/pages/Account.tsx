@@ -465,6 +465,7 @@ export function LeaguePage({ store }: { store: Store }) {
               {scope === 'week' && it.rank === 3 && data.items.length > 3 && <div className="zone up">▲ {t('Podium de la semaine', 'Podest der Woche')} ▲</div>}
             </div>
           ))}
+          {auth.user.role === 'admin' && <p className="muted" style={{ fontSize: '0.88rem', fontWeight: 700 }}>{t('Les comptes admin n’apparaissent pas dans le classement.', 'Admin-Konten erscheinen nicht in der Rangliste.')}</p>}
           {data.me && data.me.rank > data.items.length && (
             <div className="rank-row me" style={{ marginTop: 8 }}>
               <span className="rk">{data.me.rank}</span>
