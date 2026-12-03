@@ -1,0 +1,125 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { GrammarTopic, RuleBlock, VocabCard } from '../lib/types';
+import { RuleSheet } from './Rich';
+import { speak, ttsAvailable } from '../lib/speech';
+import { displayForms, displayNoun, displayPlural } from '../lib/content';
+
+/** Découpe une fiche en pages : une nouvelle page à chaque sous-titre. */
+export function splitRule(rule: RuleBlock[]): RuleBlock[][] {
+  const pages: RuleBlock[][] = [];
+  let cur: RuleBlock[] = [];
+  for (const b of rule) {
+    if ('h' in b && cur.length) {
+      pages.push(cur);
+      cur = [];
+    }
+    cur.push(b);
+  }
+  if (cur.length) pages.push(cur);
+  // fusionne les toutes petites pages (un seul paragraphe) avec la suivante
+  const out: RuleBlock[][] = [];
+  for (const p of pages) {
+    const prev = out[out.length - 1];
+    if (prev && prev.length === 1 && 'h' in prev[0]) prev.push(...p);
+    else out.push(p);
+  }
+  return out;
+}
+
+/** Théorie en pages avant les exercices. */
+export function TheoryPager({ topic, onDone, intro }: { topic: GrammarTopic; onDone: () => void; intro?: string }) {
+  const pages = useMemo(() => splitRule(topic.rule), [topic]);
+  const [i, setI] = useState(0);
+  const last = i === pages.length - 1;
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        last ? onDone() : setI((x) => x + 1);
+      } else if (e.key === 'ArrowLeft') setI((x) => Math.max(0, x - 1));
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [last, onDone]);
+  useEffect(() => {
+    document.querySelector('.lesson-screen')?.scrollTo(0, 0);
+    window.scrollTo(0, 0);
+  }, [i]);
+  return (
+    <div className="theory">
+      <div className="row between" style={{ marginBottom: 6 }}>
+        <span className="badge lvl">📖 Théorie</span>
+        <span className="muted" style={{ fontWeight: 800 }}>{i + 1} / {pages.length}</span>
+      </div>
+      <h1 className="lesson-title" style={{ marginBottom: 6 }}>{topic.title}</h1>
+      {i === 0 && <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>{intro ?? topic.summary}</p>}
+      <div className="dots" aria-hidden="true">
+        {pages.map((_, k) => <span key={k} className={k === i ? 'on' : k < i ? 'seen' : ''} onClick={() => setI(k)} />)}
+      </div>
+      <div className="card raised theory-page" key={i}>
+        <RuleSheet blocks={pages[i]} speak={ttsAvailable() ? (t) => speak(t) : undefined} />
+      </div>
+      <div className="check-actions ex-actions theory-actions">
+        <button className="btn ghost" onClick={onDone}>Passer</button>
+        <span style={{ flex: 1 }} />
+        {i > 0 && <button className="btn" onClick={() => setI(i - 1)}>←</button>}
+        <button className="btn primary lg" autoFocus onClick={() => (last ? onDone() : setI(i + 1))}>
+          {last ? 'Aux exercices !' : 'Suivant'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Aperçu des mots avant une leçon de vocabulaire. */
+export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; title: string; onDone: () => void }) {
+  return (
+    <div className="theory">
+      <span className="badge lvl">🗂 Nouveaux mots</span>
+      <h1 className="lesson-title" style={{ marginBottom: 6 }}>{title}</h1>
+      <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>Lis ces {cards.length} mots (touche 🔊 pour les écouter), puis entraîne-toi.</p>
+      <div className="card raised">
+        <div className="list">
+          {cards.map((c) => (
+            <div className="list-item" key={c.id} style={{ alignItems: 'flex-start' }}>
+              {ttsAvailable() && (
+                <button className="ex-speak" aria-label={`Écouter ${c.de}`} onClick={() => speak(displayNoun(c))}>🔊</button>
+              )}
+              <div className="grow">
+                <div>
+                  <strong className={c.article ? `art-${c.article}` : ''} style={{ fontSize: '1.08rem' }}>{displayNoun(c)}</strong>
+                  {displayPlural(c) && <span className="muted"> · {displayPlural(c)}</span>}
+                  <span> — {c.fr}</span>
+                </div>
+                {displayForms(c) && <div className="sub">{displayForms(c)}{c.rektion ? ` · ${c.rektion}` : ''}</div>}
+                {!displayForms(c) && c.rektion && <div className="sub">{c.rektion}</div>}
+                {c.ex && <div className="sub" style={{ fontStyle: 'italic' }}>{c.ex}</div>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="check-actions ex-actions theory-actions">
+        <button className="btn ghost" onClick={onDone}>Passer</button>
+        <span style={{ flex: 1 }} />
+        <button className="btn primary lg" autoFocus onClick={onDone}>Aux exercices !</button>
+      </div>
+    </div>
+  );
+}
+
+/** Petite introduction (séries d'exercices sans fiche). */
+export function IntroCard({ icon, title, text, onDone }: { icon: string; title: string; text: string; onDone: () => void }) {
+  return (
+    <div className="theory" style={{ textAlign: 'center', paddingTop: 30 }}>
+      <div style={{ fontSize: '3.2rem' }}>{icon}</div>
+      <h1 className="lesson-title">{title}</h1>
+      <p style={{ fontWeight: 700 }}>{text}</p>
+      <div className="check-actions ex-actions theory-actions">
+        <span style={{ flex: 1 }} />
+        <button className="btn primary lg" autoFocus onClick={onDone}>Commencer</button>
+      </div>
+    </div>
+  );
+}

@@ -1,11 +1,15 @@
 import { useMemo, useState } from 'react';
 import { go, type Store } from '../lib/hooks';
-import { CURRICULUM } from '../lib/content';
+import { CURRICULUM, TOPIC_BY_ID, VOCAB_SETS } from '../lib/content';
+import { DRILLS } from '../lib/drills';
+import { IntroCard, TheoryPager, VocabPreview } from '../components/Theory';
+import { RuleSheet } from '../components/Rich';
+import { speak, ttsAvailable } from '../lib/speech';
 import {
   applySkip,
   bookQuizItems,
   completeLesson,
-  deckItems,
+  deckSession,
   grammarItems,
   lessonById,
   sectionTestItems,
@@ -33,15 +37,22 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
   const lesson = lessonById(id);
   const [attempt, setAttempt] = useState(0);
   const [out, setOut] = useState<{ o: LessonOutcome; levelUp: Level | null } | null>(null);
+  // théorie avant les exercices (sautée quand on réessaie la leçon)
+  const [learn, setLearn] = useState(true);
   const close = () => go('/');
 
+  const vocab = useMemo(
+    () => (lesson?.kind === 'vocab' ? deckSession(lesson.deck!, store.cards, lesson.level, 10) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lesson?.id, attempt, store.loaded],
+  );
   const items = useMemo(() => {
     if (!lesson) return [];
     switch (lesson.kind) {
       case 'grammar':
         return grammarItems(lesson.topic!, lesson.level!, 10);
       case 'vocab':
-        return deckItems(lesson.deck!, store.cards, lesson.level, 10);
+        return vocab?.items ?? [];
       case 'set':
         return setItems(lesson.set!, 10);
       case 'bookquiz':
@@ -74,12 +85,47 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
         onContinue={close}
         onRetry={() => {
           setOut(null);
+          setLearn(false);
           setAttempt((a) => a + 1);
         }}
       />
     );
 
   const key = `${lesson.id}-${attempt}`;
+  const topic = lesson.kind === 'grammar' ? TOPIC_BY_ID.get(lesson.topic!) : lesson.kind === 'drill' ? TOPIC_BY_ID.get(DRILLS.find((d) => d.id === lesson.drill)?.topic ?? '') : undefined;
+  const done = () => setLearn(false);
+
+  // ---------- Théorie ----------
+  if (learn) {
+    if (topic && (lesson.kind === 'grammar' || lesson.kind === 'drill'))
+      return (
+        <LessonFrame onClose={close} key={`t-${key}`}>
+          <TheoryPager topic={topic} onDone={done} intro={lesson.kind === 'drill' ? 'Rappel de la règle avant le drill chronométré.' : undefined} />
+        </LessonFrame>
+      );
+    if (lesson.kind === 'vocab' && vocab)
+      return (
+        <LessonFrame onClose={close} key={`t-${key}`}>
+          <VocabPreview cards={vocab.cards} title={lesson.title} onDone={done} />
+        </LessonFrame>
+      );
+    if (lesson.kind === 'set') {
+      const set = VOCAB_SETS.find((x) => x.id === lesson.set);
+      if (set)
+        return (
+          <LessonFrame onClose={close} key={`t-${key}`}>
+            <IntroCard icon="🧩" title={set.title} text={set.summary} onDone={done} />
+          </LessonFrame>
+        );
+    }
+    if (lesson.kind === 'checkpoint')
+      return (
+        <LessonFrame onClose={close} key={`t-${key}`}>
+          <IntroCard icon="🏆" title={lesson.title} text="Un contrôle de 15 questions sur tout le niveau. Il faut 80 % pour valider le niveau. Pas de théorie ici : montre ce que tu sais !" onDone={done} />
+        </LessonFrame>
+      );
+  }
+  const theoryNode = topic ? <RuleSheet blocks={topic.rule} speak={ttsAvailable() ? (t) => speak(t) : undefined} /> : undefined;
   switch (lesson.kind) {
     case 'grammar':
     case 'vocab':
@@ -91,6 +137,7 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
           key={key}
           items={items}
           lesson={{ title: lesson.title, onClose: close }}
+          theory={theoryNode}
           onFinish={(r) => finish({ score: r.ok / r.total, xp: sessionXp(r), ms: r.ms })}
         />
       );

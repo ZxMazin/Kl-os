@@ -474,3 +474,23 @@ th:last-child, td:last-child { border-right: 0; }
   .steps { grid-template-columns: 1fr; }
   .cta .btn { flex: 1 1 100%; }
 }
+
+/* ---------- Théorie avant les exercices ---------- */
+.theory { padding-bottom: 20px; }
+.theory .dots { display: flex; gap: 6px; margin: 10px 0 14px; }
+.theory .dots span { width: 26px; height: 6px; border-radius: 6px; background: var(--surface-3); cursor: pointer; }
+.theory .dots span.seen { background: var(--primary-dark); }
+.theory .dots span.on { background: var(--primary); }
+.theory-page { animation: pop 0.15s ease-out; }
+.theory-page .rule > :first-child { margin-top: 0; }
+.theory-actions { align-items: center; }
+.examples li.speakable { display: flex; gap: 10px; align-items: flex-start; }
+.ex-speak { background: var(--blue); color: #06263a; border: 0; border-radius: 10px; width: 34px; height: 32px; flex-shrink: 0; cursor: pointer; font-size: 0.95rem; box-shadow: 0 3px 0 var(--blue-dark); }
+.ex-speak:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--blue-dark); }
+.art-der { color: #5aa9ff; }
+.art-die { color: #ff6f9c; }
+.art-das { color: #58cc6a; }
+.lesson-top .theory-btn { background: none; border: 2px solid var(--border); border-radius: 12px; color: var(--text); font-size: 1.1rem; padding: 4px 10px; cursor: pointer; }
+.theory-overlay { position: fixed; inset: 0; z-index: 80; background: rgba(5, 10, 16, 0.75); display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 30px 14px; }
+.theory-overlay .inner { width: 100%; max-width: 720px; background: var(--bg); border: 2px solid var(--border); border-radius: 20px; padding: 20px; }
+.theory-overlay .check-actions { position: static !important; border: 0 !important; padding: 12px 0 0 !important; background: none !important; }

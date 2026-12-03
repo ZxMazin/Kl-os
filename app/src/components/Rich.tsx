@@ -20,7 +20,12 @@ export function Rich({ text }: { text: string }) {
   return <>{out.map((n, i) => <Fragment key={i}>{n}</Fragment>)}</>;
 }
 
-export function RuleSheet({ blocks }: { blocks: RuleBlock[] }) {
+/** Partie allemande d'un exemple « Deutsch — français » (sans la mise en forme). */
+export function germanPart(line: string): string {
+  return line.split(/\s[—–]\s/)[0].replace(/\*\*|~~|\*/g, '').replace(/\([^)]*\)/g, '').trim();
+}
+
+export function RuleSheet({ blocks, speak }: { blocks: RuleBlock[]; speak?: (text: string) => void }) {
   return (
     <div className="rule">
       {blocks.map((b, i) => {
@@ -36,7 +41,14 @@ export function RuleSheet({ blocks }: { blocks: RuleBlock[] }) {
         if ('ex' in b)
           return (
             <ul key={i} className="examples">
-              {b.ex.map((l, j) => <li key={j}><Rich text={l} /></li>)}
+              {b.ex.map((l, j) => (
+                <li key={j} className={speak ? 'speakable' : undefined}>
+                  {speak && (
+                    <button className="ex-speak" aria-label="Écouter" onClick={() => speak(germanPart(l))}>🔊</button>
+                  )}
+                  <span><Rich text={l} /></span>
+                </li>
+              ))}
             </ul>
           );
         if ('table' in b)

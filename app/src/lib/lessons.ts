@@ -22,12 +22,18 @@ export function grammarItems(topic: string, level: Level, n = 10): SessionItem[]
 }
 
 export function deckItems(deck: string, custom: VocabCard[], level?: Level, n = 10): SessionItem[] {
+  return deckSession(deck, custom, level, n).items;
+}
+
+/** Série de vocabulaire + les cartes utilisées (pour l'aperçu des mots avant les exercices). */
+export function deckSession(deck: string, custom: VocabCard[], level?: Level, n = 10): { items: SessionItem[]; cards: VocabCard[] } {
   let cards = [...BUILTIN_CARDS, ...custom].filter((c) => c.deck === deck);
   if (level) {
     const lv = cards.filter((c) => c.level === level);
     if (lv.length >= 6) cards = lv;
   }
-  return buildVocabSession(cards, n).map(({ ex, card }) => ({ ex, topic: card.deck, source: 'vocab' as const }));
+  const s = buildVocabSession(cards, n);
+  return { items: s.map(({ ex, card }) => ({ ex, topic: card.deck, source: 'vocab' as const })), cards: s.map((x) => x.card) };
 }
 
 export function setItems(setId: string, n = 10): SessionItem[] {

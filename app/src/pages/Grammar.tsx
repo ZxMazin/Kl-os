@@ -5,6 +5,7 @@ import { isTierUnlocked, PASS, rate, topicScores } from '../lib/stats';
 import { saveTierResult, getKv, setKv, recordAnswer } from '../lib/db';
 import { shuffle } from '../lib/check';
 import { RuleSheet } from '../components/Rich';
+import { TheoryPager } from '../components/Theory';
 import { Session, type SessionItem } from '../components/Session';
 import { ExerciseView, type Outcome } from '../components/ExerciseView';
 import { DRILLS } from '../lib/drills';
@@ -148,6 +149,8 @@ export function TopicPage({ id, store }: { id: string; store: Store }) {
 export function GrammarPractice({ id, level }: { id: string; level: Level }) {
   const t = TOPIC_BY_ID.get(id);
   const [seed, setSeed] = useState(0);
+  // théorie d'abord (une fois par visite)
+  const [learn, setLearn] = useState(true);
   const items = useMemo<SessionItem[]>(() => {
     if (!t) return [];
     return shuffle(t.exercises.filter((e) => e.level === level))
@@ -158,6 +161,13 @@ export function GrammarPractice({ id, level }: { id: string; level: Level }) {
   if (!t) return <NotFound />;
   const levels = topicLevels(t);
   const next = levels[levels.indexOf(level) + 1];
+  if (learn)
+    return (
+      <div>
+        <a className="back" href={`#/grammaire/${t.id}`}>← {t.title}</a>
+        <TheoryPager topic={t} onDone={() => setLearn(false)} intro={`${t.summary} — palier ${level}`} />
+      </div>
+    );
   return (
     <div>
       <a className="back" href={`#/grammaire/${t.id}`}>← {t.title}</a>

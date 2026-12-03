@@ -33,9 +33,12 @@ interface Props {
   noErrorLog?: boolean;
   /** Mode leçon : plein écran, les erreurs reviennent en fin de série, pas d'écran de bilan intégré. */
   lesson?: { title?: string; onClose: () => void };
+  /** Théorie consultable pendant la leçon (bouton 📖). */
+  theory?: ReactNode;
 }
 
-export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, lesson }: Props) {
+export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, lesson, theory }: Props) {
+  const [showTheory, setShowTheory] = useState(false);
   const [queue, setQueue] = useState<{ item: SessionItem; retry: boolean }[]>(() => items.map((item) => ({ item, retry: false })));
   const [i, setI] = useState(0);
   const [outcomes, setOutcomes] = useState<SessionResult['outcomes']>([]);
@@ -130,7 +133,21 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
           <div className="bar">
             <span style={{ width: `${(i / queue.length) * 100}%` }} />
           </div>
+          {theory && (
+            <button className="theory-btn" title="Revoir la théorie" aria-label="Revoir la théorie" onClick={() => setShowTheory(true)}>📖</button>
+          )}
         </div>
+        {showTheory && (
+          <div className="theory-overlay" onClick={(e) => e.target === e.currentTarget && setShowTheory(false)}>
+            <div className="inner">
+              <div className="row between" style={{ marginBottom: 8 }}>
+                <strong>📖 Théorie</strong>
+                <button className="btn small" onClick={() => setShowTheory(false)}>Fermer</button>
+              </div>
+              {theory}
+            </div>
+          </div>
+        )}
         <div className="lesson-body">
           {lesson.title && i === 0 && <div className="muted" style={{ fontWeight: 800, marginBottom: 6 }}>{lesson.title}</div>}
           {view}

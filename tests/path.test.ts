@@ -163,3 +163,17 @@ describe('test de niveau', () => {
     }
   });
 });
+
+import { splitRule } from '../app/src/components/Theory';
+import { TOPICS } from '../app/src/lib/content';
+
+describe('théorie en pages', () => {
+  it('découpe chaque fiche sans perdre de bloc', () => {
+    for (const t of TOPICS) {
+      const pages = splitRule(t.rule);
+      expect(pages.length, t.id).toBeGreaterThanOrEqual(1);
+      expect(pages.flat().length, t.id).toBe(t.rule.length);
+      for (const p of pages) expect(p.length === 1 && 'h' in p[0], `${t.id} : page vide`).toBe(false);
+    }
+  });
+});
