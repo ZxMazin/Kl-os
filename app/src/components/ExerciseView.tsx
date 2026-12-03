@@ -28,9 +28,11 @@ interface Props {
   ruleHref?: string;
   /** Mode drill : passe automatiquement à la suite si c'est juste. */
   autoAdvance?: boolean;
+  /** Test de niveau : pas de correction ni de son, on passe directement à la suite. */
+  silent?: boolean;
 }
 
-export function ExerciseView({ ex, onDone, ruleHref, autoAdvance }: Props) {
+export function ExerciseView({ ex, onDone, ruleHref, autoAdvance, silent }: Props) {
   const [res, setRes] = useState<CheckResult | null>(null);
   const [selfOk, setSelfOk] = useState(false);
   const doneRef = useRef(false);
@@ -51,6 +53,11 @@ export function ExerciseView({ ex, onDone, ruleHref, autoAdvance }: Props) {
   const submit = (ans: UserAnswer) => {
     if (res) return;
     const r = checkAnswer(ex, ans);
+    if (silent) {
+      doneRef.current = true;
+      onDone({ correct: r.verdict === 'ok', given: r.given });
+      return;
+    }
     setRes(r);
     if (r.verdict === 'ok') sfx.ok();
     else sfx.bad();

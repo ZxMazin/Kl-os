@@ -53,6 +53,17 @@ export function Learn({ store }: { store: Store }) {
         <CefrLadder map={map} />
       </div>
 
+      {(!store.placement || store.placement.skipped) && c.done < 10 && (
+        <a className="card" href="#/niveau" style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 14, borderColor: 'var(--blue)' }}>
+          <span style={{ fontSize: '2rem' }}>🎯</span>
+          <span style={{ flex: 1 }}>
+            <strong>Tu n’es pas débutant ?</strong>
+            <div className="muted" style={{ fontWeight: 700, fontSize: '0.9rem' }}>Fais le test de niveau (5–8 min) pour commencer directement au bon endroit.</div>
+          </span>
+          <span className="btn blue small">Tester</span>
+        </a>
+      )}
+
       <div className="path">
         {CURRICULUM.map((s, si) => (
           <SectionView

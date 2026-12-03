@@ -19,6 +19,7 @@ import {
   type XpEvent,
 } from './db';
 import type { LessonMap } from './path';
+import type { Placement } from './placement';
 import { notifLog, readIds, type Notif } from './notify';
 
 // ---------- Routeur minimal par hash (#/grammaire/praesens) ----------
@@ -56,6 +57,7 @@ export interface Store {
   settings: Settings;
   xp: XpEvent[];
   lessons: LessonMap;
+  placement: Placement | null;
   notifs: Notif[];
   notifRead: Set<string>;
 }
@@ -71,6 +73,7 @@ const EMPTY: Store = {
   settings: DEFAULT_SETTINGS,
   xp: [],
   lessons: {},
+  placement: null,
   notifs: [],
   notifRead: new Set(),
 };
@@ -78,7 +81,7 @@ const EMPTY: Store = {
 export function useStore(): Store {
   const [s, setS] = useState<Store>(EMPTY);
   const load = useCallback(async () => {
-    const [answers, tiers, errors, srs, cards, tests, days, settings, xp, lessons, notifs, notifRead] = await Promise.all([
+    const [answers, tiers, errors, srs, cards, tests, days, settings, xp, lessons, notifs, notifRead, placement] = await Promise.all([
       allAnswers(),
       allTiers(),
       allErrors(),
@@ -91,8 +94,9 @@ export function useStore(): Store {
       getKv<LessonMap>('lessons'),
       notifLog(),
       readIds(),
+      getKv<Placement>('placement'),
     ]);
-    setS({ loaded: true, answers, tiers, errors, srs, cards, tests, days, settings, xp, lessons: lessons ?? {}, notifs, notifRead });
+    setS({ loaded: true, answers, tiers, errors, srs, cards, tests, days, settings, xp, lessons: lessons ?? {}, notifs, notifRead, placement: placement ?? null });
   }, []);
   useEffect(() => {
     load();

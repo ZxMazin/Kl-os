@@ -160,7 +160,11 @@ export function ProfilePage({ store }: { store: Store }) {
         <CefrLadder map={store.lessons} />
         <p className="muted" style={{ margin: '10px 0 0', fontSize: '0.9rem', fontWeight: 700 }}>
           {s.cefr.done} leçons terminées sur {s.cefr.total} · {s.cefr.overall} % du parcours complet
+          {store.placement && !store.placement.skipped ? ` · test de niveau : ${store.placement.level} (${new Date(store.placement.ts).toLocaleDateString('fr-CH')})` : ''}
         </p>
+        <div className="ex-actions">
+          <a className="btn blue small" href="#/niveau">{store.placement && !store.placement.skipped ? 'Refaire le test de niveau' : 'Faire le test de niveau'}</a>
+        </div>
       </div>
 
       {!auth ? (

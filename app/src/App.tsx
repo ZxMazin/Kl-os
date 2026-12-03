@@ -20,6 +20,8 @@ import { OralIndex, OralPage } from './pages/Oral';
 import { BookPage, BooksIndex } from './pages/Book';
 import { LeaguePage, ProfilePage, Welcome } from './pages/Account';
 import { AdminPage } from './pages/Admin';
+import { PlacementOffer, PlacementTest } from './pages/Placement';
+import { applyPlacement } from './lib/lessons';
 import { CefrLadder, DailyCard, StatPills, TodayLinks, useSummary } from './components/Widgets';
 import { NotifPanel, useNotifs } from './components/Notifications';
 import { Session } from './components/Session';
@@ -59,11 +61,15 @@ export default function App() {
     startSync();
     refreshMe();
   }, []);
+  // progression du compte récupérée ? (évite de proposer le test à un élève qui a déjà un parcours)
+  const [pulled, setPulled] = useState(false);
   useEffect(() => {
     if (!auth) return;
+    setPulled(false);
     pull()
       .then(() => push())
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => setPulled(true));
   }, [auth?.user.id]);
 
   // Réglages : sons, rappels
@@ -99,6 +105,9 @@ export default function App() {
   }, [auth?.user.id]);
 
   if (!auth && !guest) return <Welcome onGuest={() => setGuest(true)} />;
+  // Nouveau profil : on propose d'abord le test de niveau
+  if (store.loaded && (!auth || pulled) && !store.placement && r[0] !== 'niveau' && Object.keys(store.lessons).length === 0 && store.answers.length === 0)
+    return <PlacementOffer onSkip={() => applyPlacement({ level: 'A1', ts: Date.now(), skipped: true })} />;
 
   const section = sectionOf(r);
   const isAdmin = auth?.user.role === 'admin';
@@ -188,6 +197,8 @@ function renderPage(r: string[], store: Store) {
       return <Learn store={store} />;
     case 'lecon':
       return <LessonRunner key={r[1]} id={r[1]} store={store} />;
+    case 'niveau':
+      return <PlacementTest store={store} />;
     case 'saut':
       return <JumpTest key={r[1]} level={r[1] as Level} store={store} />;
     case 'pratique':

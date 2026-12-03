@@ -124,3 +124,42 @@ describe('oral', () => {
     expect(a.score).toBe(1);
   });
 });
+
+import { blockItems, nextStep, BLOCK } from '../app/src/lib/placement';
+import { seeded } from '../app/src/lib/drills';
+
+describe('test de niveau', () => {
+  const run = (scores: Partial<Record<string, number>>) => {
+    // simule un élève qui obtient scores[niveau] bonnes réponses sur 5
+    const results: any = {};
+    let level: any = 'B1';
+    for (let k = 0; k < 10; k++) {
+      results[level] = { ok: scores[level] ?? 0, n: 5 };
+      const s = nextStep(results, level);
+      if ('placed' in s) return { placed: s.placed, blocks: Object.keys(results).length };
+      level = s.next;
+    }
+    throw new Error('boucle');
+  };
+  it('place correctement selon les réponses', () => {
+    expect(run({ A1: 5, A2: 5, B1: 5, B2: 4, C1: 2 }).placed).toBe('C1');
+    expect(run({ B1: 4, B2: 1 }).placed).toBe('B2');
+    expect(run({ B1: 2, A2: 4 }).placed).toBe('B1');
+    expect(run({ B1: 1, A2: 2, A1: 4 }).placed).toBe('A2');
+    expect(run({ B1: 0, A2: 0, A1: 1 }).placed).toBe('A1');
+    expect(run({ B1: 5, B2: 5, C1: 5, C2: 5 }).placed).toBe('C2');
+  });
+  it('reste court (4 blocs au plus)', () => {
+    expect(run({ B1: 5, B2: 5, C1: 5, C2: 5 }).blocks).toBe(4);
+    expect(run({ B1: 0, A2: 0, A1: 0 }).blocks).toBe(3);
+  });
+  it('a assez de questions à chaque niveau, sans doublon', () => {
+    for (const l of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const) {
+      const used = new Set<string>();
+      const b = blockItems(l, used, seeded(3));
+      expect(b, l).toHaveLength(BLOCK);
+      expect(new Set(b.map((e) => e.id)).size, l).toBe(BLOCK);
+      b.forEach((e) => expect(['gap', 'mcq', 'order', 'error'], `${l} ${e.id}`).toContain(e.type));
+    }
+  });
+});

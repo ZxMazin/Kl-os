@@ -1,7 +1,8 @@
 import type { SessionItem } from '../components/Session';
 import { shuffle } from './check';
 import { ALL_LESSONS, BOOK_BY_ID, BUILTIN_CARDS, TOPIC_BY_ID, VOCAB_SETS, type Lesson, type Section } from './content';
-import { addXp, saveTierResult } from './db';
+import { addXp, emitChange, saveTierResult, setKv } from './db';
+import type { Placement } from './placement';
 import { loadLessons, saveLessons } from './hooks';
 import { logNotif } from './notify';
 import { cefrProgress, LESSON_PASS, recordLesson, sectionLessons, skipTo } from './path';
@@ -131,3 +132,16 @@ export const KIND_LABEL: Record<string, string> = {
   bookquiz: 'Quiz de lecture',
   checkpoint: 'Contrôle de niveau',
 };
+
+/** Enregistre le résultat du test de niveau et ouvre le parcours au bon endroit (ne retire jamais de progression). */
+export async function applyPlacement(p: Placement) {
+  await setKv('placement', p);
+  const map = await loadLessons();
+  await saveLessons(p.level === 'A1' ? map : skipTo(map, p.level));
+  if (!p.skipped) {
+    await addXp(20, 'placement');
+    await logNotif({ id: `placement-${p.ts}`, icon: '🎯', title: `Test de niveau : tu commences en ${p.level}`, body: 'Ton parcours est ouvert à ce niveau. Tu peux refaire le test à tout moment dans ton profil.', href: '#/', ts: p.ts });
+  }
+  emitChange();
+  pushStats();
+}
