@@ -1,3 +1,4 @@
+import { t as tr } from './i18n';
 // Synthèse vocale (modèle de prononciation) et reconnaissance vocale (Web Speech API).
 
 export function ttsAvailable(): boolean {
@@ -54,7 +55,7 @@ export interface Listening {
 /** Écoute l'élève en allemand ; renvoie la meilleure transcription. */
 export function listen(onInterim?: (t: string) => void, maxMs = 30000): Listening {
   const C = RecognitionCtor();
-  if (!C) return { stop() {}, result: Promise.reject(new Error('La reconnaissance vocale n’est pas disponible dans ce navigateur.')) };
+  if (!C) return { stop() {}, result: Promise.reject(new Error(tr('La reconnaissance vocale n’est pas disponible dans ce navigateur.', 'Die Spracherkennung ist in diesem Browser nicht verfügbar.'))) };
   const r = new C();
   r.lang = 'de-DE';
   r.interimResults = true;
@@ -75,8 +76,8 @@ export function listen(onInterim?: (t: string) => void, maxMs = 30000): Listenin
     r.onerror = (e: any) => {
       if (e.error === 'no-speech' || e.error === 'aborted') resolve((finalText + interim).trim());
       else if (e.error === 'not-allowed' || e.error === 'service-not-allowed')
-        reject(new Error('Accès au micro refusé. Autorise le micro pour ce site dans les réglages du navigateur.'));
-      else reject(new Error(`Erreur de reconnaissance (${e.error}).`));
+        reject(new Error(tr('Accès au micro refusé. Autorise le micro pour ce site dans les réglages du navigateur.', 'Mikrofonzugriff verweigert. Erlaube das Mikrofon für diese Seite in den Browser-Einstellungen.')));
+      else reject(new Error(tr(`Erreur de reconnaissance (${e.error}).`, `Fehler bei der Spracherkennung (${e.error}).`)));
     };
     r.onend = () => resolve((finalText + interim).trim());
   });

@@ -1,0 +1,48 @@
+{
+  "kollokationen": {"title": "Kollokationen", "summary": "Welche Verben passen zu welchen Nomen: eine Entscheidung treffen, Kritik üben …", "ex": {
+    "ko-01": {"why": "eine Entscheidung treffen (nicht „machen“)."},
+    "ko-02": {"why": "eine Frage beantworten / eine Frage stellen."},
+    "ko-03": {"why": "eine Frage stellen = fragen."},
+    "ko-04": {"why": "Kritik üben (an + Dat.) = kritisieren."},
+    "ko-05": {"why": "Stellung nehmen zu + Dat."},
+    "ko-06": {"why": "eine Rolle spielen."},
+    "ko-07": {"why": "etwas in die Tat umsetzen = verwirklichen."},
+    "ko-08": {"why": "Maßnahmen ergreifen / treffen."},
+    "ko-09": {"why": "einen Vorschlag machen (gehoben: unterbreiten)."},
+    "ko-10": {"why": "einen Beitrag leisten = beitragen."},
+    "ko-11": {"q": "„Eine Frage ___“ (= eine Frage stellen, die diskutiert werden muss)", "why": "eine Frage aufwerfen."},
+    "ko-12": {"q": "„In Kraft ___“ (= gültig werden)", "why": "in Kraft treten."},
+    "ko-13": {"why": "Eindruck machen / hinterlassen (auf + Akk.)."},
+    "ko-14": {"why": "in Betracht ziehen = berücksichtigen."}
+  }},
+  "wortbildung": {"title": "Wortfamilien (Wortbildung)", "summary": "Suffixe -ung, -heit, -keit, -schaft; Präfixe un-, miss-; Verb ↔ Nomen ↔ Adjektiv.", "ex": {
+    "wb-01": {"why": "Verb → Nomen auf -ung (immer feminin)."},
+    "wb-02": {"why": "Adjektiv → Nomen auf -heit / -keit (feminin). -keit nach -ig, -lich, -bar, -sam."},
+    "wb-03": {"q": "Freund → die ___ (Beziehung zwischen Freunden)", "why": "-schaft: Gruppe / Beziehung (feminin)."},
+    "wb-04": {"q": "-heit oder -keit?", "why": "-keit nach -ig, -lich, -bar, -sam (und oft nach -er/-el); sonst -heit. Ausnahme: sicher → Sicherheit."},
+    "wb-05": {"why": "Erreichung (-ung); kontrollieren → die Kontrolle."},
+    "wb-06": {"q": "Eifersucht → ___ (Adj.) ; Gefahr → ___ (Adj.)", "why": "-ig / -lich bilden Adjektive."},
+    "wb-07": {"why": "un- (Verneinung) + -bar (Möglichkeit)."},
+    "wb-08": {"q": "verstehen → das ___ (falsches Verstehen, Präfix miss-)", "why": "miss- = falsch/schlecht; -nis bildet Nomen (das Verständnis, das Ergebnis)."},
+    "wb-09": {"q": "Welches Genus hat „Ergebnis“?", "why": "-nis: meistens neutrum (das Ergebnis, das Verständnis), manchmal feminin (die Erlaubnis)."},
+    "wb-10": {"why": "-ung; manche starken Verben bilden ein Nomen ohne Suffix: untergehen → der Untergang."},
+    "wb-11": {"why": "faul → -heit; gleichgültig (-ig) → -keit."},
+    "wb-12": {"why": "un- + vermeid- + -lich/-bar."}
+  }},
+  "synonyme": {"title": "Synonyme und Antonyme", "summary": "Den Wortschatz beim Schreiben variieren.", "ex": {
+    "sy-01": {"q": "Synonym zu „der Standpunkt“:", "why": "Standpunkt = Ansicht = Meinung = Position."},
+    "sy-02": {"q": "Antonym zu „der Vorteil“:", "why": "Vorteil ↔ Nachteil."},
+    "sy-03": {"q": "Synonym zu „verheiratet“ (gehoben):", "why": "vermählt = verheiratet (gehoben). verlobt = vor der Hochzeit versprochen."},
+    "sy-04": {"q": "Synonym zu „die Ursache“:", "why": "Ursache = Grund. Folge / Wirkung = Ergebnis."},
+    "sy-05": {"q": "Antonym zu „bewusst“:", "why": "bewusst ↔ unbewusst."},
+    "sy-06": {"q": "Synonym zu „geschändet“:", "why": "geschändet = entehrt."},
+    "sy-07": {"q": "Synonym zu „vergeblich“:", "why": "vergeblich = umsonst = ohne Erfolg."},
+    "sy-08": {"q": "„scheinbar“ oder „anscheinend“? „Der Kaiser ist nur ___ faul – in Wahrheit hat er einen Plan.“", "why": "scheinbar = nur dem Schein nach (es stimmt nicht); anscheinend = wahrscheinlich (es stimmt wohl)."},
+    "sy-09": {"q": "Synonym zu „infolgedessen“:", "why": "infolgedessen = folglich = deshalb (konsekutiv)."}
+  }},
+  "begriffe": {"title": "Analysebegriffe: Definitionen", "summary": "Den Analysebegriff anhand seiner Definition finden.", "ex": {
+    "lb-08": {"why": "Paradoxon (ein Oxymoron dagegen verbindet zwei widersprüchliche Wörter)."},
+    "lb-09": {"q": "Die ___ (Anweisung des Autors an die Bühne) beschreibt, wie der Kaiser frühstückt.", "why": "die Regieanweisung (Pl. -en)."},
+    "lb-10": {"why": "der Euphemismus (Pl. Euphemismen)."}
+  }}
+}

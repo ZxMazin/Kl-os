@@ -3,6 +3,7 @@ import type { GrammarTopic, RuleBlock, VocabCard } from '../lib/types';
 import { RuleSheet } from './Rich';
 import { speak, ttsAvailable } from '../lib/speech';
 import { displayForms, displayNoun, displayPlural } from '../lib/content';
+import { t } from '../lib/i18n';
 
 /** Découpe une fiche en pages : une nouvelle page à chaque sous-titre. */
 export function splitRule(rule: RuleBlock[]): RuleBlock[][] {
@@ -49,7 +50,7 @@ export function TheoryPager({ topic, onDone, intro }: { topic: GrammarTopic; onD
   return (
     <div className="theory">
       <div className="row between" style={{ marginBottom: 6 }}>
-        <span className="badge lvl">📖 Théorie</span>
+        <span className="badge lvl">📖 {t('Théorie', 'Theorie')}</span>
         <span className="muted" style={{ fontWeight: 800 }}>{i + 1} / {pages.length}</span>
       </div>
       <h1 className="lesson-title" style={{ marginBottom: 6 }}>{topic.title}</h1>
@@ -58,14 +59,14 @@ export function TheoryPager({ topic, onDone, intro }: { topic: GrammarTopic; onD
         {pages.map((_, k) => <span key={k} className={k === i ? 'on' : k < i ? 'seen' : ''} onClick={() => setI(k)} />)}
       </div>
       <div className="card raised theory-page" key={i}>
-        <RuleSheet blocks={pages[i]} speak={ttsAvailable() ? (t) => speak(t) : undefined} />
+        <RuleSheet blocks={pages[i]} speak={ttsAvailable() ? (x) => speak(x) : undefined} />
       </div>
       <div className="check-actions ex-actions theory-actions">
-        <button className="btn ghost" onClick={onDone}>Passer</button>
+        <button className="btn ghost" onClick={onDone}>{t('Passer', 'Überspringen')}</button>
         <span style={{ flex: 1 }} />
         {i > 0 && <button className="btn" onClick={() => setI(i - 1)}>←</button>}
         <button className="btn primary lg" autoFocus onClick={() => (last ? onDone() : setI(i + 1))}>
-          {last ? 'Aux exercices !' : 'Suivant'}
+          {last ? t('Aux exercices !', 'Zu den Übungen!') : t('Suivant', 'Weiter')}
         </button>
       </div>
     </div>
@@ -76,7 +77,7 @@ export function TheoryPager({ topic, onDone, intro }: { topic: GrammarTopic; onD
 export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; title: string; onDone: () => void }) {
   return (
     <div className="theory">
-      <span className="badge lvl">🗂 Nouveaux mots</span>
+      <span className="badge lvl">🗂 {t('Nouveaux mots', 'Neue Wörter')}</span>
       <h1 className="lesson-title" style={{ marginBottom: 6 }}>{title}</h1>
       <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>Lis ces {cards.length} mots (touche 🔊 pour les écouter), puis entraîne-toi.</p>
       <div className="card raised">
@@ -84,7 +85,7 @@ export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; tit
           {cards.map((c) => (
             <div className="list-item" key={c.id} style={{ alignItems: 'flex-start' }}>
               {ttsAvailable() && (
-                <button className="ex-speak" aria-label={`Écouter ${c.de}`} onClick={() => speak(displayNoun(c))}>🔊</button>
+                <button className="ex-speak" aria-label={`${t('Écouter', 'Anhören')} ${c.de}`} onClick={() => speak(displayNoun(c))}>🔊</button>
               )}
               <div className="grow">
                 <div>
@@ -101,9 +102,9 @@ export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; tit
         </div>
       </div>
       <div className="check-actions ex-actions theory-actions">
-        <button className="btn ghost" onClick={onDone}>Passer</button>
+        <button className="btn ghost" onClick={onDone}>{t('Passer', 'Überspringen')}</button>
         <span style={{ flex: 1 }} />
-        <button className="btn primary lg" autoFocus onClick={onDone}>Aux exercices !</button>
+        <button className="btn primary lg" autoFocus onClick={onDone}>{t('Aux exercices !', 'Zu den Übungen!')}</button>
       </div>
     </div>
   );
@@ -118,7 +119,7 @@ export function IntroCard({ icon, title, text, onDone }: { icon: string; title: 
       <p style={{ fontWeight: 700 }}>{text}</p>
       <div className="check-actions ex-actions theory-actions">
         <span style={{ flex: 1 }} />
-        <button className="btn primary lg" autoFocus onClick={onDone}>Commencer</button>
+        <button className="btn primary lg" autoFocus onClick={onDone}>{t('Commencer', 'Starten')}</button>
       </div>
     </div>
   );

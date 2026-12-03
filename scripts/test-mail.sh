@@ -18,9 +18,9 @@ sleep 0.6
 U="http://127.0.0.1:$PORT/api/index.php?r="
 pass=0; fail=0
 check() { if echo "$3" | grep -q -- "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "ÉCHEC $1 : $3"; fi; }
-j() { curl -s -X "$1" "$U$2" -H 'Content-Type: application/json' ${3:+-H "Authorization: Bearer $3"} ${4:+-d "$4"}; }
+j() { curl -s -X "$1" "$U$2" -H 'Content-Type: application/json' -H 'X-Kleos-Lang: fr' ${3:+-H "Authorization: Bearer $3"} ${4:+-d "$4"}; }
 tok() { php -r 'echo json_decode(stream_get_contents(STDIN))->token ?? "";'; }
-lastcode() { grep -oE 'code[^0-9]*[0-9]{6}' "$TMP/mail.log" | tail -1 | grep -oE '[0-9]{6}'; }
+lastcode() { grep -oiE 'code[^0-9]*[0-9]{6}' "$TMP/mail.log" | tail -1 | grep -oE '[0-9]{6}'; }
 
 check health '"emailVerification":true' "$(j GET health)"
 # 1er compte = admin : jamais bloqué par la vérification
@@ -45,8 +45,9 @@ C=$(lastcode)
 check "bon code" '"emailVerified":true' "$(j POST auth/verify "$T" "{\"code\":\"$C\"}")"
 check "débloqué" '"data"' "$(j GET progress "$T")"
 # lien de vérification (2e compte)
-R=$(j POST auth/register '' '{"username":"tom","password":"motdepasse1","email":"tom@test.ch"}')
+R=$(curl -s -X POST "${U}auth/register" -H 'Content-Type: application/json' -H 'X-Kleos-Lang: de' -d '{"username":"tom","password":"motdepasse1","email":"tom@test.ch"}')
 T2=$(echo "$R" | tok)
+check "e-mail en allemand" 'Dein Kléos-Code' "$(cat "$TMP/mail.log")"
 LINK=$(grep -oE 'https://kleos.test/api/index.php\?r=auth/verify-link[^ ]+' "$TMP/mail.log" | tail -1 | sed 's#https://kleos.test/#http://127.0.0.1:'$PORT'/#')
 check "lien → redirection" 'verifie=1' "$(curl -s -o /dev/null -w '%{redirect_url}' "$LINK")"
 check "vérifié par lien" '"emailVerified":true' "$(j GET me "$T2")"

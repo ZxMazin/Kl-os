@@ -1,0 +1,33 @@
+{
+  "title": "Komparativ, Superlativ, substantivierte Adjektive",
+  "summary": "älter als, am ältesten, der älteste; der Deutsche, ein Deutscher, das Gute.",
+  "rule": [
+    {"table": {"head": ["Positiv", "Komparativ (+ als)", "Superlativ"], "rows": [
+      ["klein", "kleiner", "am kleinsten / der kleinste"],
+      ["alt", "**ä**lter", "am **ä**ltesten (-est nach -t, -d, -s, -z)"],
+      ["groß", "größer", "am größten"],
+      ["gut", "**besser**", "am **besten**"],
+      ["viel", "**mehr**", "am **meisten**"],
+      ["gern", "**lieber**", "am **liebsten**"],
+      ["hoch", "**höher**", "am **höchsten**"],
+      ["nah", "**näher**", "am **nächsten**"]
+    ]}},
+    {"p": "Gleichheit: **so** … **wie** (Er ist so faul wie sein Vater). Ungleichheit: Komparativ + **als** (Odoaker ist klüger **als** der Präfekt)."},
+    {"tip": "Vor einem Nomen werden Komparativ und Superlativ dekliniert: ein **älterer** Mann, der **klügste** Plan, mit dem **besseren** Argument."},
+    {"h": "Substantivierte Adjektive"},
+    {"p": "Ein Adjektiv als Nomen schreibt man **groß**, es behält aber die **Adjektivendungen**: der Deutsche / ein Deutscher / die Deutschen; der Angeklagte, der Verwandte, der Bekannte, der Erwachsene."},
+    {"ex": ["Das Gute siegt nicht immer.", "etwas **Neues**, nichts **Besonderes**, viel **Interessantes** (nach etwas/nichts/viel: Neutrum, stark, groß)", "alles **Gute** (nach alles: schwach)"]}
+  ],
+  "ex": {
+    "kp-01": {"why": "Komparativ + als; klug → klüger."},
+    "kp-02": {"why": "gern – lieber – am liebsten."},
+    "kp-03": {"why": "Deklinierter Superlativ: der beste Plan."},
+    "kp-04": {"why": "Gleichheit: so … wie."},
+    "kp-05": {"why": "Deklinierter Komparativ: einen älteren (Akk. m), eine jüngere."},
+    "kp-06": {"why": "Kein „mehr“ + Adjektiv: schwerer als."},
+    "kp-07": {"why": "Substantivierte Adjektive: der Angeklagte; ein Bekannter (gemischte Deklination)."},
+    "kp-08": {"why": "alles Gute (schwach); etwas Neues (stark). Großschreibung: Es sind Nomen."},
+    "kp-09": {"why": "Substantiviertes Adjektiv: die Deutschen (Pl.); ein Deutscher (gemischt, Nom. m)."},
+    "kp-10": {"task": "Formuliere mit „je … desto“ um.", "why": "je + Komparativ (Nebensatz, Verb am Ende), desto + Komparativ + Verb (Inversion)."}
+  }
+}

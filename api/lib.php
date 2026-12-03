@@ -122,6 +122,19 @@ class HttpError extends Exception {
 
 function fail(int $status, string $msg): never { throw new HttpError($status, $msg); }
 
+/** Langue de la requête : en-tête X-Kleos-Lang (app), sinon Accept-Language ; allemand par défaut. */
+function lang(): string {
+    static $l = null;
+    if ($l === null) {
+        $h = strtolower((string)($_SERVER['HTTP_X_KLEOS_LANG'] ?? ''));
+        if ($h === 'fr' || $h === 'de') $l = $h;
+        else $l = str_starts_with(strtolower((string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '')), 'fr') ? 'fr' : 'de';
+    }
+    return $l;
+}
+/** Texte selon la langue : msg('Erreur', 'Fehler'). */
+function msg(string $fr, string $de): string { return lang() === 'fr' ? $fr : $de; }
+
 function send(int $status, $data): void {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
@@ -133,17 +146,17 @@ function body(): array {
     static $b = null;
     if ($b !== null) return $b;
     $raw = file_get_contents('php://input') ?: '';
-    if (strlen($raw) > 8_000_000) fail(413, 'Requête trop volumineuse.');
+    if (strlen($raw) > 8_000_000) fail(413, msg('Requête trop volumineuse.', 'Anfrage zu gross.'));
     $b = $raw === '' ? [] : json_decode($raw, true);
-    if (!is_array($b)) fail(400, 'JSON invalide.');
+    if (!is_array($b)) fail(400, msg('JSON invalide.', 'Ungültiges JSON.'));
     return $b;
 }
 
 function str_in(array $b, string $k, int $max = 200): string {
     $v = $b[$k] ?? '';
-    if (!is_string($v)) fail(400, "Champ « $k » invalide.");
+    if (!is_string($v)) fail(400, msg("Champ « $k » invalide.", "Feld „$k“ ungültig."));
     $v = trim($v);
-    if (mb_strlen($v) > $max) fail(400, "Champ « $k » trop long.");
+    if (mb_strlen($v) > $max) fail(400, msg("Champ « $k » trop long.", "Feld „$k“ zu lang."));
     return $v;
 }
 
@@ -161,7 +174,7 @@ function rate_limit(string $key, int $max, int $window): void {
         $pdo->prepare('INSERT INTO attempts (k, n, since) VALUES (?, 1, ?)')->execute([$key, $now]);
         return;
     }
-    if ((int)$r['n'] >= $max) fail(429, 'Trop de tentatives. Réessaie dans quelques minutes.');
+    if ((int)$r['n'] >= $max) fail(429, msg('Trop de tentatives. Réessaie dans quelques minutes.', 'Zu viele Versuche. Versuch es in ein paar Minuten nochmal.'));
     $pdo->prepare('UPDATE attempts SET n = n + 1 WHERE k = ?')->execute([$key]);
 }
 
@@ -201,13 +214,13 @@ function current_user(bool $required = true): ?array {
             }
         }
     }
-    if ($required && !$u) fail(401, 'Connecte-toi pour continuer.');
+    if ($required && !$u) fail(401, msg('Connecte-toi pour continuer.', 'Melde dich an, um weiterzumachen.'));
     return $u;
 }
 
 function require_admin(): array {
     $u = current_user();
-    if ($u['role'] !== 'admin') fail(403, 'Réservé aux administrateurs.');
+    if ($u['role'] !== 'admin') fail(403, msg('Réservé aux administrateurs.', 'Nur für Administratoren.'));
     return $u;
 }
 
@@ -240,7 +253,7 @@ function verification_required(): bool {
 function verified_user(): array {
     $u = current_user();
     // les administrateurs ne sont jamais bloqués (sinon impossible de réparer l'envoi d'e-mails)
-    if (verification_required() && !(int)$u['email_verified'] && $u['role'] !== 'admin') fail(403, 'Vérifie d’abord ton adresse e-mail.');
+    if (verification_required() && !(int)$u['email_verified'] && $u['role'] !== 'admin') fail(403, msg('Vérifie d’abord ton adresse e-mail.', 'Bestätige zuerst deine E-Mail-Adresse.'));
     return $u;
 }
 
@@ -260,7 +273,7 @@ function site_url(): string {
 
 /** Crée un code à 6 chiffres (30 min) + un jeton de lien, et les envoie par e-mail. */
 function send_code(array $u, string $purpose): void {
-    if (!$u['email']) fail(400, 'Aucune adresse e-mail sur ce compte.');
+    if (!$u['email']) fail(400, msg('Aucune adresse e-mail sur ce compte.', 'Für dieses Konto ist keine E-Mail-Adresse hinterlegt.'));
     $code = (string)random_int(100000, 999999);
     $link = bin2hex(random_bytes(24));
     $pdo = db();
@@ -270,19 +283,31 @@ function send_code(array $u, string $purpose): void {
     $name = $u['display_name'];
     if ($purpose === 'verify') {
         $url = site_url() . 'api/index.php?r=auth/verify-link&u=' . $u['id'] . '&t=' . $link;
-        $subject = "Ton code Kléos : $code";
-        $text = "Bonjour $name,\n\nVoici ton code pour vérifier ton adresse e-mail sur Kléos : $code\n\nOu ouvre ce lien : $url\n\nLe code est valable 30 minutes. Si tu n'as pas créé de compte, ignore ce message.";
-        $html = mail_html("Vérifie ton adresse e-mail", "Bonjour $name, entre ce code dans Kléos pour activer ton compte :", $code, $url, 'Vérifier mon adresse', 'Le code est valable 30 minutes. Si tu n’as pas créé de compte sur Kléos, ignore ce message.');
+        if (lang() === 'fr') {
+            $subject = "Ton code Kléos : $code";
+            $text = "Bonjour $name,\n\nVoici ton code pour vérifier ton adresse e-mail sur Kléos : $code\n\nOu ouvre ce lien : $url\n\nLe code est valable 30 minutes. Si tu n'as pas créé de compte, ignore ce message.";
+            $html = mail_html("Vérifie ton adresse e-mail", "Bonjour $name, entre ce code dans Kléos pour activer ton compte :", $code, $url, 'Vérifier mon adresse', 'Le code est valable 30 minutes. Si tu n’as pas créé de compte sur Kléos, ignore ce message.');
+        } else {
+            $subject = "Dein Kléos-Code: $code";
+            $text = "Hallo $name,\n\nhier ist dein Code, um deine E-Mail-Adresse bei Kléos zu bestätigen: $code\n\nOder öffne diesen Link: $url\n\nDer Code ist 30 Minuten gültig. Wenn du kein Konto erstellt hast, ignoriere diese Nachricht.";
+            $html = mail_html('Bestätige deine E-Mail-Adresse', "Hallo $name, gib diesen Code in Kléos ein, um dein Konto zu aktivieren:", $code, $url, 'Adresse bestätigen', 'Der Code ist 30 Minuten gültig. Wenn du kein Konto bei Kléos erstellt hast, ignoriere diese Nachricht.');
+        }
     } else {
-        $subject = "Kléos : code pour changer ton mot de passe";
-        $text = "Bonjour $name,\n\nVoici ton code pour choisir un nouveau mot de passe sur Kléos : $code\n\nLe code est valable 30 minutes. Si tu n'as rien demandé, ignore ce message : ton mot de passe ne change pas.";
-        $html = mail_html('Nouveau mot de passe', "Bonjour $name, entre ce code dans Kléos pour choisir un nouveau mot de passe :", $code, null, '', 'Le code est valable 30 minutes. Si tu n’as rien demandé, ignore ce message : ton mot de passe ne change pas.');
+        if (lang() === 'fr') {
+            $subject = "Kléos : code pour changer ton mot de passe";
+            $text = "Bonjour $name,\n\nVoici ton code pour choisir un nouveau mot de passe sur Kléos : $code\n\nLe code est valable 30 minutes. Si tu n'as rien demandé, ignore ce message : ton mot de passe ne change pas.";
+            $html = mail_html('Nouveau mot de passe', "Bonjour $name, entre ce code dans Kléos pour choisir un nouveau mot de passe :", $code, null, '', 'Le code est valable 30 minutes. Si tu n’as rien demandé, ignore ce message : ton mot de passe ne change pas.');
+        } else {
+            $subject = "Kléos: Code zum Ändern deines Passworts";
+            $text = "Hallo $name,\n\nhier ist dein Code, um bei Kléos ein neues Passwort zu wählen: $code\n\nDer Code ist 30 Minuten gültig. Wenn du nichts angefordert hast, ignoriere diese Nachricht: Dein Passwort bleibt unverändert.";
+            $html = mail_html('Neues Passwort', "Hallo $name, gib diesen Code in Kléos ein, um ein neues Passwort zu wählen:", $code, null, '', 'Der Code ist 30 Minuten gültig. Wenn du nichts angefordert hast, ignoriere diese Nachricht: Dein Passwort bleibt unverändert.');
+        }
     }
     try {
         send_mail((string)$u['email'], $subject, $text, $html);
     } catch (Throwable $e) {
         error_log('[kleos] e-mail : ' . $e->getMessage());
-        fail(502, 'L’e-mail n’a pas pu être envoyé. Réessaie plus tard ou contacte l’administrateur.');
+        fail(502, msg('L’e-mail n’a pas pu être envoyé. Réessaie plus tard ou contacte l’administrateur.', 'Die E-Mail konnte nicht gesendet werden. Versuch es später nochmal oder wende dich an den Administrator.'));
     }
 }
 
@@ -292,8 +317,8 @@ function check_code(int $uid, string $purpose, string $code): bool {
     $q = $pdo->prepare('SELECT * FROM email_codes WHERE user_id = ? AND purpose = ?');
     $q->execute([$uid, $purpose]);
     $r = $q->fetch();
-    if (!$r || (int)$r['expires_at'] < time()) fail(400, 'Code expiré. Demande un nouveau code.');
-    if ((int)$r['tries'] >= 5) fail(429, 'Trop d’essais. Demande un nouveau code.');
+    if (!$r || (int)$r['expires_at'] < time()) fail(400, msg('Code expiré. Demande un nouveau code.', 'Code abgelaufen. Fordere einen neuen Code an.'));
+    if ((int)$r['tries'] >= 5) fail(429, msg('Trop d’essais. Demande un nouveau code.', 'Zu viele Versuche. Fordere einen neuen Code an.'));
     if (!hash_equals($r['code_hash'], hash('sha256', $uid . ':' . preg_replace('/\D/', '', $code)))) {
         $pdo->prepare('UPDATE email_codes SET tries = tries + 1 WHERE user_id = ? AND purpose = ?')->execute([$uid, $purpose]);
         return false;

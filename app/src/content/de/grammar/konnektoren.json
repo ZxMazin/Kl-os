@@ -1,0 +1,37 @@
+{
+  "title": "Kategorien der Konnektoren",
+  "summary": "kausal, konsekutiv, konzessiv, adversativ, alternativ, konditional, temporal, modal, final.",
+  "rule": [
+    {"p": "Jeder Konnektor drückt eine **logische Beziehung** aus. Stell dir die Frage aus Spalte 2, dann findest du die Kategorie."},
+    {"table": {"head": ["Kategorie", "Frage / Bedeutung", "Konjunktion (Pos. 0)", "Adverb (Inversion)", "Subjunktion (NS)"], "rows": [
+      ["**kausal**", "warum? (Grund)", "denn", "nämlich (Pos. 3!)", "weil, da, **zumal**"],
+      ["**konsekutiv**", "mit welcher Folge?", "—", "deshalb, deswegen, daher, darum, also, folglich, **infolgedessen**", "sodass, **so … dass**"],
+      ["**konzessiv**", "trotz welchem Hindernis? (ohne Wirkung)", "—", "trotzdem, dennoch, gleichwohl", "obwohl, **obgleich**, obschon, auch wenn, wenngleich"],
+      ["**adversativ**", "Gegensatz, Kontrast", "**aber**, sondern, doch", "jedoch, allerdings, **stattdessen**, hingegen", "**während**, wohingegen"],
+      ["**alternativ**", "Wahl zwischen Möglichkeiten", "**oder**, entweder … oder", "**sonst**, andernfalls", "—"],
+      ["**konditional**", "unter welcher Bedingung?", "—", "dann (Korrelat)", "wenn, falls, **sofern**, soweit"],
+      ["**temporal**", "wann?", "—", "dann, danach, vorher, inzwischen, seitdem", "als, wenn, nachdem, bevor, bis, **seitdem**, **während**, sobald, solange"],
+      ["**modal**", "wie? mit welchem Mittel?", "—", "dadurch, so", "**indem**, dadurch dass, ohne dass"],
+      ["**final**", "mit welchem Ziel?", "—", "dazu, dafür", "damit, um … zu"]
+    ]}},
+    {"h": "Die Fallen aus deinem Test"},
+    {"list": ["**denn** = kausal (nicht konsekutiv!): Es nennt den **Grund**. → Rom fällt, denn der Kaiser tut nichts.", "**aber** = adversativ; **oder** = alternativ.", "**stattdessen** = adversativ (= an Stelle davon): Man ersetzt eine Sache durch eine andere.", "**sonst** = alternativ (= wenn nicht, dann …). Manche Lehrbücher ordnen es als konditional ein; Kléos folgt der häufigsten Einteilung: alternativ.", "**infolgedessen** = konsekutiv (= als Folge davon).", "**zumal** = kausal (= vor allem weil): fügt einen zusätzlichen Grund hinzu.", "**sofern** = konditional (= unter der Bedingung, dass).", "**obgleich** = konzessiv (= obwohl, gehobener).", "**indem** = modal: Es nennt das Mittel.", "**seitdem** = temporal (= seit dem Zeitpunkt, als …).", "**während** = temporal (gleichzeitig) **oder** adversativ (Gegensatz). Achte auf die Bedeutung!", "**so … dass** = konsekutiv: Er war **so** müde, **dass** er einschlief."]},
+    {"tip": "Grund ↔ Folge: „weil/denn“ leiten den **Grund** ein; „deshalb/sodass/infolgedessen“ leiten die **Folge** ein. Dieselbe Beziehung, umgekehrte Richtung."}
+  ],
+  "ex": {
+    "kn-01": {"q": "Ordne die Konnektoren zu (Serie 1).", "why": "denn/weil = Grund; deshalb = Folge; obwohl/trotzdem = Einräumung; aber/sondern = Gegensatz; oder = Alternative."},
+    "kn-02": {"q": "Ordne die Konnektoren aus deinem Test zu.", "why": "Siehe Tabelle: stattdessen (adversativ), sonst (alternativ), infolgedessen (konsekutiv), zumal (kausal), sofern (konditional), obgleich (konzessiv), indem (modal), seitdem (temporal)."},
+    "kn-03": {"q": "Ordne die Konnektoren zu (Serie 3).", "why": "damit = Ziel; dadurch dass = Mittel; folglich/sodass = Folge."},
+    "kn-04": {"q": "„Rom geht unter, ___ der Kaiser nichts tut.“ — Kategorie: kausal. Welcher Konnektor?", "why": "Das Verb steht am Ende → kausale Subjunktion: weil."},
+    "kn-05": {"q": "In „Der Kaiser schläft, denn er ist müde“ ist denn:", "why": "denn leitet den Grund ein → kausal."},
+    "kn-06": {"q": "„Während Romulus schläft, erobern die Germanen Italien.“ — während ist hier:", "why": "Zwei gleichzeitige Handlungen → temporal."},
+    "kn-07": {"q": "„Während Julia an Rom glaubt, glaubt Romulus an nichts.“ — während ist hier:", "why": "Gegensatz zwischen zwei Personen → adversativ."},
+    "kn-08": {"q": "Er hat das Stück nicht gelesen, ___ hat er einen Film geschaut. (adversativ, Adverb)", "why": "stattdessen = an Stelle davon → adversativ, Inversion."},
+    "kn-09": {"q": "Ich helfe dir gern, ___ ich Zeit habe. (konditional, = unter der Bedingung, dass)", "why": "sofern = konditional; auch möglich: falls, wenn."},
+    "kn-10": {"q": "Wir gehen nicht spazieren, ___ es regnet und ___ wir müde sind. (kausal / kausal „vor allem weil“)", "why": "zumal fügt einen zusätzlichen Grund hinzu (kausal)."},
+    "kn-11": {"q": "___ (konzessiv, gehoben) die Lage hoffnungslos war, blieb der Kaiser heiter.", "why": "obgleich = konzessiv (gehobene Sprache)."},
+    "kn-12": {"q": "Die Kasse war leer; ___ (konsekutiv, gehobenes Adverb) konnte man die Soldaten nicht bezahlen.", "why": "infolgedessen = konsekutiv (= als Folge davon), Inversion."},
+    "kn-13": {"why": "indem = Mittel (dadurch, dass er nichts tut)."},
+    "kn-14": {"task": "Ersetze „denn“ durch einen konsekutiven Konnektor (Grund und Folge tauschen).", "why": "Der Grund (er kennt das Ende) kommt zuerst; der konsekutive Konnektor leitet die Folge ein."}
+  }
+}

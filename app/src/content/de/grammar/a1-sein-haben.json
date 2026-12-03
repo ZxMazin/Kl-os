@@ -1,0 +1,29 @@
+{
+  "title": "sein, haben und Personalpronomen",
+  "summary": "ich bin, du hast, er ist … sich vorstellen.",
+  "rule": [
+    {"table": {"head": ["Pronomen", "sein", "haben"], "rows": [
+      ["ich", "bin", "habe"],
+      ["du", "bist", "hast"],
+      ["er / sie / es / man", "ist", "hat"],
+      ["wir", "sind", "haben"],
+      ["ihr", "seid", "habt"],
+      ["sie / Sie (Höflichkeitsform)", "sind", "haben"]
+    ]}},
+    {"p": "**du** = informell (Familie, Freunde, Mitschüler). **Sie** (immer groß) = höflich; es wird wie der Plural konjugiert: Haben **Sie** Zeit?"},
+    {"tip": "**sie** hat drei Bedeutungen: sie (eine Frau: sie ist), sie (Plural: sie sind) und – großgeschrieben – Sie (höflich: Sie sind). Das Verb zeigt dir, welche Bedeutung gemeint ist."},
+    {"ex": ["Ich bin Schülerin und ich bin 16 Jahre alt. (Alter: immer mit **sein**!)", "Hast du Geschwister? — Ja, ich habe einen Bruder.", "Wir sind aus Lausanne."]}
+  ],
+  "ex": {
+    "a1sh-01": {"why": "Das Alter sagt man mit sein: ich bin 16 Jahre alt."},
+    "a1sh-02": {"why": "haben: du hast, ich habe."},
+    "a1sh-03": {"why": "sein: wir sind, ihr seid."},
+    "a1sh-04": {"why": "Sie (Höflichkeitsform) wird wie der Plural konjugiert: Sie haben."},
+    "a1sh-05": {"why": "Tom → er; Anna → sie."},
+    "a1sh-06": {"why": "die Kinder = sie (Plural) → sind."},
+    "a1sh-07": {"why": "Auf Deutsch sagt man das Alter mit sein (nicht mit haben)."},
+    "a1sh-08": {"why": "Ja/Nein-Frage: Das Verb steht auf Position 1."},
+    "a1sh-09": {"q": "sein oder haben?", "why": "Alter, Zustand, Herkunft → sein. Hunger, Zeit, Angst (Nomen) → haben."},
+    "a1sh-10": {"why": "ihr seid, ihr habt."}
+  }
+}

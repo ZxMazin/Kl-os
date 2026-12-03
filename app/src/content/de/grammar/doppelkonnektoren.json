@@ -1,0 +1,28 @@
+{
+  "title": "Zweiteilige Konnektoren",
+  "summary": "nicht nur … sondern auch, weder … noch, entweder … oder, sowohl … als auch, je … desto, zwar … aber.",
+  "rule": [
+    {"table": {"head": ["Konnektor", "Bedeutung", "Beispiel"], "rows": [
+      ["**nicht nur … sondern auch**", "verstärkte Aufzählung", "Er ist **nicht nur** Kaiser, **sondern auch** Hühnerzüchter."],
+      ["**sowohl … als auch**", "das eine und das andere", "**Sowohl** Julia **als auch** Rea wollen Rom retten."],
+      ["**weder … noch**", "das eine nicht und das andere nicht (ohne zusätzliches nicht/kein!)", "Er will **weder** kämpfen **noch** fliehen."],
+      ["**entweder … oder**", "das eine oder das andere", "**Entweder** heiratet Rea Rupf, **oder** Rom geht unter."],
+      ["**zwar … aber**", "Einräumung + Gegensatz", "Er ist **zwar** faul, **aber** nicht dumm."],
+      ["**je … desto / umso**", "Steigerung im Verhältnis", "**Je** näher die Germanen **kommen**, **desto** ruhiger **wird** der Kaiser."]
+    ]}},
+    {"h": "Wortstellung"},
+    {"list": ["**je** + Komparativ: **Nebensatz** → Verb am Ende. **desto/umso** + Komparativ: **Hauptsatz** → Verb direkt danach (Inversion).", "Am Satzanfang kann nach **entweder** Inversion stehen oder nicht (Entweder heiratet Rea / Entweder Rea heiratet); **oder** steht auf Position 0.", "**zwar** und **nicht nur** stehen wie Adverbien; am Satzanfang → Inversion: **Zwar ist** er faul, aber …", "Verbinden **sowohl … als auch** und **weder … noch** zwei Subjekte, steht das Verb meist im Plural (sowohl … als auch) oder richtet sich nach dem nächsten Subjekt (weder … noch)."]}
+  ],
+  "ex": {
+    "dk-01": {"q": "Er spricht ___ Deutsch ___ Französisch. (beides nicht)", "why": "weder … noch = das eine nicht und das andere nicht."},
+    "dk-02": {"q": "Romulus ist ___ ___ Kaiser, ___ ___ Hühnerzüchter. (verstärkte Aufzählung)", "why": "nicht nur … sondern auch."},
+    "dk-03": {"why": "entweder … oder."},
+    "dk-04": {"why": "weder … noch ist schon negativ: kein zusätzliches nicht."},
+    "dk-05": {"task": "Formuliere mit „je … desto“ um.", "why": "je + Komparativ + Verb am Ende; desto + Komparativ + Verb + Subjekt."},
+    "dk-06": {"why": "je … schweigt (Verb am Ende), desto nervöser wird (Inversion)."},
+    "dk-07": {"why": "desto + Komparativ direkt, dann Verb, dann Subjekt."},
+    "dk-08": {"task": "Verbinde mit „sowohl … als auch“.", "why": "Zwei verbundene Subjekte → Verb im Plural."},
+    "dk-09": {"task": "Formuliere mit „zwar … aber“ um und beginne mit „Zwar“.", "why": "Zwar auf Position 1 → Inversion (wirkt der Kaiser); aber = Position 0."},
+    "dk-10": {"task": "Formuliere mit „nicht nur …, sondern auch“ um.", "why": "nicht nur vor dem 1. Element, sondern auch vor dem 2."}
+  }
+}

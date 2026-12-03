@@ -3,14 +3,15 @@ import { sfx } from '../lib/sfx';
 import type { Exercise } from '../lib/types';
 import { checkAnswer, shuffle, type CheckResult, type UserAnswer, type Verdict } from '../lib/check';
 import { Rich } from './Rich';
+import { t } from '../lib/i18n';
 
 const DEFAULT_TASK: Record<Exercise['type'], string> = {
-  gap: 'Complète.',
-  mcq: 'Choisis la bonne réponse.',
-  transform: 'Transforme la phrase.',
-  order: 'Remets les mots dans l’ordre.',
-  error: 'Trouve l’erreur et réécris la phrase corrigée.',
-  classify: 'Classe chaque élément.',
+  gap: t('Complète.', 'Ergänze.'),
+  mcq: t('Choisis la bonne réponse.', 'Wähle die richtige Antwort.'),
+  transform: t('Transforme la phrase.', 'Forme den Satz um.'),
+  order: t('Remets les mots dans l’ordre.', 'Bring die Wörter in die richtige Reihenfolge.'),
+  error: t('Trouve l’erreur et réécris la phrase corrigée.', 'Finde den Fehler und schreib den korrigierten Satz.'),
+  classify: t('Classe chaque élément.', 'Ordne jedes Element zu.'),
 };
 
 export interface Outcome {
@@ -95,11 +96,11 @@ export function ExerciseView({ ex, onDone, ruleHref, autoAdvance, silent }: Prop
           {!(autoAdvance && res.verdict === 'ok') && (
             <div className="ex-actions">
               <button className="btn primary lg" autoFocus onClick={() => finish()}>
-                Continuer
+                {t('Continuer', 'Weiter')}
               </button>
               {res.verdict !== 'ok' && ex.type === 'transform' && !selfOk && (
-                <button className="btn" onClick={() => setSelfOk(true)} title="Ta formulation est différente mais correcte">
-                  Ma réponse est juste aussi
+                <button className="btn" onClick={() => setSelfOk(true)} title={t('Ta formulation est différente mais correcte', 'Deine Formulierung ist anders, aber richtig')}>
+                  {t('Ma réponse est juste aussi', 'Meine Antwort ist auch richtig')}
                 </button>
               )}
             </div>
@@ -115,20 +116,20 @@ function Feedback({ ex, res, selfOk, ruleHref, children }: { ex: Exercise; res: 
   const title =
     v === 'ok'
       ? selfOk
-        ? 'Validé par toi — compare avec la réponse modèle.'
+        ? t('Validé par toi — compare avec la réponse modèle.', 'Von dir bestätigt — vergleiche mit der Musterlösung.')
         : PRAISE[Math.floor(Math.random() * PRAISE.length)]
       : v === 'case'
-        ? 'Presque ! Attention aux majuscules.'
-        : 'Pas tout à fait…';
+        ? t('Presque ! Attention aux majuscules.', 'Fast! Achte auf die Gross- und Kleinschreibung.')
+        : t('Pas tout à fait…', 'Nicht ganz …');
   return (
     <div className={`sheet ${v === 'ok' ? 'ok' : v === 'case' ? 'case' : 'bad'}`} role="status">
       <div className="verdict">{v === 'ok' ? '✓ ' : '✗ '}{title}</div>
       {(v !== 'ok' || selfOk) && (
         <div>
-          <small style={{ color: 'inherit', fontWeight: 800 }}>Réponse attendue :</small>
+          <small style={{ color: 'inherit', fontWeight: 800 }}>{t('Réponse attendue :', 'Richtige Antwort:')}</small>
           <div className="expected">{res.expected}</div>
           {ex.type === 'transform' && ex.a.length > 1 && (
-            <small>Autres formulations acceptées : {ex.a.slice(1).join(' / ')}</small>
+            <small>{t('Autres formulations acceptées :', 'Weitere akzeptierte Formulierungen:')} {ex.a.slice(1).join(' / ')}</small>
           )}
         </div>
       )}
@@ -139,7 +140,7 @@ function Feedback({ ex, res, selfOk, ruleHref, children }: { ex: Exercise; res: 
       )}
       {ruleHref && v !== 'ok' && (
         <a href={ruleHref} target="_blank" rel="noreferrer">
-          Revoir la fiche de règle →
+          {t('Revoir la fiche de règle', 'Regel nochmal ansehen')} →
         </a>
       )}
       {children}
@@ -198,7 +199,7 @@ function GapBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'gap
                 autoCorrect="off"
                 autoComplete="off"
                 spellCheck={false}
-                aria-label={`trou ${i + 1}`}
+                aria-label={`${t('trou', 'Lücke')} ${i + 1}`}
                 onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? e.target.value : x)))}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && i < parts.length - 2 && !vals[i + 1]) {
@@ -213,7 +214,7 @@ function GapBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'gap
       </div>
       {!res && (
         <div className="ex-actions check-actions">
-          <button className="btn primary" type="submit">Vérifier</button>
+          <button className="btn primary" type="submit">{t('Vérifier', 'Prüfen')}</button>
         </div>
       )}
     </form>
@@ -296,7 +297,7 @@ function TextBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'tr
       />
       {!res && (
         <div className="ex-actions check-actions">
-          <button className="btn primary" type="submit">Vérifier</button>
+          <button className="btn primary" type="submit">{t('Vérifier', 'Prüfen')}</button>
           {ex.type === 'error' && (
             <button type="button" className="btn ghost" onClick={() => setV(ex.q)}>Rétablir la phrase</button>
           )}
@@ -320,8 +321,8 @@ function OrderBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'o
   const pool = initial.filter((i) => !picked.includes(i));
   return (
     <div>
-      <div className="tokens target" aria-label="ta phrase">
-        {picked.length === 0 && <span className="muted">Touche les mots dans le bon ordre…</span>}
+      <div className="tokens target" aria-label={t('ta phrase', 'dein Satz')}>
+        {picked.length === 0 && <span className="muted">{t('Touche les mots dans le bon ordre…', 'Tippe die Wörter in der richtigen Reihenfolge an …')}</span>}
         {picked.map((i) => (
           <button key={i} className="token" disabled={!!res} onClick={() => setPicked((p) => p.filter((x) => x !== i))}>
             {ex.words[i]}
@@ -329,7 +330,7 @@ function OrderBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'o
         ))}
         {picked.length > 0 && <span className="muted">{ex.end ?? '.'}</span>}
       </div>
-      <div className="tokens" aria-label="mots disponibles">
+      <div className="tokens" aria-label={t('mots disponibles', 'verfügbare Wörter')}>
         {pool.map((i) => (
           <button key={i} className="token" disabled={!!res} onClick={() => setPicked((p) => [...p, i])}>
             {ex.words[i]}
@@ -343,10 +344,10 @@ function OrderBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'o
             disabled={pool.length > 0}
             onClick={() => onSubmit({ kind: 'order', tokens: picked.map((i) => ex.words[i]) })}
           >
-            Vérifier
+            {t('Vérifier', 'Prüfen')}
           </button>
           <button className="btn ghost" onClick={() => setPicked([])} disabled={!picked.length}>
-            Recommencer
+            {t('Recommencer', 'Neu beginnen')}
           </button>
         </div>
       )}
@@ -390,7 +391,7 @@ function ClassifyBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type:
       {!res && (
         <div className="ex-actions check-actions">
           <button className="btn primary" disabled={!all} onClick={() => onSubmit({ kind: 'classify', picks: picks as string[] })}>
-            Vérifier
+            {t('Vérifier', 'Prüfen')}
           </button>
         </div>
       )}

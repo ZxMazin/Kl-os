@@ -1,0 +1,33 @@
+{
+  "title": "Konjunktiv II",
+  "summary": "Irreales, Wünsche, Höflichkeit: wäre, hätte, würde + Inf., wäre gekommen.",
+  "rule": [
+    {"p": "Der Konjunktiv II drückt **Irreales** aus (Hypothese, Bedingung, Wunsch) und dient der **Höflichkeit**."},
+    {"h": "Gegenwart"},
+    {"table": {"head": ["", "sein", "haben", "werden", "können", "häufige starke Verben"], "rows": [
+      ["ich/er", "wäre", "hätte", "würde", "könnte", "käme, ginge, wüsste, gäbe, ließe"],
+      ["du", "wärst", "hättest", "würdest", "könntest", "kämst"],
+      ["wir/sie", "wären", "hätten", "würden", "könnten", "kämen"]
+    ]}},
+    {"p": "Bei den meisten anderen Verben: **würde + Infinitiv** (Ich würde gern reisen). Bildung der eigenen Formen: Präteritum + Umlaut, wenn möglich (kam → käme, war → wäre)."},
+    {"h": "Vergangenheit"},
+    {"p": "**wäre / hätte + Partizip II**: Wenn er gekämpft **hätte**, **wäre** Rom nicht untergegangen. Mit Modalverb: hätte + Infinitiv + Modalverb (Er hätte kämpfen **müssen**)."},
+    {"h": "Gebrauch"},
+    {"list": ["Irreale Bedingung: Wenn ich Zeit **hätte**, **würde** ich mehr lesen. / Hätte ich Zeit, würde ich mehr lesen. (ohne wenn: Verb am Anfang)", "Wunsch: Wenn ich doch Kaiser **wäre**! / Wäre ich doch …!", "Irrealer Vergleich: Er tut so, **als ob** er nichts **wüsste**. / …, **als wüsste** er nichts.", "Höflichkeit: **Könnten** Sie mir helfen? **Hätten** Sie Zeit?", "Ratschlag: An deiner Stelle **würde** ich … / Du **solltest** …"]},
+    {"tip": "Im wenn-Satz vermeidet man „würde“ bei sein, haben und den Modalverben: Wenn ich Zeit **hätte** (nicht ~~haben würde~~)."}
+  ],
+  "ex": {
+    "k2-01": {"why": "Irreale Gegenwart: wenn + hätte, Hauptsatz mit würde + Inf."},
+    "k2-02": {"why": "Höflichkeit: Konjunktiv II der Modalverben → könnten."},
+    "k2-03": {"why": "sein → wäre; gehen → ginge (oder würde … gehen)."},
+    "k2-04": {"why": "Ratschlag: würde + Infinitiv. (wurde = Präteritum, ohne Umlaut!)"},
+    "k2-05": {"task": "Drücke das Irreale aus: Beginne mit „Wenn …“.", "why": "Die Wirklichkeit wird verneint: kein Geld → „wenn ich Geld hätte“."},
+    "k2-06": {"task": "Setze in die irreale Vergangenheit.", "why": "hätte gekämpft; untergehen (Zustandsänderung) → wäre untergegangen."},
+    "k2-07": {"why": "als ob + Konjunktiv II: wüsste."},
+    "k2-08": {"task": "Formuliere ohne „als ob“ um (als + Verb).", "why": "als + konjugiertes Verb direkt danach: als wüsste er."},
+    "k2-09": {"why": "Irreale Vergangenheit: hätte + Partizip II."},
+    "k2-10": {"task": "Lass „wenn“ weg (Verb an den Anfang).", "why": "Ohne „wenn“ steht das konjugierte Verb am Anfang des Nebensatzes."},
+    "k2-11": {"q": "Er ___ das Reich retten ___ (können, irreale Vergangenheit), aber er wollte nicht.", "why": "Modalverb in der Vergangenheit des Konj. II: hätte + Inf. + Inf. des Modalverbs (Ersatzinfinitiv)."},
+    "k2-12": {"why": "beinahe / fast + Konj. II Vergangenheit: Das Ereignis ist nicht passiert → hätte … verloren."}
+  }
+}

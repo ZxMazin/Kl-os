@@ -1,0 +1,26 @@
+{
+  "title": "Erste Nebensätze und Perfekt",
+  "summary": "weil, dass, wenn; ich habe gespielt, ich bin gegangen.",
+  "rule": [
+    {"h": "weil, dass, wenn: Das Verb steht am Ende"},
+    {"ex": ["Ich bleibe zu Hause, **weil** ich krank **bin**.", "Ich glaube, **dass** er heute **kommt**.", "**Wenn** es regnet, **lese** ich. (Nebensatz vorne → Verb des Hauptsatzes direkt nach dem Komma)"]},
+    {"h": "Das Perfekt"},
+    {"p": "**haben / sein** (Position 2) + **Partizip II** (am Ende). sein bei Verben der Bewegung und der Zustandsänderung: ich **bin** gefahren, er **ist** gekommen. Sonst haben: ich **habe** gespielt."},
+    {"table": {"head": ["Verb", "Partizip II"], "rows": [
+      ["spielen, machen, kaufen (regelmäßig)", "**ge**spiel**t**, **ge**mach**t**, **ge**kauf**t**"],
+      ["gehen, kommen, sehen, essen (unregelmäßig)", "**ge**gang**en**, **ge**komm**en**, **ge**seh**en**, **ge**gess**en**"]
+    ]}}
+  ],
+  "ex": {
+    "a2sz-01": {"why": "weil → Verb am Ende."},
+    "a2sz-02": {"task": "Verbinde mit „weil“.", "why": "Das konjugierte Verb (will) steht ganz am Ende."},
+    "a2sz-03": {"why": "dass → Verb am Ende."},
+    "a2sz-04": {"why": "weil → Verb am Ende."},
+    "a2sz-05": {"why": "Perfekt: habe + gespielt."},
+    "a2sz-06": {"why": "Bewegung → sein: sind gefahren."},
+    "a2sz-07": {"why": "machen → haben: du hast gemacht."},
+    "a2sz-08": {"why": "Nebensatz vorne: Das Verb des Hauptsatzes kommt direkt nach dem Komma."},
+    "a2sz-09": {"q": "haben oder sein im Perfekt?", "why": "Bewegung → sein; alles andere → haben."},
+    "a2sz-10": {"why": "gehen (Bewegung) → sein."}
+  }
+}

@@ -7,13 +7,14 @@ import { sfx } from '../lib/sfx';
 import type { OrderEx, VocabCard } from '../lib/types';
 import { ExerciseView } from '../components/ExerciseView';
 import type { Finish } from './Lesson';
+import { t } from '../lib/i18n';
 
 export const GAMES = [
-  { id: 'artikel', icon: '⚡', title: 'Artikel-Blitz', desc: 'der, die ou das ? Le plus vite possible, avec des combos.', color: '#3fb6f0' },
-  { id: 'memory', icon: '🧠', title: 'Memory', desc: 'Retrouve les paires mot allemand ↔ traduction.', color: '#c27cff' },
-  { id: 'konnektor', icon: '🔗', title: 'Konnektor-Sprint', desc: 'Kausal, konsekutiv, konzessiv… classe les connecteurs.', color: '#ffb020' },
-  { id: 'anagramm', icon: '🔤', title: 'Buchstabensalat', desc: 'Remets les lettres dans l’ordre pour retrouver le mot.', color: '#58cc6a' },
-  { id: 'satzbau', icon: '🧱', title: 'Satzbau-Turbo', desc: 'Construis un maximum de phrases correctes en 90 s.', color: '#ff7a59' },
+  { id: 'artikel', icon: '⚡', title: 'Artikel-Blitz', desc: t('der, die ou das ? Le plus vite possible, avec des combos.', 'der, die oder das? So schnell wie möglich, mit Combos.'), color: '#3fb6f0' },
+  { id: 'memory', icon: '🧠', title: 'Memory', desc: t('Retrouve les paires mot allemand ↔ traduction.', 'Finde die Paare: deutsches Wort ↔ französische Übersetzung.'), color: '#c27cff' },
+  { id: 'konnektor', icon: '🔗', title: 'Konnektor-Sprint', desc: t('Kausal, konsekutiv, konzessiv… classe les connecteurs.', 'Kausal, konsekutiv, konzessiv … ordne die Konnektoren zu.'), color: '#ffb020' },
+  { id: 'anagramm', icon: '🔤', title: 'Buchstabensalat', desc: t('Remets les lettres dans l’ordre pour retrouver le mot.', 'Bring die Buchstaben in die richtige Reihenfolge.'), color: '#58cc6a' },
+  { id: 'satzbau', icon: '🧱', title: 'Satzbau-Turbo', desc: t('Construis un maximum de phrases correctes en 90 s.', 'Bilde in 90 s so viele richtige Sätze wie möglich.'), color: '#ff7a59' },
 ];
 
 const KONNEKTOREN: [string, string][] = [
@@ -59,19 +60,19 @@ export function GamePlay({ id, store, onComplete }: { id: string; store: Store; 
     return (
       <div className="result">
         <div className="big">{end.record ? '🏆' : end.passed ? '🎉' : '💪'}</div>
-        <h1>{end.record ? 'Nouveau record !' : end.passed ? 'Bien joué !' : 'Partie terminée'}</h1>
+        <h1>{end.record ? t('Nouveau record !', 'Neuer Rekord!') : end.passed ? t('Bien joué !', 'Gut gespielt!') : t('Partie terminée', 'Spiel vorbei')}</h1>
         <p className="muted" style={{ fontWeight: 700 }}>{end.detail}</p>
         <div className="result-tiles">
           <div className="result-tile" style={{ borderColor: 'var(--gold)' }}><div className="h" style={{ background: 'var(--gold)' }}>XP</div><div className="v" style={{ color: 'var(--gold)' }}>⚡ {end.xp}</div></div>
-          <div className="result-tile" style={{ borderColor: 'var(--blue)' }}><div className="h" style={{ background: 'var(--blue)' }}>Points</div><div className="v" style={{ color: 'var(--blue)' }}>{end.points}</div></div>
-          <div className="result-tile" style={{ borderColor: 'var(--purple)' }}><div className="h" style={{ background: 'var(--purple)' }}>Record</div><div className="v" style={{ color: 'var(--purple)' }}>{end.best}</div></div>
+          <div className="result-tile" style={{ borderColor: 'var(--blue)' }}><div className="h" style={{ background: 'var(--blue)' }}>{t('Points', 'Punkte')}</div><div className="v" style={{ color: 'var(--blue)' }}>{end.points}</div></div>
+          <div className="result-tile" style={{ borderColor: 'var(--purple)' }}><div className="h" style={{ background: 'var(--purple)' }}>{t('Record', 'Rekord')}</div><div className="v" style={{ color: 'var(--purple)' }}>{end.best}</div></div>
         </div>
         <div className="row" style={{ justifyContent: 'center' }}>
-          <button className="btn lg" onClick={() => { setEnd(null); setRound((r) => r + 1); }}>Rejouer</button>
+          <button className="btn lg" onClick={() => { setEnd(null); setRound((r) => r + 1); }}>{t('Rejouer', 'Nochmal spielen')}</button>
           {onComplete ? (
-            <button className="btn primary lg" onClick={() => onComplete({ score: end.score, xp: end.xp, ms: end.ms, passed: end.passed, detail: end.detail })}>Continuer</button>
+            <button className="btn primary lg" onClick={() => onComplete({ score: end.score, xp: end.xp, ms: end.ms, passed: end.passed, detail: end.detail })}>{t('Continuer', 'Weiter')}</button>
           ) : (
-            <a className="btn primary lg" href="#/jeux">Autres jeux</a>
+            <a className="btn primary lg" href="#/jeux">{t('Autres jeux', 'Andere Spiele')}</a>
           )}
         </div>
       </div>
@@ -112,7 +113,7 @@ function Ready({ text, onStart }: { text: string; onStart: () => void }) {
   return (
     <div className="game-stage">
       <p className="muted" style={{ fontWeight: 700 }}>{text}</p>
-      <button className="btn primary lg" autoFocus onClick={onStart}>Jouer</button>
+      <button className="btn primary lg" autoFocus onClick={onStart}>{t('Jouer', 'Spielen')}</button>
     </div>
   );
 }
@@ -134,7 +135,7 @@ function ArtikelBlitz({ store, onEnd }: GameProps) {
       score: s.total ? s.ok / s.total : 0,
       points: s.points,
       passed: s.ok >= 10 && s.ok / Math.max(1, s.total) >= 0.7,
-      detail: `${s.ok} bons articles sur ${s.total}. Il en faut 10 (70 %) pour valider.`,
+      detail: t(`${s.ok} bons articles sur ${s.total}. Il en faut 10 (70 %) pour valider.`, `${s.ok} richtige Artikel von ${s.total}. Du brauchst 10 (70 %), um zu bestehen.`),
       ms: Date.now() - t0.current,
     });
   const left = useCountdown(60, running, () => {
@@ -170,7 +171,7 @@ function ArtikelBlitz({ store, onEnd }: GameProps) {
     return () => window.removeEventListener('keydown', on);
   });
   if (!running && st.total === 0)
-    return <Ready text="60 secondes, 3 vies. Choisis l’article de chaque nom. Toutes les 5 bonnes réponses d’affilée, les points sont multipliés. Clavier : 1 / 2 / 3." onStart={() => { t0.current = Date.now(); setRunning(true); }} />;
+    return <Ready text={t('60 secondes, 3 vies. Choisis l’article de chaque nom. Toutes les 5 bonnes réponses d’affilée, les points sont multipliés. Clavier : 1 / 2 / 3.', '60 Sekunden, 3 Leben. Wähle den Artikel jedes Nomens. Alle 5 richtigen Antworten in Folge werden die Punkte multipliziert. Tastatur: 1 / 2 / 3.')} onStart={() => { t0.current = Date.now(); setRunning(true); }} />;
   return (
     <div className="game-stage">
       <div className="row between">
@@ -217,7 +218,7 @@ function Memory({ store, onEnd }: GameProps) {
         setOpen([]);
         if (m.size === 6) {
           const mv = moves + 1;
-          setTimeout(() => onEnd({ score: Math.min(1, 6 / mv + 0.25), points: Math.max(10, 300 - (mv - 6) * 20), passed: true, detail: `Toutes les paires trouvées en ${mv} essais (parfait : 6).`, ms: Date.now() - t0.current }), 500);
+          setTimeout(() => onEnd({ score: Math.min(1, 6 / mv + 0.25), points: Math.max(10, 300 - (mv - 6) * 20), passed: true, detail: t(`Toutes les paires trouvées en ${mv} essais (parfait : 6).`, `Alle Paare in ${mv} Versuchen gefunden (perfekt: 6).`), ms: Date.now() - t0.current }), 500);
         }
       } else setTimeout(() => setOpen([]), 900);
     }
@@ -225,8 +226,8 @@ function Memory({ store, onEnd }: GameProps) {
   return (
     <div>
       <div className="row between" style={{ margin: '8px 0 14px' }}>
-        <span className="muted" style={{ fontWeight: 800 }}>Paires : {matched.size}/6</span>
-        <span className="muted" style={{ fontWeight: 800 }}>Essais : {moves}</span>
+        <span className="muted" style={{ fontWeight: 800 }}>{t('Paires', 'Paare')}: {matched.size}/6</span>
+        <span className="muted" style={{ fontWeight: 800 }}>{t('Essais', 'Versuche')}: {moves}</span>
       </div>
       <div className="memory">
         {deck.map((c) => {
@@ -256,7 +257,7 @@ function KonnektorSprint({ onEnd }: GameProps) {
       score: s.total ? s.ok / s.total : 0,
       points: s.points,
       passed: s.ok >= 8 && s.ok / Math.max(1, s.total) >= 0.7,
-      detail: `${s.ok} connecteurs bien classés sur ${s.total}. Il en faut 8 (70 %) pour valider.`,
+      detail: t(`${s.ok} connecteurs bien classés sur ${s.total}. Il en faut 8 (70 %) pour valider.`, `${s.ok} Konnektoren richtig zugeordnet von ${s.total}. Du brauchst 8 (70 %), um zu bestehen.`),
       ms: Date.now() - t0.current,
     });
   const left = useCountdown(60, running, () => {
@@ -278,7 +279,7 @@ function KonnektorSprint({ onEnd }: GameProps) {
     }, ok ? 250 : 1000);
   };
   if (!running && st.total === 0)
-    return <Ready text="60 secondes : pour chaque connecteur, choisis sa catégorie logique. Les bonnes séries rapportent des points bonus." onStart={() => { t0.current = Date.now(); setRunning(true); }} />;
+    return <Ready text={t('60 secondes : pour chaque connecteur, choisis sa catégorie logique. Les bonnes séries rapportent des points bonus.', '60 Sekunden: Wähle für jeden Konnektor seine logische Kategorie. Richtige Serien bringen Bonuspunkte.')} onStart={() => { t0.current = Date.now(); setRunning(true); }} />;
   return (
     <div className="game-stage">
       <div className="row between">
@@ -319,7 +320,7 @@ function Anagramm({ store, onEnd }: GameProps) {
     setScore(s);
     if (r + 1 >= words.length)
       setTimeout(
-        () => onEnd({ score: s / words.length, points: s * 50, passed: s >= 4, detail: `${s} mots trouvés sur ${words.length}. Il en faut 4 pour valider.`, ms: Date.now() - t0.current }),
+        () => onEnd({ score: s / words.length, points: s * 50, passed: s >= 4, detail: t(`${s} mots trouvés sur ${words.length}. Il en faut 4 pour valider.`, `${s} Wörter gefunden von ${words.length}. Du brauchst 4, um zu bestehen.`), ms: Date.now() - t0.current }),
         800,
       );
     else
@@ -342,7 +343,7 @@ function Anagramm({ store, onEnd }: GameProps) {
   };
   return (
     <div className="game-stage">
-      <div className="row between"><span className="muted" style={{ fontWeight: 800 }}>Mot {r + 1}/{words.length}</span><span style={{ fontWeight: 900 }}>✓ {score}</span></div>
+      <div className="row between"><span className="muted" style={{ fontWeight: 800 }}>{t('Mot', 'Wort')} {r + 1}/{words.length}</span><span style={{ fontWeight: 900 }}>✓ {score}</span></div>
       <p style={{ fontWeight: 800, marginTop: 14 }}>{w.fr}{w.article ? ` · ${w.article} …` : ''}</p>
       <div className={`game-word ${state === 'bad' ? 'shake' : ''}`} style={{ minHeight: '1.4em', letterSpacing: '0.12em', color: state === 'ok' ? 'var(--ok)' : state === 'bad' ? 'var(--bad)' : undefined }}>
         {state === 'bad' ? w.de : guess || '…'}
@@ -353,8 +354,8 @@ function Anagramm({ store, onEnd }: GameProps) {
         ))}
       </div>
       <div className="row" style={{ justifyContent: 'center' }}>
-        <button className="btn small" disabled={!picked.length || state !== 'play'} onClick={() => setPicked(picked.slice(0, -1))}>⌫ Effacer</button>
-        <button className="btn small ghost" disabled={state !== 'play'} onClick={() => { setState('bad'); sfx.bad(); next(false); }}>Passer</button>
+        <button className="btn small" disabled={!picked.length || state !== 'play'} onClick={() => setPicked(picked.slice(0, -1))}>{t('⌫ Effacer', '⌫ Löschen')}</button>
+        <button className="btn small ghost" disabled={state !== 'play'} onClick={() => { setState('bad'); sfx.bad(); next(false); }}>{t('Passer', 'Überspringen')}</button>
       </div>
     </div>
   );
@@ -372,10 +373,10 @@ function Satzbau({ onEnd }: GameProps) {
   const left = useCountdown(90, running, () => {
     setRunning(false);
     const s = stRef.current;
-    onEnd({ score: s.total ? s.ok / s.total : 0, points: s.ok * 30, passed: s.ok >= 4 && s.ok / Math.max(1, s.total) >= 0.6, detail: `${s.ok} phrases justes sur ${s.total}. Il en faut 4 pour valider.`, ms: Date.now() - t0.current });
+    onEnd({ score: s.total ? s.ok / s.total : 0, points: s.ok * 30, passed: s.ok >= 4 && s.ok / Math.max(1, s.total) >= 0.6, detail: t(`${s.ok} phrases justes sur ${s.total}. Il en faut 4 pour valider.`, `${s.ok} richtige Sätze von ${s.total}. Du brauchst 4, um zu bestehen.`), ms: Date.now() - t0.current });
   });
   if (!running && st.total === 0)
-    return <Ready text="90 secondes : remets les mots dans l’ordre (verbe en 2e position, verbe à la fin dans la subordonnée…). Une bonne phrase = 30 points." onStart={() => { t0.current = Date.now(); setRunning(true); }} />;
+    return <Ready text={t('90 secondes : remets les mots dans l’ordre (verbe en 2e position, verbe à la fin dans la subordonnée…). Une bonne phrase = 30 points.', '90 Sekunden: Bring die Wörter in die richtige Reihenfolge (Verb an 2. Stelle, Verb am Ende im Nebensatz …). Ein richtiger Satz = 30 Punkte.')} onStart={() => { t0.current = Date.now(); setRunning(true); }} />;
   if (!running) return null;
   return (
     <div>
@@ -404,15 +405,15 @@ export function GamesIndex() {
   return (
     <div>
       <div className="page-head">
-        <h1>Jeux</h1>
-        <p>Pour automatiser en s’amusant. Chaque partie rapporte de l’XP pour le classement.</p>
+        <h1>{t('Jeux', 'Spiele')}</h1>
+        <p>{t('Pour automatiser en s’amusant. Chaque partie rapporte de l’XP pour le classement.', 'Automatisieren mit Spass. Jedes Spiel bringt XP für die Rangliste.')}</p>
       </div>
       <div className="grid grid-2">
         {GAMES.map((g) => (
           <a key={g.id} className="card game-card" href={`#/jeux/${g.id}`} style={{ borderColor: g.color }}>
             <div className="row between">
               <span className="icon">{g.icon}</span>
-              {best[g.id] ? <span className="badge gold">record {best[g.id]}</span> : <span className="badge">nouveau</span>}
+              {best[g.id] ? <span className="badge gold">{t('record', 'Rekord')} {best[g.id]}</span> : <span className="badge">{t('nouveau', 'neu')}</span>}
             </div>
             <h3 style={{ margin: '8px 0 4px', color: g.color }}>{g.title}</h3>
             <div className="muted" style={{ fontWeight: 700, fontSize: '0.92rem' }}>{g.desc}</div>
@@ -426,7 +427,7 @@ export function GamesIndex() {
 export function GamePage({ id, store }: { id: string; store: Store }) {
   return (
     <div>
-      <a className="back" href="#/jeux">← Jeux</a>
+      <a className="back" href="#/jeux">{t('← Jeux', '← Spiele')}</a>
       <div className="card" style={{ marginTop: 8 }}>
         <GamePlay id={id} store={store} />
       </div>

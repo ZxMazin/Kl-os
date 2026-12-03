@@ -4,6 +4,7 @@ import { recordAnswer } from '../lib/db';
 import { expectedText } from '../lib/check';
 import { ExerciseView, type Outcome } from './ExerciseView';
 import { Rich } from './Rich';
+import { t } from '../lib/i18n';
 
 export interface SessionItem {
   ex: Exercise;
@@ -53,7 +54,7 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
     };
   }, [lesson]);
 
-  if (!items.length) return <div className="card empty">Aucun exercice disponible ici pour l’instant.</div>;
+  if (!items.length) return <div className="card empty">{t('Aucun exercice disponible ici pour l’instant.', 'Hier gibt es im Moment keine Übungen.')}</div>;
 
   if (result && !lesson) {
     const pct = Math.round((result.ok / result.total) * 100);
@@ -114,7 +115,7 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
     <>
       {(cur.item.label || cur.retry) && (
         <div className="row" style={{ marginBottom: 8 }}>
-          {cur.retry && <span className="badge bad">↻ Erreur précédente</span>}
+          {cur.retry && <span className="badge bad">↻ {t('Erreur précédente', 'Früherer Fehler')}</span>}
           {cur.item.label && <span className="badge">{cur.item.label}</span>}
           <span className="badge lvl">{cur.item.ex.level}</span>
         </div>
@@ -127,22 +128,22 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
     return (
       <div className="lesson-screen">
         <div className="lesson-top">
-          <button className="close" aria-label="Quitter la leçon" onClick={() => (outcomes.length === 0 || confirm('Quitter la leçon ? Ta progression dans cette leçon sera perdue.')) && lesson.onClose()}>
+          <button className="close" aria-label={t('Quitter la leçon', 'Lektion beenden')} onClick={() => (outcomes.length === 0 || confirm(t('Quitter la leçon ? Ta progression dans cette leçon sera perdue.', 'Lektion beenden? Dein Fortschritt in dieser Lektion geht verloren.'))) && lesson.onClose()}>
             ✕
           </button>
           <div className="bar">
             <span style={{ width: `${(i / queue.length) * 100}%` }} />
           </div>
           {theory && (
-            <button className="theory-btn" title="Revoir la théorie" aria-label="Revoir la théorie" onClick={() => setShowTheory(true)}>📖</button>
+            <button className="theory-btn" title={t('Revoir la théorie', 'Theorie ansehen')} aria-label={t('Revoir la théorie', 'Theorie ansehen')} onClick={() => setShowTheory(true)}>📖</button>
           )}
         </div>
         {showTheory && (
           <div className="theory-overlay" onClick={(e) => e.target === e.currentTarget && setShowTheory(false)}>
             <div className="inner">
               <div className="row between" style={{ marginBottom: 8 }}>
-                <strong>📖 Théorie</strong>
-                <button className="btn small" onClick={() => setShowTheory(false)}>Fermer</button>
+                <strong>📖 {t('Théorie', 'Theorie')}</strong>
+                <button className="btn small" onClick={() => setShowTheory(false)}>{t('Fermer', 'Schliessen')}</button>
               </div>
               {theory}
             </div>
@@ -169,8 +170,8 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
 export function Missed({ missed }: { missed: SessionResult['outcomes'] }) {
   return (
     <div className="card">
-      <h2>À retravailler</h2>
-      <p className="muted">Ces erreurs sont dans ton carnet : elles reviendront en révision.</p>
+      <h2>{t('À retravailler', 'Nochmal üben')}</h2>
+      <p className="muted">{t('Ces erreurs sont dans ton carnet : elles reviendront en révision.', 'Diese Fehler stehen in deinem Fehlerheft: Sie kommen in der Wiederholung wieder.')}</p>
       <div className="list">
         {missed.map(({ item, outcome }, k) => (
           <div className="list-item" key={k}>

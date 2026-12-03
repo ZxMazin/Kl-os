@@ -4,22 +4,23 @@ import { RuleSheet, Rich } from '../components/Rich';
 import { speak, ttsAvailable } from '../lib/speech';
 import { addXp } from '../lib/db';
 import type { Finish } from './Lesson';
+import { t } from '../lib/i18n';
 
 const TABS = [
-  ['overview', 'Repères'],
-  ['chapters', 'Chapitres'],
-  ['characters', 'Personnages'],
-  ['motifs', 'Motifs'],
-  ['epoch', 'Époque'],
-  ['write', 'Analyser'],
+  ['overview', t('Repères', 'Überblick')],
+  ['chapters', t('Chapitres', 'Kapitel')],
+  ['characters', t('Personnages', 'Figuren')],
+  ['motifs', t('Motifs', 'Motive')],
+  ['epoch', t('Époque', 'Epoche')],
+  ['write', t('Analyser', 'Analysieren')],
 ] as const;
 
 export function BooksIndex() {
   return (
     <div>
       <div className="page-head">
-        <h1>Lectures</h1>
-        <p>Fiches de lecture, vocabulaire, quiz et discussions sur les œuvres étudiées.</p>
+        <h1>{t('Lectures', 'Lektüre')}</h1>
+        <p>{t('Fiches de lecture, vocabulaire, quiz et discussions sur les œuvres étudiées.', 'Lesekarten, Wortschatz, Quiz und Gespräche zu den behandelten Werken.')}</p>
       </div>
       <div className="grid grid-2">
         {BOOKS.map((b) => (
@@ -32,7 +33,7 @@ export function BooksIndex() {
         <a className="card" href="#/vocabulaire/revision/gehoben" style={{ borderColor: 'var(--purple)' }}>
           <div style={{ fontSize: '2.2rem' }}>🐔</div>
           <h3 style={{ margin: '6px 0 2px', color: 'var(--purple)' }}>Romulus der Große</h3>
-          <div className="muted" style={{ fontWeight: 700 }}>Dürrenmatt · vocabulaire soutenu et discussion orale</div>
+          <div className="muted" style={{ fontWeight: 700 }}>{t('Dürrenmatt · vocabulaire soutenu et discussion orale', 'Dürrenmatt · gehobener Wortschatz und Gespräch')}</div>
         </a>
       </div>
     </div>
@@ -43,11 +44,11 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
   const b = BOOK_BY_ID.get(id);
   const [tab, setTab] = useState<(typeof TABS)[number][0]>('overview');
   const t0 = useRef(Date.now());
-  if (!b) return <div className="empty">Lecture introuvable.</div>;
+  if (!b) return <div className="empty">{t('Lecture introuvable.', 'Lektüre nicht gefunden.')}</div>;
   const deck = DECK_BY_ID.get(b.deck);
   return (
     <div>
-      {!onComplete && <a className="back" href="#/lectures">← Lectures</a>}
+      {!onComplete && <a className="back" href="#/lectures">← {t(t('Lectures', 'Lektüre'), 'Lektüre')}</a>}
       <div className="page-head">
         <h1>🚂 {b.title}</h1>
         <p>{b.author} · {b.year} · {b.genre}</p>
@@ -70,7 +71,7 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
             <RuleSheet blocks={c.blocks} />
             <div className="row" style={{ marginTop: 8 }}>
               {c.keywords.map((k) => (
-                <button key={k} className="chip" onClick={() => speak(k)} title="Écouter">{ttsAvailable() ? '🔊 ' : ''}{k}</button>
+                <button key={k} className="chip" onClick={() => speak(k)} title={t('Écouter', 'Anhören')}>{ttsAvailable() ? '🔊 ' : ''}{k}</button>
               ))}
             </div>
           </div>
@@ -107,17 +108,17 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
       )}
       {tab === 'write' && (
         <div className="card">
-          <h2>Phrases utiles pour l’analyse</h2>
-          <p className="muted">Réutilise ces tournures dans tes rédactions et à l’oral. Touche 🔊 pour les écouter.</p>
+          <h2>{t('Phrases utiles pour l’analyse', 'Nützliche Sätze für die Analyse')}</h2>
+          <p className="muted">{t('Réutilise ces tournures dans tes rédactions et à l’oral. Touche 🔊 pour les écouter.', 'Verwende diese Wendungen in deinen Aufsätzen und beim Sprechen. Tippe auf 🔊, um sie anzuhören.')}</p>
           <div className="list">
             {b.bausteine.map((s) => (
               <div className="list-item" key={s}>
-                {ttsAvailable() && <button className="speaker slow" onClick={() => speak(s)} aria-label="Écouter">🔊</button>}
+                {ttsAvailable() && <button className="speaker slow" onClick={() => speak(s)} aria-label={t('Écouter', 'Anhören')}>🔊</button>}
                 <div className="grow">{s}</div>
               </div>
             ))}
           </div>
-          <h2 style={{ marginTop: 20 }}>Questions de discussion</h2>
+          <h2 style={{ marginTop: 20 }}>{t('Questions de discussion', 'Diskussionsfragen')}</h2>
           <ul>
             {b.prompts.map((p) => <li key={p} style={{ margin: '6px 0' }}>{p}</li>)}
           </ul>
@@ -126,11 +127,11 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
 
       {!onComplete ? (
         <div className="section">
-          <h2>S’entraîner</h2>
+          <h2>{t('S’entraîner', 'Üben')}</h2>
           <div className="grid grid-3">
-            <a className="card" href={`#/vocabulaire/revision/${b.deck}`}><strong>🗂 Cartes</strong><div className="muted">{deck?.title}</div></a>
-            <a className="card" href={`#/lectures/${b.id}/quiz`}><strong>❓ Quiz</strong><div className="muted">{b.quiz.length} questions</div></a>
-            <a className="card" href="#/oral/d/d-bahnwaerter"><strong>💬 Discussion orale</strong><div className="muted">4 questions</div></a>
+            <a className="card" href={`#/vocabulaire/revision/${b.deck}`}><strong>🗂 {t('Cartes', 'Karten')}</strong><div className="muted">{deck?.title}</div></a>
+            <a className="card" href={`#/lectures/${b.id}/quiz`}><strong>❓ Quiz</strong><div className="muted">{b.quiz.length} {t('questions', 'Fragen')}</div></a>
+            <a className="card" href="#/oral/d/d-bahnwaerter"><strong>💬 {t('Discussion orale', 'Gespräch')}</strong><div className="muted">4 {t('questions', 'Fragen')}</div></a>
           </div>
         </div>
       ) : (
@@ -139,10 +140,10 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
             className="btn primary lg"
             onClick={async () => {
               await addXp(10, `book:${id}`);
-              onComplete({ score: 1, xp: 10, ms: Date.now() - t0.current, passed: true, detail: 'Fiche de lecture parcourue.' });
+              onComplete({ score: 1, xp: 10, ms: Date.now() - t0.current, passed: true, detail: t('Fiche de lecture parcourue.', 'Lesekarte durchgearbeitet.') });
             }}
           >
-            J’ai lu la fiche
+            {t('J’ai lu la fiche', 'Ich habe die Karte gelesen')}
           </button>
         </div>
       )}

@@ -1,13 +1,14 @@
 import type { Store } from '../lib/hooks';
 import { DrillList } from './Grammar';
+import { t } from '../lib/i18n';
 
 const TILES = [
-  { href: '#/grammaire', icon: '📘', title: 'Grammaire', desc: 'Toutes les fiches de règle et leurs exercices par palier.', color: '#3fb6f0' },
-  { href: '#/vocabulaire', icon: '🗂', title: 'Vocabulaire', desc: 'Cartes en répétition espacée, exercices, tes propres mots.', color: '#58cc6a' },
-  { href: '#/erreurs', icon: '🔁', title: 'Carnet d’erreurs', desc: 'Tes erreurs reviennent jusqu’à ce qu’elles soient acquises.', color: '#ff5f5f' },
-  { href: '#/test', icon: '📝', title: 'Test de la semaine', desc: '20 questions ciblées sur tes points faibles.', color: '#ffb020' },
-  { href: '#/lectures', icon: '📖', title: 'Lectures', desc: 'Bahnwärter Thiel, Romulus der Große.', color: '#ff9b3c' },
-  { href: '#/oral', icon: '🎙', title: 'Oral', desc: 'Prononciation et discussions avec reconnaissance vocale.', color: '#c27cff' },
+  { href: '#/grammaire', icon: '📘', title: t('Grammaire', 'Grammatik'), desc: t('Toutes les fiches de règle et leurs exercices par palier.', 'Alle Regelblätter und ihre Übungen nach Stufen.'), color: '#3fb6f0' },
+  { href: '#/vocabulaire', icon: '🗂', title: t('Vocabulaire', 'Wortschatz'), desc: t('Cartes en répétition espacée, exercices, tes propres mots.', 'Karteikarten mit verteilter Wiederholung, Übungen, eigene Wörter.'), color: '#58cc6a' },
+  { href: '#/erreurs', icon: '🔁', title: t('Carnet d’erreurs', 'Fehlerheft'), desc: t('Tes erreurs reviennent jusqu’à ce qu’elles soient acquises.', 'Deine Fehler kommen wieder, bis du sie beherrschst.'), color: '#ff5f5f' },
+  { href: '#/test', icon: '📝', title: t('Test de la semaine', 'Wochentest'), desc: t('20 questions ciblées sur tes points faibles.', '20 Fragen gezielt zu deinen Schwächen.'), color: '#ffb020' },
+  { href: '#/lectures', icon: '📖', title: t('Lectures', 'Lektüre'), desc: 'Bahnwärter Thiel, Romulus der Große.', color: '#ff9b3c' },
+  { href: '#/oral', icon: '🎙', title: t('Oral', 'Sprechen'), desc: t('Prononciation et discussions avec reconnaissance vocale.', 'Aussprache und Gespräche mit Spracherkennung.'), color: '#c27cff' },
 ];
 
 export function PracticePage({ store }: { store: Store }) {
@@ -16,19 +17,19 @@ export function PracticePage({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head">
-        <h1>Pratique libre</h1>
-        <p>En dehors du parcours : révise ce que tu veux, quand tu veux.</p>
+        <h1>{t('Pratique libre', 'Freies Üben')}</h1>
+        <p>{t('En dehors du parcours : révise ce que tu veux, quand tu veux.', 'Ausserhalb des Lernpfads: Wiederhole, was du willst, wann du willst.')}</p>
       </div>
       <div className="grid grid-2">
-        {TILES.map((t) => (
-          <a key={t.href} className="card" href={t.href} style={{ borderColor: t.color }}>
+        {TILES.map((x) => (
+          <a key={x.href} className="card" href={x.href} style={{ borderColor: x.color }}>
             <div className="row between">
-              <span style={{ fontSize: '2rem' }}>{t.icon}</span>
-              {t.href === '#/vocabulaire' && due > 0 && <span className="badge lvl">{due} à revoir</span>}
-              {t.href === '#/erreurs' && errs > 0 && <span className="badge bad">{errs}</span>}
+              <span style={{ fontSize: '2rem' }}>{x.icon}</span>
+              {x.href === '#/vocabulaire' && due > 0 && <span className="badge lvl">{due} {t('à revoir', 'fällig')}</span>}
+              {x.href === '#/erreurs' && errs > 0 && <span className="badge bad">{errs}</span>}
             </div>
-            <h3 style={{ margin: '6px 0 2px', color: t.color }}>{t.title}</h3>
-            <div className="muted" style={{ fontWeight: 700, fontSize: '0.92rem' }}>{t.desc}</div>
+            <h3 style={{ margin: '6px 0 2px', color: x.color }}>{x.title}</h3>
+            <div className="muted" style={{ fontWeight: 700, fontSize: '0.92rem' }}>{x.desc}</div>
           </a>
         ))}
       </div>

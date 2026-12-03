@@ -7,7 +7,7 @@ $cfg = config();
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($cfg['dev_origin'] && $origin === $cfg['dev_origin']) {
     header("Access-Control-Allow-Origin: $origin");
-    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Kleos-Token');
+    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Kleos-Token, X-Kleos-Lang');
     header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 }
 header('X-Content-Type-Options: nosniff');
@@ -44,7 +44,7 @@ try {
     send($e->status, ['error' => $e->getMessage()]);
 } catch (Throwable $e) {
     error_log('[kleos] ' . $e);
-    send(500, ['error' => 'Erreur du serveur.']);
+    send(500, ['error' => msg('Erreur du serveur.', 'Serverfehler.')]);
 }
 
 function route(string $m, string $r): array {
@@ -64,7 +64,7 @@ function route(string $m, string $r): array {
             $u = current_user();
             if ((int)$u['email_verified']) return ['user' => public_user($u)];
             rate_limit('verify:' . $u['id'], 10, 900);
-            if (!check_code((int)$u['id'], 'verify', (string)(body()['code'] ?? ''))) fail(400, 'Code incorrect.');
+            if (!check_code((int)$u['id'], 'verify', (string)(body()['code'] ?? ''))) fail(400, msg('Code incorrect.', 'Falscher Code.'));
             db()->prepare('UPDATE users SET email_verified = 1 WHERE id = ?')->execute([$u['id']]);
             $u['email_verified'] = 1;
             return ['user' => public_user($u)];
@@ -83,7 +83,7 @@ function route(string $m, string $r): array {
         case 'DELETE me':
             $u = current_user();
             $b = body();
-            if (!password_verify((string)($b['password'] ?? ''), $u['pass_hash'])) fail(403, 'Mot de passe incorrect.');
+            if (!password_verify((string)($b['password'] ?? ''), $u['pass_hash'])) fail(403, msg('Mot de passe incorrect.', 'Falsches Passwort.'));
             delete_user((int)$u['id']);
             return ['ok' => true];
 
@@ -122,7 +122,7 @@ function route(string $m, string $r): array {
             $b = body();
             $title = str_in($b, 'title', 120);
             $text = str_in($b, 'body', 2000);
-            if ($title === '') fail(400, 'Titre requis.');
+            if ($title === '') fail(400, msg('Titre requis.', 'Titel erforderlich.'));
             db()->prepare('INSERT INTO announcements (title, body, created_at, created_by) VALUES (?, ?, ?, ?)')
                 ->execute([$title, $text, time(), $a['id']]);
             return ['ok' => true];
@@ -136,7 +136,7 @@ function route(string $m, string $r): array {
             $rows = db()->query('SELECT id, title, body, created_at FROM announcements ORDER BY created_at DESC LIMIT 50')->fetchAll();
             return ['items' => array_map(fn($a) => ['id' => (int)$a['id'], 'title' => $a['title'], 'body' => $a['body'], 'createdAt' => (int)$a['created_at'] * 1000], $rows)];
     }
-    fail(404, 'Route inconnue.');
+    fail(404, msg('Route inconnue.', 'Unbekannte Route.'));
 }
 
 function register(): array {
@@ -150,18 +150,18 @@ function register(): array {
     $count = (int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
     $first = $count === 0;
     if (!$first) {
-        if (!$cfg['open_registration']) fail(403, 'Les inscriptions sont fermées. Demande un compte à l’administrateur.');
-        if ($cfg['invite_code'] !== '' && !hash_equals($cfg['invite_code'], (string)($b['invite'] ?? ''))) fail(403, 'Code d’invitation incorrect.');
+        if (!$cfg['open_registration']) fail(403, msg('Les inscriptions sont fermées. Demande un compte à l’administrateur.', 'Die Registrierung ist geschlossen. Frag den Administrator nach einem Konto.'));
+        if ($cfg['invite_code'] !== '' && !hash_equals($cfg['invite_code'], (string)($b['invite'] ?? ''))) fail(403, msg('Code d’invitation incorrect.', 'Falscher Einladungscode.'));
     }
-    if (!preg_match('/^[a-z0-9_.-]{3,24}$/', $username)) fail(400, 'Nom d’utilisateur : 3 à 24 caractères (lettres, chiffres, . _ -).');
-    if (strlen($pass) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');
+    if (!preg_match('/^[a-z0-9_.-]{3,24}$/', $username)) fail(400, msg('Nom d’utilisateur : 3 à 24 caractères (lettres, chiffres, . _ -).', 'Benutzername: 3 bis 24 Zeichen (Buchstaben, Ziffern, . _ -).'));
+    if (strlen($pass) < 8) fail(400, msg('Le mot de passe doit contenir au moins 8 caractères.', 'Das Passwort muss mindestens 8 Zeichen haben.'));
     $verify = verification_required();
-    if ($verify && $email === '') fail(400, 'Une adresse e-mail est nécessaire pour vérifier ton compte.');
-    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(400, 'Adresse e-mail invalide.');
-    if ($email !== '' && email_taken($email)) fail(409, 'Cette adresse e-mail est déjà utilisée.');
+    if ($verify && $email === '') fail(400, msg('Une adresse e-mail est nécessaire pour vérifier ton compte.', 'Zur Bestätigung deines Kontos ist eine E-Mail-Adresse nötig.'));
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(400, msg('Adresse e-mail invalide.', 'Ungültige E-Mail-Adresse.'));
+    if ($email !== '' && email_taken($email)) fail(409, msg('Cette adresse e-mail est déjà utilisée.', 'Diese E-Mail-Adresse wird bereits verwendet.'));
     $q = db()->prepare('SELECT 1 FROM users WHERE username = ?');
     $q->execute([$username]);
-    if ($q->fetch()) fail(409, 'Ce nom d’utilisateur est déjà pris.');
+    if ($q->fetch()) fail(409, msg('Ce nom d’utilisateur est déjà pris.', 'Dieser Benutzername ist schon vergeben.'));
     $avatars = ['🦊', '🦉', '🐻', '🐼', '🦁', '🐯', '🐸', '🐧', '🦄', '🐙', '🐝', '🐳'];
     db()->prepare('INSERT INTO users (username, email, display_name, pass_hash, role, avatar, created_at, last_seen, email_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([$username, $email ?: null, $display, password_hash($pass, PASSWORD_DEFAULT), $first ? 'admin' : 'user', $avatars[random_int(0, count($avatars) - 1)], time(), time(), $verify ? 0 : 1]);
@@ -186,8 +186,8 @@ function login(): array {
     $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
     $q->execute([$login, $login]);
     $u = $q->fetch();
-    if (!$u || !password_verify($pass, $u['pass_hash'])) fail(401, 'Identifiant ou mot de passe incorrect.');
-    if ((int)$u['disabled']) fail(403, 'Ce compte est désactivé. Contacte l’administrateur.');
+    if (!$u || !password_verify($pass, $u['pass_hash'])) fail(401, msg('Identifiant ou mot de passe incorrect.', 'Benutzername oder Passwort falsch.'));
+    if ((int)$u['disabled']) fail(403, msg('Ce compte est désactivé. Contacte l’administrateur.', 'Dieses Konto ist deaktiviert. Wende dich an den Administrator.'));
     if (password_needs_rehash($u['pass_hash'], PASSWORD_DEFAULT))
         db()->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
     db()->prepare('DELETE FROM sessions WHERE expires_at < ?')->execute([time()]);
@@ -201,7 +201,7 @@ function update_me(): array {
     $vals = [];
     if (isset($b['displayName'])) {
         $d = str_in($b, 'displayName', 60);
-        if ($d === '') fail(400, 'Nom affiché requis.');
+        if ($d === '') fail(400, msg('Nom affiché requis.', 'Angezeigter Name erforderlich.'));
         $fields[] = 'display_name = ?';
         $vals[] = $d;
     }
@@ -212,10 +212,10 @@ function update_me(): array {
     $emailChanged = false;
     if (isset($b['email'])) {
         $e = normalize_email(str_in($b, 'email', 190));
-        if ($e !== '' && !filter_var($e, FILTER_VALIDATE_EMAIL)) fail(400, 'Adresse e-mail invalide.');
+        if ($e !== '' && !filter_var($e, FILTER_VALIDATE_EMAIL)) fail(400, msg('Adresse e-mail invalide.', 'Ungültige E-Mail-Adresse.'));
         if (strcasecmp($e, (string)$u['email']) !== 0) {
-            if ($e === '' && verification_required()) fail(400, 'Une adresse e-mail est nécessaire.');
-            if ($e !== '' && email_taken($e, (int)$u['id'])) fail(409, 'Cette adresse e-mail est déjà utilisée.');
+            if ($e === '' && verification_required()) fail(400, msg('Une adresse e-mail est nécessaire.', 'Eine E-Mail-Adresse ist nötig.'));
+            if ($e !== '' && email_taken($e, (int)$u['id'])) fail(409, msg('Cette adresse e-mail est déjà utilisée.', 'Diese E-Mail-Adresse wird bereits verwendet.'));
             $fields[] = 'email = ?';
             $vals[] = $e ?: null;
             if (verification_required()) {
@@ -225,8 +225,8 @@ function update_me(): array {
         }
     }
     if (isset($b['newPassword'])) {
-        if (!password_verify((string)($b['oldPassword'] ?? ''), $u['pass_hash'])) fail(403, 'Ancien mot de passe incorrect.');
-        if (strlen((string)$b['newPassword']) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');
+        if (!password_verify((string)($b['oldPassword'] ?? ''), $u['pass_hash'])) fail(403, msg('Ancien mot de passe incorrect.', 'Altes Passwort falsch.'));
+        if (strlen((string)$b['newPassword']) < 8) fail(400, msg('Le mot de passe doit contenir au moins 8 caractères.', 'Das Passwort muss mindestens 8 Zeichen haben.'));
         $fields[] = 'pass_hash = ?';
         $vals[] = password_hash((string)$b['newPassword'], PASSWORD_DEFAULT);
     }
@@ -245,7 +245,7 @@ function update_me(): array {
 }
 
 function forgot(): array {
-    if (!mail_enabled()) fail(400, 'La récupération par e-mail n’est pas activée. Demande un nouveau mot de passe à l’administrateur.');
+    if (!mail_enabled()) fail(400, msg('La récupération par e-mail n’est pas activée. Demande un nouveau mot de passe à l’administrateur.', 'Die Wiederherstellung per E-Mail ist nicht aktiviert. Frag den Administrator nach einem neuen Passwort.'));
     $login = strtolower(normalize_email(str_in(body(), 'username', 190)));
     rate_limit('forgot:' . client_ip(), 10, 3600);
     $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
@@ -264,12 +264,12 @@ function reset_password(): array {
     $login = strtolower(normalize_email(str_in($b, 'username', 190)));
     $pass = (string)($b['password'] ?? '');
     rate_limit('reset:' . client_ip(), 15, 3600);
-    if (strlen($pass) < 8) fail(400, 'Le mot de passe doit contenir au moins 8 caractères.');
+    if (strlen($pass) < 8) fail(400, msg('Le mot de passe doit contenir au moins 8 caractères.', 'Das Passwort muss mindestens 8 Zeichen haben.'));
     $q = db()->prepare('SELECT * FROM users WHERE username = ? OR LOWER(email) = ?');
     $q->execute([$login, $login]);
     $u = $q->fetch();
-    if (!$u || (int)$u['disabled']) fail(400, 'Code incorrect.');
-    if (!check_code((int)$u['id'], 'reset', (string)($b['code'] ?? ''))) fail(400, 'Code incorrect.');
+    if (!$u || (int)$u['disabled']) fail(400, msg('Code incorrect.', 'Falscher Code.'));
+    if (!check_code((int)$u['id'], 'reset', (string)($b['code'] ?? ''))) fail(400, msg('Code incorrect.', 'Falscher Code.'));
     // le code reçu par e-mail prouve aussi que l'adresse est valide
     db()->prepare('UPDATE users SET pass_hash = ?, email_verified = 1 WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
     db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$u['id']]);
@@ -281,9 +281,9 @@ function save_progress(): array {
     $u = verified_user();
     $b = body();
     $data = $b['data'] ?? null;
-    if (!is_string($data) || strlen($data) > 7_000_000) fail(400, 'Progression invalide.');
+    if (!is_string($data) || strlen($data) > 7_000_000) fail(400, msg('Progression invalide.', 'Ungültiger Fortschritt.'));
     $d = json_decode($data, true);
-    if (!is_array($d) || ($d['app'] ?? '') !== 'kleos') fail(400, 'Progression invalide.');
+    if (!is_array($d) || ($d['app'] ?? '') !== 'kleos') fail(400, msg('Progression invalide.', 'Ungültiger Fortschritt.'));
     $now = (int)round(microtime(true) * 1000);
     $pdo = db();
     $pdo->prepare('DELETE FROM progress WHERE user_id = ?')->execute([$u['id']]);
@@ -374,18 +374,18 @@ function admin_user_action(): array {
     $q = db()->prepare('SELECT * FROM users WHERE id = ?');
     $q->execute([$id]);
     $u = $q->fetch();
-    if (!$u) fail(404, 'Utilisateur introuvable.');
+    if (!$u) fail(404, msg('Utilisateur introuvable.', 'Benutzer nicht gefunden.'));
     $self = $id === (int)$admin['id'];
     switch ($action) {
         case 'make_admin':
             db()->prepare("UPDATE users SET role = 'admin' WHERE id = ?")->execute([$id]);
             return ['ok' => true];
         case 'make_user':
-            if ($self) fail(400, 'Tu ne peux pas retirer tes propres droits.');
+            if ($self) fail(400, msg('Tu ne peux pas retirer tes propres droits.', 'Du kannst dir deine eigenen Rechte nicht entziehen.'));
             db()->prepare("UPDATE users SET role = 'user' WHERE id = ?")->execute([$id]);
             return ['ok' => true];
         case 'disable':
-            if ($self) fail(400, 'Tu ne peux pas désactiver ton propre compte.');
+            if ($self) fail(400, msg('Tu ne peux pas désactiver ton propre compte.', 'Du kannst dein eigenes Konto nicht deaktivieren.'));
             db()->prepare('UPDATE users SET disabled = 1 WHERE id = ?')->execute([$id]);
             db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$id]);
             return ['ok' => true];
@@ -408,11 +408,11 @@ function admin_user_action(): array {
             db()->prepare('DELETE FROM stats WHERE user_id = ?')->execute([$id]);
             return ['ok' => true];
         case 'delete':
-            if ($self) fail(400, 'Tu ne peux pas supprimer ton propre compte ici.');
+            if ($self) fail(400, msg('Tu ne peux pas supprimer ton propre compte ici.', 'Du kannst dein eigenes Konto hier nicht löschen.'));
             delete_user($id);
             return ['ok' => true];
     }
-    fail(400, 'Action inconnue.');
+    fail(400, msg('Action inconnue.', 'Unbekannte Aktion.'));
 }
 
 function delete_user(int $id): void {
@@ -436,10 +436,11 @@ function admin_test_mail(): array {
         'openssl' => extension_loaded('openssl'),
         'php' => PHP_VERSION,
     ];
-    if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) fail(400, 'Indique une adresse e-mail de destination.');
+    if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) fail(400, msg('Indique une adresse e-mail de destination.', 'Gib eine Empfängeradresse an.'));
     $GLOBALS['kleos_driver_override'] = $driver;
     try {
-        send_mail($to, 'Test Kléos ✔', "Si tu lis ce message, l'envoi d'e-mails de Kléos fonctionne.", mail_html('Test d’envoi', 'Si tu lis ce message, l’envoi d’e-mails de Kléos fonctionne.', 'OK', null, '', 'E-mail envoyé depuis l’espace admin.'));
+        $ok = msg('Si tu lis ce message, l’envoi d’e-mails de Kléos fonctionne.', 'Wenn du diese Nachricht liest, funktioniert der E-Mail-Versand von Kléos.');
+        send_mail($to, 'Test Kléos ✔', $ok, mail_html(msg('Test d’envoi', 'Versandtest'), $ok, 'OK', null, '', msg('E-mail envoyé depuis l’espace admin.', 'E-Mail aus dem Admin-Bereich gesendet.')));
         return ['ok' => true, 'to' => $to, 'config' => $summary, 'transcript' => smtp_log()];
     } catch (Throwable $e) {
         return ['ok' => false, 'to' => $to, 'error' => $e->getMessage(), 'config' => $summary, 'transcript' => smtp_log()];

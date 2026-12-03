@@ -101,7 +101,7 @@ describe('suivi', () => {
   it('estime le niveau', () => {
     expect(estimateLevel({ B1: { ok: 9, n: 10 }, B2: { ok: 3, n: 10 } })).toBe('B1');
     expect(estimateLevel({ B1: { ok: 9, n: 10 }, B2: { ok: 8, n: 10 }, C1: { ok: 7, n: 10 } })).toBe('C1');
-    expect(estimateLevel({ B1: { ok: 2, n: 10 } })).toBe('B1 (en cours)');
+    expect(estimateLevel({ B1: { ok: 2, n: 10 } })).toBe('B1 (laufend)');
     expect(estimateLevel({ B1: { ok: 0, n: 2 } })).toBe('—');
   });
   it('compte la série de jours', () => {

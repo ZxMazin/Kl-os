@@ -7,10 +7,11 @@ import { CefrLadder, useSummary } from '../components/Widgets';
 import { logNotif } from '../lib/notify';
 import { getKv, setKv } from '../lib/db';
 import { isoWeekId } from '../lib/xp';
+import { dateFmt, t } from '../lib/i18n';
 
 const AVATARS = ['🦊', '🦉', '🐻', '🐼', '🦁', '🐯', '🐸', '🐧', '🦄', '🐙', '🐝', '🐳', '🐢', '🦜', '🐺', '🐨', '🦖', '🐲', '🚂', '🐔'];
 
-const askCopy = async () => confirm('Tu as déjà une progression sur cet appareil (mode sans compte). La transférer dans ce compte ?');
+const askCopy = async () => confirm(t('Tu as déjà une progression sur cet appareil (mode sans compte). La transférer dans ce compte ?', 'Auf diesem Gerät gibt es schon einen Fortschritt (ohne Konto). In dieses Konto übernehmen?'));
 
 export function useApiUp() {
   const info = useApiInfo();
@@ -41,13 +42,13 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
       if (mode === 'login') await login(f.username.trim(), f.password);
       else {
         const r = await register({ username: f.username.trim(), password: f.password, displayName: f.displayName.trim() || f.username.trim(), email: f.email.trim() || undefined, invite: f.invite.trim() || undefined });
-        if (r.firstAdmin) await logNotif({ id: 'first-admin', icon: '🛡', title: 'Tu es administrateur', body: 'Premier compte créé : tu as accès à l’espace admin.', href: '#/admin', ts: Date.now() });
+        if (r.firstAdmin) await logNotif({ id: 'first-admin', icon: '🛡', title: t('Tu es administrateur', 'Du bist Administrator'), body: t('Premier compte créé : tu as accès à l’espace admin.', 'Erstes Konto erstellt: Du hast Zugang zum Admin-Bereich.'), href: '#/admin', ts: Date.now() });
         if (r.mailError) sessionStorage.setItem('kleos-mail-error', r.mailError);
       }
       await afterLogin(askCopy);
       onDone?.();
     } catch (e: any) {
-      setErr(e?.message ?? 'Erreur');
+      setErr(e?.message ?? t('Erreur', 'Fehler'));
     } finally {
       setBusy(false);
     }
@@ -56,37 +57,37 @@ export function AuthForms({ onDone, initial = 'login' }: { onDone?: () => void; 
   return (
     <div>
       <div className="tabs">
-        <button className={mode === 'login' ? 'on' : ''} onClick={() => setMode('login')} type="button">Connexion</button>
-        <button className={mode === 'register' ? 'on' : ''} onClick={() => setMode('register')} type="button">Créer un compte</button>
+        <button className={mode === 'login' ? 'on' : ''} onClick={() => setMode('login')} type="button">{t('Connexion', 'Anmelden')}</button>
+        <button className={mode === 'register' ? 'on' : ''} onClick={() => setMode('register')} type="button">{t('Créer un compte', 'Registrieren')}</button>
       </div>
       <form onSubmit={submit} className="stack">
         {mode === 'register' && (
-          <label className="field">Prénom ou pseudo affiché
+          <label className="field">{t('Prénom ou pseudo affiché', 'Vorname oder angezeigter Name')}
             <input type="text" value={f.displayName} onChange={set('displayName')} maxLength={60} autoComplete="nickname" />
           </label>
         )}
-        <label className="field">{mode === 'login' ? 'Nom d’utilisateur ou e-mail' : 'Nom d’utilisateur'}
+        <label className="field">{mode === 'login' ? t('Nom d’utilisateur ou e-mail', 'Benutzername oder E-Mail') : t('Nom d’utilisateur', 'Benutzername')}
           <input type="text" value={f.username} onChange={set('username')} required autoCapitalize="off" autoComplete="username" maxLength={mode === 'login' ? 190 : 24} />
-          {mode === 'register' && <span className="hint">3 à 24 caractères : lettres, chiffres, . _ -</span>}
+          {mode === 'register' && <span className="hint">{t('3 à 24 caractères : lettres, chiffres, . _ -', '3 bis 24 Zeichen: Buchstaben, Ziffern, . _ -')}</span>}
         </label>
         {mode === 'register' && (
-          <label className="field">E-mail {needEmail ? <span className="hint">(un code de vérification y sera envoyé)</span> : <span className="hint">(facultatif)</span>}
+          <label className="field">E-mail {needEmail ? <span className="hint">{t('(un code de vérification y sera envoyé)', '(du bekommst einen Bestätigungscode)')}</span> : <span className="hint">{t('(facultatif)', '(freiwillig)')}</span>}
             <input type="email" value={f.email} onChange={set('email')} autoComplete="email" required={needEmail} />
           </label>
         )}
-        <label className="field">Mot de passe
+        <label className="field">{t('Mot de passe', 'Passwort')}
           <input type="password" value={f.password} onChange={set('password')} required minLength={mode === 'register' ? 8 : 1} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
-          {mode === 'register' && <span className="hint">au moins 8 caractères</span>}
+          {mode === 'register' && <span className="hint">{t('au moins 8 caractères', 'mindestens 8 Zeichen')}</span>}
         </label>
         {mode === 'register' && (
-          <label className="field">Code d’invitation <span className="hint">(si ta classe en a un)</span>
+          <label className="field">{t('Code d’invitation', 'Einladungscode')} <span className="hint">{t('(si ta classe en a un)', '(falls deine Klasse einen hat)')}</span>
             <input type="text" value={f.invite} onChange={set('invite')} autoCapitalize="off" />
           </label>
         )}
         {err && <div className="error-box">{err}</div>}
-        <button className="btn primary block lg" disabled={busy}>{busy ? '…' : mode === 'login' ? 'Se connecter' : 'Créer mon compte'}</button>
+        <button className="btn primary block lg" disabled={busy}>{busy ? '…' : mode === 'login' ? t('Se connecter', 'Anmelden') : t('Créer mon compte', 'Konto erstellen')}</button>
         {mode === 'login' && info?.mail && (
-          <button type="button" className="btn ghost block small" onClick={() => setMode('forgot')}>Mot de passe oublié ?</button>
+          <button type="button" className="btn ghost block small" onClick={() => setMode('forgot')}>{t('Mot de passe oublié ?', 'Passwort vergessen?')}</button>
         )}
       </form>
     </div>
@@ -106,37 +107,37 @@ function ForgotForm({ onBack, onDone }: { onBack: () => void; onDone?: () => voi
     try {
       await f();
     } catch (e: any) {
-      setErr(e?.message ?? 'Erreur');
+      setErr(e?.message ?? t('Erreur', 'Fehler'));
     } finally {
       setBusy(false);
     }
   };
   return (
     <div>
-      <h2 style={{ marginTop: 0 }}>Mot de passe oublié</h2>
+      <h2 style={{ marginTop: 0 }}>{t('Mot de passe oublié', 'Passwort vergessen')}</h2>
       {step === 'ask' ? (
         <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await forgotPassword(login.trim()); setStep('reset'); }); }}>
-          <p className="muted" style={{ fontWeight: 700 }}>Entre ton nom d’utilisateur ou ton e-mail : si un compte existe, un code y sera envoyé.</p>
-          <label className="field">Nom d’utilisateur ou e-mail
+          <p className="muted" style={{ fontWeight: 700 }}>{t('Entre ton nom d’utilisateur ou ton e-mail : si un compte existe, un code y sera envoyé.', 'Gib deinen Benutzernamen oder deine E-Mail ein: Wenn ein Konto existiert, bekommst du einen Code.')}</p>
+          <label className="field">{t('Nom d’utilisateur ou e-mail', 'Benutzername oder E-Mail')}
             <input type="text" value={login} onChange={(e) => setLogin(e.target.value)} required autoCapitalize="off" autoComplete="username" />
           </label>
           {err && <div className="error-box">{err}</div>}
-          <button className="btn primary block lg" disabled={busy}>Recevoir un code</button>
+          <button className="btn primary block lg" disabled={busy}>{t('Recevoir un code', 'Code anfordern')}</button>
         </form>
       ) : (
         <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await resetPassword(login.trim(), code, pw); await afterLogin(askCopy); onDone?.(); }); }}>
-          <div className="info-box">Si ce compte existe, un code à 6 chiffres vient d’être envoyé par e-mail (pense aux spams).</div>
-          <label className="field">Code reçu
+          <div className="info-box">{t('Si ce compte existe, un code à 6 chiffres vient d’être envoyé par e-mail (pense aux spams).', 'Wenn dieses Konto existiert, wurde gerade ein 6-stelliger Code per E-Mail verschickt (schau auch im Spam nach).')}</div>
+          <label className="field">{t('Code reçu', 'Erhaltener Code')}
             <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required style={{ letterSpacing: '0.3em', fontSize: '1.3rem', textAlign: 'center' }} />
           </label>
-          <label className="field">Nouveau mot de passe <span className="hint">(8 caractères ou plus)</span>
+          <label className="field">{t('Nouveau mot de passe', 'Neues Passwort')} <span className="hint">{t('(8 caractères ou plus)', '(8 Zeichen oder mehr)')}</span>
             <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} required minLength={8} autoComplete="new-password" />
           </label>
           {err && <div className="error-box">{err}</div>}
-          <button className="btn primary block lg" disabled={busy}>Changer le mot de passe</button>
+          <button className="btn primary block lg" disabled={busy}>{t('Changer le mot de passe', 'Passwort ändern')}</button>
         </form>
       )}
-      <button type="button" className="btn ghost block small" style={{ marginTop: 10 }} onClick={onBack}>← Retour à la connexion</button>
+      <button type="button" className="btn ghost block small" style={{ marginTop: 10 }} onClick={onBack}>← {t('Retour à la connexion', 'Zurück zur Anmeldung')}</button>
     </div>
   );
 }
@@ -165,7 +166,7 @@ export function VerifyEmail() {
     try {
       await f();
     } catch (e: any) {
-      setErr(e?.message ?? 'Erreur');
+      setErr(e?.message ?? t('Erreur', 'Fehler'));
     } finally {
       setBusy(false);
     }
@@ -175,9 +176,9 @@ export function VerifyEmail() {
       <div className="auth-card">
         <div className="auth-logo">
           <div style={{ fontSize: '3.5rem' }}>📬</div>
-          <h1 style={{ fontSize: '1.8rem' }}>Vérifie ton e-mail</h1>
+          <h1 style={{ fontSize: '1.8rem' }}>{t('Vérifie ton e-mail', 'Bestätige deine E-Mail')}</h1>
           <p className="muted" style={{ fontWeight: 700 }}>
-            Un code à 6 chiffres a été envoyé à <strong style={{ color: 'var(--text)' }}>{auth.user.email}</strong>. Entre-le ici, ou clique sur le lien de l’e-mail. Pense à regarder dans les spams.
+            {t('Un code à 6 chiffres a été envoyé à', 'Ein 6-stelliger Code wurde gesendet an')} <strong style={{ color: 'var(--text)' }}>{auth.user.email}</strong>. {t('Entre-le ici, ou clique sur le lien de l’e-mail. Pense à regarder dans les spams.', 'Gib ihn hier ein oder klicke auf den Link in der E-Mail. Schau auch im Spam-Ordner nach.')}
           </p>
         </div>
         <div className="card raised stack">
@@ -191,32 +192,32 @@ export function VerifyEmail() {
                 placeholder="123456"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                aria-label="Code de vérification"
+                aria-label={t('Code de vérification', 'Bestätigungscode')}
                 autoFocus
                 style={{ letterSpacing: '0.4em', fontSize: '1.6rem', textAlign: 'center', fontWeight: 900 }}
               />
               {err && <div className="error-box">{err}</div>}
               {msg && <div className="info-box">{msg}</div>}
-              <button className="btn primary block lg" disabled={busy || code.replace(/\D/g, '').length !== 6}>Vérifier</button>
+              <button className="btn primary block lg" disabled={busy || code.replace(/\D/g, '').length !== 6}>{t('Vérifier', 'Bestätigen')}</button>
               <div className="row" style={{ justifyContent: 'center' }}>
-                <button type="button" className="btn ghost small" disabled={busy || wait > 0} onClick={() => run(async () => { await resendCode(); setWait(60); setMsg('Nouveau code envoyé.'); })}>
-                  {wait > 0 ? `Renvoyer (${wait} s)` : 'Renvoyer le code'}
+                <button type="button" className="btn ghost small" disabled={busy || wait > 0} onClick={() => run(async () => { await resendCode(); setWait(60); setMsg(t('Nouveau code envoyé.', 'Neuer Code gesendet.')); })}>
+                  {wait > 0 ? t(`Renvoyer (${wait} s)`, `Erneut senden (${wait} s)`) : t('Renvoyer le code', 'Code erneut senden')}
                 </button>
-                <button type="button" className="btn ghost small" onClick={() => setEditing(true)}>Changer d’adresse</button>
+                <button type="button" className="btn ghost small" onClick={() => setEditing(true)}>{t('Changer d’adresse', 'Adresse ändern')}</button>
               </div>
             </form>
           ) : (
-            <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await updateMe({ email: email.trim() }); setEditing(false); setWait(60); setMsg('Code envoyé à la nouvelle adresse.'); }); }}>
-              <label className="field">Nouvelle adresse e-mail
+            <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => { await updateMe({ email: email.trim() }); setEditing(false); setWait(60); setMsg(t('Code envoyé à la nouvelle adresse.', 'Code an die neue Adresse gesendet.')); }); }}>
+              <label className="field">{t('Nouvelle adresse e-mail', 'Neue E-Mail-Adresse')}
                 <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
               </label>
               {err && <div className="error-box">{err}</div>}
-              <button className="btn primary block" disabled={busy}>Envoyer le code</button>
-              <button type="button" className="btn ghost small" onClick={() => setEditing(false)}>Annuler</button>
+              <button className="btn primary block" disabled={busy}>{t('Envoyer le code', 'Code senden')}</button>
+              <button type="button" className="btn ghost small" onClick={() => setEditing(false)}>{t('Annuler', 'Abbrechen')}</button>
             </form>
           )}
         </div>
-        <button className="btn ghost block" style={{ marginTop: 12 }} onClick={() => logout()}>Se déconnecter</button>
+        <button className="btn ghost block" style={{ marginTop: 12 }} onClick={() => logout()}>{t('Se déconnecter', 'Abmelden')}</button>
       </div>
     </div>
   );
@@ -231,19 +232,19 @@ export function Welcome({ onBack, initial = 'login' }: { onBack?: () => void; in
         <div className="auth-logo">
           <img src="./icon.svg" alt="" />
           <h1>Kléos</h1>
-          <p className="muted" style={{ fontWeight: 700 }}>L’allemand de A1 à C2 — leçons courtes, jeux, oral et classement.</p>
+          <p className="muted" style={{ fontWeight: 700 }}>{t('L’allemand de A1 à C2 — leçons courtes, jeux, oral et classement.', 'Deutsch von A1 bis C2 — kurze Lektionen, Spiele, Sprechen und Rangliste.')}</p>
         </div>
         <div className="card raised">
           {up === null ? (
-            <div className="empty">Connexion au serveur…</div>
+            <div className="empty">{t('Connexion au serveur…', 'Verbindung zum Server …')}</div>
           ) : up ? (
             <AuthForms initial={initial} />
           ) : (
-            <div className="error-box">Le serveur ne répond pas. Vérifie ta connexion Internet et réessaie dans un instant.</div>
+            <div className="error-box">{t('Le serveur ne répond pas. Vérifie ta connexion Internet et réessaie dans un instant.', 'Der Server antwortet nicht. Prüfe deine Internetverbindung und versuche es gleich noch einmal.')}</div>
           )}
         </div>
         {onBack && (
-          <button className="btn ghost block small" style={{ marginTop: 12 }} onClick={onBack}>← Découvrir Kléos</button>
+          <button className="btn ghost block small" style={{ marginTop: 12 }} onClick={onBack}>← {t('Découvrir Kléos', 'Kléos entdecken')}</button>
         )}
       </div>
     </div>
@@ -270,7 +271,7 @@ export function ProfilePage({ store }: { store: Store }) {
       await f();
       setMsg(ok);
     } catch (e: any) {
-      setMsg(e?.message ?? 'Erreur');
+      setMsg(e?.message ?? t('Erreur', 'Fehler'));
     }
   };
   return (
@@ -278,33 +279,33 @@ export function ProfilePage({ store }: { store: Store }) {
       <div className="page-head row" style={{ gap: 16 }}>
         <div className="avatar lg">{auth?.user.avatar || '🙂'}</div>
         <div>
-          <h1 style={{ margin: 0 }}>{auth ? auth.user.displayName : 'Mode sans compte'}</h1>
-          <p>{auth ? `@${auth.user.username}${auth.user.role === 'admin' ? ' · administrateur' : ''}` : 'Ta progression reste sur cet appareil.'}</p>
+          <h1 style={{ margin: 0 }}>{auth ? auth.user.displayName : t('Mode sans compte', 'Ohne Konto')}</h1>
+          <p>{auth ? `@${auth.user.username}${auth.user.role === 'admin' ? t(' · administrateur', ' · Administrator') : ''}` : t('Ta progression reste sur cet appareil.', 'Dein Fortschritt bleibt auf diesem Gerät.')}</p>
         </div>
       </div>
 
       <div className="grid grid-3">
-        <div className="stat-tile"><span className="emoji">🔥</span><div><div className="v">{s.streak}</div><div className="l">jours de série</div></div></div>
-        <div className="stat-tile"><span className="emoji">⚡</span><div><div className="v">{s.xpTotal}</div><div className="l">XP au total</div></div></div>
-        <div className="stat-tile"><span className="emoji">🎓</span><div><div className="v">{s.cefr.level} · {s.cefr.pct}%</div><div className="l">niveau du parcours</div></div></div>
+        <div className="stat-tile"><span className="emoji">🔥</span><div><div className="v">{s.streak}</div><div className="l">{t('jours de série', 'Tage Serie')}</div></div></div>
+        <div className="stat-tile"><span className="emoji">⚡</span><div><div className="v">{s.xpTotal}</div><div className="l">{t('XP au total', 'XP insgesamt')}</div></div></div>
+        <div className="stat-tile"><span className="emoji">🎓</span><div><div className="v">{s.cefr.level} · {s.cefr.pct}%</div><div className="l">{t('niveau du parcours', 'Niveau im Lernpfad')}</div></div></div>
       </div>
       <div className="card" style={{ marginTop: 14 }}>
-        <h3>Progression A1 → C2</h3>
+        <h3>{t('Progression A1 → C2', 'Fortschritt A1 → C2')}</h3>
         <CefrLadder map={store.lessons} />
         <p className="muted" style={{ margin: '10px 0 0', fontSize: '0.9rem', fontWeight: 700 }}>
-          {s.cefr.done} leçons terminées sur {s.cefr.total} · {s.cefr.overall} % du parcours complet
-          {store.placement && !store.placement.skipped ? ` · test de niveau : ${store.placement.level} (${new Date(store.placement.ts).toLocaleDateString('fr-CH')})` : ''}
+          {s.cefr.done} {t('leçons terminées sur', 'Lektionen abgeschlossen von')} {s.cefr.total} · {s.cefr.overall} % {t('du parcours complet', 'des gesamten Lernpfads')}
+          {store.placement && !store.placement.skipped ? ` · ${t('test de niveau', 'Einstufungstest')}: ${store.placement.level} (${dateFmt(store.placement.ts)})` : ''}
         </p>
         <div className="ex-actions">
-          <a className="btn blue small" href="#/niveau">{store.placement && !store.placement.skipped ? 'Refaire le test de niveau' : 'Faire le test de niveau'}</a>
+          <a className="btn blue small" href="#/niveau">{store.placement && !store.placement.skipped ? t('Refaire le test de niveau', 'Einstufungstest wiederholen') : t('Faire le test de niveau', 'Einstufungstest machen')}</a>
         </div>
       </div>
 
       {!auth ? (
         <div className="card" style={{ marginTop: 14 }}>
-          <h2>Créer un compte</h2>
-          <p className="muted">Avec un compte : progression sauvegardée en ligne, sur tous tes appareils, et classement avec les autres élèves.</p>
-          {up ? <AuthForms initial="register" onDone={() => go('/')} /> : <div className="info-box">Comptes indisponibles sur ce serveur.</div>}
+          <h2>{t('Créer un compte', 'Konto erstellen')}</h2>
+          <p className="muted">{t('Avec un compte : progression sauvegardée en ligne, sur tous tes appareils, et classement avec les autres élèves.', 'Mit einem Konto: Fortschritt online gespeichert, auf all deinen Geräten, und Rangliste mit den anderen.')}</p>
+          {up ? <AuthForms initial="register" onDone={() => go('/')} /> : <div className="info-box">{t('Comptes indisponibles sur ce serveur.', 'Konten sind auf diesem Server nicht verfügbar.')}</div>}
         </div>
       ) : (
         <>
@@ -312,7 +313,7 @@ export function ProfilePage({ store }: { store: Store }) {
             <h2>Avatar</h2>
             <div className="row" style={{ gap: 6 }}>
               {AVATARS.map((a) => (
-                <button key={a} className={`chip ${auth.user.avatar === a ? 'on' : ''}`} style={{ fontSize: '1.4rem', padding: '4px 8px' }} onClick={() => run(() => updateMe({ avatar: a }), 'Avatar mis à jour.')}>
+                <button key={a} className={`chip ${auth.user.avatar === a ? 'on' : ''}`} style={{ fontSize: '1.4rem', padding: '4px 8px' }} onClick={() => run(() => updateMe({ avatar: a }), t('Avatar mis à jour.', 'Avatar aktualisiert.'))}>
                   {a}
                 </button>
               ))}
@@ -321,56 +322,56 @@ export function ProfilePage({ store }: { store: Store }) {
           <div className="card">
             <h2>Profil</h2>
             <div className="form-grid">
-              <label className="field">Nom affiché<input type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} /></label>
-              <label className="field">E-mail {auth.user.email ? (auth.user.emailVerified === false ? <span className="badge bad">non vérifié</span> : <span className="badge ok">vérifié</span>) : null}
+              <label className="field">{t('Nom affiché', 'Angezeigter Name')}<input type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} /></label>
+              <label className="field">E-mail {auth.user.email ? (auth.user.emailVerified === false ? <span className="badge bad">{t('non vérifié', 'nicht bestätigt')}</span> : <span className="badge ok">{t('vérifié', 'bestätigt')}</span>) : null}
                 <input type="email" value={email ?? ''} onChange={(e) => setEmail(e.target.value)} />
-                <span className="hint">Si tu changes d’adresse, un code de vérification y sera envoyé.</span>
+                <span className="hint">{t('Si tu changes d’adresse, un code de vérification y sera envoyé.', 'Wenn du die Adresse änderst, bekommst du dort einen Bestätigungscode.')}</span>
               </label>
             </div>
             <div className="ex-actions">
-              <button className="btn primary" onClick={() => run(() => updateMe({ displayName: name, email: email ?? '' }), 'Profil enregistré.')}>Enregistrer</button>
+              <button className="btn primary" onClick={() => run(() => updateMe({ displayName: name, email: email ?? '' }), t('Profil enregistré.', 'Profil gespeichert.'))}>{t('Enregistrer', 'Speichern')}</button>
             </div>
           </div>
           <div className="card">
-            <h2>Mot de passe</h2>
+            <h2>{t('Mot de passe', 'Passwort')}</h2>
             <div className="form-grid">
-              <label className="field">Actuel<input type="password" value={pw.old} onChange={(e) => setPw({ ...pw, old: e.target.value })} autoComplete="current-password" /></label>
-              <label className="field">Nouveau (8+)<input type="password" value={pw.new} onChange={(e) => setPw({ ...pw, new: e.target.value })} autoComplete="new-password" /></label>
+              <label className="field">{t('Actuel', 'Aktuell')}<input type="password" value={pw.old} onChange={(e) => setPw({ ...pw, old: e.target.value })} autoComplete="current-password" /></label>
+              <label className="field">{t('Nouveau (8+)', 'Neu (8+)')}<input type="password" value={pw.new} onChange={(e) => setPw({ ...pw, new: e.target.value })} autoComplete="new-password" /></label>
             </div>
             <div className="ex-actions">
-              <button className="btn" disabled={!pw.old || pw.new.length < 8} onClick={() => run(async () => { await updateMe({ oldPassword: pw.old, newPassword: pw.new }); setPw({ old: '', new: '' }); }, 'Mot de passe modifié.')}>Changer</button>
+              <button className="btn" disabled={!pw.old || pw.new.length < 8} onClick={() => run(async () => { await updateMe({ oldPassword: pw.old, newPassword: pw.new }); setPw({ old: '', new: '' }); }, t('Mot de passe modifié.', 'Passwort geändert.'))}>{t('Changer', 'Ändern')}</button>
             </div>
           </div>
           <div className="card">
-            <h2>Synchronisation</h2>
+            <h2>{t('Synchronisation', 'Synchronisierung')}</h2>
             <p className="muted">
-              État : {sync === 'syncing' ? 'synchronisation…' : sync === 'offline' ? 'hors ligne (sera envoyé plus tard)' : sync === 'error' ? 'erreur' : 'à jour'}
+              {t('État', 'Status')}: {sync === 'syncing' ? t('synchronisation…', 'wird synchronisiert …') : sync === 'offline' ? t('hors ligne (sera envoyé plus tard)', 'offline (wird später gesendet)') : sync === 'error' ? t('erreur', 'Fehler') : t('à jour', 'aktuell')}
             </p>
             <div className="row">
-              <button className="btn" onClick={() => run(push, 'Progression envoyée.')}>Synchroniser maintenant</button>
-              {auth.user.role === 'admin' && <a className="btn blue" href="#/admin">Espace admin</a>}
-              <button className="btn danger" onClick={() => run(async () => { await push(); await logout(); go('/'); }, 'Déconnecté.')}>Se déconnecter</button>
+              <button className="btn" onClick={() => run(push, t('Progression envoyée.', 'Fortschritt gesendet.'))}>{t('Synchroniser maintenant', 'Jetzt synchronisieren')}</button>
+              {auth.user.role === 'admin' && <a className="btn blue" href="#/admin">{t('Espace admin', 'Admin-Bereich')}</a>}
+              <button className="btn danger" onClick={() => run(async () => { await push(); await logout(); go('/'); }, t('Déconnecté.', 'Abgemeldet.'))}>{t('Se déconnecter', 'Abmelden')}</button>
             </div>
           </div>
           <div className="card">
-            <h2>Supprimer mon compte</h2>
-            <p className="muted">Supprime le compte et la progression en ligne. Les données de cet appareil restent jusqu’à « Effacer ma progression » dans Réglages.</p>
+            <h2>{t('Supprimer mon compte', 'Mein Konto löschen')}</h2>
+            <p className="muted">{t('Supprime le compte et la progression en ligne. Les données de cet appareil restent jusqu’à « Effacer ma progression » dans Réglages.', 'Löscht das Konto und den Online-Fortschritt. Die Daten auf diesem Gerät bleiben, bis du in den Einstellungen „Fortschritt löschen“ wählst.')}</p>
             <button
               className="btn danger"
               onClick={() => {
-                const p = prompt('Pour confirmer, tape ton mot de passe :');
-                if (p) run(async () => { await api('me', { method: 'DELETE', body: { password: p } }); await logout(); go('/'); }, 'Compte supprimé.');
+                const p = prompt(t('Pour confirmer, tape ton mot de passe :', 'Gib zur Bestätigung dein Passwort ein:'));
+                if (p) run(async () => { await api('me', { method: 'DELETE', body: { password: p } }); await logout(); go('/'); }, t('Compte supprimé.', 'Konto gelöscht.'));
               }}
             >
-              Supprimer le compte
+              {t('Supprimer le compte', 'Konto löschen')}
             </button>
           </div>
         </>
       )}
       {msg && <div className="info-box" style={{ marginTop: 14 }}>{msg}</div>}
       <div className="row" style={{ marginTop: 14 }}>
-        <a className="btn" href="#/reglages">⚙ Réglages</a>
-        <a className="btn" href="#/progres">📈 Statistiques</a>
+        <a className="btn" href="#/reglages">⚙ {t('Réglages', 'Einstellungen')}</a>
+        <a className="btn" href="#/progres">📈 {t('Statistiques', 'Statistik')}</a>
       </div>
     </div>
   );
@@ -409,12 +410,12 @@ export function LeaguePage({ store }: { store: Store }) {
           const prev = await getKv<number>(key);
           if (prev && r.me.rank > prev) {
             const above = r.items[r.me.rank - 2];
-            await logNotif({ id: `overtaken-${isoWeekId()}-${r.me.rank}`, icon: '⚔️', title: 'Tu as été dépassé·e !', body: `${above ? above.name : 'Quelqu’un'} est passé devant toi. Tu es ${r.me.rank}e cette semaine.`, href: '#/ligue', ts: Date.now() });
+            await logNotif({ id: `overtaken-${isoWeekId()}-${r.me.rank}`, icon: '⚔️', title: t('Tu as été dépassé·e !', 'Du wurdest überholt!'), body: t(`${above ? above.name : 'Quelqu’un'} est passé devant toi. Tu es ${r.me.rank}e cette semaine.`, `${above ? above.name : 'Jemand'} hat dich überholt. Du bist diese Woche auf Platz ${r.me.rank}.`), href: '#/ligue', ts: Date.now() });
           }
           await setKv(key, r.me.rank);
         }
       } catch (e: any) {
-        if (alive) setErr(e?.message ?? 'Erreur');
+        if (alive) setErr(e?.message ?? t('Erreur', 'Fehler'));
       }
     })();
     return () => {
@@ -425,10 +426,10 @@ export function LeaguePage({ store }: { store: Store }) {
   if (!auth)
     return (
       <div>
-        <div className="league-head"><div className="trophy">🏆</div><h1>Ligue</h1></div>
+        <div className="league-head"><div className="trophy">🏆</div><h1>{t('Ligue', 'Liga')}</h1></div>
         <div className="card raised">
-          <p style={{ fontWeight: 700 }}>Crée un compte pour comparer ton XP avec les autres élèves chaque semaine.</p>
-          <a className="btn primary" href="#/profil">Créer un compte</a>
+          <p style={{ fontWeight: 700 }}>{t('Crée un compte pour comparer ton XP avec les autres élèves chaque semaine.', 'Erstelle ein Konto, um deine XP jede Woche mit den anderen zu vergleichen.')}</p>
+          <a className="btn primary" href="#/profil">{t('Créer un compte', 'Konto erstellen')}</a>
         </div>
       </div>
     );
@@ -436,18 +437,18 @@ export function LeaguePage({ store }: { store: Store }) {
     <div>
       <div className="league-head">
         <div className="trophy">{scope === 'week' ? '🏆' : '👑'}</div>
-        <h1 style={{ marginBottom: 4 }}>{scope === 'week' ? 'Ligue de la semaine' : 'Classement général'}</h1>
+        <h1 style={{ marginBottom: 4 }}>{scope === 'week' ? t('Ligue de la semaine', 'Liga der Woche') : t('Classement général', 'Gesamtrangliste')}</h1>
         <p className="muted" style={{ fontWeight: 700 }}>
-          {scope === 'week' ? 'Le classement repart à zéro chaque lundi. Gagne de l’XP en faisant des leçons, des jeux et des révisions.' : 'XP total depuis l’inscription.'}
+          {scope === 'week' ? t('Le classement repart à zéro chaque lundi. Gagne de l’XP en faisant des leçons, des jeux et des révisions.', 'Die Rangliste beginnt jeden Montag bei null. Sammle XP mit Lektionen, Spielen und Wiederholungen.') : t('XP total depuis l’inscription.', 'Alle XP seit der Registrierung.')}
         </p>
       </div>
       <div className="tabs">
-        <button className={scope === 'week' ? 'on' : ''} onClick={() => setScope('week')}>Semaine</button>
-        <button className={scope === 'all' ? 'on' : ''} onClick={() => setScope('all')}>Général</button>
+        <button className={scope === 'week' ? 'on' : ''} onClick={() => setScope('week')}>{t('Semaine', 'Woche')}</button>
+        <button className={scope === 'all' ? 'on' : ''} onClick={() => setScope('all')}>{t('Général', 'Gesamt')}</button>
       </div>
       {err && <div className="error-box">{err}</div>}
       {!data ? (
-        <div className="empty">Chargement…</div>
+        <div className="empty">{t('Chargement…', 'Wird geladen …')}</div>
       ) : (
         <div className="card">
           {data.items.map((it) => (
@@ -461,7 +462,7 @@ export function LeaguePage({ store }: { store: Store }) {
                 </span>
                 <span className="xp">{it.id === auth.user.id ? (scope === 'week' ? s.xpWeek : s.xpTotal) : it.xp} XP</span>
               </div>
-              {scope === 'week' && it.rank === 3 && data.items.length > 3 && <div className="zone up">▲ Podium de la semaine ▲</div>}
+              {scope === 'week' && it.rank === 3 && data.items.length > 3 && <div className="zone up">▲ {t('Podium de la semaine', 'Podest der Woche')} ▲</div>}
             </div>
           ))}
           {data.me && data.me.rank > data.items.length && (
@@ -472,7 +473,7 @@ export function LeaguePage({ store }: { store: Store }) {
               <span className="xp">{data.me.xp} XP</span>
             </div>
           )}
-          <p className="muted" style={{ textAlign: 'center', margin: '10px 0 0', fontSize: '0.85rem', fontWeight: 700 }}>{data.total} participant{data.total > 1 ? 's' : ''}</p>
+          <p className="muted" style={{ textAlign: 'center', margin: '10px 0 0', fontSize: '0.85rem', fontWeight: 700 }}>{data.total} {t(data.total > 1 ? 'participants' : 'participant', data.total > 1 ? 'Teilnehmende' : 'Teilnehmer:in')}</p>
         </div>
       )}
     </div>

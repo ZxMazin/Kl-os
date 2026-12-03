@@ -11,28 +11,42 @@ import type {
   VocabExerciseSet,
 } from './types';
 import { LEVELS } from './types';
+import { isDe, t as tr } from './i18n';
+import { localizeExercise, localizeList, localizeSets, localizeTopic, type TopicDe } from './localize';
+import modulesDe from '../content/de/modules.json';
+import decksDe from '../content/de/decks.json';
+import setsDe from '../content/de/sets.json';
+import curriculumDe from '../content/de/curriculum.json';
+import speechDe from '../content/de/speech.json';
+import bahnwaerterDe from '../content/de/books/bahnwaerter.json';
 
 // Les fiches sont chargées automatiquement : ajouter un fichier JSON dans
 // src/content/grammar/ suffit pour qu'il apparaisse dans l'app.
 const grammarFiles = import.meta.glob('../content/grammar/*.json', { eager: true, import: 'default' });
 const cardFiles = import.meta.glob('../content/vocab/*.json', { eager: true, import: 'default' });
+// Surcouches allemandes (explications, titres, corrections)
+const grammarDe = import.meta.glob('../content/de/grammar/*.json', { eager: true, import: 'default' }) as Record<string, TopicDe>;
+const DE = isDe();
+const deFor = (id: string) => (DE ? grammarDe[`../content/de/grammar/${id}.json`] : undefined);
 
-export const MODULES = modulesData as GrammarModule[];
+export const MODULES = DE ? localizeList(modulesData as GrammarModule[], modulesDe as any) : (modulesData as GrammarModule[]);
 
 const MODULE_ORDER = MODULES.map((m) => m.id);
-export const TOPICS: GrammarTopic[] = (Object.values(grammarFiles) as GrammarTopic[]).sort(
-  (a, b) =>
-    MODULE_ORDER.indexOf(a.module) - MODULE_ORDER.indexOf(b.module) ||
-    Number(!!b.focus) - Number(!!a.focus) ||
-    a.title.localeCompare(b.title, 'fr'),
-);
+export const TOPICS: GrammarTopic[] = (Object.values(grammarFiles) as GrammarTopic[])
+  .map((t) => localizeTopic(t, deFor(t.id)))
+  .sort(
+    (a, b) =>
+      MODULE_ORDER.indexOf(a.module) - MODULE_ORDER.indexOf(b.module) ||
+      Number(!!b.focus) - Number(!!a.focus) ||
+      a.title.localeCompare(b.title, DE ? 'de' : 'fr'),
+  );
 export const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
 
 export function topicLevels(t: GrammarTopic): Level[] {
   return LEVELS.filter((l) => t.exercises.some((e) => e.level === l));
 }
 
-export const DECKS = decksData as VocabDeck[];
+export const DECKS = DE ? localizeList(decksData as VocabDeck[], decksDe as any) : (decksData as VocabDeck[]);
 export const DECK_BY_ID = new Map(DECKS.map((d) => [d.id, d]));
 
 interface RawCard {
@@ -81,7 +95,7 @@ export const BUILTIN_CARDS: VocabCard[] = DECKS.flatMap((d) => {
   return file ? (file[1] as RawCard[]).map((r) => rawToCard(r, d.id)) : [];
 });
 
-export const VOCAB_SETS = setsData as VocabExerciseSet[];
+export const VOCAB_SETS = DE ? localizeSets(setsData as VocabExerciseSet[], setsDe as any) : (setsData as VocabExerciseSet[]);
 
 /** Tous les exercices de grammaire, avec leur fiche. */
 export const ALL_GRAMMAR_EXERCISES: { ex: Exercise; topic: GrammarTopic }[] = TOPICS.flatMap((t) =>
@@ -93,7 +107,7 @@ export function displayNoun(c: VocabCard): string {
 }
 export function displayPlural(c: VocabCard): string | undefined {
   if (!c.plural) return undefined;
-  if (c.plural === '—' || c.plural === '-') return 'pas de pluriel';
+  if (c.plural === '—' || c.plural === '-') return tr('pas de pluriel', 'kein Plural');
   return `die ${c.plural}`;
 }
 export function displayForms(c: VocabCard): string | undefined {
@@ -149,7 +163,23 @@ export interface Section {
   color: string;
   units: Unit[];
 }
-export const CURRICULUM = curriculumData as Section[];
+interface CurriculumDe {
+  sections: Record<string, { title?: string; subtitle?: string }>;
+  units: Record<string, { title?: string; desc?: string }>;
+  lessons: Record<string, string>;
+}
+function localizeCurriculum(c: Section[], o: CurriculumDe): Section[] {
+  return c.map((s) => ({
+    ...s,
+    ...(o.sections[s.id] ?? {}),
+    units: s.units.map((u) => ({
+      ...u,
+      ...(o.units[u.id] ?? {}),
+      lessons: u.lessons.map((l) => ({ ...l, title: o.lessons[l.id] ?? l.title })),
+    })),
+  }));
+}
+export const CURRICULUM = DE ? localizeCurriculum(curriculumData as Section[], curriculumDe as CurriculumDe) : (curriculumData as Section[]);
 export const ALL_LESSONS: (Lesson & { unit: Unit; sec: Section })[] = CURRICULUM.flatMap((s) =>
   s.units.flatMap((u) => u.lessons.map((l) => ({ ...l, unit: u, sec: s }))),
 );
@@ -168,8 +198,20 @@ export interface Scenario {
   intro: string;
   questions: { q: string; fr: string; minWords: number; keywords?: string[]; connectors?: string[]; model: string }[];
 }
-export const PRONUNCIATION = (speechData as { pronunciation: PronLesson[] }).pronunciation;
-export const SCENARIOS = (speechData as { scenarios: Scenario[] }).scenarios;
+interface SpeechDe {
+  pronunciation: Record<string, { title?: string; blocks?: RuleBlock[]; tips?: string[] }>;
+  scenarios: Record<string, { title?: string; intro?: string }>;
+}
+const SD = speechDe as SpeechDe;
+export const PRONUNCIATION = (speechData as { pronunciation: PronLesson[] }).pronunciation.map((p) => {
+  const o = DE ? SD.pronunciation[p.id] : undefined;
+  if (!o) return p;
+  return { ...p, title: o.title ?? p.title, blocks: o.blocks ?? p.blocks, items: p.items.map((it, i) => ({ ...it, tip: o.tips?.[i] ?? it.tip })) };
+});
+export const SCENARIOS = (speechData as { scenarios: Scenario[] }).scenarios.map((s) => {
+  const o = DE ? SD.scenarios[s.id] : undefined;
+  return o ? { ...s, title: o.title ?? s.title, intro: o.intro ?? s.intro } : s;
+});
 
 export interface Book {
   id: string;
@@ -188,5 +230,26 @@ export interface Book {
   quiz: Exercise[];
   prompts: string[];
 }
-export const BOOKS = [bahnwaerter as unknown as Book];
+interface BookDe {
+  genre?: string;
+  intro?: RuleBlock[];
+  chapters?: { title: string; blocks: RuleBlock[] }[];
+  characters?: { name: string; desc: string }[];
+  motifs?: { name: string; desc: string }[];
+  context?: RuleBlock[];
+  quiz?: Record<string, { why?: string; task?: string; q?: string; cats?: string[] }>;
+}
+function localizeBook(b: Book, o: BookDe): Book {
+  return {
+    ...b,
+    genre: o.genre ?? b.genre,
+    intro: o.intro ?? b.intro,
+    chapters: b.chapters.map((c, i) => ({ ...c, title: o.chapters?.[i]?.title ?? c.title, blocks: o.chapters?.[i]?.blocks ?? c.blocks })),
+    characters: b.characters.map((c, i) => ({ name: o.characters?.[i]?.name ?? c.name, desc: o.characters?.[i]?.desc ?? c.desc })),
+    motifs: b.motifs.map((m, i) => ({ name: o.motifs?.[i]?.name ?? m.name, desc: o.motifs?.[i]?.desc ?? m.desc })),
+    context: o.context ?? b.context,
+    quiz: b.quiz.map((e) => localizeExercise(e, o.quiz?.[e.id])),
+  };
+}
+export const BOOKS = [DE ? localizeBook(bahnwaerter as unknown as Book, bahnwaerterDe as BookDe) : (bahnwaerter as unknown as Book)];
 export const BOOK_BY_ID = new Map(BOOKS.map((b) => [b.id, b]));

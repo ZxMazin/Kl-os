@@ -28,14 +28,15 @@ import { NotifPanel, useNotifs } from './components/Notifications';
 import { Session } from './components/Session';
 import { bookQuizItems } from './lib/lessons';
 import type { Level } from './lib/types';
+import { t } from './lib/i18n';
 
 const NAV = [
-  { path: '', label: 'Apprendre', ico: '🏠', tab: true },
-  { path: 'pratique', label: 'Pratique', ico: '🏋️', tab: true },
-  { path: 'oral', label: 'Oral', ico: '🎙️', tab: true },
-  { path: 'jeux', label: 'Jeux', ico: '🎮', tab: true },
-  { path: 'lectures', label: 'Lectures', ico: '📖', tab: false },
-  { path: 'ligue', label: 'Ligue', ico: '🏆', tab: true },
+  { path: '', label: t('Apprendre', 'Lernen'), ico: '🏠', tab: true },
+  { path: 'pratique', label: t('Pratique', 'Üben'), ico: '🏋️', tab: true },
+  { path: 'oral', label: t('Oral', 'Sprechen'), ico: '🎙️', tab: true },
+  { path: 'jeux', label: t('Jeux', 'Spiele'), ico: '🎮', tab: true },
+  { path: 'lectures', label: t('Lectures', 'Lektüre'), ico: '📖', tab: false },
+  { path: 'ligue', label: t('Ligue', 'Liga'), ico: '🏆', tab: true },
   { path: 'profil', label: 'Profil', ico: '👤', tab: false },
 ];
 
@@ -66,7 +67,7 @@ export default function App() {
     const m = /verifie=(\d)/.exec(window.location.hash);
     if (m) {
       history.replaceState(null, '', window.location.pathname + '#/');
-      logNotif({ id: `verify-${Date.now()}`, icon: m[1] === '1' ? '✅' : '⚠️', title: m[1] === '1' ? 'Adresse e-mail vérifiée' : 'Lien de vérification expiré', body: m[1] === '1' ? 'Ton compte est activé. Bon apprentissage !' : 'Connecte-toi et demande un nouveau code.', href: '#/', ts: Date.now() });
+      logNotif({ id: `verify-${Date.now()}`, icon: m[1] === '1' ? '✅' : '⚠️', title: m[1] === '1' ? t('Adresse e-mail vérifiée', 'E-Mail-Adresse bestätigt') : t('Lien de vérification expiré', 'Bestätigungslink abgelaufen'), body: m[1] === '1' ? t('Ton compte est activé. Bon apprentissage !', 'Dein Konto ist aktiviert. Viel Erfolg beim Lernen!') : t('Connecte-toi et demande un nouveau code.', 'Melde dich an und fordere einen neuen Code an.'), href: '#/', ts: Date.now() });
     }
   }, []);
   // progression du compte récupérée ? (évite de proposer le test à un élève qui a déjà un parcours)
@@ -136,7 +137,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <nav className="sidebar" aria-label="Navigation principale">
+      <nav className="sidebar" aria-label={t('Navigation principale', 'Hauptnavigation')}>
         <a className="brand" href="#/">
           <img src="./icon.svg" alt="" /> kléos
         </a>
@@ -153,10 +154,10 @@ export default function App() {
         )}
         <div className="nav-spacer" />
         <a href="#/a-propos" className={`nav-link ${r[0] === 'a-propos' ? 'active' : ''}`}>
-          <span className="ico">ℹ️</span>À propos
+          <span className="ico">ℹ️</span>{t('À propos', 'Über Kléos')}
         </a>
         <a href="#/reglages" className={`nav-link ${r[0] === 'reglages' ? 'active' : ''}`}>
-          <span className="ico">⚙️</span>Réglages
+          <span className="ico">⚙️</span>{t('Réglages', 'Einstellungen')}
         </a>
       </nav>
 
@@ -206,9 +207,9 @@ function RailCards({ store }: { store: Store }) {
       <TodayLinks store={store} />
       {!auth && (
         <div className="card">
-          <h3>Crée ton profil</h3>
-          <p className="muted" style={{ fontWeight: 700, fontSize: '0.9rem' }}>Sauvegarde en ligne, plusieurs appareils et classement avec tes amis.</p>
-          <a className="btn primary block" href="#/profil">Créer un compte</a>
+          <h3>{t('Crée ton profil', 'Erstelle dein Profil')}</h3>
+          <p className="muted" style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('Sauvegarde en ligne, plusieurs appareils et classement avec tes amis.', 'Online-Speicherung, mehrere Geräte und Rangliste mit deinen Freunden.')}</p>
+          <a className="btn primary block" href="#/profil">{t('Créer un compte', 'Konto erstellen')}</a>
         </div>
       )}
     </>
@@ -255,9 +256,9 @@ function renderPage(r: string[], store: Store) {
       if (r[1] && r[2] === 'quiz')
         return (
           <div>
-            <a className="back" href={`#/lectures/${r[1]}`}>← Fiche de lecture</a>
+            <a className="back" href={`#/lectures/${r[1]}`}>← {t('Fiche de lecture', 'Lektüreblatt')}</a>
             <div className="page-head"><h1>Quiz</h1></div>
-            <Session items={bookQuizItems(r[1])} actions={<a className="btn primary" href={`#/lectures/${r[1]}`}>Retour</a>} />
+            <Session items={bookQuizItems(r[1])} actions={<a className="btn primary" href={`#/lectures/${r[1]}`}>{t('Retour', 'Zurück')}</a>} />
           </div>
         );
       return r[1] ? <BookPage key={r[1]} id={r[1]} /> : <BooksIndex />;

@@ -1,6 +1,7 @@
 import type { Exercise, VocabCard } from './types';
 import { shuffle } from './check';
 import { displayNoun } from './content';
+import { t } from './i18n';
 
 export type VocabExKind = 'article' | 'plural' | 'meaning' | 'translate' | 'context' | 'forms';
 
@@ -35,7 +36,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'mcq',
         level,
-        task: 'Quel est l’article ?',
+        task: t('Quel est l’article ?', 'Welcher Artikel?'),
         q: `___ ${c.de} (${c.fr})`,
         options: ['der', 'die', 'das'],
         a: ['der', 'die', 'das'].indexOf(c.article!),
@@ -46,7 +47,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'gap',
         level,
-        task: 'Écris le pluriel (avec majuscule).',
+        task: t('Écris le pluriel (avec majuscule).', 'Schreib den Plural (mit Grossbuchstaben).'),
         q: `${displayNoun(c)} → die ___`,
         a: [[c.plural!]],
         why: `${displayNoun(c)} → die ${c.plural}.`,
@@ -62,7 +63,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'mcq',
         level,
-        task: 'Que signifie ce mot ?',
+        task: t('Que signifie ce mot ?', 'Was bedeutet dieses Wort? (Französisch)'),
         q: displayNoun(c),
         options,
         a: options.indexOf(c.fr),
@@ -75,7 +76,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'gap',
         level,
-        task: c.article ? 'Traduis en allemand (avec l’article).' : 'Traduis en allemand.',
+        task: c.article ? t('Traduis en allemand (avec l’article).', 'Übersetze ins Deutsche (mit Artikel).') : t('Traduis en allemand.', 'Übersetze ins Deutsche.'),
         q: `${c.fr} → ___`,
         a: [[answer]],
         why: `${answer}${c.plural && c.plural !== '—' ? `, die ${c.plural}` : ''}.${c.ex ? ` — ${c.ex}` : ''}`,
@@ -87,7 +88,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'gap',
         level,
-        task: `Complète avec le mot qui signifie « ${c.fr} ».`,
+        task: t(`Complète avec le mot qui signifie « ${c.fr} ».`, `Ergänze mit dem Wort für « ${c.fr} ».`),
         q: g.q,
         a: [[g.a]],
         why: c.ex,
@@ -100,7 +101,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'gap',
         level,
-        task: 'Donne le Präteritum puis le Perfekt (3e pers. sg.).',
+        task: t('Donne le Präteritum puis le Perfekt (3e pers. sg.).', 'Gib das Präteritum und das Perfekt an (3. Pers. Sg.).'),
         q: `${c.de} → Präteritum : er ___ · Perfekt : er ___ ${c.de.startsWith('sich ') ? 'sich ' : ''}___`,
         a: [[strip(f.prt)], [f.aux === 'sein' ? 'ist' : 'hat'], [f.p2]],
         why: `${c.de} : er ${f.prs3} – ${f.prt} – ${f.aux === 'sein' ? 'ist' : 'hat'} ${f.p2}.${c.rektion ? ` (${c.rektion})` : ''}`,

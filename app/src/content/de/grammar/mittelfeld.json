@@ -1,0 +1,29 @@
+{
+  "title": "TeKaMoLo und die Stellung von „nicht“",
+  "summary": "Er fährt morgen wegen der Prüfung mit dem Zug nach Bern. / Er kommt nicht.",
+  "rule": [
+    {"h": "TeKaMoLo: Reihenfolge der Angaben"},
+    {"table": {"head": ["Te(mporal)", "Ka(usal)", "Mo(dal)", "Lo(kal)"], "rows": [
+      ["wann?", "warum?", "wie?", "wo? wohin?"],
+      ["morgen", "wegen der Prüfung", "mit dem Zug", "nach Bern"]
+    ]}},
+    {"ex": ["Ich fahre **morgen wegen der Prüfung mit dem Zug nach Bern**."]},
+    {"h": "Die Objekte"},
+    {"list": ["Zwei Nomen: **Dativ vor Akkusativ** — Er gibt dem Präfekten den Brief.", "Zwei Pronomen: **Akkusativ vor Dativ** — Er gibt ihn ihm.", "Pronomen + Nomen: **zuerst das Pronomen** — Er gibt ihm den Brief. / Er gibt ihn dem Präfekten."]},
+    {"h": "Die Stellung von nicht"},
+    {"list": ["Verneinung des **ganzen Satzes**: nicht möglichst weit hinten, aber **vor** dem 2. Verbteil (Partikel, Infinitiv, Partizip) und **vor** Orts-/Richtungsangaben und Präpositionalobjekten: Er kommt **nicht** mit. / Er fährt **nicht** nach Rom. / Er denkt **nicht** an das Reich.", "Nach dem bestimmten Akkusativobjekt und genauen Zeitangaben: Er rettet das Reich **nicht**. / Er kommt heute **nicht**.", "Verneinung **eines einzelnen Satzglieds**: nicht direkt **davor** (oft mit sondern): Nicht **Romulus**, sondern Odoaker wird König."]},
+    {"tip": "Bei einem Nomen mit unbestimmtem Artikel oder ohne Artikel benutzt man **kein**: Er hat **kein** Geld (nicht ~~nicht ein Geld~~)."}
+  ],
+  "ex": {
+    "mf-01": {"why": "Te (morgen) – Mo (mit dem Zug) – Lo (nach Bern)."},
+    "mf-02": {"why": "Zwei Nomen: Dativ vor Akkusativ."},
+    "mf-03": {"why": "Zwei Pronomen: Akkusativ vor Dativ."},
+    "mf-04": {"q": "Wie verneint man „Der Kaiser kommt mit“ richtig?", "why": "nicht steht vor der trennbaren Partikel."},
+    "mf-05": {"task": "Verneine (nicht oder kein).", "why": "Unbestimmter Artikel → kein."},
+    "mf-06": {"task": "Verneine den ganzen Satz mit „nicht“.", "why": "nicht nach dem bestimmten Akkusativobjekt, vor dem Infinitiv."},
+    "mf-07": {"task": "Verneine den ganzen Satz mit „nicht“.", "why": "Verb mit Präposition: nicht vor der Präpositionalgruppe."},
+    "mf-08": {"why": "Te (heute) – Ka (wegen der Germanen) – Mo (eilig) – Lo (nach Rom)."},
+    "mf-09": {"task": "Verneine nur „Romulus“ (mit sondern Odoaker).", "why": "Teilverneinung: nicht direkt vor dem verneinten Satzglied + sondern."},
+    "mf-10": {"why": "Zwei Pronomen: Akkusativ (es) vor Dativ (ihm)."}
+  }
+}

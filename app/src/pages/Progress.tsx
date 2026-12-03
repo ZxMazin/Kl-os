@@ -8,6 +8,7 @@ import { BarChart, LineChart } from '../components/Charts';
 import { LEVELS } from '../lib/types';
 import { CefrLadder, useSummary } from '../components/Widgets';
 import { xpByDay } from '../lib/xp';
+import { t } from '../lib/i18n';
 
 export function ProgressPage({ store }: { store: Store }) {
   const scores = useMemo(() => topicScores(store.answers), [store.answers]);
@@ -32,36 +33,36 @@ export function ProgressPage({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head">
-        <h1>Progression</h1>
-        <p>Scores par fiche et par thème, évolution dans le temps et niveau estimé.</p>
+        <h1>{t('Progression', 'Fortschritt')}</h1>
+        <p>{t('Scores par fiche et par thème, évolution dans le temps et niveau estimé.', 'Werte nach Regel und Thema, Entwicklung über die Zeit und geschätztes Niveau.')}</p>
       </div>
 
       <div className="card raised">
         <div className="row between" style={{ marginBottom: 10 }}>
-          <h2 style={{ margin: 0 }}>Parcours A1 → C2</h2>
+          <h2 style={{ margin: 0 }}>{t('Parcours A1 → C2', 'Lernpfad A1 → C2')}</h2>
           <span className="badge lvl">{sum.cefr.level} · {sum.cefr.pct} %</span>
         </div>
         <CefrLadder map={store.lessons} />
         <p className="muted" style={{ margin: '10px 0 0', fontWeight: 700, fontSize: '0.9rem' }}>
-          {sum.cefr.done}/{sum.cefr.total} leçons · {sum.cefr.overall} % du parcours. Un niveau est validé quand toutes ses leçons et son contrôle sont réussis.
+          {sum.cefr.done}/{sum.cefr.total} {t('leçons', 'Lektionen')} · {sum.cefr.overall} % {t('du parcours. Un niveau est validé quand toutes ses leçons et son contrôle sont réussis.', 'des Lernpfads. Ein Niveau ist geschafft, wenn alle Lektionen und der Niveautest bestanden sind.')}
         </p>
       </div>
 
       <div className="grid grid-3" style={{ marginTop: 14 }}>
-        <div className="stat-tile"><span className="emoji">⚡</span><div><div className="v">{sum.xpTotal}</div><div className="l">XP au total · {sum.xpWeek} cette semaine</div></div></div>
-        <div className="stat-tile"><span className="emoji">🔥</span><div><div className="v">{sum.streak} j</div><div className="l">série en cours</div></div></div>
-        <div className="stat-tile"><span className="emoji">📊</span><div><div className="v">{estimateLevel(lvl)}</div><div className="l">niveau mesuré aux exercices · {totalAnswers} réponses</div></div></div>
+        <div className="stat-tile"><span className="emoji">⚡</span><div><div className="v">{sum.xpTotal}</div><div className="l">{t('XP au total', 'XP insgesamt')} · {sum.xpWeek} {t('cette semaine', 'diese Woche')}</div></div></div>
+        <div className="stat-tile"><span className="emoji">🔥</span><div><div className="v">{sum.streak} {t('j', 'T.')}</div><div className="l">{t('série en cours', 'aktuelle Serie')}</div></div></div>
+        <div className="stat-tile"><span className="emoji">📊</span><div><div className="v">{estimateLevel(lvl)}</div><div className="l">{t('niveau mesuré aux exercices', 'in Übungen gemessenes Niveau')} · {totalAnswers} {t('réponses', 'Antworten')}</div></div></div>
       </div>
 
       <div className="card" style={{ marginTop: 14 }}>
-        <h2>XP des 7 derniers jours</h2>
+        <h2>{t('XP des 7 derniers jours', 'XP der letzten 7 Tage')}</h2>
         <BarChart points={xpDays} goal={50} />
       </div>
 
       <div className="card" style={{ marginTop: 14 }}>
-        <h2>Réussite par palier</h2>
+        <h2>{t('Réussite par palier', 'Erfolg nach Stufe')}</h2>
         <p className="muted" style={{ fontSize: '0.9rem' }}>
-          Estimation : B1 solide à partir de 75–80 % en B1, B2 quand les exercices B2 passent à 60–75 %, C1 au-delà. Il faut au moins 5 réponses par palier.
+          {t('Estimation : B1 solide à partir de 75–80 % en B1, B2 quand les exercices B2 passent à 60–75 %, C1 au-delà. Il faut au moins 5 réponses par palier.', 'Schätzung: solides B1 ab 75–80 % in B1, B2 wenn die B2-Übungen bei 60–75 % liegen, darüber C1. Mindestens 5 Antworten pro Stufe nötig.')}
         </p>
         {LEVELS.filter((l) => lvl[l].n > 0 || ['B1', 'B2', 'C1'].includes(l)).map((l) => (
           <div key={l} className="row" style={{ margin: '8px 0' }}>
@@ -78,7 +79,7 @@ export function ProgressPage({ store }: { store: Store }) {
 
       <div className="grid grid-2" style={{ marginTop: 14 }}>
         <div className="card">
-          <h2>Réussite par semaine</h2>
+          <h2>{t('Réussite par semaine', 'Erfolg pro Woche')}</h2>
           <LineChart
             points={weeks.map((w) => {
               const d = new Date(w.week);
@@ -87,9 +88,9 @@ export function ProgressPage({ store }: { store: Store }) {
           />
         </div>
         <div className="card">
-          <h2>Tests hebdomadaires</h2>
+          <h2>{t('Tests hebdomadaires', 'Wochentests')}</h2>
           {store.tests.length === 0 ? (
-            <div className="empty">Pas encore de test. <a href="#/test">Faire le premier</a></div>
+            <div className="empty">{t('Pas encore de test.', 'Noch kein Test.')} <a href="#/test">{t('Faire le premier', 'Den ersten machen')}</a></div>
           ) : (
             <LineChart
               points={store.tests.slice(-10).map((t) => {
@@ -102,13 +103,13 @@ export function ProgressPage({ store }: { store: Store }) {
       </div>
 
       <div className="card" style={{ marginTop: 14 }}>
-        <h2>Minutes d’étude (14 jours)</h2>
+        <h2>{t('Minutes d’étude (14 jours)', 'Lernminuten (14 Tage)')}</h2>
         <BarChart points={minutes} goal={store.settings.dailyGoalMin} />
       </div>
 
       <div className="section">
-        <h2>Grammaire : score par fiche</h2>
-        <p className="muted" style={{ fontSize: '0.9rem' }}>Précision sur tes 20 dernières réponses dans chaque fiche (exercices, drills, tests, révisions).</p>
+        <h2>{t('Grammaire : score par fiche', 'Grammatik: Wert pro Regel')}</h2>
+        <p className="muted" style={{ fontSize: '0.9rem' }}>{t('Précision sur tes 20 dernières réponses dans chaque fiche (exercices, drills, tests, révisions).', 'Genauigkeit deiner letzten 20 Antworten pro Regel (Übungen, Drills, Tests, Wiederholungen).')}</p>
         {MODULES.map((m) => (
           <div className="card" key={m.id}>
             <h3>{m.title}</h3>
@@ -134,7 +135,7 @@ export function ProgressPage({ store }: { store: Store }) {
       </div>
 
       <div className="section">
-        <h2>Vocabulaire : score par thème</h2>
+        <h2>{t('Vocabulaire : score par thème', 'Wortschatz: Wert pro Thema')}</h2>
         <div className="card">
           {DECKS.map((d) => {
             const s = vocabScores.get(d.id);
@@ -151,7 +152,7 @@ export function ProgressPage({ store }: { store: Store }) {
               </div>
             );
           })}
-          <p className="muted" style={{ fontSize: '0.85rem', margin: '8px 0 0' }}>★ = point faible repéré dans tes évaluations.</p>
+          <p className="muted" style={{ fontSize: '0.85rem', margin: '8px 0 0' }}>{t('★ = point faible repéré dans tes évaluations.', '★ = Schwäche aus deinen Prüfungen.')}</p>
         </div>
       </div>
     </div>

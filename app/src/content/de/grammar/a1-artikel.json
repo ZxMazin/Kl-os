@@ -1,0 +1,27 @@
+{
+  "title": "Artikel, Genus und Akkusativ",
+  "summary": "der/die/das, ein/eine, kein; ich habe einen Bruder.",
+  "rule": [
+    {"p": "Jedes Nomen hat ein **Genus** (maskulin, feminin, neutrum). Lerne es immer zusammen mit dem Wort. Nomen schreibt man immer **groß**."},
+    {"table": {"head": ["", "maskulin", "feminin", "neutrum", "Plural"], "rows": [
+      ["bestimmt (Nom.)", "der Tisch", "die Lampe", "das Buch", "die Bücher"],
+      ["unbestimmt (Nom.)", "ein Tisch", "eine Lampe", "ein Buch", "— Bücher"],
+      ["Negation", "kein Tisch", "keine Lampe", "kein Buch", "keine Bücher"],
+      ["**Akkusativ** (direktes Objekt)", "**den / einen / keinen** Tisch", "die / eine Lampe", "das / ein Buch", "die / keine Bücher"]
+    ]}},
+    {"p": "Im Akkusativ (direktes Objekt: wen? was?) ändert sich **nur das Maskulinum**: der → **den**, ein → **einen**, kein → **keinen**."},
+    {"ex": ["Ich habe **einen** Bruder und **eine** Schwester.", "Ich sehe **den** Lehrer. (der Lehrer → den Lehrer)", "Wir haben **keine** Zeit."]}
+  ],
+  "ex": {
+    "a1ar-01": {"why": "das Buch (neutrum)."},
+    "a1ar-02": {"why": "-in = feminin: die Lehrerin."},
+    "a1ar-03": {"why": "Direktes Objekt, maskulin: einen Bruder; feminin: eine Schwester."},
+    "a1ar-04": {"why": "sehen + Akkusativ; der → den."},
+    "a1ar-05": {"why": "Negation eines Nomens mit ein → kein (neutrum, Akkusativ: kein)."},
+    "a1ar-06": {"why": "der Stift → Akkusativ: den / einen."},
+    "a1ar-07": {"q": "der, die oder das?", "why": "-ung → die; -chen → das; die meisten Nomen auf -e → die."},
+    "a1ar-08": {"why": "Direktes Objekt, maskulin → einen."},
+    "a1ar-09": {"why": "das Wasser (neutrum, großgeschrieben) → ein Wasser / Wasser."},
+    "a1ar-10": {"q": "Wir haben ___ Hausaufgaben! (Negation)", "why": "Plural: keine."}
+  }
+}

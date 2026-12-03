@@ -1,5 +1,6 @@
 import verbsData from '../content/verbs.json';
 import type { GapEx } from './types';
+import { t } from './i18n';
 
 export interface Verb {
   inf: string;
@@ -42,7 +43,7 @@ export function makePresent(rnd: () => number): GapEx {
     id: `drill:prs:${v.inf}:${p}`,
     type: 'gap',
     level: 'B1',
-    task: 'Conjugue au présent.',
+    task: t('Conjugue au présent.', 'Konjugiere im Präsens.'),
     q: `${v.inf} → ${subj} ___`,
     a: [[form]],
     why: whyPresent(v, p),
@@ -54,9 +55,9 @@ function whyPresent(v: Verb, _p: number): string {
   const base = `${v.inf} : ich ${f[0]}, du ${f[1]}, er ${f[2]}, wir ${f[3]}, ihr ${f[4]}, sie ${f[5]}.`;
   const stem = v.inf.replace(/e?n$/, '');
   if (f[2] === stem + 'et')
-    return `${base} Radical en -d/-t (ou consonne + n) : on insère un -e- devant -st/-t (er findet, du findest).`;
+    return `${base} ${t('Radical en -d/-t (ou consonne + n) : on insère un -e- devant -st/-t (er findet, du findest).', 'Stamm auf -d/-t (oder Konsonant + n): Vor -st/-t kommt ein -e- (er findet, du findest).')}`;
   if (f[2] !== stem + 't')
-    return `${base} Verbe irrégulier : la voyelle change à du/er (e→i/ie, a→ä) ou la forme est spéciale.`;
+    return `${base} ${t('Verbe irrégulier : la voyelle change à du/er (e→i/ie, a→ä) ou la forme est spéciale.', 'Unregelmässiges Verb: Bei du/er ändert sich der Vokal (e→i/ie, a→ä) oder die Form ist besonders.')}`;
   return base;
 }
 
@@ -67,11 +68,11 @@ export function makeStammformen(rnd: () => number): GapEx {
     id: `drill:stamm:${v.inf}`,
     type: 'gap',
     level: 'B1',
-    task: 'Donne le Präteritum (er) puis le Perfekt (er).',
+    task: t('Donne le Präteritum (er) puis le Perfekt (er).', 'Gib das Präteritum (er) und dann das Perfekt (er) an.'),
     q: `${v.inf} → Präteritum : er ___ · Perfekt : er ___ ___`,
     a: [[v.prt], [v.aux === 'haben' ? 'hat' : 'ist'], [v.p2]],
     why: `${v.inf} – ${v.prt} – ${v.aux === 'haben' ? 'hat' : 'ist'} ${v.p2}.${
-      v.aux === 'sein' ? ' Auxiliaire sein : déplacement ou changement d’état (ou sein/bleiben/werden).' : ''
+      v.aux === 'sein' ? t(' Auxiliaire sein : déplacement ou changement d’état (ou sein/bleiben/werden).', ' Hilfsverb sein: Bewegung oder Zustandsänderung (oder sein/bleiben/werden).') : ''
     }`,
   };
 }
@@ -146,7 +147,7 @@ const ADJ_NOUNS: { n: string; g: G }[] = [
   { n: 'Ideen', g: 'pl' },
 ];
 const ADJS = ['ander', 'alt', 'neu', 'klein', 'gut', 'schön', 'jung', 'wichtig', 'lang', 'interessant', 'tragisch', 'römisch'];
-const CASE_FR: Record<Case, string> = { Nom: 'Nominatif', Akk: 'Accusatif', Dat: 'Datif', Gen: 'Génitif' };
+const CASE_FR: Record<Case, string> = { Nom: t('Nominatif', 'Nominativ'), Akk: t('Accusatif', 'Akkusativ'), Dat: t('Datif', 'Dativ'), Gen: t('Génitif', 'Genitiv') };
 
 export function makeAdjective(rnd: () => number): GapEx {
   const noun = pick(ADJ_NOUNS, rnd);
@@ -155,19 +156,19 @@ export function makeAdjective(rnd: () => number): GapEx {
   const art = pick<ArtType>(['def', 'indef', 'indef', 'none'], rnd);
   const answer = declineAdj(adj, c, noun.g, art);
   const artLabel = art === 'def' ? 'der' : art === 'indef' ? (noun.g === 'pl' ? 'mein' : 'ein') : '∅';
-  const kind = art === 'def' ? 'faible' : art === 'indef' ? 'mixte' : 'forte';
+  const kind = art === 'def' ? t('faible', 'schwache') : art === 'indef' ? t('mixte', 'gemischte') : t('forte', 'starke');
   return {
     id: `drill:adj:${c}:${noun.g}:${art}`,
     type: 'gap',
     level: 'B1',
-    task: 'Écris l’article (s’il y en a un) et l’adjectif déclinés.',
+    task: t('Écris l’article (s’il y en a un) et l’adjectif déclinés.', 'Schreib den Artikel (falls vorhanden) und das Adjektiv dekliniert.'),
     q: `${CASE_FR[c]} · ${artLabel} + ${adj} + ${noun.n} (${noun.g === 'pl' ? 'Pl.' : noun.g}) → ___ ${noun.n}`,
     a: [[answer]],
-    why: `Déclinaison ${kind} : ${answer} ${noun.n}.${
+    why: `${t(`Déclinaison ${kind}`, `${kind[0].toUpperCase() + kind.slice(1)} Deklination`)}: ${answer} ${noun.n}.${
       art === 'none'
-        ? ' Sans article, l’adjectif porte la marque du cas (comme l’article défini : -er, -es, -em…).'
+        ? t(' Sans article, l’adjectif porte la marque du cas (comme l’article défini : -er, -es, -em…).', ' Ohne Artikel zeigt das Adjektiv den Kasus (wie der bestimmte Artikel: -er, -es, -em …).')
         : art === 'indef' && (c === 'Nom' || (c === 'Akk' && noun.g === 'n'))
-          ? ' Après ein sans terminaison, l’adjectif montre le genre : ein anderer, ein anderes.'
+          ? t(' Après ein sans terminaison, l’adjectif montre le genre : ein anderer, ein anderes.', ' Nach ein ohne Endung zeigt das Adjektiv das Genus: ein anderer, ein anderes.')
           : ''
     }`,
   };
@@ -226,43 +227,43 @@ export function makeCase(rnd: () => number): GapEx {
   let noun = pick(CASE_NOUNS, rnd);
   if (pr.q === 'wann?') noun = pick([{ n: 'Krieg', g: 'm' as G }, { n: 'Prüfung', g: 'f' as G }, { n: 'Ferien', g: 'pl' as G }], rnd);
   const art = DEF_ART[pr.c][GI[noun.g]];
-  const caseName = CASE_FR[pr.c].toLowerCase();
+  const caseName = t(CASE_FR[pr.c].toLowerCase(), CASE_FR[pr.c]);
   return {
     id: `drill:case:${pr.p}:${pr.c}`,
     type: 'gap',
     level: 'B1',
-    task: 'Complète avec l’article défini au bon cas.',
+    task: t('Complète avec l’article défini au bon cas.', 'Ergänze den bestimmten Artikel im richtigen Kasus.'),
     q: `${pr.q ? `(${pr.q}) ` : ''}${pr.p} ___ ${noun.n} (${noun.g === 'pl' ? 'Pl.' : noun.g})`,
     a: [[art]],
-    why: `${pr.p} + ${caseName}${pr.q ? ` (question ${pr.q})` : ''} → ${pr.p} ${art} ${noun.n}.`,
+    why: `${pr.p} + ${caseName}${pr.q ? ` (${t('question', 'Frage')} ${pr.q})` : ''} → ${pr.p} ${art} ${noun.n}.`,
   };
 }
 
 export const DRILLS: DrillDef[] = [
   {
     id: 'praesens',
-    title: 'Présent des verbes',
-    description: 'er denkt, er findet, du nimmst… surtout du / er.',
+    title: t('Présent des verbes', 'Verben im Präsens'),
+    description: t('er denkt, er findet, du nimmst… surtout du / er.', 'er denkt, er findet, du nimmst … vor allem du / er.'),
     topic: 'praesens',
     make: makePresent,
   },
   {
     id: 'stammformen',
-    title: 'Formes principales',
-    description: 'Präteritum, auxiliaire et Partizip II.',
+    title: t('Formes principales', 'Stammformen'),
+    description: t('Präteritum, auxiliaire et Partizip II.', 'Präteritum, Hilfsverb und Partizip II.'),
     topic: 'perfekt',
     make: makeStammformen,
   },
   {
     id: 'adjektive',
-    title: 'Terminaisons d’adjectifs',
-    description: 'Déclinaison faible, mixte et forte aux 4 cas.',
+    title: t('Terminaisons d’adjectifs', 'Adjektivendungen'),
+    description: t('Déclinaison faible, mixte et forte aux 4 cas.', 'Schwache, gemischte und starke Deklination in allen 4 Fällen.'),
     topic: 'adjektivdeklination',
     make: makeAdjective,
   },
   {
     id: 'kasus',
-    title: 'Cas après préposition',
+    title: t('Cas après préposition', 'Kasus nach Präpositionen'),
     description: 'mit dem Ende, wegen des Krieges, in die Stadt…',
     topic: 'praepositionen',
     make: makeCase,

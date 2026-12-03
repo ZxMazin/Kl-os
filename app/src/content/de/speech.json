@@ -1,0 +1,45 @@
+{
+  "pronunciation": {
+    "p-vokale": {"title": "Lange und kurze Vokale", "blocks": [
+      {"p": "Im Deutschen verändert die **Länge** des Vokals die Bedeutung. Ein Vokal ist **lang** vor einem einzelnen Konsonanten, vor **h** (Sohn) oder wenn er doppelt geschrieben ist (Meer); er ist **kurz** vor zwei Konsonanten (Bett, Kamm)."},
+      {"tip": "Tipp für Französischsprachige: Zieh die langen Vokale deutlich in die Länge („Staaat“) und sprich die kurzen sehr kurz und offener."}
+    ], "tips": ["a lang / a kurz", "i lang / i kurz", "o lang und geschlossen / o kurz und offen", "wohne: langes o (h ist stumm)", "kurzes, offenes e in Bett", "fahren: langes a"]},
+    "p-umlaute": {"title": "ä, ö, ü", "blocks": [
+      {"p": "**ü** = wie das französische „u“ (lune). **ö** = wie das französische „eu“ (peu / peur). **ä** = wie „è“ (mère)."},
+      {"tip": "Typischer Fehler: „ü“ wie „ou“ sprechen. Runde die Lippen wie bei „ou“, aber sag „i“."}
+    ], "tips": ["ü wie in „tu“", "ö wie in „peu“", "ä wie „è“", "ü lang, ö lang", "ö kurz, ü kurz, ö lang", "ä lang, ü lang, ü kurz"]},
+    "p-ch": {"title": "Ich-Laut und Ach-Laut", "blocks": [
+      {"p": "Das **ch** hat zwei Aussprachen. Nach **a, o, u, au**: ein rauer Laut hinten im Hals, wie die spanische „Jota“ (**Ach-Laut**: Bach, Buch, auch). Nach **e, i, ä, ö, ü, ei, eu**, nach Konsonanten und in **-chen**: ein weicher, zischender Laut, die Zunge in der Position von „i“ (**Ich-Laut**: ich, Milch, Mädchen)."},
+      {"tip": "Sag „ich“ nie wie „iche“ und nie wie „ik“. Lächle und hauche „hi“ ohne Stimme: Das ist der Ich-Laut. Die Endung -ig spricht man oft wie -ich: wichtig, König."}
+    ], "tips": ["weich / rau", "Ach-Laut / Ich-Laut", "rau / weich", "ich weich, mache/auch/Kuchen rau", "-chen und -ig: Ich-Laut", "möchtest weich, noch rau, Milch weich"]},
+    "p-r": {"title": "Das deutsche R", "blocks": [
+      {"p": "Am Silbenanfang ist das **r** ein Reibelaut hinten im Hals, ähnlich wie im Französischen, aber leichter (Rom, rot). Am **Silbenende** und in **-er** wird es **vokalisiert**: Es klingt wie ein kurzes „a“ (Mutter → „Mutta“, der → „dea“, Wort → „Woat“)."},
+      {"tip": "Französischsprachige sprechen das End-r oft zu stark. Sag „Lehrer“ wie „Lehra“ und „vier“ wie „fia“."}
+    ], "tips": ["Reibe-r am Wortanfang", "-er vokalisiert", "der, Kaiser, hier: vokalisiertes r", "Odoaker, übernommen", "Reibe-r am Silbenanfang"]},
+    "p-sch-st": {"title": "sch, st, sp, z, w, v", "blocks": [
+      {"p": "**st** und **sp** am Wort- oder Stammanfang spricht man „**scht**“, „**schp**“: Straße, Stück, spielen, verstehen. **z** = „ts“ (Zeit, Zug). **w** = wie französisches „v“ (Wort, wann). **v** = „f“ in deutschen Wörtern (Vater, viel, verraten), „v“ in Fremdwörtern (Vase, Universität)."},
+      {"tip": "Falle: „Zug“ spricht man nicht „zug“, sondern „tsuk“."}
+    ], "tips": ["scht", "schp / scht", "ts", "w = v, v = f", "sch, z = ts", "schp, scht"]},
+    "p-auslaut": {"title": "Auslautverhärtung und -ig", "blocks": [
+      {"p": "Am **Wort- oder Silbenende** spricht man **b, d, g** als **p, t, k**: Tag → „Tak“, Kind → „Kint“, gelb → „gelp“, Abend → „Abent“. Die Endung **-ig** spricht man „ich“ (Standard): König, wichtig, zwanzig."},
+      {"tip": "Im Plural wird der Konsonant wieder weich: Tag [k] → Tage [g], Kind [t] → Kinder [d]."}
+    ], "tips": ["k / g", "t / d", "Abend: t; lustig: -ich", "Freitag: k; wichtig: -ich", "König -ich, Kind t, Band t"]},
+    "p-melodie": {"title": "Satzmelodie und Betonung", "blocks": [
+      {"p": "Im Deutschen betont man die **erste Silbe** des Stamms (**Ar**beit, **Lö**sung) und **trennbare Partikeln** (**an**kommen, **auf**geben), aber nicht untrennbare Präfixe (ver**ste**hen). Im Satz trägt die neue Information den Hauptakzent. Die Stimme **fällt** am Ende einer Aussage und einer W-Frage und **steigt** bei einer Ja/Nein-Frage."},
+      {"tip": "Das Französische betont das Ende der Wortgruppe; im Deutschen betonst du eher den Anfang der wichtigen Wörter."}
+    ], "tips": ["W-Frage: Stimme fällt, Betonung auf „an“", "Ja/Nein-Frage: Stimme steigt", "ver-STE-hen, AUF-gabe", "FREI-willig, AUF", "Kontrast: Betonung auf beiden Namen"]},
+    "p-ei-ie": {"title": "ei, ie, eu, äu", "blocks": [
+      {"p": "**ei** = „ai“ (mein, Zeit). **ie** = langes „i“ (Liebe, wie). **eu / äu** = „oi“ (heute, Häuser)."},
+      {"tip": "Merkhilfe: In **ie** hört man ein langes „i“ (Liebe); **ei** liest man wie den Buchstaben „i“ auf Englisch, „ai“ (mein)."}
+    ], "tips": ["ai / i / i", "ie = i, ei = ai, eu = oi", "eu = oi, ei = ai, au = au", "äu, eu = oi"]}
+  },
+  "scenarios": {
+    "d-vorstellen": {"title": "Sich vorstellen", "intro": "Antworte laut in ganzen Sätzen."},
+    "d-alltag": {"title": "Vom Wochenende erzählen", "intro": "Benutze das Perfekt und mindestens einmal „weil“."},
+    "d-romulus": {"title": "Über „Romulus der Große“ diskutieren", "intro": "Sag deine Meinung und begründe sie mit weil, denn oder deshalb."},
+    "d-bahnwaerter": {"title": "Über „Bahnwärter Thiel“ diskutieren", "intro": "Benutze den Wortschatz aus dem Lektüreblatt."},
+    "d-handy": {"title": "Debatte: Handy in der Schule", "intro": "Argumentiere: These, Argument, Beispiel, Fazit."},
+    "d-ki": {"title": "Debatte: Künstliche Intelligenz in der Schule", "intro": "Benutze gehobene Konnektoren und mindestens eine Nominalisierung."},
+    "d-kunst": {"title": "Debatte: Wozu Literatur?", "intro": "Gehobene Sprache: Funktionsverbgefüge, Partizipialattribute, C2-Konnektoren."}
+  }
+}

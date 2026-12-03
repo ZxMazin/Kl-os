@@ -12,6 +12,7 @@ import { DRILLS } from '../lib/drills';
 import type { GapEx, Level } from '../lib/types';
 import type { Finish } from './Lesson';
 import { addXp } from '../lib/db';
+import { t as tr } from '../lib/i18n';
 
 export const ruleHref = (topic: string) => `#/grammaire/${topic}`;
 
@@ -20,8 +21,8 @@ export function GrammarIndex({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head">
-        <h1>Grammaire</h1>
-        <p>Chaque fiche : la règle, puis des exercices par palier. Le palier suivant s’ouvre à 80 %.</p>
+        <h1>{tr('Grammaire', 'Grammatik')}</h1>
+        <p>{tr('Chaque fiche : la règle, puis des exercices par palier. Le palier suivant s’ouvre à 80 %.', 'Jede Regel: zuerst die Erklärung, dann Übungen nach Stufen. Die nächste Stufe öffnet sich bei 80 %.')}</p>
       </div>
       <DrillList />
       {MODULES.map((m) => (
@@ -39,7 +40,7 @@ export function GrammarIndex({ store }: { store: Store }) {
                     <div className="grow">
                       <div className="row" style={{ gap: 6 }}>
                         <strong>{t.title}</strong>
-                        {t.focus && <span className="badge focus">point faible</span>}
+                        {t.focus && <span className="badge focus">{tr('point faible', 'Schwäche')}</span>}
                       </div>
                       <div className="sub">{t.summary}</div>
                     </div>
@@ -76,8 +77,8 @@ export function DrillList() {
   return (
     <div className="section" style={{ marginTop: 0 }}>
       <div className="section-title">
-        <h2>Drills chronométrés</h2>
-        <small>pour automatiser</small>
+        <h2>{tr('Drills chronométrés', 'Zeit-Drills')}</h2>
+        <small>{tr('pour automatiser', 'zum Automatisieren')}</small>
       </div>
       <div className="grid grid-2">
         {DRILLS.map((d) => (
@@ -105,12 +106,12 @@ export function TopicPage({ id, store }: { id: string; store: Store }) {
       <div className="page-head">
         <div className="row" style={{ gap: 8 }}>
           <h1 style={{ margin: 0 }}>{t.title}</h1>
-          {t.focus && <span className="badge focus">point faible</span>}
+          {t.focus && <span className="badge focus">{tr('point faible', 'Schwäche')}</span>}
         </div>
         <p>{t.summary}</p>
       </div>
       <div className="card">
-        <h2>Exercices</h2>
+        <h2>{tr('Exercices', 'Übungen')}</h2>
         <div className="grid grid-3">
           {levels.map((l) => {
             const tier = store.tiers.find((x) => x.topic === t.id && x.level === l);
@@ -120,18 +121,18 @@ export function TopicPage({ id, store }: { id: string; store: Store }) {
             return (
               <div key={l} className="card" style={{ boxShadow: 'none' }}>
                 <div className="row between">
-                  <strong>Palier {l}</strong>
-                  {tier && <span className={`badge ${tier.best >= PASS ? 'ok' : ''}`}>meilleur : {Math.round(tier.best * 100)} %</span>}
+                  <strong>{tr('Palier', 'Stufe')} {l}</strong>
+                  {tier && <span className={`badge ${tier.best >= PASS ? 'ok' : ''}`}>{tr('meilleur', 'Bestwert')}: {Math.round(tier.best * 100)} %</span>}
                 </div>
                 <div className="muted" style={{ fontSize: '0.88rem', margin: '4px 0 10px' }}>
-                  {n} exercices{!open && prev ? ` · s’ouvre à 80 % en ${prev}` : ''}
+                  {n} {tr('exercices', 'Übungen')}{!open && prev ? tr(` · s’ouvre à 80 % en ${prev}`, ` · öffnet sich bei 80 % in ${prev}`) : ''}
                 </div>
                 {open ? (
                   <a className={`btn ${tier && tier.best >= PASS ? '' : 'primary'} block`} href={`#/grammaire/${t.id}/${l}`}>
-                    {tier ? 'Refaire' : 'Commencer'}
+                    {tier ? tr('Refaire', 'Wiederholen') : tr('Commencer', 'Starten')}
                   </a>
                 ) : (
-                  <button className="btn block" disabled>🔒 Verrouillé</button>
+                  <button className="btn block" disabled>🔒 {tr('Verrouillé', 'Gesperrt')}</button>
                 )}
               </div>
             );
@@ -139,7 +140,7 @@ export function TopicPage({ id, store }: { id: string; store: Store }) {
         </div>
       </div>
       <div className="card">
-        <h2>La règle</h2>
+        <h2>{tr('La règle', 'Die Regel')}</h2>
         <RuleSheet blocks={t.rule} />
       </div>
     </div>
@@ -181,19 +182,19 @@ export function GrammarPractice({ id, level }: { id: string; level: Level }) {
         summaryExtra={(r) =>
           r.ok / r.total >= PASS ? (
             <p style={{ marginTop: 12 }}>
-              <strong>Palier réussi.</strong> {next ? `Le palier ${next} est ouvert.` : 'Tu as terminé tous les paliers de cette fiche.'}
+              <strong>{tr('Palier réussi.', 'Stufe geschafft.')}</strong> {next ? tr(`Le palier ${next} est ouvert.`, `Stufe ${next} ist offen.`) : tr('Tu as terminé tous les paliers de cette fiche.', 'Du hast alle Stufen dieser Regel abgeschlossen.')}
             </p>
           ) : (
             <p style={{ marginTop: 12 }}>
-              Il faut 80 % pour valider ce palier. Relis la fiche, puis recommence.
+              {tr('Il faut 80 % pour valider ce palier. Relis la fiche, puis recommence.', 'Du brauchst 80 %, um diese Stufe zu bestehen. Lies die Regel nochmal und versuch es erneut.')}
             </p>
           )
         }
         actions={
           <>
-            <button className="btn" onClick={() => setSeed((s) => s + 1)}>Recommencer</button>
-            {next && <a className="btn primary" href={`#/grammaire/${t.id}/${next}`}>Palier {next}</a>}
-            <a className="btn" href={`#/grammaire/${t.id}`}>Retour à la fiche</a>
+            <button className="btn" onClick={() => setSeed((s) => s + 1)}>{tr('Recommencer', 'Nochmal')}</button>
+            {next && <a className="btn primary" href={`#/grammaire/${t.id}/${next}`}>{tr('Palier', 'Stufe')} {next}</a>}
+            <a className="btn" href={`#/grammaire/${t.id}`}>{tr('Retour à la fiche', 'Zurück zur Regel')}</a>
           </>
         }
       />
@@ -265,17 +266,17 @@ export function DrillRun({ id, seconds, embedded, onComplete }: { id: string; se
 
   return (
     <div>
-      {!embedded && <a className="back" href="#/pratique">← Pratique</a>}
+      {!embedded && <a className="back" href="#/pratique">{tr('← Pratique', '← Üben')}</a>}
       <div className="page-head">
         <h1>⏱ {d.title}</h1>
-        <p>{d.description} Réponds le plus vite possible : {seconds} secondes.</p>
+        <p>{d.description} {tr('Réponds le plus vite possible :', 'Antworte so schnell wie möglich:')} {seconds} {tr('secondes.', 'Sekunden.')}</p>
       </div>
       {phase === 'ready' && (
         <div className="card">
-          <p>Record actuel : <strong>{best}</strong> bonnes réponses.</p>
-          <p className="muted">Astuce : tape ta réponse puis Entrée. Les erreurs vont dans ton carnet.</p>
-          <button className="btn primary" onClick={start} autoFocus>Démarrer</button>
-          {!embedded && <a className="btn ghost" href={`#/grammaire/${d.topic}`}>Voir la fiche</a>}
+          <p>{tr('Record actuel', 'Aktueller Rekord')}: <strong>{best}</strong> {tr('bonnes réponses.', 'richtige Antworten.')}</p>
+          <p className="muted">{tr('Astuce : tape ta réponse puis Entrée. Les erreurs vont dans ton carnet.', 'Tipp: Antwort eintippen und Enter drücken. Fehler kommen in dein Fehlerheft.')}</p>
+          <button className="btn primary" onClick={start} autoFocus>{tr('Démarrer', 'Starten')}</button>
+          {!embedded && <a className="btn ghost" href={`#/grammaire/${d.topic}`}>{tr('Voir la fiche', 'Regel ansehen')}</a>}
         </div>
       )}
       {phase === 'run' && ex && (
@@ -296,14 +297,14 @@ export function DrillRun({ id, seconds, embedded, onComplete }: { id: string; se
             <div className="row between">
               <div className="stat">
                 <span className="v">{stats.ok}</span>
-                <span className="l">bonnes réponses sur {stats.total}</span>
+                <span className="l">{tr('bonnes réponses sur', 'richtige Antworten von')} {stats.total}</span>
               </div>
-              {isRecord ? <span className="badge ok">Nouveau record !</span> : <span className="badge">record : {best}</span>}
+              {isRecord ? <span className="badge ok">{tr('Nouveau record !', 'Neuer Rekord!')}</span> : <span className="badge">{tr('record', 'Rekord')}: {best}</span>}
             </div>
           </div>
           {misses.current.length > 0 && (
             <div className="card">
-              <h2>Erreurs</h2>
+              <h2>{tr('Erreurs', 'Fehler')}</h2>
               <div className="list">
                 {misses.current.map((m, i) => (
                   <div className="list-item" key={i}>
@@ -319,7 +320,7 @@ export function DrillRun({ id, seconds, embedded, onComplete }: { id: string; se
           <div className="row">
             {onComplete ? (
               <>
-                <button className="btn" onClick={start}>Rejouer</button>
+                <button className="btn" onClick={start}>{tr('Rejouer', 'Nochmal spielen')}</button>
                 <button
                   className="btn primary lg"
                   onClick={() =>
@@ -328,17 +329,17 @@ export function DrillRun({ id, seconds, embedded, onComplete }: { id: string; se
                       xp: stats.ok * 5 + Math.min(stats.ok, 30),
                       ms: seconds * 1000,
                       passed: stats.ok >= 8 && stats.ok / Math.max(1, stats.total) >= 0.7,
-                      detail: `${stats.ok} bonnes réponses — il en faut 8 (70 % de réussite) pour valider.`,
+                      detail: tr(`${stats.ok} bonnes réponses — il en faut 8 (70 % de réussite) pour valider.`, `${stats.ok} richtige Antworten — du brauchst 8 (70 % richtig), um zu bestehen.`),
                     })
                   }
                 >
-                  Terminer
+                  {tr('Terminer', 'Beenden')}
                 </button>
               </>
             ) : (
               <>
-                <button className="btn primary" onClick={start}>Rejouer</button>
-                <a className="btn" href="#/pratique">Retour</a>
+                <button className="btn primary" onClick={start}>{tr('Rejouer', 'Nochmal spielen')}</button>
+                <a className="btn" href="#/pratique">{tr('Retour', 'Zurück')}</a>
               </>
             )}
           </div>
@@ -351,7 +352,7 @@ export function DrillRun({ id, seconds, embedded, onComplete }: { id: string; se
 export function NotFound() {
   return (
     <div className="card empty">
-      Page introuvable. <a href="#/">Retour à l’accueil</a>
+      {tr('Page introuvable.', 'Seite nicht gefunden.')} <a href="#/">{tr('Retour à l’accueil', 'Zurück zur Startseite')}</a>
     </div>
   );
 }

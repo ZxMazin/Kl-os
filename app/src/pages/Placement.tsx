@@ -9,14 +9,15 @@ import type { Exercise, Level } from '../lib/types';
 import { LEVELS } from '../lib/types';
 import { ExerciseView } from '../components/ExerciseView';
 import { LessonFrame } from '../components/LessonFrame';
+import { dateFmt, t } from '../lib/i18n';
 
 const DESC: Record<Level, string> = {
-  A1: 'Tu découvres l’allemand : on commence par les bases.',
-  A2: 'Tu connais les bases ; on consolide le datif, le passé et les premières subordonnées.',
-  B1: 'Tu te débrouilles : on travaille les verbes, l’ordre des mots, les cas et les connecteurs.',
-  B2: 'Bon niveau : phrases complexes, Konjunktiv, passif et lecture.',
-  C1: 'Très bon niveau : style écrit, nuances et analyse littéraire.',
-  C2: 'Excellent niveau : registre soutenu et perfectionnement.',
+  A1: t('Tu découvres l’allemand : on commence par les bases.', 'Du entdeckst Deutsch: Wir beginnen mit den Grundlagen.'),
+  A2: t('Tu connais les bases ; on consolide le datif, le passé et les premières subordonnées.', 'Du kennst die Grundlagen; wir festigen den Dativ, die Vergangenheit und die ersten Nebensätze.'),
+  B1: t('Tu te débrouilles : on travaille les verbes, l’ordre des mots, les cas et les connecteurs.', 'Du kommst zurecht: Wir arbeiten an Verben, Satzstellung, Kasus und Konnektoren.'),
+  B2: t('Bon niveau : phrases complexes, Konjunktiv, passif et lecture.', 'Gutes Niveau: komplexe Sätze, Konjunktiv, Passiv und Lektüre.'),
+  C1: t('Très bon niveau : style écrit, nuances et analyse littéraire.', 'Sehr gutes Niveau: Schreibstil, Nuancen und Textanalyse.'),
+  C2: t('Excellent niveau : registre soutenu et perfectionnement.', 'Ausgezeichnetes Niveau: gehobene Sprache und Feinschliff.'),
 };
 
 /** Écran proposé au premier lancement. */
@@ -25,13 +26,13 @@ export function PlacementOffer({ onSkip }: { onSkip: () => void }) {
     <div className="auth">
       <div className="auth-card" style={{ textAlign: 'center' }}>
         <div style={{ fontSize: '4rem' }}>🎯</div>
-        <h1 style={{ color: 'var(--primary)' }}>Quel est ton niveau ?</h1>
+        <h1 style={{ color: 'var(--primary)' }}>{t('Quel est ton niveau ?', 'Welches Niveau hast du?')}</h1>
         <p className="muted" style={{ fontWeight: 700 }}>
-          Un test adaptatif de 10 à 20 questions (5 à 8 minutes) mesure ton niveau de A1 à C2 et ouvre le parcours directement au bon endroit.
+          {t('Un test adaptatif de 10 à 20 questions (5 à 8 minutes) mesure ton niveau de A1 à C2 et ouvre le parcours directement au bon endroit.', 'Ein adaptiver Test mit 10 bis 20 Fragen (5 bis 8 Minuten) misst dein Niveau von A1 bis C2 und öffnet den Lernpfad direkt an der richtigen Stelle.')}
         </p>
         <div className="stack" style={{ marginTop: 22 }}>
-          <button className="btn primary lg block" onClick={() => go('/niveau')}>Faire le test de niveau</button>
-          <button className="btn lg block" onClick={onSkip}>Je débute : commencer au niveau A1</button>
+          <button className="btn primary lg block" onClick={() => go('/niveau')}>{t('Faire le test de niveau', 'Einstufungstest machen')}</button>
+          <button className="btn lg block" onClick={onSkip}>{t('Je débute : commencer au niveau A1', 'Ich bin Anfänger: bei A1 beginnen')}</button>
         </div>
       </div>
     </div>
@@ -89,17 +90,17 @@ export function PlacementTest({ store }: { store: Store }) {
       <LessonFrame onClose={close}>
         <div style={{ textAlign: 'center', paddingTop: 20 }}>
           <div style={{ fontSize: '3.5rem' }}>🎯</div>
-          <h1 className="lesson-title">Test de niveau</h1>
+          <h1 className="lesson-title">{t('Test de niveau', 'Einstufungstest')}</h1>
           <p style={{ fontWeight: 700 }}>
-            Les questions s’adaptent à tes réponses : on commence au niveau {START_LEVEL}, on monte si tu réussis ({BLOCK_PASS} sur {BLOCK}), on descend sinon.
+            {t('Les questions s’adaptent à tes réponses : on commence au niveau', 'Die Fragen passen sich deinen Antworten an: Wir beginnen bei Niveau')} {START_LEVEL}, {t('on monte si tu réussis', 'es geht nach oben, wenn du es schaffst')} ({BLOCK_PASS} {t('sur', 'von')} {BLOCK}), {t('on descend sinon.', 'sonst nach unten.')}
           </p>
           <p className="muted">
-            Pas de correction pendant le test et pas d’aide : si tu ne sais pas, touche « Je ne sais pas ». Les questions ratées ne vont pas dans ton carnet d’erreurs.
+            {t('Pas de correction pendant le test et pas d’aide : si tu ne sais pas, touche « Je ne sais pas ». Les questions ratées ne vont pas dans ton carnet d’erreurs.', 'Keine Korrektur und keine Hilfe während des Tests: Wenn du es nicht weisst, tippe auf „Weiss ich nicht“. Falsche Antworten kommen nicht in dein Fehlerheft.')}
           </p>
-          {prev && !prev.skipped && <div className="info-box" style={{ margin: '14px 0' }}>Dernier résultat : niveau {prev.level} le {new Date(prev.ts).toLocaleDateString('fr-CH')}. Refaire le test ne supprime jamais ta progression.</div>}
+          {prev && !prev.skipped && <div className="info-box" style={{ margin: '14px 0' }}>{t('Dernier résultat : niveau', 'Letztes Ergebnis: Niveau')} {prev.level} {t('le', 'am')} {dateFmt(prev.ts)}. {t('Refaire le test ne supprime jamais ta progression.', 'Ein neuer Test löscht deinen Fortschritt nie.')}</div>}
         </div>
         <div className="check-actions ex-actions">
-          <button className="btn primary lg" autoFocus onClick={() => { startBlock(START_LEVEL); setPhase('run'); }}>Commencer</button>
+          <button className="btn primary lg" autoFocus onClick={() => { startBlock(START_LEVEL); setPhase('run'); }}>{t('Commencer', 'Starten')}</button>
         </div>
       </LessonFrame>
     );
@@ -111,7 +112,7 @@ export function PlacementTest({ store }: { store: Store }) {
         <div className="lesson-body" style={{ paddingBottom: 140 }}>
           <div className="result">
             <div className="big">🎓</div>
-            <p className="muted" style={{ fontWeight: 800, margin: 0 }}>Ton parcours commence au niveau</p>
+            <p className="muted" style={{ fontWeight: 800, margin: 0 }}>{t('Ton parcours commence au niveau', 'Dein Lernpfad beginnt bei Niveau')}</p>
             <div style={{ fontSize: '4.5rem', fontWeight: 900, color: sec.color, lineHeight: 1.1 }}>{placed}</div>
             <h2 style={{ marginTop: 6 }}>{sec.title}</h2>
             <p style={{ fontWeight: 700 }}>{DESC[placed]}</p>
@@ -129,13 +130,13 @@ export function PlacementTest({ store }: { store: Store }) {
               })}
             </div>
             <p className="muted" style={{ fontSize: '0.9rem', fontWeight: 700 }}>
-              {LEVELS.indexOf(placed) > 0 ? `Les niveaux avant ${placed} sont validés dans le parcours. ` : ''}
-              Résultat sur {answered} questions. Tu peux refaire le test dans ton profil.
+              {LEVELS.indexOf(placed) > 0 ? t(`Les niveaux avant ${placed} sont validés dans le parcours. `, `Die Niveaus vor ${placed} sind im Lernpfad abgeschlossen. `) : ''}
+              {t('Résultat sur', 'Ergebnis aus')} {answered} {t('questions. Tu peux refaire le test dans ton profil.', 'Fragen. Du kannst den Test in deinem Profil wiederholen.')}
             </p>
           </div>
         </div>
         <div className="check-bar row" style={{ justifyContent: 'flex-end' }}>
-          <button className="btn primary lg" autoFocus onClick={close}>Commencer le parcours</button>
+          <button className="btn primary lg" autoFocus onClick={close}>{t('Commencer le parcours', 'Lernpfad starten')}</button>
         </div>
       </div>
     );
@@ -147,14 +148,14 @@ export function PlacementTest({ store }: { store: Store }) {
   const progress = Math.min(0.95, answered / (BLOCK * Math.max(3, testedCount + 2)));
   if (!ex) return null;
   return (
-    <LessonFrame onClose={() => confirm('Quitter le test de niveau ? Il faudra le recommencer.') && close()} progress={progress}>
+    <LessonFrame onClose={() => confirm(t('Quitter le test de niveau ? Il faudra le recommencer.', 'Einstufungstest beenden? Du musst ihn dann neu beginnen.')) && close()} progress={progress}>
       <div className="row between" style={{ marginBottom: 8 }}>
         <span className="badge lvl">Niveau testé : {level}</span>
         <span className="muted" style={{ fontWeight: 800 }}>Question {i + 1}/{items.length}</span>
       </div>
       <ExerciseView key={`${level}-${i}`} ex={ex} silent onDone={(o) => answer(o.correct, o.given)} />
       <div className="row" style={{ justifyContent: 'center', marginTop: 18 }}>
-        <button className="btn ghost small" onClick={() => answer(false, '')}>Je ne sais pas</button>
+        <button className="btn ghost small" onClick={() => answer(false, '')}>{t('Je ne sais pas', 'Weiss ich nicht')}</button>
       </div>
     </LessonFrame>
   );

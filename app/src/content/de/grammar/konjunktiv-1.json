@@ -1,0 +1,38 @@
+{
+  "title": "Konjunktiv I (indirekte Rede)",
+  "summary": "Er sagt, er sei müde / er habe keine Zeit / er werde kommen.",
+  "rule": [
+    {"p": "Der Konjunktiv I dient der **indirekten Rede** (Presse, Zusammenfassungen, Analysen: „die Figur behauptet, dass …“). Er zeigt Distanz: Es ist nicht die Meinung der Person, die schreibt."},
+    {"h": "Bildung: Infinitivstamm + -e, -est, -e, -en, -et, -en"},
+    {"table": {"head": ["", "sein", "haben", "werden", "können", "kommen"], "rows": [
+      ["ich", "sei", "(hätte)", "(würde)", "könne", "(käme)"],
+      ["du", "sei(e)st", "habest", "werdest", "könnest", "kommest"],
+      ["er/sie/es", "**sei**", "**habe**", "**werde**", "**könne**", "**komme**"],
+      ["wir", "seien", "(hätten)", "(würden)", "(könnten)", "(kämen)"],
+      ["sie/Sie", "**seien**", "(hätten)", "(würden)", "(könnten)", "(kämen)"]
+    ]}},
+    {"p": "In der Praxis braucht man vor allem die **3. Person Singular**. Wenn der Konj. I **gleich wie der Indikativ** ist (sie haben, wir kommen), ersetzt man ihn durch den **Konjunktiv II** (sie hätten, wir kämen)."},
+    {"h": "Zeiten"},
+    {"table": {"head": ["Direkte Rede", "Indirekte Rede"], "rows": [
+      ["„Ich bin müde.“", "Er sagt, er **sei** müde."],
+      ["„Ich war / bin müde gewesen.“", "Er sagt, er **sei** müde **gewesen**."],
+      ["„Ich habe es gesehen.“", "Er sagt, er **habe** es **gesehen**."],
+      ["„Ich werde kommen.“", "Er sagt, er **werde** kommen."],
+      ["„Kommen Sie!“", "Er sagt, sie **sollten** kommen / sie **möchten** kommen."],
+      ["„Kommst du?“", "Er fragt, **ob** ich **komme**."]
+    ]}},
+    {"tip": "Denk auch an die Pronomen: „Ich liebe dich“, sagt Ämilian zu Rea. → Ämilian sagt, **er** liebe **sie**."}
+  ],
+  "ex": {
+    "k1-01": {"why": "sein → sie seien (Konj. I, anders als der Indikativ sind)."},
+    "k1-02": {"why": "haben → er habe."},
+    "k1-03": {"why": "sein → er sei."},
+    "k1-04": {"task": "Setze in die indirekte Rede: „Romulus sagt, …“", "why": "Vergangenheit → Konj. I Vergangenheit: habe + Partizip II. ich → er."},
+    "k1-05": {"task": "Setze in die indirekte Rede: „Der Präfekt meldet, …“", "why": "sie kommen (Konj. I) = Indikativ → Ersatz durch Konj. II: kämen (oder würden kommen)."},
+    "k1-06": {"why": "sie haben (Konj. I) = Indikativ → Konj. II: hätten."},
+    "k1-07": {"task": "Setze in die indirekte Rede: „Odoaker erklärt, …“", "why": "Futur → er werde + Inf."},
+    "k1-08": {"task": "Setze in die indirekte Rede: „Ämilian fragt Rea, …“", "why": "Ja/Nein-Frage → ob; du → sie, mich → ihn; lieben → sie liebe."},
+    "k1-09": {"why": "Einheitliche indirekte Rede: sei in beiden Teilsätzen."},
+    "k1-10": {"why": "Modalverben im Konj. I: er könne, er wolle."}
+  }
+}

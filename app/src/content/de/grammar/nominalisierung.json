@@ -1,0 +1,42 @@
+{
+  "title": "Nomengruppe ↔ Nebensatz",
+  "summary": "aus Eifersucht ↔ weil er eifersüchtig war; mangels Beweisen ↔ weil Beweise fehlten.",
+  "rule": [
+    {"p": "Die Schriftsprache (C1) bevorzugt **Nomengruppen** (Nominalstil); die Alltagssprache bevorzugt **Nebensätze** (Verbalstil). Du musst in beide Richtungen umformen können. Die Präposition zeigt die **Kategorie** des Konnektors."},
+    {"table": {"head": ["Präposition (+ Nomen)", "Kategorie", "Subjunktion", "Beispiel Nomengruppe → Nebensatz"], "rows": [
+      ["wegen, aufgrund, aus, vor", "kausal", "weil, da", "**Aus Eifersucht** tötet er ihn. → **Weil er eifersüchtig ist**, tötet er ihn."],
+      ["mangels", "kausal (negativ)", "weil … kein / nicht", "**Mangels Beweisen** wird er freigesprochen. → **Weil es keine Beweise gibt** / **Da Beweise fehlen**, …"],
+      ["trotz", "konzessiv", "obwohl", "**Trotz des Regens** … → **Obwohl es regnet**, …"],
+      ["bei", "konditional / temporal", "wenn", "**Bei Hunger** isst er Eier. → **Wenn er Hunger hat**, isst er Eier."],
+      ["ohne", "modal (Fehlen)", "ohne dass / ohne … zu", "**Ohne Kontrolle** arbeiten sie schlecht. → **Ohne dass man sie kontrolliert**, …"],
+      ["während", "temporal", "während", "**Während des Urlaubs** … → **Während wir Urlaub machten**, …"],
+      ["nach", "temporal", "nachdem", "**Nach den Prüfungen** … → **Nachdem wir die Prüfungen geschrieben haben**, …"],
+      ["vor", "temporal", "bevor", "**Vor der Abreise** … → **Bevor er abreiste**, …"],
+      ["seit", "temporal", "seit(dem)", "**Seit seiner Krönung** … → **Seitdem er gekrönt wurde**, …"],
+      ["zu / zur / zum, für", "final", "um … zu / damit", "**Zur Erreichung** seines Ziels … → **Um sein Ziel zu erreichen**, …"],
+      ["durch", "modal", "indem / dadurch, dass", "**Durch Untätigkeit** … → **Indem er nichts tut**, …"],
+      ["… zufolge, laut, nach", "modal (Quelle)", "wie", "**Den Beweisen zufolge** … → **Wie die Beweise zeigen**, …"],
+      ["im Falle, bei", "konditional", "falls, wenn", "**Im Falle eines Angriffs** … → **Falls man angegriffen wird**, …"]
+    ]}},
+    {"h": "Methode"},
+    {"list": ["1. Erkenne die **Präposition** → wähle die Subjunktion (Tabelle).", "2. Mach aus dem **Nomen** ein **Verb** (Erreichung → erreichen, Kontrolle → kontrollieren) oder **Adjektiv + sein** (Eifersucht → eifersüchtig sein, Hunger → Hunger haben).", "3. Finde ein **Subjekt** (oft das Subjekt des Hauptsatzes, sonst „man“).", "4. Passe die **Zeit** an den Hauptsatz an und stelle das **Verb ans Ende**."]},
+    {"tip": "In die andere Richtung (Nebensatz → Nomengruppe) wird das Subjekt oft zum **Genitiv**: Nachdem der Kaiser abgedankt hatte → Nach der Abdankung **des Kaisers**. Und das Adjektiv wird zum Nomen: weil er faul ist → wegen seiner **Faulheit**."}
+  ],
+  "ex": {
+    "nz-01": {"q": "„Aus Eifersucht“ → welche Subjunktion?", "why": "aus + Gefühl = Grund → weil/da."},
+    "nz-02": {"q": "„Bei Hunger“ → welche Subjunktion?", "why": "bei = Bedingung / Umstand → wenn."},
+    "nz-03": {"q": "„Zur Erreichung des Ziels“ → welche Konstruktion?", "why": "zur + Handlungsnomen = Ziel → um … zu / damit."},
+    "nz-04": {"q": "Welche Kategorie?", "why": "Siehe Tabelle: Die Präposition bestimmt die Kategorie."},
+    "nz-05": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "aus → weil; Eifersucht → eifersüchtig sein; Präteritum wie im Hauptsatz."},
+    "nz-06": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "bei → wenn; Hunger → Hunger haben."},
+    "nz-07": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "während (Präp.) → während (Subjunktion); Urlaub → Urlaub machen / im Urlaub sein."},
+    "nz-08": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "nach → nachdem + vorzeitige Zeit (Perfekt, wenn der Hauptsatz im Präsens steht)."},
+    "nz-09": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "mangels = negativer Grund → weil/da + es gab keine / fehlten."},
+    "nz-10": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "zufolge (Quelle) → wie + Verb (zeigen, belegen)."},
+    "nz-11": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "zur Erreichung → um … zu erreichen (gleiches Subjekt); seines Ziels (Gen.) → sein Ziel (Akk.)."},
+    "nz-12": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "ohne → ohne dass (+ man / Passiv); Kontrolle → kontrollieren."},
+    "nz-13": {"task": "Forme den Nebensatz in eine Nomengruppe um.", "why": "weil → wegen/aufgrund + Genitiv; stark regnen → der starke Regen."},
+    "nz-14": {"task": "Forme den Nebensatz in eine Nomengruppe um.", "why": "nachdem → nach + Dat.; abdanken → die Abdankung; das Subjekt wird zum Genitiv (des Kaisers)."},
+    "nz-15": {"task": "Forme den Nebensatz in eine Nomengruppe um.", "why": "obwohl → trotz + Genitiv; faul sein → seine Faulheit."}
+  }
+}

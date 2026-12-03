@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import type { RuleBlock } from '../lib/types';
+import { t } from '../lib/i18n';
 
 /** Mise en forme légère : **gras**, *italique*, ~~barré~~. */
 export function Rich({ text }: { text: string }) {
@@ -44,7 +45,7 @@ export function RuleSheet({ blocks, speak }: { blocks: RuleBlock[]; speak?: (tex
               {b.ex.map((l, j) => (
                 <li key={j} className={speak ? 'speakable' : undefined}>
                   {speak && (
-                    <button className="ex-speak" aria-label="Écouter" onClick={() => speak(germanPart(l))}>🔊</button>
+                    <button className="ex-speak" aria-label={t('Écouter', 'Anhören')} onClick={() => speak(germanPart(l))}>🔊</button>
                   )}
                   <span><Rich text={l} /></span>
                 </li>

@@ -7,11 +7,12 @@ import { todayKey } from '../lib/db';
 import { todayXp, totalXp, weekStart } from '../lib/xp';
 import { BUILTIN_CARDS } from '../lib/content';
 import { LEVELS } from '../lib/types';
+import { t } from '../lib/i18n';
 
 export function CefrLadder({ map }: { map: LessonMap }) {
   const c = cefrProgress(map);
   return (
-    <div className="cefr" aria-label={`Niveau ${c.level}, ${c.pct} %`}>
+    <div className="cefr" aria-label={`${t('Niveau', 'Niveau')} ${c.level}, ${c.pct} %`}>
       {CURRICULUM.map((s) => {
         const validated = c.validated && LEVELS.indexOf(s.id) <= LEVELS.indexOf(c.validated);
         const now = s.id === c.level && !(c.level === 'C2' && c.pct === 100);
@@ -53,13 +54,13 @@ export function StatPills({ store, onBell, unread }: { store: Store; onBell?: ()
   const s = useSummary(store);
   return (
     <div className="statbar">
-      <a className="stat-pill level" href="#/progres" title="Ton niveau dans le parcours">🎓 {s.cefr.level}</a>
-      <a className="stat-pill streak" href="#/progres" title="Série de jours avec l'objectif atteint" style={{ opacity: s.goalMet ? 1 : 0.75 }}>
+      <a className="stat-pill level" href="#/progres" title={t('Ton niveau dans le parcours', 'Dein Niveau im Lernpfad')}>🎓 {s.cefr.level}</a>
+      <a className="stat-pill streak" href="#/progres" title={t('Série de jours avec l’objectif atteint', 'Serie von Tagen mit erreichtem Ziel')} style={{ opacity: s.goalMet ? 1 : 0.75 }}>
         🔥 {s.streak}
       </a>
-      <a className="stat-pill xp" href="#/ligue" title="XP aujourd'hui">⚡ {s.xpToday}</a>
+      <a className="stat-pill xp" href="#/ligue" title={t('XP aujourd’hui', 'XP heute')}>⚡ {s.xpToday}</a>
       {onBell && (
-        <button className="stat-pill" onClick={onBell} aria-label="Notifications">
+        <button className="stat-pill" onClick={onBell} aria-label={t('Notifications', 'Benachrichtigungen')}>
           🔔{unread ? <span className="dot" /> : null}
         </button>
       )}
@@ -70,14 +71,14 @@ export function StatPills({ store, onBell, unread }: { store: Store; onBell?: ()
 export function DailyCard({ store }: { store: Store }) {
   const s = useSummary(store);
   const quests = [
-    { label: `Étudier ${s.goal} minutes`, v: s.minutes, max: s.goal, icon: '⏱' },
-    { label: 'Gagner 50 XP', v: s.xpToday, max: 50, icon: '⚡' },
-    { label: 'Réviser 10 cartes', v: store.answers.filter((a) => a.source === 'srs' && a.ts >= new Date().setHours(0, 0, 0, 0)).length, max: 10, icon: '🗂' },
+    { label: t(`Étudier ${s.goal} minutes`, `${s.goal} Minuten lernen`), v: s.minutes, max: s.goal, icon: '⏱' },
+    { label: t('Gagner 50 XP', '50 XP sammeln'), v: s.xpToday, max: 50, icon: '⚡' },
+    { label: t('Réviser 10 cartes', '10 Karten wiederholen'), v: store.answers.filter((a) => a.source === 'srs' && a.ts >= new Date().setHours(0, 0, 0, 0)).length, max: 10, icon: '🗂' },
   ];
   return (
     <div className="card">
       <div className="row between" style={{ marginBottom: 8 }}>
-        <h3 style={{ margin: 0 }}>Quêtes du jour</h3>
+        <h3 style={{ margin: 0 }}>{t('Quêtes du jour', 'Tagesziele')}</h3>
         <span className="badge gold">{quests.filter((q) => q.v >= q.max).length}/3</span>
       </div>
       {quests.map((q) => (
@@ -101,15 +102,15 @@ export function TodayLinks({ store }: { store: Store }) {
   void BUILTIN_CARDS;
   return (
     <div className="card">
-      <h3>Révisions</h3>
+      <h3>{t('Révisions', 'Wiederholen')}</h3>
       <a className="list-item" href="#/vocabulaire/revision/tout" style={{ padding: '8px 0' }}>
-        <span>🗂</span><span className="grow">Cartes à revoir</span><span className="badge lvl">{due}</span>
+        <span>🗂</span><span className="grow">{t('Cartes à revoir', 'Fällige Karten')}</span><span className="badge lvl">{due}</span>
       </a>
       <a className="list-item" href="#/erreurs/revision" style={{ padding: '8px 0' }}>
-        <span>🔁</span><span className="grow">Carnet d’erreurs</span><span className={`badge ${errs ? 'bad' : 'ok'}`}>{errs}</span>
+        <span>🔁</span><span className="grow">{t('Carnet d’erreurs', 'Fehlerheft')}</span><span className={`badge ${errs ? 'bad' : 'ok'}`}>{errs}</span>
       </a>
       <a className="list-item" href="#/test" style={{ padding: '8px 0' }}>
-        <span>📝</span><span className="grow">Test de la semaine</span><span className="badge">›</span>
+        <span>📝</span><span className="grow">{t('Test de la semaine', 'Wochentest')}</span><span className="badge">›</span>
       </a>
     </div>
   );

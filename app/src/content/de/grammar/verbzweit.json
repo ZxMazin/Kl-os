@@ -1,0 +1,33 @@
+{
+  "title": "Verbzweitstellung und Inversion",
+  "summary": "Am Ende hat Odoaker … — das konjugierte Verb ist immer das 2. Satzglied.",
+  "rule": [
+    {"p": "Im **Hauptsatz** (Aussagesatz) steht das **konjugierte Verb** immer auf **Position 2**. Auf Position 1 steht **genau ein** Satzglied (Subjekt, Objekt, Adverb, ein ganzer Nebensatz …). Ist es nicht das Subjekt, steht das Subjekt **direkt nach dem Verb**: Das ist die **Inversion**."},
+    {"table": {"head": ["Position 1", "Verb (2)", "Subjekt / Mittelfeld", "Ende (2. Verbteil)"], "rows": [
+      ["Odoaker", "hat", "am Ende die Macht", "übernommen."],
+      ["Am Ende", "hat", "**Odoaker** die Macht", "übernommen."],
+      ["Die Macht", "hat", "Odoaker am Ende", "übernommen."],
+      ["Weil Rom fällt,", "ist", "**Romulus** zufrieden.", ""],
+      ["Deshalb", "will", "**er** das Reich nicht", "retten."]
+    ]}},
+    {"tip": "Im Französischen sagt man „À la fin, Odoacre a …“. Im Deutschen gibt es **kein Komma und kein Subjekt dazwischen**: ~~Am Ende, Odoaker hat…~~ → **Am Ende hat Odoaker…**"},
+    {"h": "Was nicht als Position zählt"},
+    {"p": "Die **Konjunktionen** und, aber, oder, denn, sondern (und doch) stehen auf **Position 0**: Sie ändern nichts. „…, **denn** er **will** Rom nicht retten.“ Aber die **Adverbien** deshalb, trotzdem, dann, sonst, stattdessen, außerdem, infolgedessen … stehen auf **Position 1** → Inversion: „…, **deshalb will er** …“."},
+    {"h": "Verb auf Position 1"},
+    {"p": "Ja/Nein-Fragen (Kommst du?), Imperativ (Komm!) und Bedingungssätze ohne wenn (Hätte er gekämpft, …)."}
+  ],
+  "ex": {
+    "v2-01": {"why": "„Am Ende“ auf Position 1 → Verb (hat) auf Position 2 → Subjekt (Odoaker) direkt danach."},
+    "v2-02": {"why": "Heute = Position 1, liest = Position 2, Subjekt nach dem Verb."},
+    "v2-03": {"why": "„Im ersten Akt“ steht auf Position 1 → Verb auf 2 → Subjekt auf 3."},
+    "v2-04": {"why": "danach (Adverb) = Position 1 → Inversion."},
+    "v2-05": {"q": "Welcher Satz ist richtig?", "why": "Position 1: Am Ende; 2: wird; dann das Subjekt; Partizip II am Ende."},
+    "v2-06": {"task": "Beginne mit „In diesem Moment“.", "why": "Neues Satzglied auf Position 1 → Das Verb bleibt auf 2, das Subjekt rückt nach hinten."},
+    "v2-07": {"why": "aber/und = Position 0 (keine Inversion); trotzdem/dennoch = Adverb auf Position 1 (Inversion)."},
+    "v2-08": {"why": "deshalb = Position 1 → Inversion: deshalb isst er."},
+    "v2-09": {"why": "denn = Konjunktion (Position 0) → keine Inversion: denn er hält."},
+    "v2-10": {"task": "Beginne mit dem Nebensatz.", "why": "Ein Nebensatz am Anfang besetzt die ganze Position 1 → Das Verb des Hauptsatzes kommt direkt nach dem Komma."},
+    "v2-11": {"why": "Der Nebensatz „Dass … muss“ = Position 1; hat = Position 2; Partizip am Ende."},
+    "v2-12": {"why": "Nebensatz auf Position 1 → das Verb des Hauptsatzes folgt direkt (Verb–Komma–Verb)."}
+  }
+}

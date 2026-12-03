@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "A1": {"title": "Erste Schritte", "subtitle": "Sich vorstellen, Artikel, Präsens"},
+    "A2": {"title": "Grundlagen", "subtitle": "Dativ, Vergangenheit, Nebensätze"},
+    "B1": {"title": "Selbstständigkeit", "subtitle": "Zuerst deine Schwachpunkte"},
+    "B2": {"title": "Sicherheit", "subtitle": "Komplexe Sätze und Lektüre"},
+    "C1": {"title": "Beherrschung", "subtitle": "Schriftstil und Analyse"},
+    "C2": {"title": "Exzellenz", "subtitle": "Die gehobene Sprache"}
+  },
+  "units": {
+    "a1u1": {"title": "Sich vorstellen", "desc": "sein, haben, Pronomen und erste Sätze."},
+    "a1u2": {"title": "Artikel und Präsens", "desc": "der/die/das, ein/kein, regelmäßige Konjugation, Fragen."},
+    "a2u1": {"title": "Der Dativ", "desc": "mit dem Bus, Das gefällt mir."},
+    "a2u2": {"title": "Erzählen und verbinden", "desc": "Perfekt, weil, dass, wenn."},
+    "b1u1": {"title": "Das Verb ohne Fehler", "desc": "er denkt, er findet, das bedeutet; Modalverben und Partikeln."},
+    "b1u2": {"title": "Die Wortstellung", "desc": "Am Ende hat Odoaker … / …, weil er nichts tut."},
+    "b1u3": {"title": "Fälle, Adjektive, Plurale", "desc": "mit dem Ende, ein anderes Bild, die Wörter."},
+    "b1u4": {"title": "Konnektoren I", "desc": "denn / deshalb / weil; Kategorien; Konsekutivsatz."},
+    "b1u5": {"title": "Romulus der Große", "desc": "Gehobener Wortschatz und Diskussion."},
+    "b2u1": {"title": "Konnektoren II", "desc": "Nominalisierung und Folge."},
+    "b2u2": {"title": "Fortgeschrittene Verben", "desc": "Verben mit Präposition, Konjunktiv, Passiv."},
+    "b2u3": {"title": "Bahnwärter Thiel", "desc": "Die Novelle von Hauptmann lesen, verstehen und diskutieren."},
+    "b2u4": {"title": "Komplexe Sätze", "desc": "Relativsätze, Infinitivsätze, zweiteilige Konnektoren, Komparation."},
+    "b2u5": {"title": "Argumentieren", "desc": "Wortschatz zur Gesellschaft, Kollokationen."},
+    "c1u1": {"title": "Schriftstil", "desc": "Nominalstil, gehobene Konnektoren."},
+    "c1u2": {"title": "Nuancen beim Verb", "desc": "Indirekte Rede, Irrealis, Passiv."},
+    "c1u3": {"title": "Literarische Analyse", "desc": "Analysebegriffe, Wortbildung."},
+    "c1u4": {"title": "Präzision", "desc": "Fälle, Adjektive und Relativsätze auf C1-Niveau."},
+    "c2u1": {"title": "Gehobener Stil", "desc": "Partizipialattribute, Funktionsverbgefüge."}
+  },
+  "lessons": {
+    "a1u1-1": "sein und haben", "a1u1-2": "Grundwortschatz", "a1u1-3": "Vokale aussprechen", "a1u1-4": "Sich mündlich vorstellen",
+    "a1u2-1": "Artikel und Akkusativ", "a1u2-2": "Spiel: Artikel-Blitz", "a1u2-3": "Präsens und Fragen", "a1u2-4": "ä, ö, ü", "a1u2-5": "Test A1",
+    "a2u1-1": "Dativ: die Grundlagen", "a2u1-2": "Die vier Fälle", "a2u1-3": "Drill: Fall nach Präposition", "a2u1-4": "Ich-Laut und Ach-Laut",
+    "a2u2-1": "weil, dass und Perfekt", "a2u2-2": "Perfekt: haben oder sein", "a2u2-3": "Spiel: Memory", "a2u2-4": "Vom Wochenende erzählen", "a2u2-5": "Test A2",
+    "b1u1-1": "Unregelmäßiges Präsens", "b1u1-2": "Drill: Präsens", "b1u1-3": "Präteritum", "b1u1-4": "Trennbare Verben", "b1u1-5": "Futur und Modalverben",
+    "b1u2-1": "Verbzweitstellung", "b1u2-2": "Verbendstellung", "b1u2-3": "Spiel: Satzbau-Turbo", "b1u2-4": "TeKaMoLo und nicht", "b1u2-5": "Das deutsche R",
+    "b1u3-1": "Präpositionen und Fälle", "b1u3-2": "Adjektivendungen", "b1u3-3": "Drill: Adjektive", "b1u3-4": "Plural und Großschreibung", "b1u3-5": "Spiel: Buchstabensalat",
+    "b1u4-1": "HS-HS oder HS-NS", "b1u4-2": "Kategorien der Konnektoren", "b1u4-3": "Spiel: Konnektor-Sprint", "b1u4-4": "Konsekutivsatz", "b1u4-5": "Karten: Konnektoren",
+    "b1u5-1": "Gehobener Wortschatz", "b1u5-2": "sch, st, sp", "b1u5-3": "Über Romulus diskutieren", "b1u5-4": "Test B1",
+    "b2u1-1": "HS-HS / HS-NS (B2)", "b2u1-2": "Konnektoren (B2)", "b2u1-3": "Nomengruppe ↔ Nebensatz", "b2u1-4": "Konsekutivsatz (B2)",
+    "b2u2-1": "Verben mit Präposition", "b2u2-2": "Konjunktiv II", "b2u2-3": "Passiv", "b2u2-4": "Konjunktiv I", "b2u2-5": "Drill: Stammformen",
+    "b2u3-1": "Das Lektüreblatt lesen", "b2u3-2": "Wortschatz der Novelle", "b2u3-3": "Quiz: Bahnwärter Thiel", "b2u3-4": "Über Thiel diskutieren",
+    "b2u4-1": "Relativsätze", "b2u4-2": "Infinitivsätze", "b2u4-3": "Zweiteilige Konnektoren", "b2u4-4": "Komparation", "b2u4-5": "Auslautverhärtung und -ig",
+    "b2u5-1": "Argumentation und Gesellschaft", "b2u5-2": "Kollokationen", "b2u5-3": "Synonyme und Antonyme", "b2u5-4": "Debatte: Handy in der Schule", "b2u5-5": "Test B2",
+    "c1u1-1": "Nominalisierung (C1)", "c1u1-2": "Konnektoren (C1)", "c1u1-3": "Folge (C1)", "c1u1-4": "Strukturen (C1)",
+    "c1u2-1": "Konjunktiv I (C1)", "c1u2-2": "Konjunktiv II (C1)", "c1u2-3": "Passiv (C1)", "c1u2-4": "Subjektive Modalverben", "c1u2-5": "Satzmelodie und Betonung",
+    "c1u3-1": "Analysebegriffe", "c1u3-2": "Definitionen", "c1u3-3": "Wortfamilien", "c1u3-4": "Debatte: KI in der Schule",
+    "c1u4-1": "Präpositionen (C1)", "c1u4-2": "Adjektive (C1)", "c1u4-3": "Verben mit Präp. (C1)", "c1u4-4": "Relativsätze (C1)", "c1u4-5": "Test C1",
+    "c2u1-1": "Partizipialattribute", "c2u1-2": "Funktionsverbgefüge", "c2u1-3": "Gehobene Konnektoren", "c2u1-4": "Debatte: Wozu Literatur?", "c2u1-5": "Abschlusstest C2"
+  }
+}

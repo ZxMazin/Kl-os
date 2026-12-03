@@ -7,6 +7,7 @@ import { ALL_LESSONS } from '../lib/content';
 import { KIND_ICON, KIND_LABEL } from '../lib/lessons';
 import { LEVELS } from '../lib/types';
 import { CefrLadder } from '../components/Widgets';
+import { t } from '../lib/i18n';
 
 const OFFSETS = [0, 52, 84, 52, 0, -52, -84, -52];
 
@@ -39,14 +40,14 @@ export function Learn({ store }: { store: Store }) {
       <div className="card raised" style={{ marginTop: 12 }}>
         <div className="row between" style={{ marginBottom: 10 }}>
           <div>
-            <div style={{ fontWeight: 900, fontSize: '1.1rem' }}>Ton niveau : {c.level} · {c.pct} %</div>
+            <div style={{ fontWeight: 900, fontSize: '1.1rem' }}>{t('Ton niveau', 'Dein Niveau')}: {c.level} · {c.pct} %</div>
             <div className="muted" style={{ fontSize: '0.88rem', fontWeight: 700 }}>
-              {c.done} / {c.total} leçons du parcours A1 → C2
+              {c.done} / {c.total} {t('leçons du parcours A1 → C2', 'Lektionen im Lernpfad A1 → C2')}
             </div>
           </div>
           {curLesson && (
             <button className="btn primary" onClick={() => go(`/lecon/${curLesson.id}`)}>
-              Continuer ▸
+              {t('Continuer', 'Weiter')} ▸
             </button>
           )}
         </div>
@@ -57,10 +58,10 @@ export function Learn({ store }: { store: Store }) {
         <a className="card" href="#/niveau" style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 14, borderColor: 'var(--blue)' }}>
           <span style={{ fontSize: '2rem' }}>🎯</span>
           <span style={{ flex: 1 }}>
-            <strong>Tu n’es pas débutant ?</strong>
-            <div className="muted" style={{ fontWeight: 700, fontSize: '0.9rem' }}>Fais le test de niveau (5–8 min) pour commencer directement au bon endroit.</div>
+            <strong>{t('Tu n’es pas débutant ?', 'Kein Anfänger?')}</strong>
+            <div className="muted" style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('Fais le test de niveau (5–8 min) pour commencer directement au bon endroit.', 'Mach den Einstufungstest (5–8 Min.), um direkt an der richtigen Stelle zu beginnen.')}</div>
           </span>
-          <span className="btn blue small">Tester</span>
+          <span className="btn blue small">{t('Tester', 'Testen')}</span>
         </a>
       )}
 
@@ -80,8 +81,8 @@ export function Learn({ store }: { store: Store }) {
         {!curLesson && (
           <div className="card raised" style={{ textAlign: 'center', marginTop: 30, width: '100%' }}>
             <div style={{ fontSize: '3rem' }}>👑</div>
-            <h2>Parcours terminé — niveau C2 !</h2>
-            <p className="muted">Continue avec les révisions, les jeux et l'oral pour garder ton niveau.</p>
+            <h2>{t('Parcours terminé — niveau C2 !', 'Lernpfad abgeschlossen — Niveau C2!')}</h2>
+            <p className="muted">{t('Continue avec les révisions, les jeux et l’oral pour garder ton niveau.', 'Mach weiter mit Wiederholungen, Spielen und Sprechübungen, um dein Niveau zu halten.')}</p>
           </div>
         )}
       </div>
@@ -119,7 +120,7 @@ function SectionView({
         </div>
         {canJump && LEVELS.indexOf(s.id) > 0 && (
           <button className="btn small" style={{ background: '#fff', color: '#0b1520', borderColor: 'rgba(0,0,0,.2)' }} onClick={() => go(`/saut/${s.id}`)}>
-            Sauter ici
+            {t('Sauter ici', 'Hierher springen')}
           </button>
         )}
       </div>
@@ -143,11 +144,11 @@ function SectionView({
                   style={{ transform: `translateX(${off}px)` }}
                   ref={st === 'current' ? curRef : undefined}
                 >
-                  {st === 'current' && open !== l.id && <div className="bubble">Commencer</div>}
+                  {st === 'current' && open !== l.id && <div className="bubble">{t('Commencer', 'Start')}</div>}
                   <button
                     className={`node ${st}`}
                     style={{ background: st === 'locked' ? undefined : s.color, boxShadow: st === 'current' ? `0 7px 0 ${shade(s.color)}` : undefined }}
-                    aria-label={`${l.title} (${st === 'done' ? 'terminée' : st === 'current' ? 'en cours' : 'verrouillée'})`}
+                    aria-label={`${l.title} (${st === 'done' ? t('terminée', 'abgeschlossen') : st === 'current' ? t('en cours', 'aktuell') : t('verrouillée', 'gesperrt')})`}
                     onClick={(e) => {
                       e.stopPropagation();
                       setOpen(open === l.id ? null : l.id);
@@ -172,15 +173,15 @@ function NodePop({ l, st, color, best }: { l: Lesson; st: string; color: string;
       <div className="t">{l.title}</div>
       <div className="d">
         {KIND_ICON[l.kind]} {KIND_LABEL[l.kind]}
-        {st === 'done' && best !== undefined ? ` · meilleur score ${Math.round(best * 100)} %` : ''}
-        {st === 'locked' ? ' · termine d’abord les leçons précédentes.' : ''}
+        {st === 'done' && best !== undefined ? ` · ${t('meilleur score', 'Bestwert')} ${Math.round(best * 100)} %` : ''}
+        {st === 'locked' ? t(' · termine d’abord les leçons précédentes.', ' · schliesse zuerst die vorherigen Lektionen ab.') : ''}
       </div>
       {st !== 'locked' ? (
         <button className="btn" onClick={() => go(`/lecon/${l.id}`)}>
-          {st === 'done' ? 'Refaire (+5 XP)' : 'Commencer (+15 XP)'}
+          {st === 'done' ? t('Refaire (+5 XP)', 'Wiederholen (+5 XP)') : t('Commencer (+15 XP)', 'Starten (+15 XP)')}
         </button>
       ) : (
-        <button className="btn" disabled>Verrouillé</button>
+        <button className="btn" disabled>{t('Verrouillé', 'Gesperrt')}</button>
       )}
     </div>
   );

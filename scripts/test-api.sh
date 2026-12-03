@@ -16,7 +16,7 @@ pass=0; fail=0
 check() { # nom, attendu (grep), réponse
   if echo "$3" | grep -q -- "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "ÉCHEC $1 : $3"; fi
 }
-j() { curl -s -X "$1" "$U$2" -H 'Content-Type: application/json' ${3:+-H "Authorization: Bearer $3"} ${4:+-d "$4"}; }
+j() { curl -s -X "$1" "$U$2" -H 'Content-Type: application/json' -H 'X-Kleos-Lang: fr' ${3:+-H "Authorization: Bearer $3"} ${4:+-d "$4"}; }
 check health '"ok":true' "$(j GET health)"
 R=$(j POST auth/register '' '{"username":"Admin","password":"motdepasse1","displayName":"Admin"}')
 check "1er = admin" '"role":"admin"' "$R"
@@ -25,6 +25,8 @@ R=$(j POST auth/register '' '{"username":"lea","password":"motdepasse2","display
 check "2e = user" '"role":"user"' "$R"
 TL=$(echo "$R" | php -r 'echo json_decode(stream_get_contents(STDIN))->token;')
 check "doublon" 'déjà pris' "$(j POST auth/register '' '{"username":"lea","password":"motdepasse2"}')"
+check "message en allemand" 'schon vergeben' "$(curl -s -X POST "${U}auth/register" -H 'Content-Type: application/json' -H 'X-Kleos-Lang: de' -d '{"username":"lea","password":"motdepasse2"}')"
+check "allemand par défaut" 'schon vergeben' "$(curl -s -X POST "${U}auth/register" -H 'Content-Type: application/json' -d '{"username":"lea","password":"motdepasse2"}')"
 check "mdp court" '8 caractères' "$(j POST auth/register '' '{"username":"bob","password":"123"}')"
 check "login faux" 'incorrect' "$(j POST auth/login '' '{"username":"lea","password":"faux12345"}')"
 check "login ok" '"token"' "$(j POST auth/login '' '{"username":"LEA","password":"motdepasse2"}')"

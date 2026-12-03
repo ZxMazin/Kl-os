@@ -1,47 +1,49 @@
 import { useState } from 'react';
 import { ALL_GRAMMAR_EXERCISES, ALL_LESSONS, BUILTIN_CARDS, CURRICULUM, PRONUNCIATION, SCENARIOS, TOPICS } from '../lib/content';
+import { lang, setLang, t } from '../lib/i18n';
 import { GAMES } from './Games';
 
 const FEATURES = [
-  { icon: '🗺️', title: 'Un parcours guidé', text: 'Des leçons courtes sur un chemin de A1 à C2 : chaque leçon réussie débloque la suivante, avec un contrôle à la fin de chaque niveau.', color: '#58cc6a' },
-  { icon: '📘', title: 'La grammaire, vraiment', text: 'Des fiches claires en français avec tableaux et exemples, puis des exercices variés corrigés immédiatement : la correction rappelle la règle.', color: '#3fb6f0' },
-  { icon: '🗂️', title: 'Du vocabulaire qui reste', text: 'Des cartes en répétition espacée (comme Anki) avec article, pluriel, formes des verbes et exemple. Tu peux ajouter les mots de tes lectures.', color: '#ffb020' },
-  { icon: '🎙️', title: 'L’oral et l’accent', text: 'Écoute le modèle, répète : l’app te dit quels mots elle a compris. Puis réponds à voix haute à des questions de discussion.', color: '#c27cff' },
-  { icon: '🔁', title: 'Tes erreurs reviennent', text: 'Chaque erreur va dans un carnet et revient quelques jours plus tard, jusqu’à ce que tu la réussisses plusieurs fois.', color: '#ff5f5f' },
-  { icon: '📖', title: 'Les lectures du cours', text: 'Fiches de lecture (Bahnwärter Thiel), termes d’analyse littéraire et vocabulaire soutenu de Romulus der Große.', color: '#ff9b3c' },
-  { icon: '🎮', title: 'Des jeux', text: 'Artikel-Blitz, Memory, Konnektor-Sprint… pour automatiser les articles, les connecteurs et l’ordre des mots en s’amusant.', color: '#3fb6f0' },
-  { icon: '🏆', title: 'Une ligue entre élèves', text: 'Gagne de l’XP, garde ta série de jours et compare-toi aux autres dans la ligue de la semaine.', color: '#ffc93c' },
+  { icon: '🗺️', color: '#58cc6a', title: t('Un parcours guidé', 'Ein geführter Lernpfad'), text: t('Des leçons courtes sur un chemin de A1 à C2 : chaque leçon réussie débloque la suivante, avec un contrôle à la fin de chaque niveau.', 'Kurze Lektionen auf einem Weg von A1 bis C2: Jede bestandene Lektion schaltet die nächste frei, mit einem Test am Ende jedes Niveaus.') },
+  { icon: '📘', color: '#3fb6f0', title: t('La grammaire, vraiment', 'Grammatik, richtig erklärt'), text: t('Des fiches claires avec tableaux et exemples, puis des exercices variés corrigés immédiatement : la correction rappelle la règle.', 'Klare Lerneinheiten mit Tabellen und Beispielen, dann abwechslungsreiche Übungen mit sofortiger Korrektur, die an die Regel erinnert.') },
+  { icon: '🗂️', color: '#ffb020', title: t('Du vocabulaire qui reste', 'Wortschatz, der bleibt'), text: t('Des cartes en répétition espacée (comme Anki) avec article, pluriel, formes des verbes et exemple. Tu peux ajouter les mots de tes lectures.', 'Karteikarten mit verteilter Wiederholung (wie Anki) mit Artikel, Plural, Stammformen und Beispiel. Du kannst Wörter aus deiner Lektüre hinzufügen.') },
+  { icon: '🎙️', color: '#c27cff', title: t('L’oral et l’accent', 'Sprechen und Aussprache'), text: t('Écoute le modèle, répète : l’app te dit quels mots elle a compris. Puis réponds à voix haute à des questions de discussion.', 'Hör dir das Vorbild an und sprich nach: Die App zeigt dir, welche Wörter sie verstanden hat. Dann beantwortest du Diskussionsfragen laut.') },
+  { icon: '🔁', color: '#ff5f5f', title: t('Tes erreurs reviennent', 'Deine Fehler kommen wieder'), text: t('Chaque erreur va dans un carnet et revient quelques jours plus tard, jusqu’à ce que tu la réussisses plusieurs fois.', 'Jeder Fehler kommt ins Fehlerheft und kehrt einige Tage später zurück, bis du ihn mehrmals richtig machst.') },
+  { icon: '📖', color: '#ff9b3c', title: t('Les lectures du cours', 'Die Schullektüre'), text: t('Fiches de lecture (Bahnwärter Thiel), termes d’analyse littéraire et vocabulaire soutenu de Romulus der Große.', 'Lektüreblätter (Bahnwärter Thiel), Begriffe der literarischen Analyse und gehobener Wortschatz aus „Romulus der Große“.') },
+  { icon: '🎮', color: '#3fb6f0', title: t('Des jeux', 'Spiele'), text: t('Artikel-Blitz, Memory, Konnektor-Sprint… pour automatiser les articles, les connecteurs et l’ordre des mots en s’amusant.', 'Artikel-Blitz, Memory, Konnektor-Sprint … um Artikel, Konnektoren und Wortstellung spielerisch zu automatisieren.') },
+  { icon: '🏆', color: '#ffc93c', title: t('Une ligue entre élèves', 'Eine Liga unter Schülern'), text: t('Gagne de l’XP, garde ta série de jours et compare-toi aux autres dans la ligue de la semaine.', 'Sammle XP, halte deine Serie und vergleiche dich in der Wochenliga mit den anderen.') },
 ];
 
 const FAQ = [
-  ['Pour qui est Kléos ?', 'Pour les francophones qui apprennent l’allemand, en particulier les élèves de gymnase qui veulent passer du niveau B1 au C1. Le parcours commence à A1 et va jusqu’à C2 : le test de niveau te place au bon endroit.'],
-  ['Pourquoi faut-il un compte ?', 'Ton compte sauvegarde ta progression en ligne, la synchronise entre ton ordinateur et ton téléphone, et te fait participer au classement de ta classe. Si ta classe a un code d’invitation, demande-le à ton enseignant·e ou à l’administrateur du site.'],
-  ['À quoi sert mon adresse e-mail ?', 'Uniquement à vérifier ton compte et à récupérer ton mot de passe si tu l’oublies. Elle n’est jamais affichée aux autres élèves.'],
-  ['Quelles données sont enregistrées ?', 'Ton pseudo, ton e-mail, ta progression (réponses, scores, cartes) et ton XP. Il n’y a ni publicité ni pisteur. Tu peux supprimer ton compte à tout moment depuis ton profil.'],
-  ['Ça marche sur téléphone ?', 'Oui : Kléos s’adapte à l’écran et s’installe comme une application, sur téléphone comme sur ordinateur. Une fois installée, elle fonctionne aussi hors ligne.'],
-  ['Pourquoi l’oral ne marche pas chez moi ?', 'La reconnaissance vocale fonctionne dans Chrome, Edge et Safari, pas dans Firefox. Il faut aussi autoriser le micro pour le site. Sans elle, tu peux t’enregistrer et taper tes réponses.'],
+  [t('Pour qui est Kléos ?', 'Für wen ist Kléos?'), t('Pour les francophones qui apprennent l’allemand, en particulier les élèves de gymnase qui veulent passer du niveau B1 au C1. Le parcours commence à A1 et va jusqu’à C2 : le test de niveau te place au bon endroit.', 'Für französischsprachige Lernende, besonders für Gymnasiasten, die vom Niveau B1 auf C1 kommen wollen. Der Lernpfad beginnt bei A1 und geht bis C2: Der Einstufungstest bringt dich an die richtige Stelle.')],
+  [t('Pourquoi faut-il un compte ?', 'Warum braucht man ein Konto?'), t('Ton compte sauvegarde ta progression en ligne, la synchronise entre ton ordinateur et ton téléphone, et te fait participer au classement de ta classe. Si ta classe a un code d’invitation, demande-le à ton enseignant·e ou à l’administrateur du site.', 'Dein Konto speichert deinen Fortschritt online, synchronisiert ihn zwischen Computer und Handy und lässt dich an der Rangliste deiner Klasse teilnehmen. Wenn deine Klasse einen Einladungscode hat, frag deine Lehrperson oder den Administrator der Seite.')],
+  [t('À quoi sert mon adresse e-mail ?', 'Wofür ist meine E-Mail-Adresse?'), t('Uniquement à vérifier ton compte et à récupérer ton mot de passe si tu l’oublies. Elle n’est jamais affichée aux autres élèves.', 'Nur, um dein Konto zu bestätigen und dein Passwort wiederherzustellen, falls du es vergisst. Sie wird den anderen Schülern nie angezeigt.')],
+  [t('Quelles données sont enregistrées ?', 'Welche Daten werden gespeichert?'), t('Ton pseudo, ton e-mail, ta progression (réponses, scores, cartes) et ton XP. Il n’y a ni publicité ni pisteur. Tu peux supprimer ton compte à tout moment depuis ton profil.', 'Dein Benutzername, deine E-Mail, dein Fortschritt (Antworten, Ergebnisse, Karten) und deine XP. Es gibt weder Werbung noch Tracker. Du kannst dein Konto jederzeit in deinem Profil löschen.')],
+  [t('Ça marche sur téléphone ?', 'Funktioniert es auf dem Handy?'), t('Oui : Kléos s’adapte à l’écran et s’installe comme une application, sur téléphone comme sur ordinateur. Une fois installée, elle fonctionne aussi hors ligne.', 'Ja: Kléos passt sich dem Bildschirm an und lässt sich wie eine App installieren, auf dem Handy wie auf dem Computer. Einmal installiert, funktioniert sie auch offline.')],
+  [t('Pourquoi l’oral ne marche pas chez moi ?', 'Warum funktioniert das Sprechen bei mir nicht?'), t('La reconnaissance vocale fonctionne dans Chrome, Edge et Safari, pas dans Firefox. Il faut aussi autoriser le micro pour le site. Sans elle, tu peux t’enregistrer et taper tes réponses.', 'Die Spracherkennung funktioniert in Chrome, Edge und Safari, nicht in Firefox. Außerdem musst du das Mikrofon für die Seite erlauben. Ohne sie kannst du dich aufnehmen und deine Antworten tippen.')],
 ];
 
 /** Contenu de présentation, partagé entre l'écran d'accueil et la page « À propos ». */
 function AboutContent({ cta }: { cta?: React.ReactNode }) {
   const [open, setOpen] = useState<number | null>(0);
   const numbers = [
-    [CURRICULUM.length, 'niveaux, de A1 à C2'],
-    [ALL_LESSONS.length, 'leçons dans le parcours'],
-    [ALL_GRAMMAR_EXERCISES.length, 'exercices de grammaire'],
-    [BUILTIN_CARDS.length, 'cartes de vocabulaire'],
-    [PRONUNCIATION.length + SCENARIOS.length, 'activités orales'],
-    [GAMES.length, 'jeux'],
+    [CURRICULUM.length, t('niveaux, de A1 à C2', 'Niveaus, von A1 bis C2')],
+    [ALL_LESSONS.length, t('leçons dans le parcours', 'Lektionen im Lernpfad')],
+    [ALL_GRAMMAR_EXERCISES.length, t('exercices de grammaire', 'Grammatikübungen')],
+    [BUILTIN_CARDS.length, t('cartes de vocabulaire', 'Wortschatzkarten')],
+    [PRONUNCIATION.length + SCENARIOS.length, t('activités orales', 'Sprechübungen')],
+    [GAMES.length, t('jeux', 'Spiele')],
   ];
   return (
     <div className="about">
-      {/* ---------- En-tête ---------- */}
       <section className="hero">
         <div className="hero-text">
-          <h1>L’allemand de A1 à C2, une leçon à la fois.</h1>
+          <h1>{t('L’allemand de A1 à C2, une leçon à la fois.', 'Deutsch von A1 bis C2, eine Lektion nach der anderen.')}</h1>
           <p className="lead">
-            Kléos est une application pour progresser en allemand comme dans un jeu : un parcours guidé, de la grammaire expliquée en français, du vocabulaire
-            qui reste, de l’oral et des lectures du cours. Quelques minutes par jour suffisent.
+            {t(
+              'Kléos est une application pour progresser en allemand comme dans un jeu : un parcours guidé, de la grammaire bien expliquée, du vocabulaire qui reste, de l’oral et des lectures du cours. Quelques minutes par jour suffisent.',
+              'Kléos ist eine App, mit der du Deutsch wie in einem Spiel lernst: ein geführter Lernpfad, gut erklärte Grammatik, Wortschatz, der bleibt, Sprechen und die Schullektüre. Ein paar Minuten pro Tag genügen.',
+            )}
           </p>
           {cta}
         </div>
@@ -54,7 +56,6 @@ function AboutContent({ cta }: { cta?: React.ReactNode }) {
         </div>
       </section>
 
-      {/* ---------- Chiffres ---------- */}
       <section className="numbers">
         {numbers.map(([n, l]) => (
           <div key={l as string} className="number">
@@ -64,19 +65,17 @@ function AboutContent({ cta }: { cta?: React.ReactNode }) {
         ))}
       </section>
 
-      {/* ---------- Comment ça marche ---------- */}
       <section className="about-section">
-        <h2>Comment ça marche</h2>
+        <h2>{t('Comment ça marche', 'So funktioniert es')}</h2>
         <div className="steps">
-          <div className="step"><span className="n">1</span><h3>Test de niveau</h3><p>Une dizaine de questions adaptatives mesurent ton niveau et ouvrent le parcours au bon endroit.</p></div>
-          <div className="step"><span className="n">2</span><h3>Une leçon par jour</h3><p>Des leçons de 3 à 5 minutes : grammaire, vocabulaire, oral ou jeu. Les questions ratées reviennent à la fin.</p></div>
-          <div className="step"><span className="n">3</span><h3>Révisions automatiques</h3><p>Les cartes et les erreurs reviennent au bon moment. Un test chaque semaine mesure ta progression.</p></div>
+          <div className="step"><span className="n">1</span><h3>{t('Test de niveau', 'Einstufungstest')}</h3><p>{t('Une dizaine de questions adaptatives mesurent ton niveau et ouvrent le parcours au bon endroit.', 'Etwa zehn adaptive Fragen messen dein Niveau und öffnen den Lernpfad an der richtigen Stelle.')}</p></div>
+          <div className="step"><span className="n">2</span><h3>{t('Une leçon par jour', 'Eine Lektion pro Tag')}</h3><p>{t('Des leçons de 3 à 5 minutes : grammaire, vocabulaire, oral ou jeu. Les questions ratées reviennent à la fin.', 'Lektionen von 3 bis 5 Minuten: Grammatik, Wortschatz, Sprechen oder Spiel. Falsch beantwortete Fragen kommen am Ende wieder.')}</p></div>
+          <div className="step"><span className="n">3</span><h3>{t('Révisions automatiques', 'Automatische Wiederholung')}</h3><p>{t('Les cartes et les erreurs reviennent au bon moment. Un test chaque semaine mesure ta progression.', 'Karten und Fehler kommen im richtigen Moment wieder. Ein Wochentest misst deinen Fortschritt.')}</p></div>
         </div>
       </section>
 
-      {/* ---------- Fonctionnalités ---------- */}
       <section className="about-section">
-        <h2>Tout ce qu’il faut pour progresser</h2>
+        <h2>{t('Tout ce qu’il faut pour progresser', 'Alles, was du zum Lernen brauchst')}</h2>
         <div className="grid grid-2">
           {FEATURES.map((f) => (
             <div key={f.title} className="card feature" style={{ borderColor: f.color }}>
@@ -92,26 +91,30 @@ function AboutContent({ cta }: { cta?: React.ReactNode }) {
         </div>
       </section>
 
-      {/* ---------- Le projet ---------- */}
       <section className="about-section card raised">
-        <h2>Le projet</h2>
+        <h2>{t('Le projet', 'Das Projekt')}</h2>
         <p>
-          Kléos est né d’un besoin concret : un élève de gymnase francophone en Suisse, au niveau B1–B2, qui voulait viser le C1. Les points travaillés en priorité
-          viennent de vraies évaluations : <strong>catégories de connecteurs</strong>, <strong>HS-HS / HS-NS</strong>, transformation <strong>Nomengruppe ↔ Nebensatz</strong>,{' '}
-          <strong>ordre des mots</strong>, <strong>déclinaison des adjectifs</strong>, <strong>vocabulaire d’analyse littéraire</strong>.
+          {t(
+            'Kléos est né d’un besoin concret : un élève de gymnase francophone en Suisse, au niveau B1–B2, qui voulait viser le C1. Les points travaillés en priorité viennent de vraies évaluations : ',
+            'Kléos entstand aus einem konkreten Bedürfnis: ein französischsprachiger Gymnasiast in der Schweiz auf Niveau B1–B2, der C1 erreichen wollte. Die Schwerpunkte stammen aus echten Prüfungen: ',
+          )}
+          <strong>{t('catégories de connecteurs', 'Kategorien der Konnektoren')}</strong>, <strong>HS-HS / HS-NS</strong>, <strong>Nomengruppe ↔ Nebensatz</strong>,{' '}
+          <strong>{t('ordre des mots', 'Wortstellung')}</strong>, <strong>{t('déclinaison des adjectifs', 'Adjektivdeklination')}</strong>, <strong>{t('vocabulaire d’analyse littéraire', 'Wortschatz der Literaturanalyse')}</strong>.
         </p>
         <p>
-          Le nom vient du grec ancien <em>κλέος</em> (kléos), « la renommée » : celle qu’on gagne par ses efforts. Les explications sont en français, les exercices en
-          allemand ; l’orthographe suisse (<em>ss</em> au lieu de <em>ß</em>) est acceptée partout.
+          {t('Le nom vient du grec ancien ', 'Der Name kommt vom altgriechischen ')}<em>κλέος</em>
+          {t(
+            ' (kléos), « la renommée » : celle qu’on gagne par ses efforts. Les explications existent en allemand et en français (réglable), l’orthographe suisse (ss au lieu de ß) est acceptée partout.',
+            ' (kléos), „der Ruhm“: der Ruhm, den man sich durch Anstrengung verdient. Die Erklärungen gibt es auf Deutsch und auf Französisch (einstellbar); die Schweizer Rechtschreibung (ss statt ß) wird überall akzeptiert.',
+          )}
         </p>
         <p className="muted" style={{ margin: 0 }}>
-          {TOPICS.length} fiches de grammaire, rédigées dans des fichiers simples : le contenu s’enrichit au fil des lectures et des évaluations.
+          {TOPICS.length} {t('fiches de grammaire, rédigées dans des fichiers simples : le contenu s’enrichit au fil des lectures et des évaluations.', 'Grammatikeinheiten in einfachen Dateien: Der Inhalt wächst mit jeder Lektüre und jeder Prüfung.')}
         </p>
       </section>
 
-      {/* ---------- FAQ ---------- */}
       <section className="about-section">
-        <h2>Questions fréquentes</h2>
+        <h2>{t('Questions fréquentes', 'Häufige Fragen')}</h2>
         <div className="card">
           {FAQ.map(([q, a], i) => (
             <div key={q} className="faq">
@@ -134,18 +137,21 @@ function AboutContent({ cta }: { cta?: React.ReactNode }) {
 export function Landing({ onStart }: { onStart: (mode: 'login' | 'register') => void }) {
   const cta = (
     <div className="cta">
-      <button className="btn primary lg" onClick={() => onStart('register')}>Commencer</button>
-      <button className="btn lg" onClick={() => onStart('login')}>J’ai déjà un compte</button>
+      <button className="btn primary lg" onClick={() => onStart('register')}>{t('Commencer', 'Loslegen')}</button>
+      <button className="btn lg" onClick={() => onStart('login')}>{t('J’ai déjà un compte', 'Ich habe schon ein Konto')}</button>
     </div>
   );
   return (
     <div className="landing">
       <header className="landing-top">
         <span className="brand" style={{ padding: 0, fontSize: '1.4rem' }}><img src="./icon.svg" alt="" /> kléos</span>
-        <button className="btn small" onClick={() => onStart('login')}>Se connecter</button>
+        <span className="row" style={{ gap: 8 }}>
+          <button className="btn small ghost" onClick={() => setLang(lang() === 'de' ? 'fr' : 'de')} title={t('Deutsche Version', 'Version française')}>{lang() === 'de' ? '🇫🇷 FR' : '🇩🇪 DE'}</button>
+          <button className="btn small" onClick={() => onStart('login')}>{t('Se connecter', 'Anmelden')}</button>
+        </span>
       </header>
       <AboutContent cta={cta} />
-      <footer className="landing-foot muted">Kléos · un projet d’élève pour apprendre l’allemand · sans publicité</footer>
+      <footer className="landing-foot muted">{t('Kléos · un projet d’élève pour apprendre l’allemand · sans publicité', 'Kléos · ein Schülerprojekt zum Deutschlernen · ohne Werbung')}</footer>
     </div>
   );
 }
@@ -154,7 +160,7 @@ export function Landing({ onStart }: { onStart: (mode: 'login' | 'register') => 
 export function AboutPage() {
   return (
     <div>
-      <AboutContent cta={<div className="cta"><a className="btn primary lg" href="#/">Continuer mon parcours</a></div>} />
+      <AboutContent cta={<div className="cta"><a className="btn primary lg" href="#/">{t('Continuer mon parcours', 'Weiter im Lernpfad')}</a></div>} />
     </div>
   );
 }

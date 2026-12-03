@@ -14,6 +14,7 @@ import type {
 } from './types';
 import { DEFAULT_SETTINGS } from './types';
 import { errorMissed, errorSucceeded } from './srs';
+import { t } from './i18n';
 
 interface KleosDB extends DBSchema {
   answers: { key: number; value: AnswerLog; indexes: { ts: number; topic: string } };
@@ -269,7 +270,7 @@ export async function exportAll(): Promise<string> {
 
 export async function importAll(json: string) {
   const data = JSON.parse(json);
-  if (data?.app !== 'kleos') throw new Error("Ce fichier n'est pas une sauvegarde Kléos.");
+  if (data?.app !== 'kleos') throw new Error(t('Ce fichier n’est pas une sauvegarde Kléos.', 'Diese Datei ist keine Kléos-Sicherung.'));
   const d = await db();
   const tx = d.transaction([...STORES], 'readwrite');
   for (const s of STORES) {

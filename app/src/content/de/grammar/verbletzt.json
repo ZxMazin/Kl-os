@@ -1,0 +1,29 @@
+{
+  "title": "Verbendstellung im Nebensatz",
+  "summary": "…, weil er das Reich nicht retten will. / …, dass er gekommen ist.",
+  "rule": [
+    {"p": "In einem **Nebensatz** (eingeleitet durch eine Subjunktion — weil, dass, obwohl, wenn, als … — oder ein Relativpronomen) steht das **konjugierte Verb ganz am Ende**. Ein Nebensatz wird immer durch ein **Komma** abgetrennt."},
+    {"table": {"head": ["Hauptsatz", "Subjunktion", "Mittelfeld", "Ende: konjugiertes Verb zuletzt"], "rows": [
+      ["Er bleibt zu Hause,", "weil", "er", "krank **ist**."],
+      ["Er bleibt zu Hause,", "weil", "er krank", "gewesen **ist**."],
+      ["Er bleibt zu Hause,", "weil", "er das Reich nicht", "retten **will**."],
+      ["Ich glaube,", "dass", "er morgen", "an**kommt**. (Partikel wieder verbunden)"]
+    ]}},
+    {"tip": "Ausnahme: Mit **Ersatzinfinitiv** (Perfekt eines Modalverbs) steht das Hilfsverb **davor**: …, weil er nicht **hat** kommen können."},
+    {"h": "Indirekte Fragen"},
+    {"p": "Indirekte Fragen folgen derselben Regel: Ich weiß nicht, **ob** er kommt. / Sag mir, **warum** der Kaiser nichts **tut**."},
+    {"ex": ["Romulus erklärt, dass er Roms Richter **sein will**.", "Man versteht erst am Ende, warum der Kaiser so passiv **gewesen ist**."]}
+  ],
+  "ex": {
+    "vl-01": {"why": "dass → konjugiertes Verb (züchtet) am Ende."},
+    "vl-02": {"why": "obwohl → Verb am Ende."},
+    "vl-03": {"why": "weil → konjugiertes Verb (muss) am Ende, nach dem Infinitiv."},
+    "vl-04": {"why": "Im Nebensatz verbindet sich die Partikel wieder mit dem Verb: ankommt, am Ende."},
+    "vl-05": {"task": "Verbinde mit „weil“.", "why": "weil + Verb am Ende."},
+    "vl-06": {"task": "Verbinde mit „dass“.", "why": "Im Perfekt: Partizip II, dann das Hilfsverb ganz am Ende."},
+    "vl-07": {"task": "Bilde eine indirekte Frage: „Niemand versteht, …“.", "why": "Indirekte Frage = Nebensatz: konjugiertes Verb am Ende."},
+    "vl-08": {"q": "Ich weiß nicht, ___ er morgen ___ (kommen – Präsens).", "why": "Indirekte Ja/Nein-Frage → ob; Verb am Ende."},
+    "vl-09": {"why": "Ersatzinfinitiv: Das Hilfsverb (hat) steht vor retten wollen."},
+    "vl-10": {"why": "Irreale Vergangenheit in beiden Teilsätzen: wenn er gewollt hätte."}
+  }
+}

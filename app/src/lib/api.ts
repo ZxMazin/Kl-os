@@ -1,4 +1,5 @@
 // Client de l'API PHP (dossier api/ sur Hostinger).
+import { lang, t } from './i18n';
 export interface User {
   id: number;
   username: string;
@@ -47,7 +48,7 @@ export function saveAuth(a: AuthState | null) {
 export async function api<T = any>(route: string, opts: { method?: string; body?: unknown; query?: Record<string, string> } = {}): Promise<T> {
   const auth = loadAuth();
   const q = opts.query ? '&' + new URLSearchParams(opts.query).toString() : '';
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kleos-Lang': lang() };
   if (auth) {
     headers.Authorization = `Bearer ${auth.token}`;
     headers['X-Kleos-Token'] = auth.token;
@@ -61,7 +62,7 @@ export async function api<T = any>(route: string, opts: { method?: string; body?
       cache: 'no-store',
     });
   } catch {
-    throw new ApiError(0, 'Serveur injoignable. Vérifie ta connexion.');
+    throw new ApiError(0, t('Serveur injoignable. Vérifie ta connexion.', 'Server nicht erreichbar. Prüfe deine Verbindung.'));
   }
   const text = await res.text();
   let data: any = null;
@@ -69,9 +70,9 @@ export async function api<T = any>(route: string, opts: { method?: string; body?
     data = text ? JSON.parse(text) : null;
   } catch {
     // Réponse non JSON : l'API n'est pas installée (ex. serveur de développement sans PHP)
-    throw new ApiError(res.status || 503, 'Le serveur de comptes n’est pas disponible ici.');
+    throw new ApiError(res.status || 503, t('Le serveur de comptes n’est pas disponible ici.', 'Der Kontoserver ist hier nicht verfügbar.'));
   }
-  if (!res.ok) throw new ApiError(res.status, data?.error ?? 'Erreur du serveur.');
+  if (!res.ok) throw new ApiError(res.status, data?.error ?? t('Erreur du serveur.', 'Serverfehler.'));
   return data as T;
 }
 

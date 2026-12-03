@@ -8,9 +8,10 @@ import { ERROR_TARGET } from '../lib/srs';
 import { Session, type SessionItem } from '../components/Session';
 import { Rich } from '../components/Rich';
 import { ruleHref } from './Grammar';
+import { t } from '../lib/i18n';
 
 export function topicName(id: string) {
-  return TOPIC_BY_ID.get(id)?.title ?? DECK_BY_ID.get(id)?.title ?? (id === 'perso' ? 'Mes mots' : id);
+  return TOPIC_BY_ID.get(id)?.title ?? DECK_BY_ID.get(id)?.title ?? (id === 'perso' ? t('Mes mots', 'Meine Wörter') : id);
 }
 
 export function dueErrors(errors: ErrorEntry[], now = Date.now()) {
@@ -31,22 +32,22 @@ export function ErrorsPage({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head">
-        <h1>Carnet d’erreurs</h1>
-        <p>Chaque erreur revient après 1, 3 puis 7 jours. Elle est acquise après {ERROR_TARGET} réussites de suite.</p>
+        <h1>{t('Carnet d’erreurs', 'Fehlerheft')}</h1>
+        <p>{t('Chaque erreur revient après 1, 3 puis 7 jours. Elle est acquise après', 'Jeder Fehler kommt nach 1, 3 und 7 Tagen wieder. Er gilt als gelernt nach')} {ERROR_TARGET} {t('réussites de suite.', 'richtigen Antworten in Folge.')}</p>
       </div>
       <div className="card">
         <div className="row between">
           <div className="row" style={{ gap: 28 }}>
-            <div className="stat"><span className="v">{due.length}</span><span className="l">à revoir aujourd’hui</span></div>
-            <div className="stat"><span className="v">{active.length}</span><span className="l">en cours</span></div>
-            <div className="stat"><span className="v">{mastered.length}</span><span className="l">acquises</span></div>
+            <div className="stat"><span className="v">{due.length}</span><span className="l">{t('à revoir aujourd’hui', 'heute fällig')}</span></div>
+            <div className="stat"><span className="v">{active.length}</span><span className="l">{t('en cours', 'offen')}</span></div>
+            <div className="stat"><span className="v">{mastered.length}</span><span className="l">{t('acquises', 'gelernt')}</span></div>
           </div>
           <div className="row">
             <a className={`btn ${due.length ? 'primary' : ''}`} href="#/erreurs/revision">
-              Réviser {due.length ? `(${due.length})` : ''}
+              {t('Réviser', 'Wiederholen')} {due.length ? `(${due.length})` : ''}
             </a>
             {!due.length && active.length > 0 && (
-              <a className="btn" href="#/erreurs/revision/tout">Réviser tout maintenant</a>
+              <a className="btn" href="#/erreurs/revision/tout">{t('Réviser tout maintenant', 'Jetzt alles wiederholen')}</a>
             )}
           </div>
         </div>
@@ -54,14 +55,14 @@ export function ErrorsPage({ store }: { store: Store }) {
 
       {byTopic.length > 0 && (
         <div className="section">
-          <h2>Où se trouvent tes erreurs</h2>
+          <h2>{t('Où se trouvent tes erreurs', 'Wo deine Fehler liegen')}</h2>
           <div className="card">
             <div className="list">
-              {byTopic.slice(0, 8).map(([t, n]) => (
-                <div className="list-item" key={t}>
-                  <div className="grow">{topicName(t)}</div>
+              {byTopic.slice(0, 8).map(([tp, n]) => (
+                <div className="list-item" key={tp}>
+                  <div className="grow">{topicName(tp)}</div>
                   <span className="badge bad">{n}</span>
-                  {TOPIC_BY_ID.has(t) && <a className="btn small" href={ruleHref(t)}>Fiche</a>}
+                  {TOPIC_BY_ID.has(tp) && <a className="btn small" href={ruleHref(tp)}>{t('Fiche', 'Regel')}</a>}
                 </div>
               ))}
             </div>
@@ -70,10 +71,10 @@ export function ErrorsPage({ store }: { store: Store }) {
       )}
 
       <div className="section">
-        <h2>Erreurs en cours</h2>
+        <h2>{t('Erreurs en cours', 'Offene Fehler')}</h2>
         <div className="card">
           {active.length === 0 ? (
-            <div className="empty">Aucune erreur en attente. Bravo — ou alors, il est temps de faire des exercices !</div>
+            <div className="empty">{t('Aucune erreur en attente. Bravo — ou alors, il est temps de faire des exercices !', 'Keine offenen Fehler. Bravo — oder Zeit für ein paar Übungen!')}</div>
           ) : (
             <div className="list">
               {active.map((e) => <ErrorRow key={e.exId} e={e} />)}
@@ -85,7 +86,7 @@ export function ErrorsPage({ store }: { store: Store }) {
       {mastered.length > 0 && (
         <div className="section">
           <button className="btn ghost" onClick={() => setShowMastered((s) => !s)}>
-            {showMastered ? '▾' : '▸'} Erreurs acquises ({mastered.length})
+            {showMastered ? '▾' : '▸'} {t('Erreurs acquises', 'Gelernte Fehler')} ({mastered.length})
           </button>
           {showMastered && (
             <div className="card">
@@ -110,14 +111,14 @@ function ErrorRow({ e }: { e: ErrorEntry }) {
       </div>
       <div style={{ textAlign: 'right', minWidth: 90 }}>
         {e.mastered ? (
-          <span className="badge ok">acquise</span>
+          <span className="badge ok">{t('acquise', 'gelernt')}</span>
         ) : (
           <>
             <div className="badge">{'●'.repeat(e.streak)}{'○'.repeat(ERROR_TARGET - e.streak)}</div>
-            <div className="sub">{days <= 0 ? 'à revoir' : `dans ${days} j`}</div>
+            <div className="sub">{days <= 0 ? t('à revoir', 'fällig') : t(`dans ${days} j`, `in ${days} T.`)}</div>
           </>
         )}
-        <button className="btn small ghost danger" title="Retirer du carnet" onClick={() => deleteError(e.exId)}>✕</button>
+        <button className="btn small ghost danger" title={t('Retirer du carnet', 'Aus dem Heft entfernen')} onClick={() => deleteError(e.exId)}>✕</button>
       </div>
     </div>
   );
@@ -137,17 +138,17 @@ export function ErrorReview({ store, all }: { store: Store; all?: boolean }) {
     }));
     // on fige la série au chargement
   }, [store.loaded, seed]);
-  if (!store.loaded) return <div className="empty">Chargement…</div>;
+  if (!store.loaded) return <div className="empty">{t('Chargement…', 'Wird geladen …')}</div>;
   return (
     <div>
-      <a className="back" href="#/erreurs">← Carnet d’erreurs</a>
+      <a className="back" href="#/erreurs">← {t('Carnet d’erreurs', 'Fehlerheft')}</a>
       <div className="page-head">
-        <h1>Révision des erreurs</h1>
-        <p>Réussis chaque erreur {ERROR_TARGET} fois, à quelques jours d’intervalle, pour l’effacer.</p>
+        <h1>{t('Révision des erreurs', 'Fehler wiederholen')}</h1>
+        <p>{t('Réussis chaque erreur', 'Beantworte jeden Fehler')} {ERROR_TARGET} {t('fois, à quelques jours d’intervalle, pour l’effacer.', 'Mal richtig, mit ein paar Tagen Abstand, um ihn zu löschen.')}</p>
       </div>
       {items.length === 0 ? (
         <div className="card empty">
-          Rien à réviser aujourd’hui. <a href="#/erreurs">Retour au carnet</a>
+          {t('Rien à réviser aujourd’hui.', 'Heute gibt es nichts zu wiederholen.')} <a href="#/erreurs">{t('Retour au carnet', 'Zurück zum Fehlerheft')}</a>
         </div>
       ) : (
         <Session
@@ -155,8 +156,8 @@ export function ErrorReview({ store, all }: { store: Store; all?: boolean }) {
           items={items}
           actions={
             <>
-              <button className="btn" onClick={() => setSeed((s) => s + 1)}>Encore</button>
-              <a className="btn primary" href="#/erreurs">Retour au carnet</a>
+              <button className="btn" onClick={() => setSeed((s) => s + 1)}>{t('Encore', 'Nochmal')}</button>
+              <a className="btn primary" href="#/erreurs">{t('Retour au carnet', 'Zurück zum Fehlerheft')}</a>
             </>
           }
         />

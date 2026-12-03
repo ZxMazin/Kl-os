@@ -8,6 +8,7 @@ import { Session, type SessionItem, type SessionResult } from '../components/Ses
 import { topicName } from './Errors';
 import { ruleHref } from './Grammar';
 import { TOPIC_BY_ID } from '../lib/content';
+import { dateFmt, t } from '../lib/i18n';
 
 export function nextTestDue(tests: TestResult[]): number {
   if (!tests.length) return 0;
@@ -22,13 +23,13 @@ export function TestPage({ store }: { store: Store }) {
   const items = useMemo<SessionItem[]>(() => {
     if (!started) return [];
     const scores = topicScores(store.answers);
-    return buildWeeklyTest(scores, isFirst, store.cards).map((t) => ({
-      ex: t.ex,
-      topic: t.topic,
-      level: t.ex.level,
+    return buildWeeklyTest(scores, isFirst, store.cards).map((x) => ({
+      ex: x.ex,
+      topic: x.topic,
+      level: x.ex.level,
       source: 'test' as const,
-      label: t.kind === 'grammar' ? 'Grammaire' : 'Vocabulaire',
-      ruleHref: TOPIC_BY_ID.has(t.topic) ? ruleHref(t.topic) : undefined,
+      label: x.kind === 'grammar' ? t('Grammaire', 'Grammatik') : t('Vocabulaire', 'Wortschatz'),
+      ruleHref: TOPIC_BY_ID.has(x.topic) ? ruleHref(x.topic) : undefined,
     }));
   }, [started]);
 
@@ -64,45 +65,45 @@ export function TestPage({ store }: { store: Store }) {
     return (
       <div>
         <div className="page-head">
-          <h1>Test de la semaine</h1>
+          <h1>{t('Test de la semaine', 'Wochentest')}</h1>
           <p>
-            {TEST_SIZE.grammar + TEST_SIZE.vocab} questions ({TEST_SIZE.grammar} de grammaire, {TEST_SIZE.vocab} de vocabulaire), environ 10 minutes.
+            {TEST_SIZE.grammar + TEST_SIZE.vocab} {t('questions', 'Fragen')} ({TEST_SIZE.grammar} {t('de grammaire', 'Grammatik')}, {TEST_SIZE.vocab} {t('de vocabulaire', 'Wortschatz')}), {t('environ 10 minutes.', 'etwa 10 Minuten.')}
           </p>
         </div>
         <div className="card">
           {isFirst ? (
             <>
-              <h2>Premier test diagnostic</h2>
-              <p>Il porte sur les points faibles relevés dans tes deux dernières évaluations :</p>
+              <h2>{t('Premier test diagnostic', 'Erster Diagnosetest')}</h2>
+              <p>{t('Il porte sur les points faibles relevés dans tes deux dernières évaluations :', 'Er behandelt die Schwächen aus deinen letzten beiden Prüfungen:')}</p>
               <ul>
-                {FIRST_TEST_TOPICS.map((t) => <li key={t}>{topicName(t)}</li>)}
-                <li>Vocabulaire soutenu, termes d’analyse et connecteurs</li>
+                {FIRST_TEST_TOPICS.map((x) => <li key={x}>{topicName(x)}</li>)}
+                <li>{t('Vocabulaire soutenu, termes d’analyse et connecteurs', 'Gehobener Wortschatz, Analysebegriffe und Konnektoren')}</li>
               </ul>
             </>
           ) : (
             <>
               <p>
-                Dernier test : <strong>{Math.round((last?.score ?? 0) * 100)} %</strong>
-                {last ? ` le ${new Date(last.ts).toLocaleDateString('fr-CH')}` : ''} · niveau estimé {last?.estimate}.
+                {t('Dernier test', 'Letzter Test')}: <strong>{Math.round((last?.score ?? 0) * 100)} %</strong>
+                {last ? ` ${t('le', 'am')} ${dateFmt(last.ts)}` : ''} · {t('niveau estimé', 'geschätztes Niveau')} {last?.estimate}.
               </p>
               <p className="muted">
-                Les questions sont tirées en priorité dans les fiches où ton score est le plus bas.
-                {daysLeft > 0 ? ` Prochain test conseillé dans ${daysLeft} jour${daysLeft > 1 ? 's' : ''} — tu peux quand même le faire maintenant.` : ''}
+                {t('Les questions sont tirées en priorité dans les fiches où ton score est le plus bas.', 'Die Fragen kommen vor allem aus den Themen, in denen dein Wert am tiefsten ist.')}
+                {daysLeft > 0 ? t(` Prochain test conseillé dans ${daysLeft} jour${daysLeft > 1 ? 's' : ''} — tu peux quand même le faire maintenant.`, ` Nächster Test empfohlen in ${daysLeft} Tag${daysLeft > 1 ? 'en' : ''} — du kannst ihn aber auch jetzt schon machen.`) : ''}
               </p>
             </>
           )}
-          <button className="btn primary" onClick={() => setStarted(true)}>Commencer le test</button>
+          <button className="btn primary" onClick={() => setStarted(true)}>{t('Commencer le test', 'Test starten')}</button>
         </div>
         {store.tests.length > 0 && (
           <div className="section">
-            <h2>Historique</h2>
+            <h2>{t('Historique', 'Verlauf')}</h2>
             <div className="card">
               <div className="list">
-                {[...store.tests].reverse().map((t) => (
-                  <div className="list-item" key={t.id}>
-                    <div className="grow">{new Date(t.ts).toLocaleDateString('fr-CH')}</div>
-                    <span className="badge lvl">{t.estimate}</span>
-                    <strong>{Math.round(t.score * 100)} %</strong>
+                {[...store.tests].reverse().map((x) => (
+                  <div className="list-item" key={x.id}>
+                    <div className="grow">{dateFmt(x.ts)}</div>
+                    <span className="badge lvl">{x.estimate}</span>
+                    <strong>{Math.round(x.score * 100)} %</strong>
                   </div>
                 ))}
               </div>
@@ -116,8 +117,8 @@ export function TestPage({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head">
-        <h1>Test de la semaine</h1>
-        <p>La correction s’affiche après chaque question. Les erreurs vont dans ton carnet.</p>
+        <h1>{t('Test de la semaine', 'Wochentest')}</h1>
+        <p>{t('La correction s’affiche après chaque question. Les erreurs vont dans ton carnet.', 'Die Korrektur erscheint nach jeder Frage. Fehler kommen in dein Fehlerheft.')}</p>
       </div>
       <Session
         items={items}
@@ -125,15 +126,15 @@ export function TestPage({ store }: { store: Store }) {
         summaryExtra={() =>
           saved && (
             <div style={{ marginTop: 14 }}>
-              <p>Niveau estimé : <span className="badge lvl">{saved.estimate}</span></p>
-              <h3>Par thème</h3>
+              <p>{t('Niveau estimé', 'Geschätztes Niveau')}: <span className="badge lvl">{saved.estimate}</span></p>
+              <h3>{t('Par thème', 'Nach Thema')}</h3>
               <div className="list">
                 {Object.entries(saved.byTopic)
                   .sort((a, b) => rate(a[1]) - rate(b[1]))
-                  .map(([t, v]) => (
-                    <div className="list-item" key={t}>
+                  .map(([tp, v]) => (
+                    <div className="list-item" key={tp}>
                       <div className="grow">
-                        {TOPIC_BY_ID.has(t) ? <a href={ruleHref(t)}>{topicName(t)}</a> : topicName(t)}
+                        {TOPIC_BY_ID.has(tp) ? <a href={ruleHref(tp)}>{topicName(tp)}</a> : topicName(tp)}
                       </div>
                       <span className={`badge ${rate(v) >= 0.8 ? 'ok' : rate(v) < 0.5 ? 'bad' : ''}`}>{v.ok}/{v.n}</span>
                     </div>
@@ -144,8 +145,8 @@ export function TestPage({ store }: { store: Store }) {
         }
         actions={
           <>
-            <a className="btn primary" href="#/progres">Voir ma progression</a>
-            <a className="btn" href="#/erreurs/revision">Réviser mes erreurs</a>
+            <a className="btn primary" href="#/progres">{t('Voir ma progression', 'Meinen Fortschritt ansehen')}</a>
+            <a className="btn" href="#/erreurs/revision">{t('Réviser mes erreurs', 'Meine Fehler wiederholen')}</a>
           </>
         }
       />

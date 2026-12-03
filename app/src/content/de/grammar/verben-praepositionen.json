@@ -1,0 +1,40 @@
+{
+  "title": "Verben mit Präposition",
+  "summary": "warten auf + Akk., sich erinnern an + Akk., denken an, darauf / worauf.",
+  "rule": [
+    {"p": "Viele Verben haben eine **feste Präposition** mit einem **festen Kasus**. Lerne sie immer zusammen: **warten auf + Akk.**"},
+    {"table": {"head": ["Verb", "Präp. + Kasus", "Beispiel"], "rows": [
+      ["warten", "auf + Akk.", "Ich warte auf den Bus."],
+      ["sich erinnern", "an + Akk.", "Er erinnert sich an seine Kindheit."],
+      ["denken", "an + Akk.", "Romulus denkt nur an seine Hühner."],
+      ["sich interessieren", "für + Akk.", "Sie interessiert sich für Politik."],
+      ["sich freuen", "auf + Akk. (Zukunft) / über + Akk. (Gegenwart)", "Ich freue mich auf die Ferien / über das Geschenk."],
+      ["teilnehmen", "an + Dat.", "Er nimmt an der Sitzung teil."],
+      ["abhängen", "von + Dat.", "Das hängt vom Wetter ab."],
+      ["sich fürchten", "vor + Dat.", "Der Hof fürchtet sich vor den Germanen."],
+      ["bestehen", "aus + Dat. / auf + Dat.", "Das Stück besteht aus vier Akten. / Er besteht auf seiner Meinung."],
+      ["sich beschäftigen", "mit + Dat.", "Der Kaiser beschäftigt sich mit Hühnerzucht."],
+      ["zweifeln", "an + Dat.", "Niemand zweifelt an seiner Schuld."],
+      ["sich verlassen", "auf + Akk.", "Man kann sich auf ihn verlassen."],
+      ["leiden", "an + Dat. / unter + Dat.", "Er leidet an einer Krankheit / unter der Situation."],
+      ["sich handeln", "um + Akk.", "Es handelt sich um eine Komödie."]
+    ]}},
+    {"h": "da- / wo- + Präposition"},
+    {"p": "Für eine **Sache** oder eine Idee: **da(r)** + Präposition (darauf, daran, damit), in der Frage **wo(r)** + Präposition (worauf, woran). Für eine **Person**: Präposition + Pronomen (auf ihn, an sie), Frage: Präposition + wen/wem (auf wen?)."},
+    {"ex": ["Woran denkst du? — Ich denke an die Prüfung. → Ich denke daran.", "An wen denkst du? — An meine Schwester. → Ich denke an sie.", "Ich freue mich darauf, dich zu sehen. (darauf kündigt den Nebensatz an)"]}
+  ],
+  "ex": {
+    "vp-01": {"why": "warten auf + Akk. → auf den Zug."},
+    "vp-02": {"why": "sich erinnern an + Akk."},
+    "vp-03": {"why": "sich interessieren für + Akk."},
+    "vp-04": {"why": "handeln von + Dat. (Thema eines Textes). Aber: es handelt sich um + Akk."},
+    "vp-05": {"why": "sich fürchten vor + Dat. → vor den Germanen (Dat. Pl.)."},
+    "vp-06": {"why": "Sache → woran? / daran."},
+    "vp-07": {"why": "Person → auf wen? / auf ihn (nicht „darauf“)."},
+    "vp-08": {"task": "Ersetze „an die Zukunft“ durch da- + Präposition.", "why": "Sache → daran."},
+    "vp-09": {"why": "Etwas Zukünftiges → sich freuen auf. sich freuen über = über etwas, das schon da ist."},
+    "vp-10": {"why": "abhängen von + Dat."},
+    "vp-11": {"task": "Formuliere mit „darauf, dass …“ um.", "why": "Das Korrelat darauf kündigt den Nebensatz an (dass … / zu + Inf.)."},
+    "vp-12": {"why": "zweifeln an + Dat.; leiden unter + Dat. (unter einer Situation leiden)."}
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "genre": "Novellistische Studie (Novelle)",
+  "intro": [
+    {"p": "**Gerhart Hauptmann** (1862–1946, Nobelpreis für Literatur 1912) veröffentlicht *Bahnwärter Thiel* 1888 mit dem Untertitel **„novellistische Studie“**. Der Text gehört zu den Gründungswerken des deutschen **Naturalismus**: die Geschichte eines Bahnwärters in der Mark Brandenburg, hin- und hergerissen zwischen der Erinnerung an seine erste Frau und der Herrschaft der zweiten, die in Wahnsinn und Mord endet."},
+    {"table": {"head": ["Überblick", ""], "rows": [
+      ["Autor", "Gerhart Hauptmann (1862–1946)"],
+      ["Erscheinung", "1888"],
+      ["Gattung", "Novelle („novellistische Studie“), 3 Kapitel"],
+      ["Epoche", "Naturalismus (mit symbolistischen Elementen: Visionen, Farben)"],
+      ["Ort", "der Kiefernwald der Mark Brandenburg entlang einer Bahnstrecke; die Kirche von Neu-Zittau"],
+      ["Erzähler", "Er-Erzähler, oft nah an Thiels Wahrnehmung"]
+    ]}},
+    {"ex": ["Textanfang: „Allsonntäglich saß der Bahnwärter Thiel in der Kirche zu Neu-Zittau, ausgenommen die Tage, an denen er Dienst hatte oder krank war und zu Bett lag.“"]}
+  ],
+  "chapters": [
+    {"title": "Kapitel 1 — Zwei Frauen", "blocks": [
+      {"p": "Thiel ist seit Jahren **Bahnwärter**; ein frommer, zuverlässiger und schweigsamer Mann, der jeden Sonntag in die Kirche geht. Seine erste Frau, die zarte **Minna**, **stirbt bei der Geburt** ihres Sohnes **Tobias**."},
+      {"p": "Damit das Kind eine Mutter hat, heiratet Thiel bald **Lene**, eine ehemalige *Kuhmagd*: kräftig, hart und herrschsüchtig. Sie übernimmt den Haushalt — und Thiel, der ihr körperlich verfallen ist. Ein Jahr später bekommt Lene selbst ein Kind."},
+      {"p": "Thiel führt ein **Doppelleben**: Zu Hause erträgt er Lene; in seiner **Wärterbude** mitten im Wald pflegt er die **Erinnerung an Minna** (Foto, Bibel, Gesangbuch) und „spricht“ während der Nachtschichten mit der Toten. Die Bude ist ein fast heiliger Ort, an dem Lene keinen Platz hat."}
+    ]},
+    {"title": "Kapitel 2 — Der Acker", "blocks": [
+      {"p": "Lene **misshandelt Tobias**, ein schwächliches Kind, und bevorzugt ihren eigenen Sohn. Eines Tages sieht Thiel die Misshandlung, wird wütend … und **unterwirft sich** dann wieder Lene, ohne etwas zu tun: Seine *Hörigkeit* ist stärker als sein Wille."},
+      {"p": "Die Bahnverwaltung gibt Thiel einen **Acker** neben seiner Bude. Lene will ihn bebauen: Sie wird also zur Bude kommen — die beiden Welten, die Thiel getrennt hielt, berühren sich."},
+      {"p": "In der Nacht, während des Dienstes, hat Thiel eine beunruhigende **Vision** von Minna, die sich mit etwas in den Armen auf den Gleisen entfernt. Der vorbeifahrende **Zug** wird wie ein bedrohliches Ungeheuer beschrieben; Natur, Farben (**Rot**) und Lärm schaffen eine angstvolle Stimmung, die die Katastrophe ankündigt."}
+    ]},
+    {"title": "Kapitel 3 — Die Katastrophe", "blocks": [
+      {"p": "Lene bearbeitet mit den Kindern den Acker. Weil niemand aufpasst, wird **Tobias vom Schnellzug erfasst**. Er wird schwer verletzt und **stirbt**."},
+      {"p": "Thiel bricht zusammen: Schock, Halluzinationen; er macht sich Vorwürfe, das Kind nicht beschützt zu haben, und sieht in Lene die Schuldige. Visionen von Minna und Mordgedanken vermischen sich."},
+      {"p": "Am nächsten Tag findet man **Lene und das Baby ermordet**. Thiel wird **auf den Gleisen** an der Unfallstelle gefunden, die **Pudelmütze von Tobias** in den Händen. Er kommt in die **Irrenabteilung der Charité** in Berlin."}
+    ]}
+  ],
+  "characters": [
+    {"name": "Thiel", "desc": "Pflichtbewusster, frommer, schweigsamer Bahnwärter, körperlich stark, aber **innerlich abhängig**. Hin- und hergerissen zwischen geistiger Liebe zu Minna und körperlicher Anziehung zu Lene; seine Verdrängung führt zur Explosion am Ende."},
+    {"name": "Minna", "desc": "Erste Frau, **zart und sanft**, stirbt bei der Geburt. Sie steht für die geistige Liebe und die Reinheit; nach ihrem Tod bleibt sie in der Bude und in Thiels Visionen gegenwärtig."},
+    {"name": "Lene", "desc": "Zweite Frau, ehemalige Kuhmagd, **kräftig, herrschsüchtig, sinnlich**. Sie beherrscht Thiel und misshandelt Tobias. Sie verkörpert Trieb, Körperlichkeit und rohe Kraft."},
+    {"name": "Tobias", "desc": "Sohn von Thiel und Minna, **schwächliches** Kind, Opfer von Lene. Sein Tod löst Thiels Wahnsinn aus."},
+    {"name": "Lenes Baby", "desc": "Sohn von Thiel und Lene, von der Mutter bevorzugt; er wird am Ende zusammen mit ihr getötet."}
+  ],
+  "motifs": [
+    {"name": "Die Eisenbahn / der Zug", "desc": "Symbol der **modernen Technik** und einer **blinden, zerstörerischen** Kraft (der Zug wird wie ein Ungeheuer beschrieben). Er bestimmt den Rhythmus von Thiels Leben und wird zum Werkzeug des Schicksals."},
+    {"name": "Die Wärterbude", "desc": "Thiels **heiliger** Ort, Ort der Erinnerung an Minna („geweihtes Land“). Als Lene sich mit dem Acker nähert, zerbricht das Gleichgewicht."},
+    {"name": "Die Farben (rot)", "desc": "Das **Rot** (Abendsonne, Signallicht) kündigt Blut und Katastrophe an; die Farben spiegeln Thiels seelischen Zustand."},
+    {"name": "Die Natur / der Wald", "desc": "Der Kiefernwald ist mal friedlich, mal bedrohlich; die Natur nimmt an den Gefühlen teil (Gewitter, Wind)."},
+    {"name": "Die Pudelmütze", "desc": "Die braune Mütze von Tobias: Thiels letzte Verbindung zum Kind, Schlussbild seines Wahnsinns."},
+    {"name": "Doppelleben", "desc": "Zwei getrennte Welten: **Minna / die Bude / der Geist** gegen **Lene / das Haus / der Körper**. Die Novelle zeigt den Zusammenbruch dieser Trennung."}
+  ],
+  "context": [
+    {"h": "Der Naturalismus (ca. 1880–1900)"},
+    {"list": ["Die Wirklichkeit **ohne Beschönigung** zeigen, auch Armut, Krankheit und Wahnsinn.", "**Determinismus**: Der Mensch wird durch **Vererbung**, **Milieu** und **Triebe** bestimmt — Thiel entscheidet nicht frei.", "Figuren aus den **unteren Schichten**.", "**Genaue**, fast wissenschaftliche Beschreibung („Studie“); Interesse an Psychologie und Krankheit.", "Formel von Arno Holz: „Kunst = Natur − x“."]},
+    {"tip": "*Bahnwärter Thiel* geht über den reinen Naturalismus hinaus: Die **Visionen**, die **symbolischen Farben** und die Beschreibung des Zuges haben eine **symbolistische** Dimension."}
+  ],
+  "quiz": {
+    "bt-01": {"why": "Minna, die zarte erste Frau, stirbt bei der Geburt."},
+    "bt-02": {"why": "Bahnwärter = er bewacht eine Bahnstrecke und die Schranke."},
+    "bt-03": {"why": "Er will eine Mutter für den kleinen Tobias."},
+    "bt-04": {"why": "Die Wärterbude ist der Ort der Erinnerung an Minna."},
+    "bt-05": {"q": "In welchem Kapitel?", "why": "Siehe die Zusammenfassungen der Kapitel."},
+    "bt-06": {"why": "Der Zug: moderne Technik, blinde und zerstörerische Kraft."},
+    "bt-07": {"why": "1888, Naturalismus (mit symbolistischen Elementen)."},
+    "bt-08": {"why": "Determinismus: Triebe, Milieu, Vererbung."},
+    "bt-09": {"why": "das Doppelleben."},
+    "bt-10": {"why": "misshandeln (untrennbar) → sie misshandelt."},
+    "bt-11": {"why": "Das Rot (Sonne, Signale) kündigt das Blut an."},
+    "bt-12": {"task": "Verbinde mit „während“ (adversativ).", "why": "während adversativ: Gegensatz zwischen den beiden Frauen; Verb am Ende."},
+    "bt-13": {"task": "Forme die Nomengruppe in einen Nebensatz um.", "why": "nach dem Tod → nachdem … gestorben ist."},
+    "bt-14": {"why": "Inversion nach „Am Ende“; weil → Verb am Ende."}
+  }
+}

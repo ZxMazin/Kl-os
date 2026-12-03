@@ -1,0 +1,33 @@
+{
+  "title": "Passiv (Vorgangs- und Zustandspassiv)",
+  "summary": "Das Reich wird verraten (Vorgang) / Das Reich ist verraten (Zustand).",
+  "rule": [
+    {"h": "Vorgangspassiv: werden + Partizip II (der Vorgang)"},
+    {"table": {"head": ["Zeit", "Form", "Beispiel"], "rows": [
+      ["Präsens", "wird + P II", "Das Reich **wird** verraten."],
+      ["Präteritum", "wurde + P II", "Das Reich **wurde** verraten."],
+      ["Perfekt", "ist + P II + **worden**", "Das Reich **ist** verraten **worden**."],
+      ["Plusquamperfekt", "war + P II + worden", "Das Reich **war** verraten **worden**."],
+      ["mit Modalverb", "Modalverb + P II + werden", "Das Reich **muss** gerettet **werden**."]
+    ]}},
+    {"tip": "Im Perfekt Passiv schreibt man **worden** (nicht ~~geworden~~): Er ist gewählt worden."},
+    {"p": "Der **Handelnde**: von + Dat. (Person) — Die Stadt wurde **von den Germanen** erobert. / durch + Akk. (Mittel) — **durch einen Brand** zerstört."},
+    {"h": "Zustandspassiv: sein + Partizip II (der Zustand, das Ergebnis)"},
+    {"ex": ["Die Tür **wird** geschlossen. (Vorgang)", "Die Tür **ist** geschlossen. (Zustand)", "Ämilian **ist** geschändet. (Ergebnis)"]},
+    {"h": "Subjektloses Passiv und Ersatzformen (C1)"},
+    {"list": ["Es wird getanzt. / Hier wird nicht geraucht. („es“ fällt weg, wenn etwas anderes auf Position 1 steht)", "man: Man verrät das Reich.", "sein + zu + Inf.: Das Problem **ist** nicht **zu lösen**. (= kann nicht gelöst werden)", "-bar: Das Problem ist **unlösbar**.", "sich lassen: Das **lässt sich** nicht ändern."]}
+  ],
+  "ex": {
+    "pa-01": {"why": "Vorgangspassiv: werden + Partizip II."},
+    "pa-02": {"why": "Präteritum Passiv: wurde + P II."},
+    "pa-03": {"task": "Setze ins Passiv (gleiche Zeit).", "why": "Akkusativobjekt → Subjekt; Handelnder mit von + Dat."},
+    "pa-04": {"task": "Setze ins Passiv (Perfekt).", "why": "Perfekt Passiv: ist + P II + worden; man fällt weg."},
+    "pa-05": {"why": "Im Passiv: worden, nicht geworden."},
+    "pa-06": {"q": "„Die Kasse ___ leer.“ (Zustand: kein Geld mehr)", "why": "Zustand → Zustandspassiv: sein + P II."},
+    "pa-07": {"q": "Das Reich muss ___ ___ (retten – Passiv mit Modalverb).", "why": "Modalverb + P II + werden."},
+    "pa-08": {"task": "Ersetze durch „sein + zu + Infinitiv“.", "why": "kann nicht + Passiv = ist nicht zu + Inf."},
+    "pa-09": {"task": "Ersetze durch ein Adjektiv auf -bar.", "why": "-bar = „kann … werden“; un- für die Verneinung."},
+    "pa-10": {"task": "Subjektloses Passiv: Beginne mit „Am Hof …“.", "why": "Verb ohne Akkusativobjekt → unpersönliches Passiv; „es“ fällt weg, weil „Am Hof“ auf Position 1 steht."},
+    "pa-11": {"q": "Vorgang oder Zustand?", "why": "werden = Vorgang; sein + P II = Ergebnis/Zustand. „ist … worden“ ist das Perfekt des Vorgangspassivs."}
+  }
+}

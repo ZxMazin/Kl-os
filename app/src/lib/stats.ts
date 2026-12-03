@@ -2,6 +2,7 @@ import type { AnswerLog, DayStat, Level, TierProgress } from './types';
 import { LEVELS } from './types';
 import { todayKey } from './db';
 import { DAY } from './srs';
+import { t } from './i18n';
 
 export const PASS = 0.8;
 
@@ -60,7 +61,7 @@ export function estimateLevel(by: Partial<Record<Level, Acc>>, min = 5): string 
     else break;
   }
   if (!first) return '—';
-  return best ?? `${first} (en cours)`;
+  return best ?? `${first} (${t('en cours', 'laufend')})`;
 }
 
 export function streak(days: DayStat[], goalMin: number, now = Date.now()): number {

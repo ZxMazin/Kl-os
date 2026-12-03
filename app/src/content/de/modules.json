@@ -1,0 +1,8 @@
+{
+  "bases": {"title": "Grundlagen (A1–A2)", "description": "sein und haben, Artikel, regelmäßiges Präsens, Fragen, Dativ, erste Nebensätze."},
+  "verbes": {"title": "Verben", "description": "Präsens, Vergangenheitszeiten, Futur, Modalverben, Konjunktiv I und II, Passiv, Partikeln, Verben mit Präposition."},
+  "cas": {"title": "Fälle, Nomen und Adjektive", "description": "Artikel und Pronomen in den vier Fällen, Präpositionen, Adjektivdeklination, Komparation, Plural und Genus."},
+  "wortstellung": {"title": "Wortstellung", "description": "Verbzweitstellung, Verbendstellung, Inversion, TeKaMoLo, Stellung von nicht."},
+  "saetze": {"title": "Konnektoren und komplexe Sätze", "description": "HS-HS / HS-NS, Kategorien der Konnektoren, Konsekutivsätze, Nominalisierung, Relativ- und Infinitivsätze, zweiteilige Konnektoren."},
+  "stil": {"title": "Stil und Feinschliff (C2)", "description": "Erweiterte Partizipialattribute, Funktionsverbgefüge, Konnektoren der gehobenen Sprache."}
+}

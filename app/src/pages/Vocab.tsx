@@ -9,6 +9,7 @@ import { shuffle } from '../lib/check';
 import { Session, type SessionItem } from '../components/Session';
 import { rate, topicScores } from '../lib/stats';
 import { NotFound } from './Grammar';
+import { t } from '../lib/i18n';
 
 /** Filtre : « tout », un deck, ou « liste:Nom » (mots personnels). */
 export function cardsFor(filter: string | undefined, custom: VocabCard[]): VocabCard[] {
@@ -16,19 +17,28 @@ export function cardsFor(filter: string | undefined, custom: VocabCard[]): Vocab
   if (!filter || filter === 'tout') return all;
   if (filter.startsWith('liste:')) {
     const name = filter.slice(6);
-    return custom.filter((c) => (c.list || 'Mes mots') === name);
+    return custom.filter((c) => (c.list || t('Mes mots', 'Meine Wörter')) === name);
   }
   return all.filter((c) => c.deck === filter);
 }
 
+const POS_LABEL: Record<string, string> = {
+  nom: t('nom', 'Nomen'),
+  verbe: t('verbe', 'Verb'),
+  adj: t('adjectif', 'Adjektiv'),
+  adv: t('adverbe', 'Adverb'),
+  connecteur: t('connecteur', 'Konnektor'),
+  expr: t('expression', 'Ausdruck'),
+};
+
 function filterTitle(filter?: string) {
-  if (!filter || filter === 'tout') return 'Tous les paquets';
-  if (filter.startsWith('liste:')) return `Liste « ${filter.slice(6)} »`;
+  if (!filter || filter === 'tout') return t('Tous les paquets', 'Alle Stapel');
+  if (filter.startsWith('liste:')) return t(`Liste « ${filter.slice(6)} »`, `Liste „${filter.slice(6)}“`);
   return DECK_BY_ID.get(filter)?.title ?? filter;
 }
 
 export function listNames(custom: VocabCard[]): string[] {
-  return [...new Set(custom.map((c) => c.list || 'Mes mots'))].sort();
+  return [...new Set(custom.map((c) => c.list || t('Mes mots', 'Meine Wörter')))].sort();
 }
 
 /** Cartes à revoir maintenant + nouvelles cartes du jour (points faibles d'abord). */
@@ -68,22 +78,22 @@ export function VocabIndex({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head">
-        <h1>Vocabulaire</h1>
-        <p>Cartes en répétition espacée, exercices variés et tes propres listes de mots.</p>
+        <h1>{t('Vocabulaire', 'Wortschatz')}</h1>
+        <p>{t('Cartes en répétition espacée, exercices variés et tes propres listes de mots.', 'Karteikarten mit verteilter Wiederholung, abwechslungsreiche Übungen und eigene Wortlisten.')}</p>
       </div>
       <div className="card">
         <div className="row between">
           <div className="stat">
             <span className="v">{q.due.length + q.fresh.length}</span>
-            <span className="l">cartes aujourd’hui ({q.due.length} à revoir, {q.fresh.length} nouvelles)</span>
+            <span className="l">{t('cartes aujourd’hui', 'Karten heute')} ({q.due.length} {t('à revoir', 'fällig')}, {q.fresh.length} {t('nouvelles', 'neu')})</span>
           </div>
-          <a className="btn primary" href="#/vocabulaire/revision/tout">Réviser les cartes</a>
+          <a className="btn primary" href="#/vocabulaire/revision/tout">{t('Réviser les cartes', 'Karten wiederholen')}</a>
         </div>
       </div>
 
       <div className="section">
         <div className="section-title">
-          <h2>Paquets</h2>
+          <h2>{t('Paquets', 'Stapel')}</h2>
         </div>
         <div className="card">
           <div className="list">
@@ -95,17 +105,17 @@ export function VocabIndex({ store }: { store: Store }) {
                   <div className="grow">
                     <div className="row" style={{ gap: 6 }}>
                       <strong>{d.title}</strong>
-                      {d.focus && <span className="badge focus">point faible</span>}
+                      {d.focus && <span className="badge focus">{t('point faible', 'Schwäche')}</span>}
                     </div>
                     <div className="sub">{d.description}</div>
                     <div className="sub">
-                      {known(d.id)} / {n} cartes bien connues
-                      {s && s.n >= 3 ? ` · réussite récente ${Math.round(rate(s) * 100)} %` : ''}
+                      {known(d.id)} / {n} {t('cartes bien connues', 'Karten gut bekannt')}
+                      {s && s.n >= 3 ? ` · ${t('réussite récente', 'zuletzt richtig')} ${Math.round(rate(s) * 100)} %` : ''}
                     </div>
                   </div>
                   <div className="row" style={{ gap: 6 }}>
-                    <a className="btn small" href={`#/vocabulaire/revision/${d.id}`}>Cartes</a>
-                    <a className="btn small" href={`#/vocabulaire/exercices/${d.id}`}>Exercices</a>
+                    <a className="btn small" href={`#/vocabulaire/revision/${d.id}`}>{t('Cartes', 'Karten')}</a>
+                    <a className="btn small" href={`#/vocabulaire/exercices/${d.id}`}>{t('Exercices', 'Übungen')}</a>
                   </div>
                 </div>
               );
@@ -116,7 +126,7 @@ export function VocabIndex({ store }: { store: Store }) {
 
       <div className="section">
         <div className="section-title">
-          <h2>Exercices ciblés</h2>
+          <h2>{t('Exercices ciblés', 'Gezielte Übungen')}</h2>
         </div>
         <div className="grid grid-2">
           {VOCAB_SETS.map((s) => (
@@ -130,14 +140,14 @@ export function VocabIndex({ store }: { store: Store }) {
 
       <div className="section">
         <div className="section-title">
-          <h2>Mes mots</h2>
-          <a href="#/vocabulaire/mots">Gérer / ajouter →</a>
+          <h2>{t('Mes mots', 'Meine Wörter')}</h2>
+          <a href="#/vocabulaire/mots">{t('Gérer / ajouter →', 'Verwalten / hinzufügen →')}</a>
         </div>
         <div className="card">
           {lists.length === 0 ? (
             <p className="muted" style={{ margin: 0 }}>
-              Ajoute les mots de ta lecture en cours : ils entreront dans tes révisions.{' '}
-              <a href="#/vocabulaire/mots">Ajouter un mot</a>
+              {t('Ajoute les mots de ta lecture en cours : ils entreront dans tes révisions.', 'Füge die Wörter deiner aktuellen Lektüre hinzu: Sie kommen in deine Wiederholungen.')}{' '}
+              <a href="#/vocabulaire/mots">{t('Ajouter un mot', 'Wort hinzufügen')}</a>
             </p>
           ) : (
             <div className="list">
@@ -145,10 +155,10 @@ export function VocabIndex({ store }: { store: Store }) {
                 <div className="list-item" key={l}>
                   <div className="grow">
                     <strong>{l}</strong>
-                    <div className="sub">{store.cards.filter((c) => (c.list || 'Mes mots') === l).length} mots</div>
+                    <div className="sub">{store.cards.filter((c) => (c.list || t('Mes mots', 'Meine Wörter')) === l).length} {t('mots', 'Wörter')}</div>
                   </div>
-                  <a className="btn small" href={`#/vocabulaire/revision/liste:${encodeURIComponent(l)}`}>Cartes</a>
-                  <a className="btn small" href={`#/vocabulaire/exercices/liste:${encodeURIComponent(l)}`}>Exercices</a>
+                  <a className="btn small" href={`#/vocabulaire/revision/liste:${encodeURIComponent(l)}`}>{t('Cartes', 'Karten')}</a>
+                  <a className="btn small" href={`#/vocabulaire/exercices/liste:${encodeURIComponent(l)}`}>{t('Exercices', 'Übungen')}</a>
                 </div>
               ))}
             </div>
@@ -164,14 +174,14 @@ export function CardFace({ c, showGerman }: { c: VocabCard; showGerman: boolean 
   if (!showGerman)
     return (
       <div className="flash">
-        <div className="meta">{c.pos === 'nom' ? 'nom' : c.pos}{deck ? ` · ${deck.title}` : c.list ? ` · ${c.list}` : ''}</div>
+        <div className="meta">{POS_LABEL[c.pos] ?? c.pos}{deck ? ` · ${deck.title}` : c.list ? ` · ${c.list}` : ''}</div>
         <div className="word" style={{ fontFamily: 'var(--font)', fontSize: '1.5rem' }}>{c.fr}</div>
       </div>
     );
   return (
     <div className="flash">
       <div className={`word ${c.article ? `art-${c.article}` : ''}`}>{displayNoun(c)}</div>
-      {displayPlural(c) && <div className="meta">Pluriel : {displayPlural(c)}</div>}
+      {displayPlural(c) && <div className="meta">{t('Pluriel', 'Plural')}: {displayPlural(c)}</div>}
       {displayForms(c) && <div className="meta">{displayForms(c)}</div>}
       {c.rektion && <div className="meta">{c.rektion}</div>}
       <div>{c.fr}</div>
@@ -240,24 +250,24 @@ export function VocabReview({ filter, store }: { filter?: string; store: Store }
 
   return (
     <div>
-      <a className="back" href="#/vocabulaire">← Vocabulaire</a>
+      <a className="back" href="#/vocabulaire">{t('← Vocabulaire', '← Wortschatz')}</a>
       <div className="page-head">
-        <h1>Cartes · {filterTitle(filter)}</h1>
-        <p>{dir === 'fr-de' ? 'Trouve le mot allemand avec son article et son pluriel.' : 'Trouve le sens en français.'}</p>
+        <h1>{t('Cartes', 'Karten')} · {filterTitle(filter)}</h1>
+        <p>{dir === 'fr-de' ? t('Trouve le mot allemand avec son article et son pluriel.', 'Finde das deutsche Wort mit Artikel und Plural.') : t('Trouve le sens en français.', 'Finde die Bedeutung auf Französisch.')}</p>
       </div>
       {!c ? (
         <div className="card empty">
-          <p><strong>Terminé pour aujourd’hui.</strong> {done ? `${done} cartes revues.` : 'Aucune carte à revoir.'}</p>
+          <p><strong>{t('Terminé pour aujourd’hui.', 'Fertig für heute.')}</strong> {done ? t(`${done} cartes revues.`, `${done} Karten wiederholt.`) : t('Aucune carte à revoir.', 'Keine Karten fällig.')}</p>
           <div className="row" style={{ justifyContent: 'center' }}>
-            <a className="btn primary" href={`#/vocabulaire/exercices/${filter ?? 'tout'}`}>Faire des exercices</a>
-            <a className="btn" href="#/vocabulaire">Retour</a>
+            <a className="btn primary" href={`#/vocabulaire/exercices/${filter ?? 'tout'}`}>{t('Faire des exercices', 'Übungen machen')}</a>
+            <a className="btn" href="#/vocabulaire">{t('Retour', 'Zurück')}</a>
           </div>
         </div>
       ) : (
         <div>
           <div className="progress-top">
-            <span className="muted">{queue.length} restantes</span>
-            <span className="badge">{states.get(c.id) ? 'révision' : 'nouvelle'}</span>
+            <span className="muted">{queue.length} {t('restantes', 'übrig')}</span>
+            <span className="badge">{states.get(c.id) ? t('révision', 'Wiederholung') : t('nouvelle', 'neu')}</span>
           </div>
           <div className="card">
             {dir === 'fr-de' ? (
@@ -271,11 +281,11 @@ export function VocabReview({ filter, store }: { filter?: string; store: Store }
             )}
             {!shown ? (
               <button className="btn primary block" onClick={() => setShown(true)} autoFocus>
-                Montrer la réponse
+                {t('Montrer la réponse', 'Antwort zeigen')}
               </button>
             ) : (
               <div className="grades">
-                {(['À revoir', 'Difficile', 'Bien', 'Facile'] as const).map((l, g) => (
+                {[t('À revoir', 'Nochmal'), t('Difficile', 'Schwer'), t('Bien', 'Gut'), t('Facile', 'Leicht')].map((l, g) => (
                   <button key={l} className={`btn ${g === 2 ? 'primary' : ''}`} onClick={() => grade(g as Grade)}>
                     {l}
                     <small>{previewInterval(states.get(c.id) ?? newSrs(c.id), g as Grade)}</small>
@@ -305,18 +315,18 @@ export function VocabPractice({ filter, store }: { filter?: string; store: Store
   if (!store.loaded) return <div className="empty">Chargement…</div>;
   return (
     <div>
-      <a className="back" href="#/vocabulaire">← Vocabulaire</a>
+      <a className="back" href="#/vocabulaire">{t('← Vocabulaire', '← Wortschatz')}</a>
       <div className="page-head">
-        <h1>Exercices · {filterTitle(filter)}</h1>
-        <p>Article, pluriel, sens, traduction, mot en contexte, formes des verbes.</p>
+        <h1>{t('Exercices', 'Übungen')} · {filterTitle(filter)}</h1>
+        <p>{t('Article, pluriel, sens, traduction, mot en contexte, formes des verbes.', 'Artikel, Plural, Bedeutung, Übersetzung, Wort im Kontext, Verbformen.')}</p>
       </div>
       <Session
         key={seed}
         items={items}
         actions={
           <>
-            <button className="btn primary" onClick={() => setSeed((s) => s + 1)}>Nouvelle série</button>
-            <a className="btn" href="#/vocabulaire">Retour</a>
+            <button className="btn primary" onClick={() => setSeed((s) => s + 1)}>{t('Nouvelle série', 'Neue Serie')}</button>
+            <a className="btn" href="#/vocabulaire">{t('Retour', 'Zurück')}</a>
           </>
         }
       />
@@ -339,7 +349,7 @@ export function VocabSet({ id }: { id: string }) {
   if (!set) return <NotFound />;
   return (
     <div>
-      <a className="back" href="#/vocabulaire">← Vocabulaire</a>
+      <a className="back" href="#/vocabulaire">{t('← Vocabulaire', '← Wortschatz')}</a>
       <div className="page-head">
         <h1>{set.title}</h1>
         <p>{set.summary}</p>
@@ -349,8 +359,8 @@ export function VocabSet({ id }: { id: string }) {
         items={items}
         actions={
           <>
-            <button className="btn primary" onClick={() => setSeed((s) => s + 1)}>Recommencer</button>
-            <a className="btn" href="#/vocabulaire">Retour</a>
+            <button className="btn primary" onClick={() => setSeed((s) => s + 1)}>{t('Recommencer', 'Nochmal')}</button>
+            <a className="btn" href="#/vocabulaire">{t('Retour', 'Zurück')}</a>
           </>
         }
       />
@@ -361,7 +371,7 @@ export function VocabSet({ id }: { id: string }) {
 const EMPTY_FORM = { de: '', article: '', plural: '', pos: 'nom', fr: '', ex: '', list: '', prt: '', p2: '', aux: 'haben', prs3: '', rektion: '' };
 
 export function MyWords({ store }: { store: Store }) {
-  const [f, setF] = useState({ ...EMPTY_FORM, list: listNames(store.cards)[0] ?? 'Mes mots' });
+  const [f, setF] = useState({ ...EMPTY_FORM, list: listNames(store.cards)[0] ?? t('Mes mots', 'Meine Wörter') });
   const [editing, setEditing] = useState<string | null>(null);
   const [filterList, setFilterList] = useState('');
   const lists = listNames(store.cards);
@@ -387,7 +397,7 @@ export function MyWords({ store }: { store: Store }) {
           : undefined,
       deck: 'perso',
       custom: true,
-      list: f.list.trim() || 'Mes mots',
+      list: f.list.trim() || t('Mes mots', 'Meine Wörter'),
       level: 'C1',
     };
     await putCard(card);
@@ -404,7 +414,7 @@ export function MyWords({ store }: { store: Store }) {
       pos: c.pos,
       fr: c.fr,
       ex: c.ex ?? '',
-      list: c.list ?? 'Mes mots',
+      list: c.list ?? t('Mes mots', 'Meine Wörter'),
       prt: c.forms?.prt ?? '',
       p2: c.forms?.p2 ?? '',
       aux: c.forms?.aux ?? 'haben',
@@ -414,30 +424,30 @@ export function MyWords({ store }: { store: Store }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const shown = store.cards.filter((c) => !filterList || (c.list || 'Mes mots') === filterList).sort((a, b) => a.de.localeCompare(b.de, 'de'));
+  const shown = store.cards.filter((c) => !filterList || (c.list || t('Mes mots', 'Meine Wörter')) === filterList).sort((a, b) => a.de.localeCompare(b.de, 'de'));
 
   return (
     <div>
-      <a className="back" href="#/vocabulaire">← Vocabulaire</a>
+      <a className="back" href="#/vocabulaire">{t('← Vocabulaire', '← Wortschatz')}</a>
       <div className="page-head">
-        <h1>Mes mots</h1>
-        <p>Ajoute les mots de tes lectures et range-les en listes (par exemple « Romulus », « Andorra »).</p>
+        <h1>{t('Mes mots', 'Meine Wörter')}</h1>
+        <p>{t('Ajoute les mots de tes lectures et range-les en listes (par exemple « Romulus », « Andorra »).', 'Füge Wörter aus deinen Lektüren hinzu und ordne sie in Listen (zum Beispiel „Romulus“, „Andorra“).')}</p>
       </div>
       <form className="card" onSubmit={save}>
-        <h2>{editing ? 'Modifier le mot' : 'Ajouter un mot'}</h2>
+        <h2>{editing ? t('Modifier le mot', 'Wort bearbeiten') : t(t('Ajouter un mot', 'Wort hinzufügen'), 'Wort hinzufügen')}</h2>
         <div className="form-grid">
-          <label className="field">Type
+          <label className="field">{t('Type', 'Wortart')}
             <select value={f.pos} onChange={set('pos')}>
-              <option value="nom">nom</option>
-              <option value="verbe">verbe</option>
-              <option value="adj">adjectif</option>
-              <option value="adv">adverbe</option>
-              <option value="connecteur">connecteur</option>
-              <option value="expr">expression</option>
+              <option value="nom">{t('nom', 'Nomen')}</option>
+              <option value="verbe">{t('verbe', 'Verb')}</option>
+              <option value="adj">{t('adjectif', 'Adjektiv')}</option>
+              <option value="adv">{t('adverbe', 'Adverb')}</option>
+              <option value="connecteur">{t('connecteur', 'Konnektor')}</option>
+              <option value="expr">{t('expression', 'Ausdruck')}</option>
             </select>
           </label>
           {f.pos === 'nom' && (
-            <label className="field">Article
+            <label className="field">{t('Article', 'Artikel')}
               <select value={f.article} onChange={set('article')}>
                 <option value="">—</option>
                 <option value="der">der</option>
@@ -446,55 +456,55 @@ export function MyWords({ store }: { store: Store }) {
               </select>
             </label>
           )}
-          <label className="field">Mot allemand *
+          <label className="field">{t('Mot allemand', 'Deutsches Wort')} *
             <input type="text" value={f.de} onChange={set('de')} placeholder={f.pos === 'nom' ? 'Anagnorisis' : 'vermählen'} required autoCapitalize="off" />
           </label>
           {f.pos === 'nom' && (
-            <label className="field">Pluriel <span className="hint">« — » si aucun</span>
+            <label className="field">{t('Pluriel', 'Plural')} <span className="hint">{t('« — » si aucun', '„—“ wenn keiner')}</span>
               <input type="text" value={f.plural} onChange={set('plural')} placeholder="Wörter" />
             </label>
           )}
-          <label className="field">Traduction *
+          <label className="field">{t('Traduction (français)', 'Übersetzung (Französisch)')} *
             <input type="text" value={f.fr} onChange={set('fr')} required />
           </label>
-          <label className="field">Liste
+          <label className="field">{t('Liste', 'Liste')}
             <input type="text" value={f.list} onChange={set('list')} list="lists" />
             <datalist id="lists">{lists.map((l) => <option key={l} value={l} />)}</datalist>
           </label>
         </div>
         {f.pos === 'verbe' && (
           <div className="form-grid" style={{ marginTop: 12 }}>
-            <label className="field">er (présent)<input type="text" value={f.prs3} onChange={set('prs3')} placeholder="trifft" /></label>
+            <label className="field">{t('er (présent)', 'er (Präsens)')}<input type="text" value={f.prs3} onChange={set('prs3')} placeholder="trifft" /></label>
             <label className="field">Präteritum<input type="text" value={f.prt} onChange={set('prt')} placeholder="traf" /></label>
             <label className="field">Partizip II<input type="text" value={f.p2} onChange={set('p2')} placeholder="getroffen" /></label>
-            <label className="field">Auxiliaire
+            <label className="field">{t('Auxiliaire', 'Hilfsverb')}
               <select value={f.aux} onChange={set('aux')}><option>haben</option><option>sein</option></select>
             </label>
-            <label className="field">Préposition / cas<input type="text" value={f.rektion} onChange={set('rektion')} placeholder="auf + Akk." /></label>
+            <label className="field">{t('Préposition / cas', 'Präposition / Kasus')}<input type="text" value={f.rektion} onChange={set('rektion')} placeholder="auf + Akk." /></label>
           </div>
         )}
-        <label className="field" style={{ marginTop: 12 }}>Exemple en contexte (citation de la lecture)
+        <label className="field" style={{ marginTop: 12 }}>{t('Exemple en contexte (citation de la lecture)', 'Beispiel im Kontext (Zitat aus der Lektüre)')}
           <input type="text" value={f.ex} onChange={set('ex')} />
         </label>
         <div className="ex-actions">
-          <button className="btn primary" type="submit">{editing ? 'Enregistrer' : 'Ajouter'}</button>
-          {editing && <button className="btn ghost" type="button" onClick={() => { setEditing(null); setF({ ...EMPTY_FORM, list: f.list }); }}>Annuler</button>}
+          <button className="btn primary" type="submit">{editing ? t('Enregistrer', 'Speichern') : t('Ajouter', 'Hinzufügen')}</button>
+          {editing && <button className="btn ghost" type="button" onClick={() => { setEditing(null); setF({ ...EMPTY_FORM, list: f.list }); }}>{t('Annuler', 'Abbrechen')}</button>}
         </div>
       </form>
 
       <div className="section">
         <div className="section-title">
-          <h2>{store.cards.length} mots</h2>
+          <h2>{store.cards.length} {t('mots', 'Wörter')}</h2>
           {lists.length > 1 && (
             <select value={filterList} onChange={(e) => setFilterList(e.target.value)} style={{ width: 'auto' }}>
-              <option value="">Toutes les listes</option>
+              <option value="">{t('Toutes les listes', 'Alle Listen')}</option>
               {lists.map((l) => <option key={l}>{l}</option>)}
             </select>
           )}
         </div>
         <div className="card">
           {shown.length === 0 ? (
-            <div className="empty">Aucun mot pour l’instant.</div>
+            <div className="empty">{t('Aucun mot pour l’instant.', 'Noch keine Wörter.')}</div>
           ) : (
             <div className="list">
               {shown.map((c) => (
@@ -503,8 +513,8 @@ export function MyWords({ store }: { store: Store }) {
                     <strong>{displayNoun(c)}</strong>{c.plural ? <span className="muted"> · {displayPlural(c)}</span> : null}
                     <div className="sub">{c.fr} · <em>{c.list}</em></div>
                   </div>
-                  <button className="btn small" onClick={() => edit(c)}>Modifier</button>
-                  <button className="btn small danger" onClick={() => confirm(`Supprimer « ${c.de} » ?`) && deleteCard(c.id)}>✕</button>
+                  <button className="btn small" onClick={() => edit(c)}>{t('Modifier', 'Bearbeiten')}</button>
+                  <button className="btn small danger" onClick={() => confirm(t(`Supprimer « ${c.de} » ?`, `„${c.de}“ löschen?`)) && deleteCard(c.id)}>✕</button>
                 </div>
               ))}
             </div>

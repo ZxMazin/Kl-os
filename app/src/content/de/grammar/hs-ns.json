@@ -1,0 +1,37 @@
+{
+  "title": "HS-HS oder HS-NS? Konjunktion, Adverb, Subjunktion",
+  "summary": "denn / deshalb / weil: drei Konnektoren, drei Wortstellungen.",
+  "rule": [
+    {"p": "Um zwei Gedanken zu verbinden, gibt es **drei Arten von Konnektoren**. Der Unterschied ist **die Stellung des Verbs** im zweiten Satz."},
+    {"table": {"head": ["Typ", "Struktur", "Stellung des Verbs", "Beispiel"], "rows": [
+      ["**Konjunktion** (Nebenordnung)", "HS-HS", "Position 0 → Subjekt + Verb (keine Inversion)", "Rom fällt, **denn** der Kaiser **tut** nichts."],
+      ["**Konjunktionaladverb**", "HS-HS", "Position 1 → **Verb** direkt danach (Inversion)", "Der Kaiser tut nichts, **deshalb fällt** Rom."],
+      ["**Subjunktion** (Unterordnung)", "HS-NS", "konjugiertes Verb **am Ende**", "Rom fällt, **weil** der Kaiser nichts **tut**."]
+    ]}},
+    {"h": "Die Listen, die du kennen musst"},
+    {"table": {"head": ["Konjunktionen (Position 0)", "Adverbien (Position 1, Inversion)", "Subjunktionen (Verb am Ende)"], "rows": [
+      ["und, oder, aber, denn, sondern, doch („ADUSO“)", "deshalb, deswegen, daher, darum, also, folglich, infolgedessen, trotzdem, dennoch, sonst, andernfalls, stattdessen, dann, danach, außerdem, jedoch, allerdings, zudem", "weil, da, zumal, obwohl, obgleich, obschon, wenn, falls, sofern, dass, sodass, damit, indem, während, wohingegen, seit(dem), nachdem, bevor, bis, sobald, als, ob, ohne dass"]
+    ]}},
+    {"tip": "Merkhilfe **denn** oder **weil**: gleiche Bedeutung (kausal), aber denn → HS (Verb auf Position 2), weil → NS (Verb am Ende). Mit „denn“ kann man den Satz nie beginnen."},
+    {"p": "**während** und **seitdem** können auch **Präpositionen** (während des Urlaubs) oder Adverbien (seitdem lebt er allein) sein. Schau aufs Verb: Steht es am Ende, ist es eine Subjunktion."},
+    {"p": "**jedoch** ist flexibel: Position 0 oder 1 (…, jedoch er bleibt / …, jedoch bleibt er). Im Zweifel: Inversion."}
+  ],
+  "ex": {
+    "hn-01": {"q": "Welcher Konnektortyp?", "cats": ["Konjunktion (HS-HS, Pos. 0)", "Adverb (HS-HS, Inversion)", "Subjunktion (HS-NS)"], "why": "ADUSO = Position 0. deshalb/trotzdem = Adverbien (Inversion). weil/obwohl = Subjunktionen (Verb am Ende)."},
+    "hn-02": {"q": "Die Konnektoren aus deinem Test: welcher Typ?", "cats": ["Konjunktion (HS-HS, Pos. 0)", "Adverb (HS-HS, Inversion)", "Subjunktion (HS-NS)"], "why": "stattdessen, sonst, infolgedessen sind Adverbien → Inversion. zumal, sofern, obgleich, indem, seitdem → Verb am Ende."},
+    "hn-03": {"why": "denn = Position 0 → Subjekt + Verb: denn er will …"},
+    "hn-04": {"why": "weil → Verb am Ende."},
+    "hn-05": {"why": "deshalb auf Position 1 → Verb (tut) → Subjekt (er)."},
+    "hn-06": {"why": "weil = Subjunktion → konjugiertes Verb am Ende."},
+    "hn-07": {"why": "denn = Konjunktion → normale Wortstellung des Hauptsatzes."},
+    "hn-08": {"task": "Ersetze „weil“ durch „denn“.", "why": "denn → HS: konjugiertes Verb auf Position 2."},
+    "hn-09": {"task": "Drücke denselben Gedanken mit „deshalb“ aus.", "why": "deshalb leitet die Folge ein und verlangt Inversion: deshalb ist er."},
+    "hn-10": {"task": "Verbinde mit „obwohl“ (HS-NS).", "why": "trotzdem (Adverb) ↔ obwohl (Subjunktion): Der obwohl-Satz enthält das Hindernis."},
+    "hn-11": {"why": "sonst = Adverb (Inversion: sonst verpasst du)."},
+    "hn-12": {"why": "stattdessen = Adverb → Inversion (züchtet er)."},
+    "hn-13": {"q": "Er kam pünktlich, ___ (zumal / denn — wähle nach der Wortstellung) er nicht weit ___ (wohnen, Präteritum).", "why": "Das Verb am Ende zeigt eine Subjunktion: zumal (= vor allem weil)."},
+    "hn-14": {"why": "infolgedessen = Adverb → Inversion."},
+    "hn-15": {"why": "sofern = Subjunktion (konditional) → Verb am Ende."},
+    "hn-16": {"task": "Formuliere mit „indem“ (Mittel) um.", "why": "indem (modal) gibt das Mittel an; konjugiertes Verb (lässt) am Ende."}
+  }
+}

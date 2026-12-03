@@ -1,5 +1,6 @@
 import { getKv, setKv, emitChange, todayKey } from './db';
 import type { Settings } from './types';
+import { lang, t } from './i18n';
 
 export interface Notif {
   id: string;
@@ -75,7 +76,7 @@ export async function syncReminderConfig(s: Settings) {
   try {
     const c = await caches.open('kleos-meta');
     await c.put('last-active', new Response(todayKey()));
-    if (s.reminders) await c.put('reminder', new Response(JSON.stringify({ hour: s.reminderHour })));
+    if (s.reminders) await c.put('reminder', new Response(JSON.stringify({ hour: s.reminderHour, lang: lang() })));
     else await c.delete('reminder');
     const reg: any = await navigator.serviceWorker?.ready;
     if (s.reminders && reg?.periodicSync) {
@@ -94,8 +95,8 @@ export async function maybeRemind(s: Settings, goalMet: boolean, streakDays: num
   if (last === todayKey()) return;
   await setKv('lastReminder', todayKey());
   await systemNotify(
-    streakDays > 0 ? `Ta série de ${streakDays} jour${streakDays > 1 ? 's' : ''} est en jeu 🔥` : 'C’est l’heure de l’allemand !',
-    'Une leçon de quelques minutes suffit pour atteindre ton objectif du jour.',
+    streakDays > 0 ? t(`Ta série de ${streakDays} jour${streakDays > 1 ? 's' : ''} est en jeu 🔥`, `Deine Serie von ${streakDays} Tag${streakDays > 1 ? 'en' : ''} steht auf dem Spiel 🔥`) : t('C’est l’heure de l’allemand !', 'Zeit für Deutsch!'),
+    t('Une leçon de quelques minutes suffit pour atteindre ton objectif du jour.', 'Eine kurze Lektion reicht, um dein Tagesziel zu erreichen.'),
     '#/',
   );
 }
