@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { BOOK_BY_ID, TOPIC_BY_ID, WRITING, WRITING_BY_ID, type WritingTask } from '../lib/content';
 import {
   aiAvailable,
+  correctMini,
   correctWithAi,
   countWords,
   deleteSubmission,
@@ -101,7 +102,7 @@ export function WritingIndex() {
                   <span className="lesson-title-row">{s.title}</span>
                   <span className="lesson-sub">{dateFmt(s.ts)} · {s.words} mots{s.self !== undefined ? ` · grille ${Math.round(s.self * 100)} %` : ''}</span>
                 </span>
-                {s.ai && <span className="badge lvl">IA {s.ai.note}</span>}
+                {s.ai && <span className="badge lvl">{s.ai.engine === 'mini' ? 'Auto' : 'IA'} {s.ai.note}</span>}
                 <span className="chev">›</span>
               </a>
             ))}
@@ -149,6 +150,8 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
   const [aiBusy, setAiBusy] = useState(false);
   const [aiErr, setAiErr] = useState('');
   const [showModel, setShowModel] = useState(false);
+  const [lt, setLt] = useState(() => localStorage.getItem('kleos-lt') === '1');
+  const [miniWarn, setMiniWarn] = useState('');
   const subId = useRef(`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`);
   const t0 = useRef(Date.now());
 
@@ -207,14 +210,28 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
     }
   };
 
+  const runMini = async () => {
+    setAiBusy(true);
+    setMiniWarn('');
+    try {
+      const r = await correctMini(effective, text, lt);
+      setAi(r.correction);
+      if (r.warning) setMiniWarn(r.warning);
+      await persist({ ai: r.correction });
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
   const finish = async () => {
     const self = checks.length ? checks.filter(Boolean).length / checks.length : 1;
     // réussi : grille à 80 % ou note de l'IA suffisante (4 sur 6)
-    const passed = ai ? ai.note >= 4 || self >= 0.8 : self >= 0.8;
+    // la note du correcteur automatique est indicative : elle ne suffit pas seule à valider
+    const passed = ai && ai.engine !== 'mini' ? ai.note >= 4 || self >= 0.8 : self >= 0.8;
     await persist({ self });
     await saveDraft(id, '');
     await addXp(20, `write:${id}`);
-    onComplete?.({ score: ai ? Math.min(1, Math.max(self, (ai.note - 1) / 5)) : self, xp: 20, ms: Date.now() - t0.current, passed, detail: ai ? `Note de l’IA : ${ai.note} / 6 · grille ${Math.round(self * 100)} %` : `Grille d’auto-évaluation : ${Math.round(self * 100)} %` });
+    onComplete?.({ score: ai ? Math.min(1, Math.max(self, (ai.note - 1) / 5)) : self, xp: 20, ms: Date.now() - t0.current, passed, detail: ai ? `${ai.engine === 'mini' ? 'Note indicative' : 'Note de l’IA'} : ${ai.note} / 6 · grille ${Math.round(self * 100)} %` : `Grille d’auto-évaluation : ${Math.round(self * 100)} %` });
     if (!onComplete) location.hash = `#/ecrire/texte/${subId.current}`;
   };
 
@@ -293,20 +310,28 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
           </div>
 
           <div className="card">
-            <h2>2. Correction par l’IA</h2>
-            {aiOn ? (
-              <>
-                <p className="muted">Ton texte est envoyé au correcteur (Claude, d’Anthropic) avec la consigne. Il sépare la langue, le contenu et la méthode et te renvoie aux fiches.</p>
-                {!ai && (
-                  <button className="btn primary" disabled={aiBusy} onClick={runAi}>
-                    {aiBusy ? 'Correction en cours… (jusqu’à une minute)' : 'Corriger avec l’IA'}
-                  </button>
-                )}
-                {aiErr && <p className="badge bad" style={{ whiteSpace: 'normal', marginTop: 10 }}>{aiErr}</p>}
-              </>
-            ) : (
-              <p className="muted">La correction par IA n’est pas activée sur ce serveur (clé d’API à configurer par l’administrateur). Utilise la grille et l’exemple.</p>
-            )}
+            <h2>2. Correction automatique</h2>
+            <p className="muted">
+              <strong>Correction rapide</strong> (gratuite, sans IA, fonctionne hors ligne) : elle repère les erreurs fréquentes et vérifie la structure
+              (paragraphes, connecteurs, problématique, citations, répétitions…). Elle ne comprend pas le sens : sa note est indicative.
+            </p>
+            <label className="crit" style={{ marginTop: 0 }}>
+              <input type="checkbox" checked={lt} onChange={(e) => { setLt(e.target.checked); localStorage.setItem('kleos-lt', e.target.checked ? '1' : '0'); }} />
+              <span>Vérifier aussi l’orthographe et la grammaire avec <strong>LanguageTool</strong> (service gratuit en ligne : ton texte lui est envoyé, sans ton nom).</span>
+            </label>
+            <div className="row" style={{ gap: 8, marginTop: 8 }}>
+              <button className={`btn ${aiOn ? '' : 'primary'}`} disabled={aiBusy} onClick={runMini}>
+                {ai?.engine === 'mini' ? 'Relancer la correction rapide' : 'Correction rapide'}
+              </button>
+              {aiOn && (
+                <button className="btn primary" disabled={aiBusy} onClick={runAi}>
+                  {aiBusy ? 'Correction en cours…' : 'Correction détaillée par l’IA'}
+                </button>
+              )}
+            </div>
+            {aiOn && <p className="muted" style={{ fontSize: '0.88rem', marginTop: 8 }}>La correction par l’IA (Claude, d’Anthropic) comprend le sens de ton texte : elle juge aussi les idées et propose une version corrigée.</p>}
+            {miniWarn && <p className="badge warn" style={{ whiteSpace: 'normal', marginTop: 10 }}>{miniWarn}</p>}
+            {aiErr && <p className="badge bad" style={{ whiteSpace: 'normal', marginTop: 10 }}>{aiErr}</p>}
           </div>
           {ai && <AiFeedback c={ai} />}
 
@@ -330,8 +355,8 @@ export function AiFeedback({ c }: { c: AiCorrection }) {
     <div className="stack">
       <div className="card">
         <div className="row between">
-          <h2 style={{ margin: 0 }}>Bilan</h2>
-          <span className="grade">{c.note}<small className="muted" style={{ fontSize: '1rem' }}> / 6</small></span>
+          <h2 style={{ margin: 0 }}>{c.engine === 'mini' ? 'Bilan automatique' : 'Bilan'}</h2>
+          <span className="grade" title={c.engine === 'mini' ? 'Note indicative' : undefined}>{c.engine === 'mini' ? '≈ ' : ''}{c.note}<small className="muted" style={{ fontSize: '1rem' }}> / 6</small></span>
         </div>
         <p><Rich text={c.bilan} /></p>
         {c.points_forts.length > 0 && (
@@ -376,7 +401,7 @@ export function AiFeedback({ c }: { c: AiCorrection }) {
       </div>
       {c.version_corrigee && (
         <div className="card">
-          <button className="btn small" onClick={() => setShowFixed((v) => !v)}>{showFixed ? 'Cacher' : 'Voir'} mon texte corrigé (langue seulement)</button>
+          <button className="btn small" onClick={() => setShowFixed((v) => !v)}>{showFixed ? 'Cacher' : 'Voir'} mon texte corrigé ({c.engine === 'mini' ? 'corrections sûres seulement' : 'langue seulement'})</button>
           {showFixed && <div className="support" style={{ marginTop: 10 }}>{c.version_corrigee}</div>}
         </div>
       )}

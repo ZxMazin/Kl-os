@@ -1,7 +1,8 @@
 // Atelier d'écriture : brouillons, textes rendus et correction par l'IA (via l'API PHP).
 import { api } from './api';
 import { emitChange, getKv, setKv } from './db';
-import { TOPICS, type WritingTask } from './content';
+import { BUILTIN_CARDS, TOPICS, type WritingTask } from './content';
+import { checkWithLanguageTool, mergeLanguage, miniCorrect } from './minicorrect';
 import { subjectId } from './subject';
 
 export interface AiPoint {
@@ -23,6 +24,8 @@ export interface AiCorrection {
   contenu: AiPoint[];
   methode: AiPoint[];
   version_corrigee: string;
+  /** 'mini' : correcteur automatique Kléos (sans IA) ; absent : IA */
+  engine?: 'mini';
 }
 
 export interface Submission {
@@ -83,4 +86,22 @@ export async function correctWithAi(task: Pick<WritingTask, 'kind' | 'prompt' | 
       fiches: TOPICS.map((t) => ({ id: t.id, title: t.title })),
     },
   });
+}
+
+/** Noms allemands à vérifier pour la majuscule (sans les homographes : verbes, adjectifs, infinitifs substantivés). */
+function germanNouns(): string[] {
+  const other = new Set(BUILTIN_CARDS.filter((c) => c.pos !== 'nom').map((c) => c.de.toLowerCase()));
+  return BUILTIN_CARDS.filter((c) => c.pos === 'nom' && /^\p{Lu}[\p{Ll}ß]+$/u.test(c.de) && !(c.article === 'das' && /en$/.test(c.de)) && !other.has(c.de.toLowerCase())).map((c) => c.de);
+}
+
+/** Correction automatique gratuite (hors ligne) ; avec `online`, ajoute la vérification de LanguageTool. */
+export async function correctMini(task: Pick<WritingTask, 'kind' | 'minWords' | 'book'>, text: string, online = false): Promise<{ correction: AiCorrection; warning?: string }> {
+  const subject = subjectId();
+  const c = miniCorrect(task, text, { subject, nouns: subject === 'de' ? germanNouns() : undefined });
+  if (!online) return { correction: c };
+  try {
+    return { correction: mergeLanguage(c, await checkWithLanguageTool(text, subject)) };
+  } catch (e: any) {
+    return { correction: c, warning: `Vérification LanguageTool impossible : ${e?.message ?? 'pas de connexion'}. Seules les règles de Kléos ont été appliquées.` };
+  }
 }

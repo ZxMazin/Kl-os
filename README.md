@@ -111,6 +111,16 @@ npm run build    # recompile le site à la racine du dépôt — à committer av
 
 Le code source est dans `app/` (React + TypeScript + Vite), l'API dans `api/` (PHP 8.1+, PDO MySQL/SQLite).
 
+### Correction rapide (gratuite, sans IA)
+Toujours disponible, même hors ligne (`app/src/lib/minicorrect.ts`) : des règles écrites pour chaque langue
+repèrent les erreurs fréquentes (participe/infinitif, « si + conditionnel », « dont », registre familier ;
+*he don't*, *since three years*, *didn't went* ; verbe à la fin après *weil/dass*, parfait avec *sein*,
+virgules, majuscules des noms…), puis la structure est vérifiée selon le type de devoir (paragraphes,
+problématique, annonce du plan, conclusion, citations, procédés nommés, connecteurs, répétitions, longueur).
+La note est indicative et ne suffit pas seule à valider une leçon. En option, l'élève peut ajouter la
+vérification d'orthographe de **LanguageTool** (service public gratuit, le texte lui est envoyé).
+Pour ajouter une règle : une ligne dans `RULES` (motif, correction, explication, fiche).
+
 ### Correction des textes par IA (optionnelle)
 La clé de l'API Anthropic n'est **jamais dans le code** ni dans Git. Deux façons de la fournir au serveur :
 - variable d'environnement **`ANTHROPIC_API_KEY`** (si l'hébergeur le permet) ;
