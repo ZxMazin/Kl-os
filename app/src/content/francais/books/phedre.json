@@ -1,0 +1,339 @@
+{
+ "id": "phedre",
+ "title": "Phèdre",
+ "author": "Jean Racine",
+ "year": 1677,
+ "genre": "Tragédie classique en cinq actes et en alexandrins",
+ "epoch": "XVIIe siècle, classicisme (règne de Louis XIV)",
+ "deck": "phedre",
+ "order": 1,
+ "icon": "flame",
+ "color": "#8e2c3a",
+ "textLang": "fr",
+ "intro": [
+  {
+   "p": "Phèdre, épouse de **Thésée**, roi d'Athènes, aime en secret **Hippolyte**, le fils que Thésée a eu d'une Amazone. Elle se meurt de cette passion qu'elle juge criminelle. Quand on annonce la mort de Thésée, elle avoue son amour à Hippolyte, qui la repousse : il aime **Aricie**, une princesse ennemie."
+  },
+  {
+   "p": "Mais Thésée revient vivant. Pour sauver Phèdre, sa nourrice **Œnone** accuse Hippolyte d'avoir voulu séduire sa belle-mère. Thésée maudit son fils et demande à **Neptune** de le punir. Hippolyte meurt, tué par un monstre marin. Phèdre, rongée par la culpabilité, avoue tout et s'empoisonne."
+  },
+  {
+   "p": "Sujet emprunté à Euripide et à Sénèque. La pièce illustre la conception **janséniste** d'un homme incapable de se sauver par sa seule volonté."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Acte I — l’aveu à Œnone",
+   "blocks": [
+    {
+     "p": "Hippolyte veut quitter Trézène pour chercher son père disparu ; il avoue à Théramène son amour pour Aricie. Phèdre, mourante, finit par avouer à Œnone qu'elle aime Hippolyte (« Mon mal vient de plus loin… »). On annonce la mort de Thésée."
+    }
+   ],
+   "keywords": [
+    "aveu",
+    "Œnone",
+    "Trézène"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Acte II — l’aveu à Hippolyte",
+   "blocks": [
+    {
+     "p": "Hippolyte avoue son amour à Aricie. Phèdre, venue parler de son fils, se laisse emporter et déclare sa passion à Hippolyte, puis lui demande de la frapper avec son épée."
+    }
+   ],
+   "keywords": [
+    "déclaration",
+    "épée",
+    "Aricie"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Acte III — le retour de Thésée",
+   "blocks": [
+    {
+     "p": "Thésée revient vivant. Phèdre, prise de panique, laisse Œnone agir : la nourrice va accuser Hippolyte."
+    }
+   ],
+   "keywords": [
+    "retour",
+    "panique",
+    "calomnie"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Acte IV — la calomnie et la jalousie",
+   "blocks": [
+    {
+     "p": "Thésée croit Œnone, bannit son fils et le maudit en invoquant Neptune. Phèdre veut défendre Hippolyte, mais découvre qu'il aime Aricie : la jalousie la fait taire. Elle chasse Œnone."
+    }
+   ],
+   "keywords": [
+    "malédiction",
+    "jalousie",
+    "Neptune"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Acte V — le dénouement",
+   "blocks": [
+    {
+     "p": "Œnone se jette dans la mer. Théramène fait le **récit** de la mort d'Hippolyte, traîné par ses chevaux effrayés par un monstre sorti des flots. Phèdre avoue la vérité à Thésée et meurt du poison qu'elle a pris."
+    }
+   ],
+   "keywords": [
+    "récit de Théramène",
+    "poison",
+    "vérité"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Phèdre",
+   "desc": "Fille de Minos et de Pasiphaé, épouse de Thésée ; dévorée par une passion qu’elle juge monstrueuse ; à la fois coupable et victime."
+  },
+  {
+   "name": "Hippolyte",
+   "desc": "Fils de Thésée et d’une Amazone ; jeune, pur, farouche ; aime Aricie."
+  },
+  {
+   "name": "Thésée",
+   "desc": "Roi d’Athènes, héros vainqueur de monstres ; trompé, il condamne son propre fils."
+  },
+  {
+   "name": "Œnone",
+   "desc": "Nourrice et confidente de Phèdre ; elle l’aime au point de commettre la calomnie."
+  },
+  {
+   "name": "Aricie",
+   "desc": "Princesse d’une famille ennemie de Thésée, aimée d’Hippolyte."
+  },
+  {
+   "name": "Théramène",
+   "desc": "Gouverneur et confident d’Hippolyte ; il raconte sa mort."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "La passion fatale",
+   "desc": "L’amour est une maladie, un feu, un poison imposé par Vénus."
+  },
+  {
+   "name": "Culpabilité et innocence",
+   "desc": "Phèdre se sait coupable de désirer ; Hippolyte meurt innocent."
+  },
+  {
+   "name": "Lumière et ombre",
+   "desc": "Petite-fille du Soleil, Phèdre fuit la lumière et cherche à se cacher."
+  },
+  {
+   "name": "La parole",
+   "desc": "Tout se joue dans les aveux et les silences : parler tue."
+  }
+ ],
+ "context": [
+  {
+   "p": "Racine (1639–1699) est formé à **Port-Royal**, foyer du **jansénisme** : l'homme, marqué par le péché, ne peut être sauvé que par la grâce de Dieu. Phèdre serait « une chrétienne à qui la grâce a manqué ». La pièce respecte les règles classiques : trois unités, bienséance (la mort d'Hippolyte est racontée), vraisemblance. Après Phèdre, Racine renonce longtemps au théâtre profane."
+  }
+ ],
+ "bausteine": [
+  "Phèdre est une héroïne à la fois coupable et innocente.",
+  "La passion est présentée comme une maladie et une fatalité divine.",
+  "Le champ lexical du feu traduit la violence du désir.",
+  "L’aveu est l’action dramatique principale de la pièce.",
+  "La bienséance impose le récit de la mort d’Hippolyte."
+ ],
+ "quotes": [
+  {
+   "text": "Mon mal vient de plus loin.",
+   "ref": "I, 3",
+   "note": "La passion est ancienne et héréditaire."
+  },
+  {
+   "text": "Je le vis, je rougis, je pâlis à sa vue",
+   "ref": "I, 3",
+   "note": "Rythme ternaire, antithèse : le coup de foudre."
+  },
+  {
+   "text": "C’est Vénus tout entière à sa proie attachée.",
+   "ref": "I, 3",
+   "note": "La passion comme force divine prédatrice."
+  },
+  {
+   "text": "Le jour n’est pas plus pur que le fond de mon cœur.",
+   "ref": "IV, 2 (Hippolyte)",
+   "note": "L’innocence d’Hippolyte face à l’accusation."
+  },
+  {
+   "text": "Ils ne se verront plus. — Ils s’aimeront toujours.",
+   "ref": "IV, 6",
+   "note": "La jalousie de Phèdre."
+  }
+ ],
+ "extracts": [
+  {
+   "title": "Acte I, scène 3 — l’aveu à Œnone (v. 269–278)",
+   "text": "Mon mal vient de plus loin. À peine au fils d’Égée\nSous les lois de l’hymen je m’étais engagée,\nMon repos, mon bonheur semblait s’être affermi ;\nAthènes me montra mon superbe ennemi.\nJe le vis, je rougis, je pâlis à sa vue ;\nUn trouble s’éleva dans mon âme éperdue ;\nMes yeux ne voyaient plus, je ne pouvais parler ;\nJe sentis tout mon corps et transir et brûler.\nJe reconnus Vénus et ses feux redoutables,\nD’un sang qu’elle poursuit tourments inévitables.",
+   "source": "Jean Racine, Phèdre, 1677 (domaine public)",
+   "questions": [
+    "Relève le champ lexical du corps : que traduit-il ?",
+    "Analyse le rythme du vers « Je le vis, je rougis, je pâlis à sa vue ».",
+    "Quelle antithèse résume l’état de Phèdre ?",
+    "Comment Phèdre se présente-t-elle comme victime de Vénus ?"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "ph-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Qui Phèdre aime-t-elle ?",
+   "options": [
+    "Thésée",
+    "Hippolyte",
+    "Théramène"
+   ],
+   "a": 1,
+   "why": "Son beau-fils Hippolyte."
+  },
+  {
+   "id": "ph-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Qui accuse Hippolyte auprès de Thésée ?",
+   "options": [
+    "Aricie",
+    "Œnone",
+    "Panope"
+   ],
+   "a": 1,
+   "why": "La nourrice Œnone."
+  },
+  {
+   "id": "ph-q3",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Comment meurt Hippolyte ?",
+   "options": [
+    "par le poison",
+    "tué par un monstre marin envoyé par Neptune",
+    "au combat"
+   ],
+   "a": 1,
+   "why": "Récit de Théramène, acte V."
+  },
+  {
+   "id": "ph-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Pourquoi Phèdre ne défend-elle pas Hippolyte à l’acte IV ?",
+   "options": [
+    "elle découvre qu’il aime Aricie et devient jalouse",
+    "elle le hait",
+    "Thésée l’en empêche"
+   ],
+   "a": 0,
+   "why": "La jalousie la fait taire."
+  },
+  {
+   "id": "ph-q5",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Pourquoi la mort d’Hippolyte est-elle racontée ?",
+   "options": [
+    "par bienséance",
+    "parce qu’elle a lieu la nuit",
+    "par économie"
+   ],
+   "a": 0,
+   "why": "Règle de bienséance."
+  },
+  {
+   "id": "ph-q6",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Selon une lecture janséniste, Phèdre est…",
+   "options": [
+    "une chrétienne à qui la grâce a manqué",
+    "une héroïne comique",
+    "un modèle de vertu"
+   ],
+   "a": 0,
+   "why": "Formule célèbre d’Arnauld rapportée par la tradition."
+  },
+  {
+   "id": "ph-q7",
+   "type": "classify",
+   "level": "B2",
+   "q": "Associe le personnage à son rôle.",
+   "cats": [
+    "confident(e)",
+    "héros/héroïne",
+    "autorité"
+   ],
+   "items": [
+    [
+     "Œnone",
+     "confident(e)"
+    ],
+    [
+     "Théramène",
+     "confident(e)"
+    ],
+    [
+     "Phèdre",
+     "héros/héroïne"
+    ],
+    [
+     "Thésée",
+     "autorité"
+    ]
+   ],
+   "why": "Le système des personnages."
+  },
+  {
+   "id": "ph-q8",
+   "type": "mcq",
+   "level": "B2",
+   "q": "De quelle famille Phèdre descend-elle ?",
+   "options": [
+    "de Minos et Pasiphaé, petite-fille du Soleil",
+    "de Thésée",
+    "des Amazones"
+   ],
+   "a": 0,
+   "why": "Une lignée maudite par Vénus."
+  }
+ ],
+ "prompts": [
+  "Phèdre est-elle coupable ou victime ?",
+  "Œnone est-elle un monstre ou une mère dévouée ?",
+  "Pourquoi parler est-il si dangereux dans Phèdre ?"
+ ],
+ "writing": [
+  "fr-w-diss-phedre",
+  "fr-w-com-phedre",
+  "fr-w-step-problematique"
+ ],
+ "links": [
+  {
+   "book": "ourika",
+   "text": "Deux héroïnes qui meurent d’un amour impossible et de la honte de leur sentiment."
+  },
+  {
+   "book": "etranger",
+   "text": "Deux procès : Phèdre se juge elle-même, Meursault est jugé par la société ; culpabilité et innocence."
+  },
+  {
+   "book": "fleurs",
+   "text": "La passion comme poison et fatalité ; la beauté du mal."
+  }
+ ]
+}

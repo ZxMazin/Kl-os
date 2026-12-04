@@ -1,0 +1,65 @@
+[
+ {
+  "w": "spleen",
+  "pos": "nom",
+  "fr": "chez Baudelaire : ennui profond, angoisse, dégoût de la vie",
+  "ex": "Le spleen écrase le poète.",
+  "lvl": "B2"
+ },
+ {
+  "w": "idéal",
+  "pos": "nom",
+  "fr": "aspiration à la beauté absolue, au monde spirituel",
+  "ex": "Le poète oscille entre le spleen et l’idéal.",
+  "lvl": "B2"
+ },
+ {
+  "w": "correspondances",
+  "pos": "nom",
+  "fr": "liens secrets entre les sensations et entre le monde visible et le monde spirituel",
+  "ex": "« Les parfums, les couleurs et les sons se répondent. »",
+  "lvl": "C1"
+ },
+ {
+  "w": "synesthésie",
+  "pos": "nom",
+  "fr": "association de sensations de sens différents",
+  "ex": "« des parfums frais comme des chairs d’enfants »",
+  "lvl": "C1"
+ },
+ {
+  "w": "ennui",
+  "pos": "nom",
+  "fr": "(sens fort chez Baudelaire) dégoût de l’existence",
+  "ex": "L’Ennui est un « monstre délicat ».",
+  "lvl": "B2"
+ },
+ {
+  "w": "azur",
+  "pos": "nom",
+  "fr": "(poétique) ciel bleu ; symbole de l’idéal",
+  "ex": "Les albatros sont les « rois de l’azur ».",
+  "lvl": "B2"
+ },
+ {
+  "w": "charogne",
+  "pos": "nom",
+  "fr": "cadavre d’animal en décomposition",
+  "ex": "Dans « Une charogne », la laideur devient poésie.",
+  "lvl": "C1"
+ },
+ {
+  "w": "flâneur",
+  "pos": "nom",
+  "fr": "promeneur qui observe la ville",
+  "ex": "Le poète est un flâneur dans Paris.",
+  "lvl": "B2"
+ },
+ {
+  "w": "recueil",
+  "pos": "nom",
+  "fr": "ensemble de poèmes réunis en un livre",
+  "ex": "Les Fleurs du mal est un recueil composé avec soin.",
+  "lvl": "B1"
+ }
+]

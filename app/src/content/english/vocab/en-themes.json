@@ -1,0 +1,142 @@
+[
+ {
+  "w": "surveillance",
+  "pos": "nom",
+  "fr": "surveillance",
+  "ex": "Telescreens make surveillance permanent.",
+  "lvl": "B2"
+ },
+ {
+  "w": "privacy",
+  "pos": "nom",
+  "fr": "vie privée",
+  "ex": "In Oceania, nobody has any privacy.",
+  "lvl": "B2"
+ },
+ {
+  "w": "freedom",
+  "pos": "nom",
+  "fr": "liberté",
+  "ex": "Freedom is the freedom to say that two plus two make four.",
+  "lvl": "B1"
+ },
+ {
+  "w": "free will",
+  "pos": "nom",
+  "fr": "libre arbitre",
+  "ex": "Without choices, there is no free will.",
+  "lvl": "C1"
+ },
+ {
+  "w": "memory",
+  "pos": "nom",
+  "fr": "mémoire, souvenir",
+  "ex": "The Receiver keeps the memories of the past.",
+  "lvl": "B1"
+ },
+ {
+  "w": "identity",
+  "pos": "nom",
+  "fr": "identité",
+  "ex": "Trevor struggles with his mixed identity.",
+  "lvl": "B2"
+ },
+ {
+  "w": "racism",
+  "pos": "nom",
+  "fr": "racisme",
+  "ex": "The book shows the absurdity of racism.",
+  "lvl": "B1"
+ },
+ {
+  "w": "apartheid",
+  "pos": "nom",
+  "fr": "apartheid (ségrégation raciale en Afrique du Sud, 1948–1994)",
+  "ex": "Under apartheid, Trevor’s birth was illegal.",
+  "lvl": "B2"
+ },
+ {
+  "w": "segregation",
+  "pos": "nom",
+  "fr": "ségrégation",
+  "ex": "Segregation separated people by race.",
+  "lvl": "B2"
+ },
+ {
+  "w": "conformity",
+  "pos": "nom",
+  "fr": "conformisme",
+  "ex": "The community values conformity above everything.",
+  "lvl": "C1"
+ },
+ {
+  "w": "propaganda",
+  "pos": "nom",
+  "fr": "propagande",
+  "ex": "Propaganda posters show Big Brother’s face.",
+  "lvl": "B2"
+ },
+ {
+  "w": "censorship",
+  "pos": "nom",
+  "fr": "censure",
+  "ex": "Censorship erases any criticism.",
+  "lvl": "B2"
+ },
+ {
+  "w": "totalitarian",
+  "pos": "adj",
+  "fr": "totalitaire",
+  "ex": "Oceania is a totalitarian state.",
+  "lvl": "C1"
+ },
+ {
+  "w": "oppression",
+  "pos": "nom",
+  "fr": "oppression",
+  "ex": "The novel is a warning against oppression.",
+  "lvl": "B2"
+ },
+ {
+  "w": "rebellion",
+  "pos": "nom",
+  "fr": "révolte, rébellion",
+  "ex": "Winston’s diary is his first act of rebellion.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to brainwash",
+  "pos": "verbe",
+  "fr": "faire un lavage de cerveau",
+  "ex": "The Party brainwashes its citizens.",
+  "lvl": "C1"
+ },
+ {
+  "w": "outsider",
+  "pos": "nom",
+  "fr": "marginal, étranger au groupe",
+  "ex": "Trevor always feels like an outsider.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to belong",
+  "pos": "verbe",
+  "fr": "appartenir, avoir sa place",
+  "ex": "He doesn’t feel he belongs anywhere.",
+  "lvl": "B2"
+ },
+ {
+  "w": "poverty",
+  "pos": "nom",
+  "fr": "pauvreté",
+  "ex": "Many families in Soweto live in poverty.",
+  "lvl": "B1"
+ },
+ {
+  "w": "resilience",
+  "pos": "nom",
+  "fr": "résilience",
+  "ex": "His mother’s resilience inspires Trevor.",
+  "lvl": "C1"
+ }
+]

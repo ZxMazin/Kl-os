@@ -1,0 +1,72 @@
+[
+ {
+  "w": "passion",
+  "pos": "nom",
+  "fr": "sentiment violent qui domine la raison (étym. : souffrir)",
+  "ex": "La passion de Phèdre la détruit.",
+  "lvl": "B1"
+ },
+ {
+  "w": "aveu",
+  "pos": "nom",
+  "fr": "fait de révéler une faute ou un sentiment caché",
+  "ex": "La pièce est construite sur trois aveux.",
+  "lvl": "B2"
+ },
+ {
+  "w": "fatalité",
+  "pos": "nom",
+  "fr": "force supérieure qui fixe le destin des hommes",
+  "ex": "Phèdre se croit victime de la fatalité.",
+  "lvl": "B2"
+ },
+ {
+  "w": "courroux",
+  "pos": "nom",
+  "fr": "colère (soutenu)",
+  "ex": "Le courroux de Thésée frappe Hippolyte.",
+  "lvl": "C1"
+ },
+ {
+  "w": "flamme",
+  "pos": "nom",
+  "fr": "(langue classique) amour passionné",
+  "ex": "« J’ai conçu pour mon crime une juste terreur ; / J’ai pris la vie en haine, et ma flamme en horreur. »",
+  "lvl": "B2"
+ },
+ {
+  "w": "fureur",
+  "pos": "nom",
+  "fr": "(langue classique) folie, égarement de la passion",
+  "ex": "Phèdre est en proie à la fureur.",
+  "lvl": "C1"
+ },
+ {
+  "w": "innocence",
+  "pos": "nom",
+  "fr": "absence de faute",
+  "ex": "Hippolyte meurt dans son innocence.",
+  "lvl": "B1"
+ },
+ {
+  "w": "calomnie",
+  "pos": "nom",
+  "fr": "fausse accusation qui nuit à quelqu’un",
+  "ex": "Œnone invente une calomnie contre Hippolyte.",
+  "lvl": "B2"
+ },
+ {
+  "w": "vengeance",
+  "pos": "nom",
+  "fr": "fait de punir celui qui a offensé",
+  "ex": "Thésée demande vengeance à Neptune.",
+  "lvl": "B1"
+ },
+ {
+  "w": "hérédité",
+  "pos": "nom",
+  "fr": "transmission d’un caractère des parents aux enfants",
+  "ex": "Phèdre porte l’hérédité maudite de sa famille (Pasiphaé).",
+  "lvl": "C1"
+ }
+]

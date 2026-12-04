@@ -1,0 +1,168 @@
+{
+ "id": "fr-relatifs",
+ "module": "langue",
+ "title": "Les pronoms relatifs (qui, que, dont, où, lequel)",
+ "summary": "Choisir le bon relatif selon sa fonction.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Relatif",
+     "Fonction",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "qui",
+      "sujet",
+      "Le roman **qui** m'a marqué"
+     ],
+     [
+      "que",
+      "COD",
+      "Le roman **que** j'ai lu"
+     ],
+     [
+      "dont",
+      "complément introduit par **de**",
+      "Le roman **dont** je parle (parler **de**) ; l'auteur **dont** le style… (le style **de** l'auteur)"
+     ],
+     [
+      "où",
+      "lieu ou temps",
+      "La ville **où** il vit ; le jour **où** il est parti"
+     ],
+     [
+      "lequel, auquel, duquel",
+      "après préposition",
+      "La table **sur laquelle** ; le projet **auquel** je pense"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**Dont** remplace toujours *de + nom*. *Le livre dont j'ai besoin* (avoir besoin **de**). Jamais *le livre que j'ai besoin*."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frrl-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Le roman ___ j’ai lu était passionnant.",
+   "a": [
+    [
+     "que"
+    ]
+   ],
+   "why": "COD → que."
+  },
+  {
+   "id": "frrl-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "La femme ___ parle est ma tante.",
+   "a": [
+    [
+     "qui"
+    ]
+   ],
+   "why": "Sujet → qui."
+  },
+  {
+   "id": "frrl-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "Le livre ___ j’ai besoin est épuisé.",
+   "a": [
+    [
+     "dont"
+    ]
+   ],
+   "why": "avoir besoin de → dont."
+  },
+  {
+   "id": "frrl-04",
+   "type": "gap",
+   "level": "B2",
+   "q": "Le jour ___ il est parti, il pleuvait.",
+   "a": [
+    [
+     "où"
+    ]
+   ],
+   "why": "Temps → où."
+  },
+  {
+   "id": "frrl-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "C’est un projet ___ je tiens beaucoup.",
+   "a": [
+    [
+     "auquel"
+    ]
+   ],
+   "why": "tenir à + le projet → auquel."
+  },
+  {
+   "id": "frrl-06",
+   "type": "error",
+   "level": "B1",
+   "q": "C’est le film que je t’ai parlé.",
+   "a": [
+    "C’est le film dont je t’ai parlé."
+   ],
+   "why": "parler de → dont.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frrl-07",
+   "type": "error",
+   "level": "B2",
+   "q": "Voici l’outil avec qui je travaille.",
+   "a": [
+    "Voici l’outil avec lequel je travaille."
+   ],
+   "why": "Pour une chose après préposition : lequel.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frrl-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "L’auteure ___ les romans sont traduits partout :",
+   "options": [
+    "dont",
+    "que",
+    "duquel"
+   ],
+   "a": 0,
+   "why": "les romans de l’auteure → dont."
+  },
+  {
+   "id": "frrl-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Les raisons pour ___ il a démissionné :",
+   "options": [
+    "lesquelles",
+    "qui",
+    "dont"
+   ],
+   "a": 0,
+   "why": "Préposition + chose fém. pl. → lesquelles."
+  },
+  {
+   "id": "frrl-10",
+   "type": "error",
+   "level": "B2",
+   "q": "C’est ce que j’ai besoin.",
+   "a": [
+    "C’est ce dont j’ai besoin."
+   ],
+   "why": "avoir besoin de → ce dont.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  }
+ ]
+}

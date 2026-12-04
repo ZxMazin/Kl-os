@@ -1,0 +1,190 @@
+{
+ "id": "en-wordorder",
+ "module": "structures",
+ "title": "Word order",
+ "summary": "Sujet-verbe-complément, place des adverbes, questions, inversion.",
+ "rule": [
+  {
+   "p": "Ordre de base : **Sujet – Verbe – Complément – (Manière – Lieu – Temps)**. On ne sépare **jamais** le verbe de son complément direct : *I like **very much** music* ✗ → *I like music very much* ✓."
+  },
+  {
+   "h": "Adverbes de fréquence"
+  },
+  {
+   "p": "**avant** le verbe principal, **après** be et les auxiliaires : *She **often** reads. / She is **often** late. / She has **never** seen it.*"
+  },
+  {
+   "h": "Questions"
+  },
+  {
+   "p": "(Mot interrogatif) + **auxiliaire** + sujet + verbe : *Why **did** Jonas **leave**?* — Question sur le sujet : pas de do : *Who **wrote** 1984?*"
+  },
+  {
+   "h": "Inversion (C1, style soutenu)"
+  },
+  {
+   "p": "Après un adverbe négatif en tête : *Never **had** he felt so alone. / Not only **does** the Party control the present, it also… / Little **did** they know…*"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enwo-01",
+   "type": "error",
+   "level": "B1",
+   "q": "I like very much detective stories.",
+   "a": [
+    "I like detective stories very much."
+   ],
+   "why": "Pas d’adverbe entre le verbe et son COD."
+  },
+  {
+   "id": "enwo-02",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "She",
+    "is",
+    "always",
+    "late",
+    "for",
+    "school"
+   ],
+   "why": "Adverbe de fréquence après be."
+  },
+  {
+   "id": "enwo-03",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "He",
+    "never",
+    "reads",
+    "the",
+    "newspaper"
+   ],
+   "why": "Adverbe de fréquence avant le verbe principal."
+  },
+  {
+   "id": "enwo-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "Why ___ Jonas decide to leave?",
+   "a": [
+    [
+     "did"
+    ]
+   ],
+   "why": "Question au passé : did + sujet + base."
+  },
+  {
+   "id": "enwo-05",
+   "type": "error",
+   "level": "B2",
+   "q": "Who did write \"Born a Crime\"?",
+   "a": [
+    "Who wrote \"Born a Crime\"?"
+   ],
+   "why": "Question sur le sujet : pas d’auxiliaire do."
+  },
+  {
+   "id": "enwo-06",
+   "type": "order",
+   "level": "C1",
+   "words": [
+    "Never",
+    "had",
+    "he",
+    "felt",
+    "so",
+    "alone"
+   ],
+   "why": "Inversion après Never en tête : had + sujet + p.p."
+  },
+  {
+   "id": "enwo-07",
+   "type": "transform",
+   "level": "C1",
+   "q": "He had never seen such cruelty. (Never…)",
+   "a": [
+    "Never had he seen such cruelty."
+   ],
+   "why": "Inversion stylistique."
+  },
+  {
+   "id": "enwo-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which word order is correct?",
+   "options": [
+    "She speaks fluently English.",
+    "She speaks English fluently.",
+    "She fluently English speaks."
+   ],
+   "a": 1,
+   "why": "Verbe + COD + adverbe de manière."
+  },
+  {
+   "id": "enwo-09",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "Holmes",
+    "examined",
+    "the",
+    "letter",
+    "carefully",
+    "in",
+    "his",
+    "room",
+    "yesterday"
+   ],
+   "why": "Manière – lieu – temps à la fin."
+  },
+  {
+   "id": "enwo-10",
+   "type": "transform",
+   "level": "C1",
+   "q": "The Party controls the present and it also controls the past. (Not only…)",
+   "a": [
+    "Not only does the Party control the present, it also controls the past."
+   ],
+   "why": "Not only en tête → inversion avec does."
+  },
+  {
+   "id": "enwo-c1",
+   "type": "transform",
+   "level": "C1",
+   "q": "The Giver had hardly finished when Jonas fainted. (Hardly…)",
+   "a": [
+    "Hardly had the Giver finished when Jonas fainted."
+   ],
+   "why": "Hardly … when + inversion."
+  },
+  {
+   "id": "enwo-c2",
+   "type": "order",
+   "level": "C1",
+   "words": [
+    "Little",
+    "did",
+    "they",
+    "know",
+    "what",
+    "release",
+    "really",
+    "meant"
+   ],
+   "why": "Little did + sujet + base : inversion après Little."
+  },
+  {
+   "id": "enwo-c3",
+   "type": "transform",
+   "level": "C1",
+   "q": "You must not tell anyone under any circumstances. (Under no circumstances…)",
+   "a": [
+    "Under no circumstances must you tell anyone."
+   ],
+   "why": "Inversion après une expression négative."
+  }
+ ]
+}

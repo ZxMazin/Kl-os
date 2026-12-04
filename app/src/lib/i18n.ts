@@ -10,7 +10,10 @@ function readLang(): Lang {
     // Anglais et Français : explications toujours en français
     const subj = localStorage.getItem('kleos-subject');
     if (subj === 'en' || subj === 'fr') return 'fr';
-    return localStorage.getItem(KEY) === 'fr' ? 'fr' : 'de';
+    const saved = localStorage.getItem(KEY);
+    if (saved === 'fr' || saved === 'de') return saved;
+    // aucune langue encore choisie (page d’accueil, choix de la matière) : français
+    return subj === 'de' ? 'de' : 'fr';
   } catch {
     return 'de';
   }

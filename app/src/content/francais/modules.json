@@ -1,0 +1,22 @@
+[
+ {
+  "id": "figures",
+  "title": "Figures de style",
+  "description": "Définition, exemples, identification et effet produit."
+ },
+ {
+  "id": "methode",
+  "title": "Méthode : dissertation et commentaire",
+  "description": "Analyse du sujet, problématique, plans, introduction, transitions, conclusion ; procédé → effet → interprétation."
+ },
+ {
+  "id": "analyse",
+  "title": "Analyse littéraire",
+  "description": "Registres, narration, versification, théâtre classique, mouvements littéraires."
+ },
+ {
+  "id": "langue",
+  "title": "Grammaire et langue",
+  "description": "Classes et fonctions, propositions, accords, modes et temps, orthographe, ponctuation, connecteurs."
+ }
+]

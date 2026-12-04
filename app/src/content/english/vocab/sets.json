@@ -1,0 +1,322 @@
+[
+ {
+  "id": "en-collocations",
+  "title": "Collocations et expressions",
+  "summary": "make or do? say or tell? Les mots qui vont ensemble.",
+  "deck": "en-style",
+  "exercises": [
+   {
+    "id": "enco2-01",
+    "type": "gap",
+    "level": "B1",
+    "q": "Jonas has to ___ a difficult decision.",
+    "a": [
+     [
+      "make"
+     ]
+    ],
+    "why": "make a decision."
+   },
+   {
+    "id": "enco2-02",
+    "type": "gap",
+    "level": "B1",
+    "q": "Can you ___ me the truth?",
+    "a": [
+     [
+      "tell"
+     ]
+    ],
+    "why": "tell sb the truth."
+   },
+   {
+    "id": "enco2-03",
+    "type": "gap",
+    "level": "B1",
+    "q": "I need to ___ my homework.",
+    "a": [
+     [
+      "do"
+     ]
+    ],
+    "why": "do homework."
+   },
+   {
+    "id": "enco2-04",
+    "type": "gap",
+    "level": "B2",
+    "q": "The novel ___ an important question about memory.",
+    "a": [
+     [
+      "raises"
+     ]
+    ],
+    "why": "raise a question."
+   },
+   {
+    "id": "enco2-05",
+    "type": "gap",
+    "level": "B2",
+    "q": "Language ___ a key part in the Party’s control.",
+    "a": [
+     [
+      "plays"
+     ]
+    ],
+    "why": "play a part / a role."
+   },
+   {
+    "id": "enco2-06",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Holmes ___ a conclusion from a tiny detail.",
+    "options": [
+     "makes",
+     "draws",
+     "does"
+    ],
+    "a": 1,
+    "why": "draw a conclusion."
+   },
+   {
+    "id": "enco2-07",
+    "type": "mcq",
+    "level": "B1",
+    "q": "Winston ___ a huge risk when he meets Julia.",
+    "options": [
+     "takes",
+     "makes",
+     "does"
+    ],
+    "a": 0,
+    "why": "take a risk."
+   },
+   {
+    "id": "enco2-08",
+    "type": "gap",
+    "level": "B2",
+    "q": "People often turn a blind ___ to injustice.",
+    "a": [
+     [
+      "eye"
+     ]
+    ],
+    "why": "turn a blind eye = fermer les yeux."
+   },
+   {
+    "id": "enco2-09",
+    "type": "mcq",
+    "level": "B2",
+    "q": "\"une grosse erreur\"",
+    "options": [
+     "a big mistake",
+     "a fat mistake",
+     "a strong mistake"
+    ],
+    "a": 0,
+    "why": "a big / serious mistake."
+   },
+   {
+    "id": "enco2-10",
+    "type": "mcq",
+    "level": "C1",
+    "q": "\"une forte pluie\"",
+    "options": [
+     "a strong rain",
+     "heavy rain",
+     "a big rain"
+    ],
+    "a": 1,
+    "why": "heavy rain."
+   },
+   {
+    "id": "enco2-11",
+    "type": "classify",
+    "level": "B1",
+    "q": "make ou do ?",
+    "cats": [
+     "make",
+     "do"
+    ],
+    "items": [
+     [
+      "a mistake",
+      "make"
+     ],
+     [
+      "an effort",
+      "make"
+     ],
+     [
+      "the dishes",
+      "do"
+     ],
+     [
+      "a favour",
+      "do"
+     ],
+     [
+      "progress",
+      "make"
+     ],
+     [
+      "research",
+      "do"
+     ]
+    ],
+    "why": "make = fabriquer/produire ; do = activité, tâche (avec beaucoup d’exceptions à apprendre)."
+   }
+  ]
+ },
+ {
+  "id": "en-synonyms",
+  "title": "Éviter les répétitions",
+  "summary": "Remplacer say, show, important, very good… par des mots plus précis.",
+  "deck": "en-style",
+  "exercises": [
+   {
+    "id": "ensy-01",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Replace \"shows\": \"The author shows a grey, controlled world.\"",
+    "options": [
+     "depicts",
+     "pretends",
+     "resumes"
+    ],
+    "a": 0,
+    "why": "depict = dépeindre."
+   },
+   {
+    "id": "ensy-02",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Replace \"says\": \"The Party says that it invented the helicopter.\"",
+    "options": [
+     "claims",
+     "tells",
+     "talks"
+    ],
+    "a": 0,
+    "why": "claim = affirmer (souvent à tort)."
+   },
+   {
+    "id": "ensy-03",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Replace \"very important\":",
+    "options": [
+     "crucial",
+     "sensible",
+     "actual"
+    ],
+    "a": 0,
+    "why": "crucial = très important."
+   },
+   {
+    "id": "ensy-04",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Replace \"very bad\":",
+    "options": [
+     "awful",
+     "eventual",
+     "awfully"
+    ],
+    "a": 0,
+    "why": "awful / terrible / dreadful."
+   },
+   {
+    "id": "ensy-05",
+    "type": "mcq",
+    "level": "C1",
+    "q": "Replace \"very surprising\":",
+    "options": [
+     "astonishing",
+     "astonished",
+     "astonish"
+    ],
+    "a": 0,
+    "why": "Adjectif en -ing pour ce qui provoque l’émotion."
+   },
+   {
+    "id": "ensy-06",
+    "type": "error",
+    "level": "B2",
+    "q": "I was very boring during the film.",
+    "a": [
+     "I was very bored during the film."
+    ],
+    "why": "-ed = ce que la personne ressent ; -ing = ce qui provoque."
+   },
+   {
+    "id": "ensy-07",
+    "type": "gap",
+    "level": "B2",
+    "q": "The ending is ___ (frighten): I couldn’t sleep!",
+    "a": [
+     [
+      "frightening"
+     ]
+    ],
+    "why": "-ing : ce qui fait peur."
+   },
+   {
+    "id": "ensy-08",
+    "type": "mcq",
+    "level": "C1",
+    "q": "Replace \"think\" in an essay: \"Some people think that surveillance protects us.\"",
+    "options": [
+     "argue",
+     "pretend",
+     "attend"
+    ],
+    "a": 0,
+    "why": "argue = soutenir (un argument)."
+   },
+   {
+    "id": "ensy-09",
+    "type": "gap",
+    "level": "B2",
+    "q": "Jonas felt ___ (confuse) after the first memory.",
+    "a": [
+     [
+      "confused"
+     ]
+    ],
+    "why": "-ed : ce que ressent la personne."
+   },
+   {
+    "id": "ensy-10",
+    "type": "classify",
+    "level": "B2",
+    "q": "Synonymes",
+    "cats": [
+     "show",
+     "important",
+     "big",
+     "say"
+    ],
+    "items": [
+     [
+      "reveal",
+      "show"
+     ],
+     [
+      "essential",
+      "important"
+     ],
+     [
+      "huge",
+      "big"
+     ],
+     [
+      "state",
+      "say"
+     ]
+    ],
+    "why": "Varier son vocabulaire est un critère de la note de langue."
+   }
+  ]
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "w": "banlieue",
+  "pos": "nom",
+  "fr": "ensemble des communes autour d’une grande ville ; souvent associé aux quartiers populaires",
+  "ex": "Le roman se déroule dans un quartier de banlieue.",
+  "lvl": "B1"
+ },
+ {
+  "w": "violences policières",
+  "pos": "nom",
+  "fr": "usage illégitime ou excessif de la force par la police",
+  "ex": "Le roman aborde les violences policières.",
+  "lvl": "B2"
+ },
+ {
+  "w": "stigmatisation",
+  "pos": "nom",
+  "fr": "fait de désigner un groupe de manière négative et injuste",
+  "ex": "La stigmatisation des jeunes du quartier.",
+  "lvl": "C1"
+ },
+ {
+  "w": "révolte",
+  "pos": "nom",
+  "fr": "refus violent d’une autorité ou d’une injustice",
+  "ex": "La colère devient révolte.",
+  "lvl": "B1"
+ },
+ {
+  "w": "oralité",
+  "pos": "nom",
+  "fr": "caractère d’un texte proche de la langue parlée",
+  "ex": "L’oralité donne de l’énergie au récit.",
+  "lvl": "C1"
+ },
+ {
+  "w": "collectif",
+  "pos": "nom/adj",
+  "fr": "groupe ; qui concerne un groupe",
+  "ex": "Une voix collective, celle de la bande.",
+  "lvl": "B2"
+ },
+ {
+  "w": "rythme",
+  "pos": "nom",
+  "fr": "mouvement régulier d’une phrase, d’une musique",
+  "ex": "La phrase a le rythme d’un morceau de musique.",
+  "lvl": "B1"
+ }
+]

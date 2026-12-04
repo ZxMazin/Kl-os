@@ -1,0 +1,537 @@
+[
+ {
+  "id": "fr-w-step-analyse",
+  "title": "Étape 1 : analyser un sujet",
+  "kind": "step",
+  "level": "B1",
+  "prompt": "**Sujet :** « La littérature nous apprend-elle à comprendre ceux qui sont différents de nous ? »\n\n1. Souligne et **définis** les mots-clés (littérature, apprendre, comprendre, différents).\n2. Reformule le sujet avec tes mots.\n3. Écris **ce qu'on pourrait répondre oui** et **ce qu'on pourrait répondre non**.",
+  "minWords": 80,
+  "criteria": [
+   "Chaque mot-clé est défini, avec ses nuances.",
+   "La reformulation est fidèle au sujet.",
+   "Une idée « oui » et une idée « non » sont proposées.",
+   "Un exemple d’œuvre est envisagé pour chaque idée.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones)."
+  ],
+  "tips": [
+   "« Comprendre » : saisir intellectuellement, mais aussi éprouver de l’empathie.",
+   "Pense à Ourika (l’intériorité d’une exclue) et à L’Étranger (un personnage qui reste opaque)."
+  ],
+  "fiches": [
+   "fr-dissertation"
+  ]
+ },
+ {
+  "id": "fr-w-step-problematique",
+  "title": "Étape 2 : formuler une problématique",
+  "kind": "step",
+  "level": "B1",
+  "prompt": "Pour chacun des sujets suivants, écris **une problématique** (une question qui fait apparaître le débat, pas une simple reprise) :\n\n1. « Phèdre est-elle coupable ? »\n2. « La poésie doit-elle chercher la beauté ? »\n3. « Un roman peut-il réparer ? »",
+  "minWords": 50,
+  "criteria": [
+   "Chaque problématique est une question.",
+   "Elle fait apparaître une tension (ou… ou… ; dans quelle mesure…).",
+   "Elle ne se contente pas de répéter le sujet.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones)."
+  ],
+  "model": "1. Phèdre est-elle l’auteur de sa perte ou la victime d’une passion que lui imposent les dieux ?\n2. La poésie doit-elle se limiter à célébrer le beau, ou sa force est-elle de transfigurer la laideur ?\n3. Dans quelle mesure un roman, qui ne peut rendre la vie, peut-il pourtant aider les vivants à surmonter la perte ?",
+  "fiches": [
+   "fr-dissertation"
+  ]
+ },
+ {
+  "id": "fr-w-step-plan",
+  "title": "Étape 3 : construire un plan détaillé",
+  "kind": "step",
+  "level": "B2",
+  "prompt": "**Sujet :** « Le héros tragique est-il coupable ? » (appui : *Phèdre*, et une autre œuvre de ton choix)\n\nRédige un **plan détaillé** dialectique : trois parties, deux ou trois sous-parties par partie, avec pour chacune un **exemple précis**.",
+  "minWords": 120,
+  "criteria": [
+   "Le plan a trois parties qui progressent (thèse, antithèse, dépassement).",
+   "Chaque sous-partie contient un argument formulé en phrase.",
+   "Chaque argument a un exemple précis.",
+   "La troisième partie dépasse vraiment l’opposition."
+  ],
+  "book": "phedre",
+  "fiches": [
+   "fr-dissertation",
+   "fr-theatre"
+  ]
+ },
+ {
+  "id": "fr-w-step-intro",
+  "title": "Étape 4 : rédiger l’introduction",
+  "kind": "step",
+  "level": "B2",
+  "prompt": "**Sujet :** « Peut-on faire de la beauté avec la laideur ? » (appui : *Les Fleurs du mal*)\n\nRédige une **introduction complète** : amorce, présentation du sujet, analyse des termes, problématique, annonce du plan.",
+  "minWords": 120,
+  "criteria": [
+   "L’amorce est précise (pas « De tout temps… »).",
+   "Les termes du sujet sont analysés.",
+   "La problématique est clairement posée.",
+   "Le plan est annoncé avec des connecteurs (d’abord, ensuite, enfin).",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "fleurs",
+  "fiches": [
+   "fr-dissertation",
+   "fr-connecteurs"
+  ]
+ },
+ {
+  "id": "fr-w-step-paragraphe",
+  "title": "Étape 5 : un paragraphe A.E.A.",
+  "kind": "step",
+  "level": "B1",
+  "prompt": "Rédige **un paragraphe argumentatif** qui défend l'idée : *« La passion de Phèdre est présentée comme une maladie. »* Respecte le modèle Argument – Exemple (citation) – Analyse – Lien.",
+  "minWords": 100,
+  "criteria": [
+   "L’argument est énoncé en première phrase.",
+   "Une citation courte est intégrée.",
+   "Un procédé est nommé et analysé.",
+   "La dernière phrase revient à l’idée.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones)."
+  ],
+  "book": "phedre",
+  "fiches": [
+   "fr-dissertation",
+   "fr-fig-opposition"
+  ]
+ },
+ {
+  "id": "fr-w-step-transition",
+  "title": "Étape 6 : transitions et conclusion",
+  "kind": "step",
+  "level": "B2",
+  "prompt": "Sur le sujet « Meursault est-il un monstre ? », rédige :\n1. une **transition** entre une partie I (« Meursault semble un monstre ») et une partie II (« En réalité, c’est la société qui le juge mal ») ;\n2. une **conclusion** complète (bilan, réponse, ouverture).",
+  "minWords": 120,
+  "criteria": [
+   "La transition fait le bilan de la partie I et lance la partie II.",
+   "La conclusion répond nettement à la question.",
+   "L’ouverture élargit vers une autre œuvre ou question.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones)."
+  ],
+  "book": "etranger",
+  "fiches": [
+   "fr-dissertation"
+  ]
+ },
+ {
+  "id": "fr-w-step-reperage",
+  "title": "Commentaire : tableau de repérage",
+  "kind": "step",
+  "level": "B1",
+  "prompt": "Choisis **« L’Albatros »** (onglet Extraits de la fiche Les Fleurs du mal). Relève **six citations** et présente-les ainsi : *citation → procédé → effet*.",
+  "minWords": 80,
+  "criteria": [
+   "Six citations différentes.",
+   "Chaque procédé est correctement nommé.",
+   "Chaque effet est formulé (pas seulement le nom du procédé)."
+  ],
+  "book": "fleurs",
+  "support": "Ex. « ces rois de l’azur » → métaphore → la majesté de l’oiseau dans le ciel, qui rendra sa chute plus cruelle.",
+  "fiches": [
+   "fr-commentaire",
+   "fr-fig-analogie"
+  ]
+ },
+ {
+  "id": "fr-w-step-projet",
+  "title": "Commentaire : projet de lecture et axes",
+  "kind": "step",
+  "level": "B2",
+  "prompt": "Pour le poème **« Spleen » (« Quand le ciel bas et lourd… »)**, formule un **projet de lecture** et **deux ou trois axes** avec, pour chacun, deux sous-parties.",
+  "minWords": 80,
+  "criteria": [
+   "Le projet de lecture est une question interprétative.",
+   "Les axes sont des idées, pas des catégories de procédés.",
+   "Les sous-parties sont rattachées à des vers précis."
+  ],
+  "book": "fleurs",
+  "fiches": [
+   "fr-commentaire",
+   "fr-fig-insistance"
+  ]
+ },
+ {
+  "id": "fr-w-com-spleen",
+  "title": "Commentaire : « Spleen »",
+  "kind": "commentaire",
+  "level": "C1",
+  "prompt": "Rédige le **commentaire composé** du poème « Spleen » (« Quand le ciel bas et lourd… »), texte dans l’onglet Extraits de la fiche *Les Fleurs du mal*.",
+  "minWords": 500,
+  "criteria": [
+   "L’introduction situe le texte et annonce un projet de lecture.",
+   "Les axes sont des idées d’interprétation, pas des listes de procédés.",
+   "Chaque analyse relie citation, procédé, effet et interprétation.",
+   "Les citations sont courtes et intégrées à la phrase.",
+   "Pas de paraphrase.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "fleurs",
+  "tips": [
+   "Projet possible : comment le poème transforme-t-il un paysage de pluie en drame intérieur ?",
+   "Axe I : un monde qui se referme (couvercle, cachot, prison). Axe II : une angoisse qui monte puis éclate (anaphore, cloches). Axe III : la défaite du poète (allégories finales)."
+  ],
+  "fiches": [
+   "fr-commentaire",
+   "fr-fig-analogie",
+   "fr-fig-insistance",
+   "fr-versification"
+  ]
+ },
+ {
+  "id": "fr-w-com-albatros",
+  "title": "Commentaire : « L’Albatros »",
+  "kind": "commentaire",
+  "level": "B2",
+  "prompt": "Rédige le **commentaire composé** de « L’Albatros ».",
+  "minWords": 400,
+  "criteria": [
+   "L’introduction situe le texte et annonce un projet de lecture.",
+   "Les axes sont des idées d’interprétation, pas des listes de procédés.",
+   "Chaque analyse relie citation, procédé, effet et interprétation.",
+   "Les citations sont courtes et intégrées à la phrase.",
+   "Pas de paraphrase.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "fleurs",
+  "fiches": [
+   "fr-commentaire",
+   "fr-fig-analogie",
+   "fr-fig-opposition"
+  ]
+ },
+ {
+  "id": "fr-w-com-phedre",
+  "title": "Commentaire : l’aveu de Phèdre (I, 3)",
+  "kind": "commentaire",
+  "level": "C1",
+  "prompt": "Rédige le **commentaire composé** de l’extrait « Mon mal vient de plus loin… » (onglet Extraits de la fiche *Phèdre*).",
+  "minWords": 450,
+  "criteria": [
+   "L’introduction situe le texte et annonce un projet de lecture.",
+   "Les axes sont des idées d’interprétation, pas des listes de procédés.",
+   "Chaque analyse relie citation, procédé, effet et interprétation.",
+   "Les citations sont courtes et intégrées à la phrase.",
+   "Pas de paraphrase.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "phedre",
+  "tips": [
+   "Axe I : un coup de foudre vécu comme une maladie (corps, antithèses, rythme ternaire). Axe II : une héroïne tragique, victime de Vénus et de son sang."
+  ],
+  "fiches": [
+   "fr-commentaire",
+   "fr-fig-opposition",
+   "fr-theatre",
+   "fr-registres"
+  ]
+ },
+ {
+  "id": "fr-w-com-libre",
+  "title": "Commentaire d’un extrait de ton choix",
+  "kind": "commentaire",
+  "level": "C1",
+  "prompt": "Colle un extrait étudié en classe (L’Étranger, Réparer les vivants, Ourika…) puis rédige son **commentaire composé**.",
+  "minWords": 450,
+  "criteria": [
+   "L’introduction situe le texte et annonce un projet de lecture.",
+   "Les axes sont des idées d’interprétation, pas des listes de procédés.",
+   "Chaque analyse relie citation, procédé, effet et interprétation.",
+   "Les citations sont courtes et intégrées à la phrase.",
+   "Pas de paraphrase.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "fiches": [
+   "fr-commentaire",
+   "fr-narration"
+  ]
+ },
+ {
+  "id": "fr-w-diss-phedre",
+  "title": "Dissertation : Phèdre, coupable ou victime ?",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** « Phèdre n'est ni tout à fait coupable, ni tout à fait innocente », écrit Racine dans sa préface. Discutez cette affirmation en vous appuyant sur la pièce.",
+  "minWords": 600,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "phedre",
+  "fiches": [
+   "fr-dissertation",
+   "fr-theatre",
+   "fr-registres"
+  ]
+ },
+ {
+  "id": "fr-w-diss-etranger",
+  "title": "Dissertation : Meursault, un monstre ?",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** Dans quelle mesure Meursault est-il condamné moins pour son crime que pour son refus de jouer le jeu social ?",
+  "minWords": 600,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "etranger",
+  "fiches": [
+   "fr-dissertation",
+   "fr-narration"
+  ]
+ },
+ {
+  "id": "fr-w-diss-poesie",
+  "title": "Dissertation : beauté et laideur",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** « Tu m'as donné ta boue et j'en ai fait de l'or », écrit Baudelaire. La poésie a-t-elle pour mission de transfigurer la laideur ?",
+  "minWords": 600,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "fleurs",
+  "fiches": [
+   "fr-dissertation",
+   "fr-mouvements"
+  ]
+ },
+ {
+  "id": "fr-w-diss-reparer",
+  "title": "Dissertation : la littérature peut-elle réparer ?",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** La littérature peut-elle « réparer les vivants » ? Vous répondrez en vous appuyant sur le roman de Maylis de Kerangal et sur au moins une autre œuvre du programme.",
+  "minWords": 600,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "reparer",
+  "fiches": [
+   "fr-dissertation"
+  ]
+ },
+ {
+  "id": "fr-w-diss-passion",
+  "title": "Thème transversal : la passion destructrice",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** La passion amoureuse est-elle toujours, en littérature, une force de destruction ? Appuyez-vous sur *Phèdre*, *Ourika* et *Les Fleurs du mal*.",
+  "minWords": 650,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "fiches": [
+   "fr-dissertation",
+   "fr-registres"
+  ]
+ },
+ {
+  "id": "fr-w-diss-exclusion",
+  "title": "Thème transversal : être étranger",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** « Être étranger, c'est d'abord être regardé comme tel. » Discutez en vous appuyant sur *Ourika*, *L'Étranger* et *Deux secondes d'air qui brûle*.",
+  "minWords": 650,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "ourika",
+  "fiches": [
+   "fr-dissertation",
+   "fr-narration"
+  ]
+ },
+ {
+  "id": "fr-w-diss-justice",
+  "title": "Thème transversal : juger",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** La littérature juge-t-elle ses personnages, ou nous apprend-elle à ne pas juger ? (*Phèdre*, *L'Étranger*, au choix une troisième œuvre)",
+  "minWords": 650,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "fiches": [
+   "fr-dissertation"
+  ]
+ },
+ {
+  "id": "fr-w-diss-corps",
+  "title": "Thème transversal : le corps et la mort",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** Comment la littérature parvient-elle à dire la mort sans la montrer ? (*Phèdre* — le récit de Théramène —, *Réparer les vivants*, *Les Fleurs du mal*)",
+  "minWords": 650,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "fiches": [
+   "fr-dissertation",
+   "fr-theatre"
+  ]
+ },
+ {
+  "id": "fr-w-diss-voix",
+  "title": "Thème transversal : donner une voix",
+  "kind": "dissertation",
+  "level": "C1",
+  "prompt": "**Sujet :** La littérature doit-elle donner la parole à ceux que la société n'écoute pas ? (*Ourika*, *Deux secondes d'air qui brûle*, une autre œuvre)",
+  "minWords": 650,
+  "criteria": [
+   "L’introduction comporte amorce, sujet, problématique et annonce du plan.",
+   "La problématique fait apparaître un vrai débat.",
+   "Chaque paragraphe suit Argument – Exemple – Analyse.",
+   "Les exemples sont précis (citations courtes, scènes) et tirés d’au moins deux œuvres.",
+   "Les transitions relient les parties.",
+   "La conclusion répond clairement et ouvre.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "deuxsecondes",
+  "fiches": [
+   "fr-dissertation",
+   "fr-narration"
+  ]
+ },
+ {
+  "id": "fr-w-creatif-ourika",
+  "title": "Invention : la lettre d’Ourika",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "Ourika écrit à Charles une **lettre qu'elle n'enverra jamais**, la veille de son entrée au couvent. Respecte la situation du roman et le registre lyrique et pathétique.",
+  "minWords": 250,
+  "criteria": [
+   "La forme de la lettre est respectée.",
+   "Le registre lyrique/pathétique est présent (apostrophes, exclamations, images).",
+   "La situation du roman est respectée.",
+   "Au moins deux figures de style sont employées volontairement.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "ourika",
+  "fiches": [
+   "fr-registres",
+   "fr-fig-insistance"
+  ]
+ },
+ {
+  "id": "fr-w-creatif-marie",
+  "title": "Invention : Marie témoigne",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "Au procès, **Marie** est appelée à la barre. Écris son témoignage (discours direct) puis, en quelques lignes, ce qu'elle pense en sortant (discours indirect libre).",
+  "minWords": 250,
+  "criteria": [
+   "Le discours direct est correctement ponctué.",
+   "Le discours indirect libre est maîtrisé.",
+   "Le personnage de Marie est cohérent avec le roman.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones).",
+   "Le registre est soutenu, sans « ça », « on » vague ni répétitions."
+  ],
+  "book": "etranger",
+  "fiches": [
+   "fr-narration",
+   "fr-ponctuation"
+  ]
+ },
+ {
+  "id": "fr-w-creatif-reparer",
+  "title": "Invention : le point de vue du cœur",
+  "kind": "creative",
+  "level": "C1",
+  "prompt": "À la manière de Maylis de Kerangal, écris une page racontant **un moment de ta journée** en **une seule longue phrase** rythmée (au moins 120 mots), qui épouse le mouvement de ce que tu décris.",
+  "minWords": 150,
+  "criteria": [
+   "La phrase est longue mais grammaticalement maîtrisée.",
+   "La ponctuation crée un rythme (virgules, tirets, deux-points).",
+   "Le vocabulaire est précis et sensoriel.",
+   "L’orthographe et les accords sont soignés (participes passés, homophones)."
+  ],
+  "book": "reparer",
+  "fiches": [
+   "fr-ponctuation",
+   "fr-propositions"
+  ]
+ },
+ {
+  "id": "fr-w-creatif-poeme",
+  "title": "Invention : un sonnet du spleen",
+  "kind": "creative",
+  "level": "C1",
+  "prompt": "Écris un **sonnet** (deux quatrains, deux tercets) sur un lieu de ta vie quotidienne transfiguré par le spleen ou par l'idéal. Alexandrins si possible, sinon vers libres réguliers.",
+  "minWords": 80,
+  "criteria": [
+   "La forme du sonnet est respectée.",
+   "Le poème contient une métaphore filée.",
+   "La chute (dernier vers) est travaillée."
+  ],
+  "book": "fleurs",
+  "fiches": [
+   "fr-versification",
+   "fr-fig-analogie"
+  ]
+ }
+]

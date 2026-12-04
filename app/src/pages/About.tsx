@@ -1,22 +1,22 @@
 import { useState } from 'react';
-import { ALL_GRAMMAR_EXERCISES, ALL_LESSONS, BUILTIN_CARDS, CURRICULUM, PRONUNCIATION, SCENARIOS, TOPICS } from '../lib/content';
+import { ALL_GRAMMAR_EXERCISES, ALL_LESSONS, BUILTIN_CARDS, CURRICULUM, TOPICS } from '../lib/content';
 import { lang, setLang, t } from '../lib/i18n';
-import { GAMES } from './Games';
 import { Icon } from '../components/Icon';
 
 const FEATURES = [
   { icon: 'map', color: '#2f9e5f', title: t('Un parcours guidé', 'Ein geführter Lernpfad'), text: t('Des leçons courtes sur un chemin de A1 à C2 : chaque leçon réussie débloque la suivante, avec un contrôle à la fin de chaque niveau.', 'Kurze Lektionen auf einem Weg von A1 bis C2: Jede bestandene Lektion schaltet die nächste frei, mit einem Test am Ende jedes Niveaus.') },
   { icon: 'grammar', color: '#1f7fd1', title: t('La grammaire, vraiment', 'Grammatik, richtig erklärt'), text: t('Des fiches claires avec tableaux et exemples, puis des exercices variés corrigés immédiatement : la correction rappelle la règle.', 'Klare Lerneinheiten mit Tabellen und Beispielen, dann abwechslungsreiche Übungen mit sofortiger Korrektur, die an die Regel erinnert.') },
   { icon: 'cards', color: '#d4870a', title: t('Du vocabulaire qui reste', 'Wortschatz, der bleibt'), text: t('Des cartes en répétition espacée (comme Anki) avec article, pluriel, formes des verbes et exemple. Tu peux ajouter les mots de tes lectures.', 'Karteikarten mit verteilter Wiederholung (wie Anki) mit Artikel, Plural, Stammformen und Beispiel. Du kannst Wörter aus deiner Lektüre hinzufügen.') },
-  { icon: 'mic', color: '#7a4fd0', title: t('L’oral et l’accent', 'Sprechen und Aussprache'), text: t('Écoute le modèle, répète : l’app te dit quels mots elle a compris. Puis réponds à voix haute à des questions de discussion.', 'Hör dir das Vorbild an und sprich nach: Die App zeigt dir, welche Wörter sie verstanden hat. Dann beantwortest du Diskussionsfragen laut.') },
+  { icon: 'feather', color: '#0f7b6c', title: t('Écrire et être corrigé', 'Schreiben mit Korrektur'), text: t('Dissertations, commentaires, essais et écriture créative, avec une grille de critères et, si le serveur est configuré, une correction détaillée par IA (langue, contenu, méthode).', 'Aufsätze, Interpretationen, Essays und kreatives Schreiben, mit Kriterienraster und – wenn der Server eingerichtet ist – einer ausführlichen KI-Korrektur (Sprache, Inhalt, Methode).') },
+  { icon: 'mic', color: '#7a4fd0', title: t('L’oral et l’accent (allemand)', 'Sprechen und Aussprache (Deutsch)'), text: t('Écoute le modèle, répète : l’app te dit quels mots elle a compris. Puis réponds à voix haute à des questions de discussion.', 'Hör dir das Vorbild an und sprich nach: Die App zeigt dir, welche Wörter sie verstanden hat. Dann beantwortest du Diskussionsfragen laut.') },
   { icon: 'repeat', color: '#d21f3c', title: t('Tes erreurs reviennent', 'Deine Fehler kommen wieder'), text: t('Chaque erreur va dans un carnet et revient quelques jours plus tard, jusqu’à ce que tu la réussisses plusieurs fois.', 'Jeder Fehler kommt ins Fehlerheft und kehrt einige Tage später zurück, bis du ihn mehrmals richtig machst.') },
-  { icon: 'book', color: '#e0680f', title: t('Les lectures du cours', 'Die Schullektüre'), text: t('Fiches de lecture (Bahnwärter Thiel), termes d’analyse littéraire et vocabulaire soutenu de Romulus der Große.', 'Lektüreblätter (Bahnwärter Thiel), Begriffe der literarischen Analyse und gehobener Wortschatz aus „Romulus der Große“.') },
-  { icon: 'games', color: '#1f7fd1', title: t('Des jeux', 'Spiele'), text: t('Artikel-Blitz, Memory, Konnektor-Sprint… pour automatiser les articles, les connecteurs et l’ordre des mots en s’amusant.', 'Artikel-Blitz, Memory, Konnektor-Sprint … um Artikel, Konnektoren und Wortstellung spielerisch zu automatisieren.') },
+  { icon: 'book', color: '#e0680f', title: t('Les œuvres du programme', 'Die Schullektüre'), text: t('Une fiche par œuvre (Bahnwärter Thiel, 1984, Phèdre, Les Fleurs du mal…) : contexte, résumé, personnages, thèmes, citations clés, quiz et sujets d’écriture. Tu peux y coller tes propres extraits.', 'Ein Blatt pro Werk (Bahnwärter Thiel, 1984, Phèdre, Les Fleurs du mal …): Kontext, Zusammenfassung, Figuren, Themen, Schlüsselzitate, Quiz und Schreibaufgaben. Du kannst eigene Auszüge einfügen.') },
+  { icon: 'games', color: '#1f7fd1', title: t('Des jeux (allemand)', 'Spiele (Deutsch)'), text: t('Artikel-Blitz, Memory, Konnektor-Sprint… pour automatiser les articles, les connecteurs et l’ordre des mots en s’amusant.', 'Artikel-Blitz, Memory, Konnektor-Sprint … um Artikel, Konnektoren und Wortstellung spielerisch zu automatisieren.') },
   { icon: 'trophy', color: '#ffc93c', title: t('Une ligue entre élèves', 'Eine Liga unter Schülern'), text: t('Gagne de l’XP, garde ta série de jours et compare-toi aux autres dans la ligue de la semaine.', 'Sammle XP, halte deine Serie und vergleiche dich in der Wochenliga mit den anderen.') },
 ];
 
 const FAQ = [
-  [t('Pour qui est Kléos ?', 'Für wen ist Kléos?'), t('Pour les francophones qui apprennent l’allemand, en particulier les élèves de gymnase qui veulent passer du niveau B1 au C1. Le parcours commence à A1 et va jusqu’à C2 : le test de niveau te place au bon endroit.', 'Für französischsprachige Lernende, besonders für Gymnasiasten, die vom Niveau B1 auf C1 kommen wollen. Der Lernpfad beginnt bei A1 und geht bis C2: Der Einstufungstest bringt dich an die richtige Stelle.')],
+  [t('Pour qui est Kléos ?', 'Für wen ist Kléos?'), t('Pour les élèves de gymnase francophones, en allemand, en anglais et en français. Chaque langue a sa couleur, son parcours et ses œuvres ; tu passes de l’une à l’autre en un clic, ta progression est suivie séparément.', 'Für französischsprachige Gymnasiastinnen und Gymnasiasten, in Deutsch, Englisch und Französisch. Jedes Fach hat seine Farbe, seinen Lernpfad und seine Werke; du wechselst mit einem Klick, der Fortschritt wird getrennt gespeichert.')],
   [t('Pourquoi faut-il un compte ?', 'Warum braucht man ein Konto?'), t('Ton compte sauvegarde ta progression en ligne, la synchronise entre ton ordinateur et ton téléphone, et te fait participer au classement de ta classe. Si ta classe a un code d’invitation, demande-le à ton enseignant·e ou à l’administrateur du site.', 'Dein Konto speichert deinen Fortschritt online, synchronisiert ihn zwischen Computer und Handy und lässt dich an der Rangliste deiner Klasse teilnehmen. Wenn deine Klasse einen Einladungscode hat, frag deine Lehrperson oder den Administrator der Seite.')],
   [t('À quoi sert mon adresse e-mail ?', 'Wofür ist meine E-Mail-Adresse?'), t('Uniquement à vérifier ton compte et à récupérer ton mot de passe si tu l’oublies. Elle n’est jamais affichée aux autres élèves.', 'Nur, um dein Konto zu bestätigen und dein Passwort wiederherzustellen, falls du es vergisst. Sie wird den anderen Schülern nie angezeigt.')],
   [t('Quelles données sont enregistrées ?', 'Welche Daten werden gespeichert?'), t('Ton pseudo, ton e-mail, ta progression (réponses, scores, cartes) et ton XP. Il n’y a ni publicité ni pisteur. Tu peux supprimer ton compte à tout moment depuis ton profil.', 'Dein Benutzername, deine E-Mail, dein Fortschritt (Antworten, Ergebnisse, Karten) und deine XP. Es gibt weder Werbung noch Tracker. Du kannst dein Konto jederzeit in deinem Profil löschen.')],
@@ -28,22 +28,21 @@ const FAQ = [
 function AboutContent({ cta }: { cta?: React.ReactNode }) {
   const [open, setOpen] = useState<number | null>(0);
   const numbers = [
-    [CURRICULUM.length, t('niveaux, de A1 à C2', 'Niveaus, von A1 bis C2')],
+    [3, t('langues : allemand, anglais, français', 'Fächer: Deutsch, Englisch, Französisch')],
+    [CURRICULUM.length, t('niveaux dans le parcours', 'Niveaus im Lernpfad')],
     [ALL_LESSONS.length, t('leçons dans le parcours', 'Lektionen im Lernpfad')],
     [ALL_GRAMMAR_EXERCISES.length, t('exercices de grammaire', 'Grammatikübungen')],
     [BUILTIN_CARDS.length, t('cartes de vocabulaire', 'Wortschatzkarten')],
-    [PRONUNCIATION.length + SCENARIOS.length, t('activités orales', 'Sprechübungen')],
-    [GAMES.length, t('jeux', 'Spiele')],
   ];
   return (
     <div className="about">
       <section className="hero">
         <div className="hero-text">
-          <h1>{t('L’allemand de A1 à C2, une leçon à la fois.', 'Deutsch von A1 bis C2, eine Lektion nach der anderen.')}</h1>
+          <h1>{t('Allemand, anglais, français : une leçon à la fois.', 'Deutsch, Englisch, Französisch: eine Lektion nach der anderen.')}</h1>
           <p className="lead">
             {t(
-              'Kléos est une application pour progresser en allemand comme dans un jeu : un parcours guidé, de la grammaire bien expliquée, du vocabulaire qui reste, de l’oral et des lectures du cours. Quelques minutes par jour suffisent.',
-              'Kléos ist eine App, mit der du Deutsch wie in einem Spiel lernst: ein geführter Lernpfad, gut erklärte Grammatik, Wortschatz, der bleibt, Sprechen und die Schullektüre. Ein paar Minuten pro Tag genügen.',
+              'Kléos t’aide à progresser au gymnase en allemand, en anglais et en français, comme dans un jeu : un parcours guidé, des fiches claires, des exercices corrigés tout de suite, du vocabulaire qui reste, les œuvres du programme et l’écriture. Quelques minutes par jour suffisent.',
+              'Mit Kléos kommst du im Gymnasium in Deutsch, Englisch und Französisch weiter, wie in einem Spiel: ein geführter Lernpfad, klare Lerneinheiten, sofort korrigierte Übungen, Wortschatz, der bleibt, die Schullektüre und das Schreiben. Ein paar Minuten pro Tag genügen.',
             )}
           </p>
           {cta}
@@ -96,8 +95,8 @@ function AboutContent({ cta }: { cta?: React.ReactNode }) {
         <h2>{t('Le projet', 'Das Projekt')}</h2>
         <p>
           {t(
-            'Kléos est né d’un besoin concret : un élève de gymnase francophone en Suisse, au niveau B1–B2, qui voulait viser le C1. Les points travaillés en priorité viennent de vraies évaluations : ',
-            'Kléos entstand aus einem konkreten Bedürfnis: ein französischsprachiger Gymnasiast in der Schweiz auf Niveau B1–B2, der C1 erreichen wollte. Die Schwerpunkte stammen aus echten Prüfungen: ',
+            'Kléos est né d’un besoin concret : un élève de gymnase francophone en Suisse, au niveau B1–B2, qui voulait viser le C1. En allemand, les points travaillés en priorité viennent de vraies évaluations : ',
+            'Kléos entstand aus einem konkreten Bedürfnis: ein französischsprachiger Gymnasiast in der Schweiz auf Niveau B1–B2, der C1 erreichen wollte. In Deutsch stammen die Schwerpunkte aus echten Prüfungen: ',
           )}
           <strong>{t('catégories de connecteurs', 'Kategorien der Konnektoren')}</strong>, <strong>HS-HS / HS-NS</strong>, <strong>Nomengruppe ↔ Nebensatz</strong>,{' '}
           <strong>{t('ordre des mots', 'Wortstellung')}</strong>, <strong>{t('déclinaison des adjectifs', 'Adjektivdeklination')}</strong>, <strong>{t('vocabulaire d’analyse littéraire', 'Wortschatz der Literaturanalyse')}</strong>.
@@ -152,7 +151,7 @@ export function Landing({ onStart }: { onStart: (mode: 'login' | 'register') => 
         </span>
       </header>
       <AboutContent cta={cta} />
-      <footer className="landing-foot muted">{t('Kléos · un projet d’élève pour apprendre l’allemand · sans publicité', 'Kléos · ein Schülerprojekt zum Deutschlernen · ohne Werbung')}</footer>
+      <footer className="landing-foot muted">{t('Kléos · un projet d’élève pour l’allemand, l’anglais et le français · sans publicité', 'Kléos · ein Schülerprojekt für Deutsch, Englisch und Französisch · ohne Werbung')}</footer>
     </div>
   );
 }

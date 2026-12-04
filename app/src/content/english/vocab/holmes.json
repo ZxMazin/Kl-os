@@ -1,0 +1,86 @@
+[
+ {
+  "w": "clue",
+  "pos": "nom",
+  "fr": "indice",
+  "ex": "Holmes notices every clue.",
+  "lvl": "B1"
+ },
+ {
+  "w": "deduction",
+  "pos": "nom",
+  "fr": "déduction",
+  "ex": "His method is based on deduction.",
+  "lvl": "B2"
+ },
+ {
+  "w": "suspect",
+  "pos": "nom",
+  "fr": "suspect",
+  "ex": "The police arrested the wrong suspect.",
+  "lvl": "B1"
+ },
+ {
+  "w": "alibi",
+  "pos": "nom",
+  "fr": "alibi",
+  "ex": "The butler had a perfect alibi.",
+  "lvl": "B2"
+ },
+ {
+  "w": "evidence",
+  "pos": "nom",
+  "fr": "preuves (indénombrable)",
+  "ex": "There is no evidence against him.",
+  "lvl": "B2"
+ },
+ {
+  "w": "witness",
+  "pos": "nom",
+  "fr": "témoin",
+  "ex": "A witness saw a man in a grey coat.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to solve a case",
+  "pos": "expr",
+  "fr": "résoudre une affaire",
+  "ex": "Holmes solves the case in a few hours.",
+  "lvl": "B1"
+ },
+ {
+  "w": "magnifying glass",
+  "pos": "nom",
+  "fr": "loupe",
+  "ex": "He examined the floor with a magnifying glass.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to investigate",
+  "pos": "verbe",
+  "fr": "enquêter",
+  "ex": "Scotland Yard investigates the murder.",
+  "lvl": "B2"
+ },
+ {
+  "w": "culprit",
+  "pos": "nom",
+  "fr": "coupable",
+  "ex": "The culprit was hiding in the attic.",
+  "lvl": "C1"
+ },
+ {
+  "w": "motive",
+  "pos": "nom",
+  "fr": "mobile",
+  "ex": "What was the motive for the crime?",
+  "lvl": "B2"
+ },
+ {
+  "w": "to observe",
+  "pos": "verbe",
+  "fr": "observer",
+  "ex": "\"You see, but you do not observe.\"",
+  "lvl": "B2"
+ }
+]

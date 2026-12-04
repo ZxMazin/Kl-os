@@ -1,0 +1,129 @@
+[
+ {
+  "w": "to claim",
+  "pos": "verbe",
+  "fr": "affirmer, prétendre",
+  "ex": "The Party claims to have invented the aeroplane.",
+  "lvl": "B2",
+  "syn": [
+   "to assert",
+   "to maintain"
+  ]
+ },
+ {
+  "w": "crucial",
+  "pos": "adj",
+  "fr": "crucial, essentiel",
+  "ex": "Memory is crucial for a society.",
+  "lvl": "B2",
+  "syn": [
+   "essential",
+   "vital"
+  ]
+ },
+ {
+  "w": "to depict",
+  "pos": "verbe",
+  "fr": "décrire, dépeindre",
+  "ex": "The author depicts a grey world.",
+  "lvl": "C1",
+  "syn": [
+   "to describe",
+   "to portray"
+  ]
+ },
+ {
+  "w": "striking",
+  "pos": "adj",
+  "fr": "frappant",
+  "ex": "The contrast is striking.",
+  "lvl": "C1",
+  "syn": [
+   "remarkable"
+  ]
+ },
+ {
+  "w": "to make a decision",
+  "pos": "expr",
+  "fr": "prendre une décision",
+  "ex": "Jonas makes a difficult decision.",
+  "lvl": "B1"
+ },
+ {
+  "w": "to take a risk",
+  "pos": "expr",
+  "fr": "prendre un risque",
+  "ex": "Winston takes a huge risk.",
+  "lvl": "B1"
+ },
+ {
+  "w": "to raise a question",
+  "pos": "expr",
+  "fr": "soulever une question",
+  "ex": "The novel raises the question of free will.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to play a part",
+  "pos": "expr",
+  "fr": "jouer un rôle",
+  "ex": "Language plays a key part in control.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to draw a conclusion",
+  "pos": "expr",
+  "fr": "tirer une conclusion",
+  "ex": "Holmes draws a conclusion from tiny details.",
+  "lvl": "C1"
+ },
+ {
+  "w": "a turning point",
+  "pos": "expr",
+  "fr": "un tournant",
+  "ex": "The first memory is a turning point.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to break the rules",
+  "pos": "expr",
+  "fr": "enfreindre les règles",
+  "ex": "Jonas breaks the rules by lying.",
+  "lvl": "B1"
+ },
+ {
+  "w": "to tell the truth",
+  "pos": "expr",
+  "fr": "dire la vérité",
+  "ex": "The Giver tells Jonas the truth.",
+  "lvl": "B1"
+ },
+ {
+  "w": "to be on the edge of your seat",
+  "pos": "expr",
+  "fr": "être tenu en haleine",
+  "ex": "The final chapter keeps you on the edge of your seat.",
+  "lvl": "C1"
+ },
+ {
+  "w": "the tip of the iceberg",
+  "pos": "expr",
+  "fr": "la partie émergée de l’iceberg",
+  "ex": "This is just the tip of the iceberg.",
+  "lvl": "C1"
+ },
+ {
+  "w": "to turn a blind eye",
+  "pos": "expr",
+  "fr": "fermer les yeux (sur quelque chose)",
+  "ex": "People turn a blind eye to injustice.",
+  "lvl": "C1"
+ },
+ {
+  "w": "elementary",
+  "pos": "adj",
+  "fr": "élémentaire, très simple",
+  "ex": "\"Elementary,\" said Holmes.",
+  "lvl": "B2"
+ }
+]

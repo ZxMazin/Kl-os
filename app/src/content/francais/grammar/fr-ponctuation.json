@@ -1,0 +1,122 @@
+{
+ "id": "fr-ponctuation",
+ "module": "langue",
+ "title": "La ponctuation",
+ "summary": "Virgule, point-virgule, deux-points, guillemets : clarté et rythme.",
+ "rule": [
+  {
+   "list": [
+    "**Virgule** : sépare les éléments d'une énumération, isole un complément déplacé ou une apposition, précède *mais*. **Jamais entre le sujet et le verbe** (sauf incise).",
+    "**Point-virgule** : relie deux propositions indépendantes liées par le sens.",
+    "**Deux-points** : annoncent une explication, une énumération, une citation.",
+    "**Guillemets** français « … » avec espaces ; citation dans la phrase : *Phèdre avoue qu'elle « brûle » d'amour.*",
+    "**Points de suspension** : hésitation, sous-entendu, émotion."
+   ]
+  },
+  {
+   "tip": "En typographie française : espace avant **; : ! ?** et à l'intérieur des guillemets « »."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frpc-01",
+   "type": "error",
+   "level": "B1",
+   "q": "Les élèves de la classe, ont lu Phèdre.",
+   "a": [
+    "Les élèves de la classe ont lu Phèdre."
+   ],
+   "why": "Pas de virgule entre le sujet et le verbe.",
+   "task": "Corrige la ponctuation (réécris la phrase)."
+  },
+  {
+   "id": "frpc-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Quel signe annonce une explication ?",
+   "options": [
+    "le point-virgule",
+    "les deux-points",
+    "la virgule"
+   ],
+   "a": 1,
+   "why": "Deux-points."
+  },
+  {
+   "id": "frpc-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Il pleuvait ; elle resta chez elle. » Le point-virgule relie…",
+   "options": [
+    "deux propositions indépendantes liées par le sens",
+    "un sujet et son verbe",
+    "deux mots"
+   ],
+   "a": 0,
+   "why": "Lien plus fort qu’un point."
+  },
+  {
+   "id": "frpc-04",
+   "type": "error",
+   "level": "B2",
+   "q": "Il voulait partir mais, il est resté.",
+   "a": [
+    "Il voulait partir, mais il est resté."
+   ],
+   "why": "La virgule se place avant « mais ».",
+   "task": "Corrige la ponctuation (réécris la phrase)."
+  },
+  {
+   "id": "frpc-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quelle phrase est correcte ?",
+   "options": [
+    "Racine, auteur de Phèdre, est né en 1639.",
+    "Racine auteur de Phèdre, est né en 1639.",
+    "Racine, auteur de Phèdre est né en 1639."
+   ],
+   "a": 0,
+   "why": "L’apposition est encadrée par deux virgules."
+  },
+  {
+   "id": "frpc-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Quel est l’effet des points de suspension dans « Je l’aime… je l’aimais… » ?",
+   "options": [
+    "hésitation, émotion, aveu difficile",
+    "énumération",
+    "citation"
+   ],
+   "a": 0,
+   "why": "Ils traduisent le trouble."
+  },
+  {
+   "id": "frpc-07",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Une incise du type « dit-il » est encadrée par…",
+   "options": [
+    "des virgules",
+    "des points",
+    "des deux-points"
+   ],
+   "a": 0,
+   "why": "« Je viendrai, dit-il, demain. »"
+  },
+  {
+   "id": "frpc-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "La phrase brève et sans virgule de L’Étranger produit…",
+   "options": [
+    "un effet de sécheresse et de neutralité",
+    "un effet lyrique",
+    "un effet comique"
+   ],
+   "a": 0,
+   "why": "Style « blanc » de Meursault."
+  }
+ ]
+}

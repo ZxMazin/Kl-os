@@ -1,0 +1,184 @@
+{
+ "id": "fr-registres-langue",
+ "module": "langue",
+ "title": "Niveaux de langue et vocabulaire soutenu",
+ "summary": "Familier, courant, soutenu : écrire dans le bon registre.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Familier",
+     "Courant",
+     "Soutenu"
+    ],
+    "rows": [
+     [
+      "bouquin",
+      "livre",
+      "ouvrage"
+     ],
+     [
+      "bosser",
+      "travailler",
+      "œuvrer"
+     ],
+     [
+      "piger",
+      "comprendre",
+      "saisir, appréhender"
+     ],
+     [
+      "avoir la trouille",
+      "avoir peur",
+      "éprouver de la crainte"
+     ],
+     [
+      "un truc",
+      "une chose",
+      "un élément, un aspect"
+     ],
+     [
+      "ça montre",
+      "cela montre",
+      "cela met en évidence, souligne, révèle"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "En dissertation, évite **« ça », « on », « il y a », « faire », « dire »** répétés : *L'auteur **souligne**, **met en lumière**, **suggère**, **dénonce***."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frnl-01",
+   "type": "classify",
+   "level": "B1",
+   "q": "Niveau de langue ?",
+   "cats": [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "items": [
+    [
+     "une bagnole",
+     "familier"
+    ],
+    [
+     "une voiture",
+     "courant"
+    ],
+    [
+     "un véhicule",
+     "soutenu"
+    ],
+    [
+     "se barrer",
+     "familier"
+    ],
+    [
+     "partir",
+     "courant"
+    ],
+    [
+     "s’en aller / prendre congé",
+     "soutenu"
+    ]
+   ],
+   "why": "Repère le registre."
+  },
+  {
+   "id": "frnl-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Version soutenue de « Ça montre que… » :",
+   "options": [
+    "Cela met en évidence que…",
+    "Ça prouve que…",
+    "Bah, ça montre que…"
+   ],
+   "a": 0,
+   "why": "Registre soutenu pour l’écrit scolaire."
+  },
+  {
+   "id": "frnl-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "Remplace « dit » : Camus ___ (verbe précis) l’absurdité de la condition humaine.",
+   "a": [
+    [
+     "souligne",
+     "met en évidence",
+     "révèle",
+     "dénonce",
+     "montre"
+    ]
+   ],
+   "why": "Préfère un verbe d’analyse précis."
+  },
+  {
+   "id": "frnl-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel verbe remplace « faire » dans « faire un effort » au registre soutenu ?",
+   "options": [
+    "fournir",
+    "bosser",
+    "lâcher"
+   ],
+   "a": 0,
+   "why": "Fournir un effort."
+  },
+  {
+   "id": "frnl-05",
+   "type": "error",
+   "level": "B2",
+   "q": "L’auteur il montre que le héros a la trouille.",
+   "a": [
+    "L’auteur montre que le héros éprouve de la crainte."
+   ],
+   "why": "Pas de reprise du sujet par « il » ; registre familier à éviter.",
+   "task": "Réécris la phrase dans un registre soutenu."
+  },
+  {
+   "id": "frnl-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Œuvrer » appartient au registre…",
+   "options": [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "a": 2,
+   "why": "Soutenu."
+  },
+  {
+   "id": "frnl-07",
+   "type": "mcq",
+   "level": "B1",
+   "q": "À l’écrit scolaire, « on » est souvent remplacé par…",
+   "options": [
+    "nous / le lecteur",
+    "ça",
+    "les gens"
+   ],
+   "a": 0,
+   "why": "« Le lecteur » ou « nous » sont plus précis."
+  },
+  {
+   "id": "frnl-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Quel verbe convient le mieux : « Baudelaire ___ la laideur en beauté. »",
+   "options": [
+    "transfigure",
+    "change",
+    "fait"
+   ],
+   "a": 0,
+   "why": "Transfigurer : verbe précis et soutenu."
+  }
+ ]
+}

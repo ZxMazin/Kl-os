@@ -1,0 +1,50 @@
+[
+ {
+  "id": "en-literary",
+  "title": "Vocabulaire d’analyse littéraire",
+  "description": "narrator, point of view, foreshadowing, irony, setting, characterisation…",
+  "focus": true
+ },
+ {
+  "id": "en-themes",
+  "title": "Thèmes des œuvres",
+  "description": "surveillance, liberté, mémoire, identité, racisme, apartheid",
+  "focus": true
+ },
+ {
+  "id": "en-phrasal",
+  "title": "Phrasal verbs",
+  "description": "give up, find out, put up with… les plus utiles pour écrire."
+ },
+ {
+  "id": "en-linking",
+  "title": "Linking words",
+  "description": "however, although, despite, therefore… pour argumenter.",
+  "focus": true
+ },
+ {
+  "id": "en-style",
+  "title": "Synonymes et collocations",
+  "description": "Éviter les répétitions : say → claim, important → crucial… et les bonnes associations de mots."
+ },
+ {
+  "id": "giver",
+  "title": "The Giver — vocabulaire",
+  "description": "Le vocabulaire du roman de Lois Lowry."
+ },
+ {
+  "id": "orwell",
+  "title": "1984 — vocabulaire",
+  "description": "Newspeak, doublethink, thoughtcrime… le lexique d’Oceania."
+ },
+ {
+  "id": "noah",
+  "title": "Born a Crime — vocabulaire",
+  "description": "Apartheid, township, mixed race… le monde de Trevor Noah."
+ },
+ {
+  "id": "holmes",
+  "title": "Sherlock Holmes — vocabulaire",
+  "description": "Détective, indices, déduction… le vocabulaire de l’enquête."
+ }
+]

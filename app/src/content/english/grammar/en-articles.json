@@ -1,0 +1,179 @@
+{
+ "id": "en-articles",
+ "module": "words",
+ "title": "Articles : a, an, the, Ø",
+ "summary": "Quand ne pas mettre d’article (contrairement au français).",
+ "rule": [
+  {
+   "p": "En anglais, **pas d'article** devant un nom pris dans un **sens général** (pluriel ou indénombrable) : *Ø Freedom is important. Ø Books are expensive. I like Ø music.* En français : « **La** liberté », « **les** livres »."
+  },
+  {
+   "table": {
+    "head": [
+     "Cas",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "généralité → Ø",
+      "**Ø** Life is short. **Ø** Teenagers love **Ø** music."
+     ],
+     [
+      "chose précise, connue → the",
+      "**The** life of Trevor Noah is extraordinary."
+     ],
+     [
+      "un parmi d'autres → a/an",
+      "He is **a** detective. (métier !)"
+     ],
+     [
+      "an devant un son voyelle",
+      "**an** hour, **an** honest man, **a** university"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Métiers : *She is **a** doctor* (Français : elle est médecin). Pas d'article devant les repas, les langues, les sports, *school/prison/church* (fonction) : *go to Ø school*."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enar-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "___ freedom is the main theme of the novel. (sens général)",
+   "options": [
+    "A",
+    "The",
+    "Ø (pas d’article)"
+   ],
+   "a": 2,
+   "why": "Sens général d’un indénombrable : pas d’article."
+  },
+  {
+   "id": "enar-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Elle est avocate.\"",
+   "options": [
+    "She is lawyer.",
+    "She is a lawyer.",
+    "She is the lawyer."
+   ],
+   "a": 1,
+   "why": "Métier → a/an."
+  },
+  {
+   "id": "enar-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "He waited for ___ hour.",
+   "a": [
+    [
+     "an"
+    ]
+   ],
+   "why": "hour : h muet → an."
+  },
+  {
+   "id": "enar-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "It is ___ university in Scotland.",
+   "a": [
+    [
+     "a"
+    ]
+   ],
+   "why": "university commence par le son /j/ → a."
+  },
+  {
+   "id": "enar-05",
+   "type": "error",
+   "level": "B2",
+   "q": "The teenagers often feel misunderstood.",
+   "a": [
+    "Teenagers often feel misunderstood."
+   ],
+   "why": "Généralité au pluriel → pas d’article."
+  },
+  {
+   "id": "enar-06",
+   "type": "error",
+   "level": "B2",
+   "q": "I like the music, especially jazz.",
+   "a": [
+    "I like music, especially jazz."
+   ],
+   "why": "Sens général → Ø."
+  },
+  {
+   "id": "enar-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "___ society in \"The Giver\" has no colours.",
+   "options": [
+    "A",
+    "The",
+    "Ø"
+   ],
+   "a": 1,
+   "why": "Société précise (celle du roman) → the."
+  },
+  {
+   "id": "enar-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Trevor went to ___ school in Johannesburg. (pour y étudier)",
+   "options": [
+    "a",
+    "the",
+    "Ø (pas d’article)"
+   ],
+   "a": 2,
+   "why": "go to school (fonction) → Ø."
+  },
+  {
+   "id": "enar-09",
+   "type": "classify",
+   "level": "B2",
+   "q": "Article ou pas ?",
+   "cats": [
+    "Ø",
+    "the"
+   ],
+   "items": [
+    [
+     "___ history is written by the winners.",
+     "Ø"
+    ],
+    [
+     "___ history of South Africa",
+     "the"
+    ],
+    [
+     "___ people need hope.",
+     "Ø"
+    ],
+    [
+     "___ people in the community",
+     "the"
+    ]
+   ],
+   "why": "Général → Ø ; précisé (of…, in…) → the."
+  },
+  {
+   "id": "enar-10",
+   "type": "gap",
+   "level": "B1",
+   "q": "Holmes is ___ honest man.",
+   "a": [
+    [
+     "an"
+    ]
+   ],
+   "why": "honest : h muet → an."
+  }
+ ]
+}

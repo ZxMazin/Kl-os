@@ -1,0 +1,93 @@
+[
+ {
+  "w": "Big Brother",
+  "pos": "nom",
+  "fr": "Big Brother (le chef du Parti)",
+  "ex": "Big Brother is watching you.",
+  "lvl": "B1"
+ },
+ {
+  "w": "the Party",
+  "pos": "nom",
+  "fr": "le Parti",
+  "ex": "The Party controls every aspect of life.",
+  "lvl": "B1"
+ },
+ {
+  "w": "Newspeak",
+  "pos": "nom",
+  "fr": "novlangue",
+  "ex": "Newspeak reduces the number of words.",
+  "lvl": "B2"
+ },
+ {
+  "w": "doublethink",
+  "pos": "nom",
+  "fr": "doublepensée (croire deux choses contradictoires)",
+  "ex": "Doublethink lets people accept that 2 + 2 = 5.",
+  "lvl": "C1"
+ },
+ {
+  "w": "thoughtcrime",
+  "pos": "nom",
+  "fr": "crime par la pensée",
+  "ex": "Writing a diary is a thoughtcrime.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Thought Police",
+  "pos": "nom",
+  "fr": "Police de la Pensée",
+  "ex": "The Thought Police arrest Winston and Julia.",
+  "lvl": "B2"
+ },
+ {
+  "w": "telescreen",
+  "pos": "nom",
+  "fr": "télécran",
+  "ex": "The telescreen can never be switched off.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Two Minutes Hate",
+  "pos": "nom",
+  "fr": "les Deux Minutes de la Haine",
+  "ex": "During the Two Minutes Hate, everyone screams at Goldstein.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Ministry of Truth",
+  "pos": "nom",
+  "fr": "ministère de la Vérité",
+  "ex": "Winston rewrites history at the Ministry of Truth.",
+  "lvl": "B2"
+ },
+ {
+  "w": "unperson",
+  "pos": "nom",
+  "fr": "non-personne (effacée des archives)",
+  "ex": "Syme becomes an unperson.",
+  "lvl": "C1"
+ },
+ {
+  "w": "proles",
+  "pos": "nom",
+  "fr": "les prolétaires",
+  "ex": "\"If there is hope, it lies in the proles.\"",
+  "lvl": "B2"
+ },
+ {
+  "w": "Room 101",
+  "pos": "nom",
+  "fr": "salle 101 (lieu de la pire peur)",
+  "ex": "In Room 101, Winston faces the rats.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to vaporise",
+  "pos": "verbe",
+  "fr": "vaporiser (faire disparaître quelqu’un)",
+  "ex": "People who disagree are vaporised.",
+  "lvl": "C1"
+ }
+]

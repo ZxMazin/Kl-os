@@ -1,0 +1,221 @@
+{
+ "id": "fr-fig-analogie",
+ "module": "figures",
+ "title": "Figures d’analogie : comparaison, métaphore, personnification, allégorie",
+ "summary": "Rapprocher deux réalités pour créer une image.",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Figure",
+     "Définition",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Comparaison",
+      "rapprochement avec un **outil de comparaison** (comme, tel, pareil à, semblable à, ainsi que…)",
+      "« Le Poète est **semblable au** prince des nuées » (Baudelaire)"
+     ],
+     [
+      "Métaphore",
+      "rapprochement **sans outil** de comparaison",
+      "« Ces rois de l'azur » (les albatros)"
+     ],
+     [
+      "Métaphore filée",
+      "métaphore développée sur plusieurs mots ou vers",
+      "Spleen : le ciel-couvercle, la terre-cachot, la pluie-prison"
+     ],
+     [
+      "Personnification",
+      "attribuer des traits humains à une chose ou un animal",
+      "« Le Temps mange la vie » (Baudelaire)"
+     ],
+     [
+      "Allégorie",
+      "représenter une idée abstraite sous une forme concrète, souvent avec une majuscule",
+      "« l'Espoir, / Vaincu, pleure » ; « l'Angoisse… plante son drapeau noir »"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Pour une comparaison, repère toujours les **quatre éléments** : le comparé, le comparant, l'outil, le point commun. Dans la métaphore, l'outil disparaît : l'image est plus forte, plus immédiate."
+  },
+  {
+   "h": "Analyser l'effet"
+  },
+  {
+   "p": "Ne te contente jamais de nommer : *La métaphore « cachot humide » transforme la terre en prison : le poète se sent enfermé, sans issue, ce qui traduit l'oppression du spleen.*"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frfa-01",
+   "type": "classify",
+   "level": "B1",
+   "q": "Identifie la figure.",
+   "cats": [
+    "comparaison",
+    "métaphore",
+    "personnification",
+    "allégorie"
+   ],
+   "items": [
+    [
+     "« Le Poète est semblable au prince des nuées »",
+     "comparaison"
+    ],
+    [
+     "« ces rois de l’azur » (les albatros)",
+     "métaphore"
+    ],
+    [
+     "« Le Temps mange la vie »",
+     "personnification"
+    ],
+    [
+     "« l’Espoir, / Vaincu, pleure »",
+     "allégorie"
+    ]
+   ],
+   "why": "Outil de comparaison → comparaison ; sans outil → métaphore ; chose qui agit comme un humain → personnification ; idée abstraite incarnée (majuscule) → allégorie."
+  },
+  {
+   "id": "frfa-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Quand le ciel bas et lourd pèse comme un couvercle » : quel est l’outil de comparaison ?",
+   "options": [
+    "bas",
+    "comme",
+    "pèse"
+   ],
+   "a": 1,
+   "why": "« comme » est l’outil ; comparé : le ciel ; comparant : un couvercle."
+  },
+  {
+   "id": "frfa-03",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« La Nature est un temple » est…",
+   "options": [
+    "une comparaison",
+    "une métaphore",
+    "une hyperbole"
+   ],
+   "a": 1,
+   "why": "Pas d’outil de comparaison : métaphore."
+  },
+  {
+   "id": "frfa-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel effet produit la comparaison du ciel avec un couvercle ?",
+   "options": [
+    "une impression de légèreté",
+    "une impression d’enfermement et d’étouffement",
+    "une impression de fête"
+   ],
+   "a": 1,
+   "why": "Le couvercle ferme : le monde devient une boîte close, image de l’oppression du spleen."
+  },
+  {
+   "id": "frfa-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Quand la terre est changée en un cachot humide, / […] Quand la pluie […] D’une vaste prison imite les barreaux » : il s’agit…",
+   "options": [
+    "d’une métaphore filée",
+    "d’une litote",
+    "d’un chiasme"
+   ],
+   "a": 0,
+   "why": "L’image de la prison est développée sur plusieurs vers : métaphore filée."
+  },
+  {
+   "id": "frfa-06",
+   "type": "gap",
+   "level": "B1",
+   "q": "Dans « Le Poète est semblable au prince des nuées », le comparé est « le Poète », le comparant est « le prince des ___ ».",
+   "a": [
+    [
+     "nuées"
+    ]
+   ],
+   "why": "Comparé : le Poète ; comparant : le prince des nuées (l’albatros)."
+  },
+  {
+   "id": "frfa-07",
+   "type": "classify",
+   "level": "B2",
+   "q": "Repère les éléments de la comparaison « Ses yeux brillaient comme des étoiles ».",
+   "cats": [
+    "comparé",
+    "outil",
+    "comparant",
+    "point commun"
+   ],
+   "items": [
+    [
+     "ses yeux",
+     "comparé"
+    ],
+    [
+     "comme",
+     "outil"
+    ],
+    [
+     "des étoiles",
+     "comparant"
+    ],
+    [
+     "brillaient",
+     "point commun"
+    ]
+   ],
+   "why": "Les quatre éléments de la comparaison."
+  },
+  {
+   "id": "frfa-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« C’est Vénus tout entière à sa proie attachée » (Phèdre) : Vénus représente…",
+   "options": [
+    "une déesse décorative",
+    "la passion amoureuse personnifiée, comme une bête de proie",
+    "la mer"
+   ],
+   "a": 1,
+   "why": "Allégorie/métaphore : la passion est une force divine qui dévore Phèdre."
+  },
+  {
+   "id": "frfa-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Laquelle de ces analyses est la plus complète ?",
+   "options": [
+    "Il y a une métaphore.",
+    "La métaphore « ces rois de l’azur » souligne la majesté des albatros dans le ciel, ce qui rend leur chute sur le pont plus cruelle.",
+    "La métaphore est belle."
+   ],
+   "a": 1,
+   "why": "Procédé + citation + effet + interprétation."
+  },
+  {
+   "id": "frfa-10",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Comme de longs échos qui de loin se confondent » : figure ?",
+   "options": [
+    "comparaison",
+    "personnification",
+    "oxymore"
+   ],
+   "a": 0,
+   "why": "Outil « comme »."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+[
+ {
+  "w": "souligner",
+  "pos": "verbe",
+  "fr": "mettre en relief, insister sur",
+  "ex": "La gradation souligne l’angoisse croissante.",
+  "lvl": "B1",
+  "syn": [
+   "mettre en relief",
+   "accentuer"
+  ]
+ },
+ {
+  "w": "suggérer",
+  "pos": "verbe",
+  "fr": "faire comprendre sans le dire directement",
+  "ex": "Le poème suggère la mort plus qu’il ne la nomme.",
+  "lvl": "B2"
+ },
+ {
+  "w": "dénoncer",
+  "pos": "verbe",
+  "fr": "critiquer ouvertement une injustice",
+  "ex": "Le roman dénonce les violences policières.",
+  "lvl": "B2"
+ },
+ {
+  "w": "mettre en évidence",
+  "pos": "expr",
+  "fr": "montrer clairement",
+  "ex": "Cette antithèse met en évidence le déchirement de Phèdre.",
+  "lvl": "B2"
+ },
+ {
+  "w": "traduire",
+  "pos": "verbe",
+  "fr": "exprimer (un sentiment, une idée) à travers une forme",
+  "ex": "Le rythme haché traduit le trouble du personnage.",
+  "lvl": "B2"
+ },
+ {
+  "w": "révéler",
+  "pos": "verbe",
+  "fr": "faire apparaître ce qui était caché",
+  "ex": "L’aveu révèle la passion secrète de Phèdre.",
+  "lvl": "B1"
+ },
+ {
+  "w": "connoter",
+  "pos": "verbe",
+  "fr": "évoquer un sens second",
+  "ex": "Le rouge connote ici la passion et la violence.",
+  "lvl": "C1"
+ },
+ {
+  "w": "nuancer",
+  "pos": "verbe",
+  "fr": "apporter des restrictions, des précisions à une idée",
+  "ex": "Il faut nuancer cette affirmation.",
+  "lvl": "B2"
+ },
+ {
+  "w": "illustrer",
+  "pos": "verbe",
+  "fr": "donner un exemple qui rend une idée concrète",
+  "ex": "Ourika illustre la violence de l’exclusion.",
+  "lvl": "B1"
+ },
+ {
+  "w": "transfigurer",
+  "pos": "verbe",
+  "fr": "transformer en donnant une beauté nouvelle",
+  "ex": "Baudelaire transfigure la laideur en poésie.",
+  "lvl": "C1"
+ },
+ {
+  "w": "mettre en scène",
+  "pos": "expr",
+  "fr": "représenter de façon frappante, comme au théâtre",
+  "ex": "Camus met en scène un homme étranger aux codes sociaux.",
+  "lvl": "B2"
+ },
+ {
+  "w": "déplorer",
+  "pos": "verbe",
+  "fr": "regretter vivement, se lamenter sur",
+  "ex": "Ourika déplore sa solitude.",
+  "lvl": "C1"
+ }
+]

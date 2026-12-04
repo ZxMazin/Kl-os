@@ -1,0 +1,244 @@
+{
+ "id": "reparer",
+ "title": "Réparer les vivants",
+ "author": "Maylis de Kerangal",
+ "year": 2014,
+ "genre": "Roman (choral)",
+ "epoch": "XXIe siècle",
+ "deck": "reparer",
+ "order": 5,
+ "icon": "activity",
+ "color": "#1d7a8c",
+ "textLang": "fr",
+ "intro": [
+  {
+   "p": "En vingt-quatre heures, le roman suit le trajet d'un cœur. **Simon Limbres**, 19 ans, revient d'une session de surf à l'aube avec deux amis ; leur van a un accident. Simon est déclaré en **mort cérébrale** à l'hôpital du Havre."
+  },
+  {
+   "p": "Ses parents, **Marianne** et **Sean**, doivent décider en quelques heures s'ils acceptent le **don de ses organes**. Le roman suit ensuite les soignants, puis la receveuse, **Claire**, à Paris, jusqu'à la greffe."
+  },
+  {
+   "p": "Le titre reprend une réplique de Tchekhov (*Platonov*) : « Enterrer les morts et réparer les vivants. »"
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "L’aube et l’accident",
+   "blocks": [
+    {
+     "p": "Le surf, la vague, la route, l'accident. L'écriture épouse le mouvement, en longues phrases."
+    }
+   ],
+   "keywords": [
+    "surf",
+    "vague",
+    "accident"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "L’hôpital et l’annonce",
+   "blocks": [
+    {
+     "p": "Le service de réanimation, l'annonce de la mort cérébrale à Marianne, puis à Sean."
+    }
+   ],
+   "keywords": [
+    "réanimation",
+    "mort cérébrale",
+    "annonce"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "La décision",
+   "blocks": [
+    {
+     "p": "L'entretien avec l'infirmier coordinateur, Thomas Rémige : le consentement au don."
+    }
+   ],
+   "keywords": [
+    "consentement",
+    "don",
+    "deuil"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Le prélèvement et la greffe",
+   "blocks": [
+    {
+     "p": "Le bloc opératoire, le voyage des organes, la receveuse Claire, la greffe."
+    }
+   ],
+   "keywords": [
+    "prélèvement",
+    "greffe",
+    "receveuse"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Simon Limbres",
+   "desc": "19 ans, surfeur ; son cœur est le vrai fil du roman."
+  },
+  {
+   "name": "Marianne et Sean Limbres",
+   "desc": "Ses parents, séparés, qui doivent décider du don."
+  },
+  {
+   "name": "Thomas Rémige",
+   "desc": "Infirmier coordinateur des prélèvements ; il chante, il accompagne la famille."
+  },
+  {
+   "name": "Pierre Révol",
+   "desc": "Médecin réanimateur."
+  },
+  {
+   "name": "Claire Méjan",
+   "desc": "Femme malade du cœur, receveuse de la greffe."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Le cœur",
+   "desc": "Organe, symbole de l’amour et de la vie, objet médical."
+  },
+  {
+   "name": "Le temps",
+   "desc": "Vingt-quatre heures, l’urgence."
+  },
+  {
+   "name": "Le deuil et le don",
+   "desc": "Comment donner quand on perd ?"
+  },
+  {
+   "name": "Le corps et la technique",
+   "desc": "Le vocabulaire médical devient poésie."
+  }
+ ],
+ "context": [
+  {
+   "p": "Maylis de Kerangal (née en 1967) écrit une prose ample, faite de longues phrases rythmées qui mêlent narration, discours indirect libre et vocabulaire technique. Le roman, très étudié, a été adapté au cinéma (Katell Quillévéré, 2016) et au théâtre."
+  }
+ ],
+ "bausteine": [
+  "Le roman est un récit choral qui multiplie les points de vue.",
+  "La phrase longue épouse le mouvement de la vague et l’urgence.",
+  "Le discours indirect libre fond les pensées des personnages dans la narration.",
+  "Le cœur est à la fois un organe et un symbole."
+ ],
+ "quotes": [
+  {
+   "text": "Enterrer les morts et réparer les vivants.",
+   "ref": "Tchekhov, Platonov (origine du titre)",
+   "note": "La double tâche du roman et des soignants."
+  }
+ ],
+ "extracts": [],
+ "verify": "Œuvre protégée : pas d’extraits longs ici. Vérifie dans ton édition les noms des personnages secondaires et colle les passages étudiés en classe dans « Mes extraits ».",
+ "quiz": [
+  {
+   "id": "rv-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Quel âge a Simon Limbres ?",
+   "options": [
+    "19 ans",
+    "12 ans",
+    "35 ans"
+   ],
+   "a": 0,
+   "why": "19 ans."
+  },
+  {
+   "id": "rv-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Que faisait Simon avant l’accident ?",
+   "options": [
+    "du surf",
+    "du ski",
+    "de la boxe"
+   ],
+   "a": 0,
+   "why": "Session de surf à l’aube."
+  },
+  {
+   "id": "rv-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quelle décision doivent prendre ses parents ?",
+   "options": [
+    "accepter ou non le don d’organes",
+    "déménager",
+    "porter plainte"
+   ],
+   "a": 0,
+   "why": "Le consentement au don."
+  },
+  {
+   "id": "rv-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Sur combien de temps se déroule l’action ?",
+   "options": [
+    "environ vingt-quatre heures",
+    "un an",
+    "une semaine"
+   ],
+   "a": 0,
+   "why": "Unité de temps proche de la tragédie."
+  },
+  {
+   "id": "rv-q5",
+   "type": "mcq",
+   "level": "C1",
+   "q": "D’où vient le titre ?",
+   "options": [
+    "d’une réplique de Tchekhov",
+    "d’un proverbe",
+    "d’un poème de Baudelaire"
+   ],
+   "a": 0,
+   "why": "Platonov."
+  },
+  {
+   "id": "rv-q6",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Pourquoi parle-t-on de roman choral ?",
+   "options": [
+    "il fait entendre de nombreux personnages",
+    "il parle de musique",
+    "il est écrit en vers"
+   ],
+   "a": 0,
+   "why": "Multiplicité des voix."
+  }
+ ],
+ "prompts": [
+  "Peut-on « réparer » les vivants ?",
+  "La littérature peut-elle parler de médecine ?"
+ ],
+ "writing": [
+  "fr-w-diss-reparer",
+  "fr-w-creatif-reparer"
+ ],
+ "links": [
+  {
+   "book": "phedre",
+   "text": "Une unité de temps resserrée et une issue fatale ; mais ici, la mort donne la vie."
+  },
+  {
+   "book": "fleurs",
+   "text": "Faire de la poésie avec le corps et la mort."
+  },
+  {
+   "book": "deuxsecondes",
+   "text": "Deux romans contemporains sur la jeunesse, le corps et une perte brutale."
+  }
+ ]
+}

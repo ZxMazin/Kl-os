@@ -1,0 +1,183 @@
+{
+ "id": "fr-fig-substitution",
+ "module": "figures",
+ "title": "Figures de substitution : métonymie, synecdoque, périphrase, hypallage, zeugma",
+ "summary": "Remplacer un mot par un autre, déplacer un adjectif, rapprocher deux sens.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Figure",
+     "Définition",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Métonymie",
+      "désigner une chose par une autre qui lui est **liée** (contenant/contenu, auteur/œuvre, lieu/institution…)",
+      "« boire un verre » ; « lire un Baudelaire » ; « Paris a décidé »"
+     ],
+     [
+      "Synecdoque",
+      "la **partie pour le tout** (ou l'inverse)",
+      "« une voile à l'horizon » (= un bateau)"
+     ],
+     [
+      "Périphrase",
+      "remplacer un mot par une **expression** qui le décrit",
+      "« le roi des animaux » (= le lion) ; « la Ville Lumière »"
+     ],
+     [
+      "Hypallage",
+      "attribuer un adjectif à un mot **auquel il ne convient pas logiquement**",
+      "« Ils allaient **obscurs** sous la nuit **solitaire** » (Virgile, trad.) : ce sont les voyageurs qui sont seuls, la nuit qui est obscure"
+     ],
+     [
+      "Zeugma (zeugme)",
+      "rattacher à un même mot deux compléments de nature différente (concret/abstrait)",
+      "« Vêtu de probité candide et de lin blanc » (Hugo)"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "L'hypallage crée un décalage poétique : le sentiment du personnage passe sur les objets."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frfs-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Boire un verre » :",
+   "options": [
+    "métonymie",
+    "synecdoque",
+    "périphrase"
+   ],
+   "a": 0,
+   "why": "Le contenant pour le contenu."
+  },
+  {
+   "id": "frfs-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Une voile à l’horizon » (pour un bateau) :",
+   "options": [
+    "synecdoque",
+    "zeugma",
+    "litote"
+   ],
+   "a": 0,
+   "why": "La partie pour le tout."
+  },
+  {
+   "id": "frfs-03",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Le roi des animaux » :",
+   "options": [
+    "périphrase",
+    "hypallage",
+    "antithèse"
+   ],
+   "a": 0,
+   "why": "Expression qui remplace « le lion »."
+  },
+  {
+   "id": "frfs-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Vêtu de probité candide et de lin blanc » :",
+   "options": [
+    "zeugma",
+    "chiasme",
+    "gradation"
+   ],
+   "a": 0,
+   "why": "Un complément abstrait (probité) et un concret (lin) pour le même verbe."
+  },
+  {
+   "id": "frfs-05",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Ce marbre pensif » (une statue qui semble réfléchir parce que le promeneur rêve) :",
+   "options": [
+    "hypallage",
+    "euphémisme",
+    "synecdoque"
+   ],
+   "a": 0,
+   "why": "L’adjectif est transféré de l’homme vers l’objet."
+  },
+  {
+   "id": "frfs-06",
+   "type": "classify",
+   "level": "B2",
+   "q": "Classe chaque exemple.",
+   "cats": [
+    "métonymie",
+    "synecdoque",
+    "périphrase",
+    "zeugma"
+   ],
+   "items": [
+    [
+     "L’Élysée a annoncé une réforme.",
+     "métonymie"
+    ],
+    [
+     "Elle a trouvé un toit.",
+     "synecdoque"
+    ],
+    [
+     "l’astre du jour",
+     "périphrase"
+    ],
+    [
+     "Il prit son chapeau et la porte.",
+     "zeugma"
+    ]
+   ],
+   "why": "Lieu pour institution ; partie pour le tout ; expression pour un mot ; deux sens du même verbe."
+  },
+  {
+   "id": "frfs-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Le fils d’Égée » pour désigner Thésée dans Phèdre :",
+   "options": [
+    "périphrase",
+    "oxymore",
+    "hyperbole"
+   ],
+   "a": 0,
+   "why": "Périphrase noble, typique de la tragédie classique."
+  },
+  {
+   "id": "frfs-08",
+   "type": "gap",
+   "level": "B1",
+   "q": "Désigner un tout par une de ses parties s’appelle une ___.",
+   "a": [
+    [
+     "synecdoque"
+    ]
+   ],
+   "why": "Synecdoque."
+  },
+  {
+   "id": "frfs-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Paris a voté contre » utilise…",
+   "options": [
+    "une métonymie (lieu pour les habitants/l’institution)",
+    "une métaphore",
+    "une allégorie"
+   ],
+   "a": 0,
+   "why": "Le lieu désigne ses habitants ou ses élus."
+  }
+ ]
+}

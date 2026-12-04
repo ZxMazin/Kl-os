@@ -1,0 +1,325 @@
+{
+ "id": "fleurs",
+ "title": "Les Fleurs du mal",
+ "author": "Charles Baudelaire",
+ "year": 1857,
+ "genre": "Recueil de poèmes",
+ "epoch": "Second Empire ; entre romantisme et symbolisme",
+ "deck": "fleurs",
+ "order": 3,
+ "icon": "feather",
+ "color": "#3c3a5f",
+ "textLang": "fr",
+ "intro": [
+  {
+   "p": "Recueil publié en 1857, aussitôt **condamné** pour « outrage à la morale publique » : six poèmes doivent être retirés. La deuxième édition (1861) ajoute notamment les **Tableaux parisiens**."
+  },
+  {
+   "p": "Le recueil est **construit** comme un itinéraire : le poète, déchiré entre le **Spleen** (l'ennui, l'angoisse) et l'**Idéal** (la beauté, l'élévation), cherche des issues — Paris, le vin, le mal, la révolte — jusqu'à la mort, ultime voyage vers « l'inconnu » pour trouver « du nouveau »."
+  },
+  {
+   "p": "Baudelaire veut extraire « la beauté du Mal » : transformer la laideur, la boue, en or poétique."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Spleen et Idéal",
+   "blocks": [
+    {
+     "p": "La plus longue section : le poète maudit (« L'Albatros »), les correspondances, la beauté, l'amour (cycles de femmes), puis la chute dans le spleen (les quatre « Spleen »)."
+    }
+   ],
+   "keywords": [
+    "Albatros",
+    "Correspondances",
+    "Spleen"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Tableaux parisiens",
+   "blocks": [
+    {
+     "p": "La ville moderne : foule, passants, mendiants, vieillards ; « À une passante ». Le poète flâneur."
+    }
+   ],
+   "keywords": [
+    "ville",
+    "passante",
+    "modernité"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Le Vin",
+   "blocks": [
+    {
+     "p": "Une évasion par l'ivresse."
+    }
+   ],
+   "keywords": [
+    "ivresse",
+    "évasion"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Fleurs du mal",
+   "blocks": [
+    {
+     "p": "Les tentations du mal et de la débauche."
+    }
+   ],
+   "keywords": [
+    "mal",
+    "débauche"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Révolte",
+   "blocks": [
+    {
+     "p": "Révolte contre Dieu (« Les Litanies de Satan »)."
+    }
+   ],
+   "keywords": [
+    "blasphème",
+    "révolte"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "La Mort",
+   "blocks": [
+    {
+     "p": "Dernière issue : « Le Voyage » s'achève sur l'appel de l'inconnu."
+    }
+   ],
+   "keywords": [
+    "mort",
+    "voyage",
+    "nouveau"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Le poète",
+   "desc": "Figure du poète maudit, incompris (l’albatros), partagé entre ciel et boue."
+  },
+  {
+   "name": "Les femmes aimées",
+   "desc": "Cycles amoureux (Jeanne Duval, Mme Sabatier, Marie Daubrun) : sensualité, idéal, déception."
+  },
+  {
+   "name": "Le lecteur",
+   "desc": "« Hypocrite lecteur, — mon semblable, — mon frère ! » : complice du poète dans l’Ennui."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Spleen / Idéal",
+   "desc": "La tension qui structure le recueil."
+  },
+  {
+   "name": "Les correspondances",
+   "desc": "Le monde est un ensemble de symboles ; les sens se répondent."
+  },
+  {
+   "name": "Le temps",
+   "desc": "L’Ennemi qui « mange la vie »."
+  },
+  {
+   "name": "La beauté du mal",
+   "desc": "Transfigurer la laideur (« Une charogne »)."
+  }
+ ],
+ "context": [
+  {
+   "p": "Baudelaire (1821–1867) est héritier du **romantisme** (mélancolie, poète maudit), mais il annonce le **symbolisme** et la **modernité** : la ville, le quotidien, la laideur deviennent poétiques. Le procès de 1857 (le même procureur que pour *Madame Bovary*) en fait un symbole de la liberté de l'art."
+  }
+ ],
+ "bausteine": [
+  "Le poète oscille entre le spleen et l’idéal.",
+  "Baudelaire transfigure la laideur en beauté.",
+  "Les correspondances relient les sensations et le monde spirituel.",
+  "Le sonnet impose une forme stricte qui concentre l’émotion."
+ ],
+ "quotes": [
+  {
+   "text": "Ses ailes de géant l’empêchent de marcher.",
+   "ref": "L’Albatros",
+   "note": "Le génie du poète l’isole dans la société."
+  },
+  {
+   "text": "Les parfums, les couleurs et les sons se répondent.",
+   "ref": "Correspondances",
+   "note": "Synesthésie."
+  },
+  {
+   "text": "J’ai plus de souvenirs que si j’avais mille ans.",
+   "ref": "Spleen (LXXVI)",
+   "note": "Hyperbole du poids du passé."
+  },
+  {
+   "text": "Hypocrite lecteur, — mon semblable, — mon frère !",
+   "ref": "Au lecteur",
+   "note": "Le lecteur complice."
+  },
+  {
+   "text": "Au fond de l’Inconnu pour trouver du nouveau !",
+   "ref": "Le Voyage",
+   "note": "Dernier vers du recueil (1861)."
+  }
+ ],
+ "extracts": [
+  {
+   "title": "L’Albatros",
+   "text": "Souvent, pour s’amuser, les hommes d’équipage\nPrennent des albatros, vastes oiseaux des mers,\nQui suivent, indolents compagnons de voyage,\nLe navire glissant sur les gouffres amers.\n\nÀ peine les ont-ils déposés sur les planches,\nQue ces rois de l’azur, maladroits et honteux,\nLaissent piteusement leurs grandes ailes blanches\nComme des avirons traîner à côté d’eux.\n\nCe voyageur ailé, comme il est gauche et veule !\nLui, naguère si beau, qu’il est comique et laid !\nL’un agace son bec avec un brûle-gueule,\nL’autre mime, en boitant, l’infirme qui volait !\n\nLe Poète est semblable au prince des nuées\nQui hante la tempête et se rit de l’archer ;\nExilé sur le sol au milieu des huées,\nSes ailes de géant l’empêchent de marcher.",
+   "source": "Charles Baudelaire, Les Fleurs du mal, 1861 (domaine public)",
+   "questions": [
+    "Relève les deux images de l’albatros (dans le ciel / sur le pont) : quelles oppositions ?",
+    "Quelle figure domine la dernière strophe ? Quel est son effet ?",
+    "Que dit ce poème de la place du poète dans la société ?"
+   ]
+  },
+  {
+   "title": "Correspondances",
+   "text": "La Nature est un temple où de vivants piliers\nLaissent parfois sortir de confuses paroles ;\nL’homme y passe à travers des forêts de symboles\nQui l’observent avec des regards familiers.\n\nComme de longs échos qui de loin se confondent\nDans une ténébreuse et profonde unité,\nVaste comme la nuit et comme la clarté,\nLes parfums, les couleurs et les sons se répondent.\n\nIl est des parfums frais comme des chairs d’enfants,\nDoux comme les hautbois, verts comme les prairies,\n— Et d’autres, corrompus, riches et triomphants,\n\nAyant l’expansion des choses infinies,\nComme l’ambre, le musc, le benjoin et l’encens,\nQui chantent les transports de l’esprit et des sens.",
+   "source": "Charles Baudelaire, Les Fleurs du mal, 1857 (domaine public)",
+   "questions": [
+    "Quelle forme poétique reconnais-tu ?",
+    "Relève les comparaisons des tercets : quels sens sont associés ?",
+    "En quoi ce poème est-il un art poétique ?"
+   ]
+  },
+  {
+   "title": "Spleen (« Quand le ciel bas et lourd… »)",
+   "text": "Quand le ciel bas et lourd pèse comme un couvercle\nSur l’esprit gémissant en proie aux longs ennuis,\nEt que de l’horizon embrassant tout le cercle\nIl nous verse un jour noir plus triste que les nuits ;\n\nQuand la terre est changée en un cachot humide,\nOù l’Espérance, comme une chauve-souris,\nS’en va battant les murs de son aile timide\nEt se cognant la tête à des plafonds pourris ;\n\nQuand la pluie étalant ses immenses traînées\nD’une vaste prison imite les barreaux,\nEt qu’un peuple muet d’infâmes araignées\nVient tendre ses filets au fond de nos cerveaux,\n\nDes cloches tout à coup sautent avec furie\nEt lancent vers le ciel un affreux hurlement,\nAinsi que des esprits errants et sans patrie\nQui se mettent à geindre opiniâtrement.\n\n— Et de longs corbillards, sans tambours ni musique,\nDéfilent lentement dans mon âme ; l’Espoir,\nVaincu, pleure, et l’Angoisse atroce, despotique,\nSur mon crâne incliné plante son drapeau noir.",
+   "source": "Charles Baudelaire, Les Fleurs du mal, 1857 (domaine public)",
+   "questions": [
+    "Quel est l’effet de l’anaphore « Quand » ?",
+    "Relève la métaphore filée de la prison.",
+    "Analyse les allégories de la dernière strophe."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "fl-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "En quelle année paraît la première édition ?",
+   "options": [
+    "1857",
+    "1830",
+    "1900"
+   ],
+   "a": 0,
+   "why": "1857, suivie d’un procès."
+  },
+  {
+   "id": "fl-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Quelle est la première et la plus longue section ?",
+   "options": [
+    "Spleen et Idéal",
+    "La Mort",
+    "Le Vin"
+   ],
+   "a": 0,
+   "why": "Spleen et Idéal."
+  },
+  {
+   "id": "fl-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Dans « L’Albatros », l’oiseau représente…",
+   "options": [
+    "le poète incompris",
+    "le marin",
+    "la mort"
+   ],
+   "a": 0,
+   "why": "Comparaison finale."
+  },
+  {
+   "id": "fl-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Pourquoi le recueil a-t-il été condamné ?",
+   "options": [
+    "pour outrage à la morale publique",
+    "pour plagiat",
+    "pour fautes de versification"
+   ],
+   "a": 0,
+   "why": "Six poèmes retirés."
+  },
+  {
+   "id": "fl-q5",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Que veut dire « extraire la beauté du Mal » ?",
+   "options": [
+    "transformer la laideur et le mal en beauté poétique",
+    "faire la morale",
+    "éviter les sujets laids"
+   ],
+   "a": 0,
+   "why": "Programme du recueil."
+  },
+  {
+   "id": "fl-q6",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Correspondances » est…",
+   "options": [
+    "un sonnet",
+    "une ballade",
+    "un poème en prose"
+   ],
+   "a": 0,
+   "why": "Deux quatrains + deux tercets."
+  },
+  {
+   "id": "fl-q7",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Quelle section ajoute la deuxième édition (1861) ?",
+   "options": [
+    "Tableaux parisiens",
+    "Spleen et Idéal",
+    "Révolte"
+   ],
+   "a": 0,
+   "why": "La ville moderne."
+  }
+ ],
+ "prompts": [
+  "Le poète est-il un être à part ?",
+  "Peut-on faire de la beauté avec la laideur ?"
+ ],
+ "writing": [
+  "fr-w-com-spleen",
+  "fr-w-com-albatros",
+  "fr-w-diss-poesie"
+ ],
+ "links": [
+  {
+   "book": "phedre",
+   "text": "La passion comme poison ; la fascination du mal."
+  },
+  {
+   "book": "etranger",
+   "text": "L’ennui et l’absurde : le spleen baudelairien et l’indifférence de Meursault."
+  },
+  {
+   "book": "reparer",
+   "text": "Le cœur, le corps et la mort transfigurés par l’écriture."
+  }
+ ]
+}

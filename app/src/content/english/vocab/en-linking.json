@@ -1,0 +1,100 @@
+[
+ {
+  "w": "however",
+  "pos": "connecteur",
+  "fr": "cependant",
+  "ex": "However, the community has a dark secret.",
+  "lvl": "B1"
+ },
+ {
+  "w": "although",
+  "pos": "connecteur",
+  "fr": "bien que (+ phrase)",
+  "ex": "Although he is scared, Jonas leaves.",
+  "lvl": "B1"
+ },
+ {
+  "w": "despite",
+  "pos": "connecteur",
+  "fr": "malgré (+ nom / V-ing)",
+  "ex": "Despite the danger, Winston writes his diary.",
+  "lvl": "B2"
+ },
+ {
+  "w": "therefore",
+  "pos": "connecteur",
+  "fr": "par conséquent, donc",
+  "ex": "People have no memories; therefore, they cannot learn.",
+  "lvl": "B2"
+ },
+ {
+  "w": "moreover",
+  "pos": "connecteur",
+  "fr": "de plus",
+  "ex": "Moreover, the Party rewrites history.",
+  "lvl": "B2"
+ },
+ {
+  "w": "whereas",
+  "pos": "connecteur",
+  "fr": "tandis que",
+  "ex": "Jonas changes, whereas Asher stays the same.",
+  "lvl": "B2"
+ },
+ {
+  "w": "nevertheless",
+  "pos": "connecteur",
+  "fr": "néanmoins",
+  "ex": "Nevertheless, hope survives.",
+  "lvl": "C1"
+ },
+ {
+  "w": "as a result",
+  "pos": "connecteur",
+  "fr": "en conséquence",
+  "ex": "As a result, nobody questions the rules.",
+  "lvl": "B2"
+ },
+ {
+  "w": "on the other hand",
+  "pos": "connecteur",
+  "fr": "d’un autre côté, en revanche",
+  "ex": "On the other hand, safety has a price.",
+  "lvl": "B2"
+ },
+ {
+  "w": "in addition",
+  "pos": "connecteur",
+  "fr": "en outre, de plus",
+  "ex": "In addition, language is simplified.",
+  "lvl": "B2"
+ },
+ {
+  "w": "due to",
+  "pos": "connecteur",
+  "fr": "en raison de (+ nom)",
+  "ex": "Due to apartheid, his family had to hide him.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to sum up",
+  "pos": "connecteur",
+  "fr": "pour résumer",
+  "ex": "To sum up, both novels warn us against control.",
+  "lvl": "B2"
+ },
+ {
+  "w": "for instance",
+  "pos": "connecteur",
+  "fr": "par exemple",
+  "ex": "For instance, the word \"release\" hides death.",
+  "lvl": "B1"
+ },
+ {
+  "w": "even though",
+  "pos": "connecteur",
+  "fr": "même si, bien que",
+  "ex": "Even though he loves Julia, he betrays her.",
+  "lvl": "B2"
+ }
+]

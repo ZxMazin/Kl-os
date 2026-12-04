@@ -1,0 +1,93 @@
+[
+ {
+  "w": "community",
+  "pos": "nom",
+  "fr": "communauté",
+  "ex": "The community has rules for everything.",
+  "lvl": "B1"
+ },
+ {
+  "w": "Sameness",
+  "pos": "nom",
+  "fr": "l’Uniformité (« Sameness »)",
+  "ex": "Sameness removed colours, weather and choice.",
+  "lvl": "B2"
+ },
+ {
+  "w": "release",
+  "pos": "nom",
+  "fr": "élargissement (euphémisme pour la mise à mort)",
+  "ex": "Release is presented as a celebration.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Receiver of Memory",
+  "pos": "nom",
+  "fr": "Dépositaire de la Mémoire",
+  "ex": "Jonas is selected as the next Receiver of Memory.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Ceremony",
+  "pos": "nom",
+  "fr": "Cérémonie (des Douze)",
+  "ex": "At the Ceremony of Twelve, children receive their Assignments.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Assignment",
+  "pos": "nom",
+  "fr": "affectation (métier attribué)",
+  "ex": "Each Twelve receives an Assignment.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Elders",
+  "pos": "nom",
+  "fr": "les Anciens",
+  "ex": "The Committee of Elders decides everything.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Stirrings",
+  "pos": "nom",
+  "fr": "les « Émois » (premiers désirs)",
+  "ex": "A pill stops the Stirrings.",
+  "lvl": "C1"
+ },
+ {
+  "w": "precise language",
+  "pos": "expr",
+  "fr": "langage précis (règle de la communauté)",
+  "ex": "Jonas is told to use precise language.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to apologise",
+  "pos": "verbe",
+  "fr": "s’excuser",
+  "ex": "Citizens must apologise for every mistake.",
+  "lvl": "B1"
+ },
+ {
+  "w": "sled",
+  "pos": "nom",
+  "fr": "luge",
+  "ex": "The first memory is a ride on a sled.",
+  "lvl": "B1"
+ },
+ {
+  "w": "to transmit",
+  "pos": "verbe",
+  "fr": "transmettre",
+  "ex": "The Giver transmits memories through his hands.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Elsewhere",
+  "pos": "nom",
+  "fr": "Ailleurs (au-delà de la communauté)",
+  "ex": "Jonas escapes to Elsewhere.",
+  "lvl": "B2"
+ }
+]

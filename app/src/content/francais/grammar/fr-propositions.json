@@ -1,0 +1,203 @@
+{
+ "id": "fr-propositions",
+ "module": "langue",
+ "title": "Analyse logique : propositions et subordonnées",
+ "summary": "Phrase simple, complexe ; juxtaposition, coordination, subordination.",
+ "rule": [
+  {
+   "list": [
+    "Une **proposition** = un verbe conjugué (et ses compléments).",
+    "**Juxtaposées** : séparées par une ponctuation. **Coordonnées** : reliées par *mais, ou, et, donc, or, ni, car*.",
+    "**Subordonnée** : dépend d'une principale."
+   ]
+  },
+  {
+   "table": {
+    "head": [
+     "Subordonnée",
+     "Introduite par",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Relative",
+      "qui, que, dont, où, lequel…",
+      "Le livre **que je lis** est long."
+     ],
+     [
+      "Complétive",
+      "que (COD du verbe)",
+      "Je pense **que tu as raison**."
+     ],
+     [
+      "Interrogative indirecte",
+      "si, ce que, qui, où…",
+      "Je me demande **s'il viendra**."
+     ],
+     [
+      "Circonstancielle",
+      "quand, parce que, bien que, si, pour que…",
+      "**Quand il arriva**, tout était fini."
+     ],
+     [
+      "Infinitive / participiale",
+      "sans subordonnant",
+      "J'entends **les oiseaux chanter**. **Le soir venu**, il partit."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Test rapide : remplace la subordonnée par **« cela »** → complétive ; par un **adjectif** → relative ; elle répond à **quand, pourquoi, malgré quoi** → circonstancielle."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frpr-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Combien de propositions : « Il entra, s’assit et se tut. » ?",
+   "options": [
+    "1",
+    "3",
+    "2"
+   ],
+   "a": 1,
+   "why": "Trois verbes conjugués."
+  },
+  {
+   "id": "frpr-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Le livre que je lis est long » : « que je lis » est une subordonnée…",
+   "options": [
+    "relative",
+    "complétive",
+    "circonstancielle"
+   ],
+   "a": 0,
+   "why": "Elle complète le nom « livre »."
+  },
+  {
+   "id": "frpr-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Je pense que tu as raison » : subordonnée…",
+   "options": [
+    "complétive",
+    "relative",
+    "circonstancielle de cause"
+   ],
+   "a": 0,
+   "why": "COD du verbe penser (= je pense cela)."
+  },
+  {
+   "id": "frpr-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Nature de la subordonnée en gras ?",
+   "cats": [
+    "relative",
+    "complétive",
+    "circonstancielle",
+    "interrogative indirecte"
+   ],
+   "items": [
+    [
+     "La ville **où je suis né** a changé.",
+     "relative"
+    ],
+    [
+     "Il croit **qu’on le suit**.",
+     "complétive"
+    ],
+    [
+     "**Comme il pleuvait**, nous sommes restés.",
+     "circonstancielle"
+    ],
+    [
+     "Dis-moi **qui est venu**.",
+     "interrogative indirecte"
+    ]
+   ],
+   "why": "Utilise le test du remplacement."
+  },
+  {
+   "id": "frpr-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Le soir venu, il partit » : « le soir venu » est…",
+   "options": [
+    "une participiale",
+    "une relative",
+    "une complétive"
+   ],
+   "a": 0,
+   "why": "Participe avec son propre sujet, sans subordonnant."
+  },
+  {
+   "id": "frpr-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Je ne sais pas ce qu’il veut » : « ce qu’il veut » est une…",
+   "options": [
+    "interrogative indirecte",
+    "relative",
+    "circonstancielle"
+   ],
+   "a": 0,
+   "why": "= Que veut-il ? (question indirecte)."
+  },
+  {
+   "id": "frpr-07",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« mais, ou, et, donc, or, ni, car » sont des…",
+   "options": [
+    "conjonctions de coordination",
+    "conjonctions de subordination",
+    "pronoms relatifs"
+   ],
+   "a": 0,
+   "why": "Mais où est donc Ornicar."
+  },
+  {
+   "id": "frpr-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Le fait que tu viennes me réjouit » : la subordonnée est…",
+   "options": [
+    "complétive (complément du nom « fait »)",
+    "relative",
+    "circonstancielle"
+   ],
+   "a": 0,
+   "why": "« que » n’a pas de fonction dans la subordonnée : complétive."
+  },
+  {
+   "id": "frpr-09",
+   "type": "gap",
+   "level": "B1",
+   "q": "Deux propositions séparées par une virgule sans mot de liaison sont ___.",
+   "a": [
+    [
+     "juxtaposées"
+    ]
+   ],
+   "why": "Juxtaposition."
+  },
+  {
+   "id": "frpr-10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« J’entends les oiseaux chanter » : « les oiseaux chanter » est une…",
+   "options": [
+    "infinitive",
+    "relative",
+    "complétive"
+   ],
+   "a": 0,
+   "why": "Infinitif avec son propre sujet."
+  }
+ ]
+}

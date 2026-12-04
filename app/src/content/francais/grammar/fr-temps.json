@@ -1,0 +1,200 @@
+{
+ "id": "fr-temps",
+ "module": "langue",
+ "title": "Valeurs des temps et concordance",
+ "summary": "Passé simple, imparfait, présent de narration ; concordance des temps.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Temps",
+     "Valeur",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Passé simple",
+      "actions de premier plan, ponctuelles, qui font avancer le récit",
+      "Il **ouvrit** la porte."
+     ],
+     [
+      "Imparfait",
+      "arrière-plan, description, habitude, action en cours",
+      "Il **pleuvait** ; il **lisait** chaque soir."
+     ],
+     [
+      "Présent de narration",
+      "rend une action passée plus vive",
+      "Soudain, il **ouvre** la porte."
+     ],
+     [
+      "Présent de vérité générale",
+      "valable toujours",
+      "L'homme **est** mortel."
+     ],
+     [
+      "Passé composé",
+      "action passée liée au présent ; dans *L'Étranger*, temps du récit qui crée une impression de détachement",
+      "Maman **est morte**."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Concordance (subordonnée au passé)"
+  },
+  {
+   "list": [
+    "Simultanéité : présent → **imparfait** (*Il dit qu'il **a** faim → Il disait qu'il **avait** faim*).",
+    "Antériorité : passé composé → **plus-que-parfait**.",
+    "Postériorité : futur → **conditionnel présent**."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frtp-01",
+   "type": "classify",
+   "level": "B1",
+   "q": "Premier plan ou arrière-plan ?",
+   "cats": [
+    "premier plan (passé simple)",
+    "arrière-plan (imparfait)"
+   ],
+   "items": [
+    [
+     "Le soleil brillait.",
+     "arrière-plan (imparfait)"
+    ],
+    [
+     "Il sortit son arme.",
+     "premier plan (passé simple)"
+    ],
+    [
+     "La plage était déserte.",
+     "arrière-plan (imparfait)"
+    ],
+    [
+     "Il tira.",
+     "premier plan (passé simple)"
+    ]
+   ],
+   "why": "Description / action."
+  },
+  {
+   "id": "frtp-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Hier, il ___ (pleuvoir) quand soudain l’orage ___ (éclater).",
+   "a": [
+    [
+     "pleuvait"
+    ],
+    [
+     "éclata"
+    ]
+   ],
+   "why": "Arrière-plan à l’imparfait, action soudaine au passé simple."
+  },
+  {
+   "id": "frtp-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« L’homme est un roseau pensant » : valeur du présent ?",
+   "options": [
+    "vérité générale",
+    "narration",
+    "habitude"
+   ],
+   "a": 0,
+   "why": "Valable de tout temps."
+  },
+  {
+   "id": "frtp-04",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Pourquoi le passé composé de L’Étranger surprend-il ?",
+   "options": [
+    "Il remplace le passé simple littéraire et donne un récit morcelé, proche de l’oral, comme détaché.",
+    "Il est fautif.",
+    "Il exprime le futur."
+   ],
+   "a": 0,
+   "why": "Sartre parlait de phrases-îles."
+  },
+  {
+   "id": "frtp-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "Il disait qu’il ___ (venir) le lendemain.",
+   "a": [
+    [
+     "viendrait"
+    ]
+   ],
+   "why": "Postériorité dans le passé → conditionnel."
+  },
+  {
+   "id": "frtp-06",
+   "type": "gap",
+   "level": "B2",
+   "q": "Elle a expliqué qu’elle ___ (perdre) ses clés la veille.",
+   "a": [
+    [
+     "avait perdu"
+    ]
+   ],
+   "why": "Antériorité dans le passé → plus-que-parfait."
+  },
+  {
+   "id": "frtp-07",
+   "type": "transform",
+   "level": "B2",
+   "q": "Il affirme qu’il a faim.",
+   "a": [
+    "Il affirmait qu’il avait faim."
+   ],
+   "why": "Présent → imparfait (simultanéité).",
+   "task": "Mets la phrase au passé (verbe principal à l’imparfait)."
+  },
+  {
+   "id": "frtp-08",
+   "type": "gap",
+   "level": "B1",
+   "q": "Ils ___ (marcher) longtemps, puis ils s’___ (arrêter).",
+   "a": [
+    [
+     "marchèrent"
+    ],
+    [
+     "arrêtèrent"
+    ]
+   ],
+   "why": "Passé simple, 3e personne du pluriel : -èrent."
+  },
+  {
+   "id": "frtp-09",
+   "type": "error",
+   "level": "B2",
+   "q": "Je pensais qu’il viendra.",
+   "a": [
+    "Je pensais qu’il viendrait."
+   ],
+   "why": "Futur dans le passé → conditionnel.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frtp-10",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Soudain, la porte s’ouvre. » dans un récit au passé : valeur du présent ?",
+   "options": [
+    "présent de narration (dramatisation)",
+    "vérité générale",
+    "habitude"
+   ],
+   "a": 0,
+   "why": "Il rend l’action plus vive."
+  }
+ ]
+}

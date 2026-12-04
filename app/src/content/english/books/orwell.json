@@ -1,0 +1,305 @@
+{
+ "id": "orwell",
+ "title": "1984",
+ "author": "George Orwell",
+ "year": 1949,
+ "genre": "Roman dystopique",
+ "epoch": "Après la Seconde Guerre mondiale, Royaume-Uni",
+ "deck": "orwell",
+ "order": 2,
+ "icon": "megaphone",
+ "color": "#7a3b3b",
+ "textLang": "en",
+ "intro": [
+  {
+   "p": "Londres, capitale d'**Airstrip One**, province d'**Oceania**, un État totalitaire dirigé par le **Parti** et son chef invisible, **Big Brother**. Les **télécrans** surveillent chacun, la **Police de la Pensée** arrête quiconque doute, et le passé est réécrit en permanence."
+  },
+  {
+   "p": "**Winston Smith**, 39 ans, membre du Parti extérieur, travaille au **ministère de la Vérité** : il falsifie les archives. Il commence un **journal intime** — un crime — puis vit une liaison interdite avec **Julia**. Il croit trouver un allié en **O'Brien**, membre du Parti intérieur… qui le piège. Torturé au **ministère de l'Amour**, brisé dans la **salle 101**, Winston finit par aimer Big Brother."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Partie I : la surveillance et le journal",
+   "blocks": [
+    {
+     "p": "Description d'Oceania : slogans, télécrans, Deux Minutes de la Haine contre Goldstein, novlangue (Syme). Winston écrit dans son journal « DOWN WITH BIG BROTHER ». Il rêve d'O'Brien et observe les prolétaires, en qui il place son espoir."
+    }
+   ],
+   "keywords": [
+    "telescreen",
+    "diary",
+    "Newspeak",
+    "proles"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Partie II : Julia, la rébellion",
+   "blocks": [
+    {
+     "p": "Julia lui glisse « I love you ». Rendez-vous à la campagne, puis dans une chambre au-dessus de la boutique de Mr Charrington. O'Brien les reçoit, prétend appartenir à la Fraternité et leur donne le livre de Goldstein, qui explique le fonctionnement du pouvoir. Ils sont arrêtés : Mr Charrington est de la Police de la Pensée."
+    }
+   ],
+   "keywords": [
+    "Julia",
+    "Brotherhood",
+    "Goldstein",
+    "arrest"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Partie III : le ministère de l’Amour",
+   "blocks": [
+    {
+     "p": "Torture et rééducation par O'Brien : Winston doit croire que 2 + 2 = 5 si le Parti le dit (doublethink). Dans la salle 101, face aux rats, il crie « Do it to Julia! ». Libéré, vide, il croise Julia sans émotion. Dernière phrase : « He loved Big Brother. »"
+    }
+   ],
+   "keywords": [
+    "Ministry of Love",
+    "Room 101",
+    "doublethink",
+    "betrayal"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Winston Smith",
+   "desc": "Anti-héros fragile, curieux du passé ; sa révolte est intellectuelle et intime (le journal, l'amour)."
+  },
+  {
+   "name": "Julia",
+   "desc": "Jeune, pratique, rebelle par plaisir plus que par idéologie ; membre de la Ligue anti-sexe pour donner le change."
+  },
+  {
+   "name": "O'Brien",
+   "desc": "Membre du Parti intérieur, intelligent et fascinant ; tortionnaire qui croit au pouvoir pour lui-même."
+  },
+  {
+   "name": "Big Brother",
+   "desc": "Visage moustachu sur toutes les affiches ; existe-t-il vraiment ? Il incarne le Parti."
+  },
+  {
+   "name": "Emmanuel Goldstein",
+   "desc": "Ennemi officiel, auteur supposé du « livre » ; utile au Parti pour canaliser la haine."
+  },
+  {
+   "name": "Syme",
+   "desc": "Collègue spécialiste du novlangue ; trop intelligent, il est « vaporisé »."
+  },
+  {
+   "name": "Mr Charrington",
+   "desc": "Brocanteur sympathique… agent de la Police de la Pensée."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Surveillance",
+   "desc": "Les télécrans voient et entendent : l'intimité disparaît, la peur s'installe."
+  },
+  {
+   "name": "Control of the past",
+   "desc": "« Who controls the past controls the future ». Les archives sont réécrites ; la mémoire individuelle n'a plus de preuve."
+  },
+  {
+   "name": "Language (Newspeak)",
+   "desc": "Réduire le vocabulaire pour rendre la révolte impensable."
+  },
+  {
+   "name": "Doublethink",
+   "desc": "Accepter deux vérités contraires : War is peace, Freedom is slavery, Ignorance is strength."
+  },
+  {
+   "name": "Love and betrayal",
+   "desc": "L'amour est une révolte ; la trahison finale montre la victoire du Parti sur l'intime."
+  }
+ ],
+ "context": [
+  {
+   "p": "George Orwell (Eric Arthur Blair, 1903–1950) écrit *1984* en 1948, après avoir vu la propagande de guerre et les régimes totalitaires (nazisme, stalinisme). Il a combattu en Espagne et dénoncé le stalinisme dans *Animal Farm* (1945)."
+  },
+  {
+   "p": "Le roman est un **avertissement** : il ne décrit pas un pays réel, mais ce que tout pouvoir pourrait devenir."
+  }
+ ],
+ "bausteine": [
+  "Orwell depicts a totalitarian state where privacy no longer exists.",
+  "The slogans are paradoxes that illustrate doublethink.",
+  "Newspeak aims to make thoughtcrime literally impossible.",
+  "Winston’s diary is his first act of rebellion.",
+  "The final sentence is deeply ironic."
+ ],
+ "quotes": [
+  {
+   "text": "It was a bright cold day in April, and the clocks were striking thirteen.",
+   "ref": "Part I, ch. 1 (incipit)",
+   "note": "Monde familier mais déréglé : dès la première phrase, quelque chose cloche."
+  },
+  {
+   "text": "Big Brother is watching you.",
+   "ref": "Part I, ch. 1",
+   "note": "Surveillance permanente ; le present continuous dit une action sans fin."
+  },
+  {
+   "text": "War is peace. Freedom is slavery. Ignorance is strength.",
+   "ref": "les slogans du Parti",
+   "note": "Trois paradoxes : le doublethink."
+  },
+  {
+   "text": "Who controls the past controls the future: who controls the present controls the past.",
+   "ref": "Part I, ch. 3",
+   "note": "Le contrôle de la mémoire."
+  },
+  {
+   "text": "He loved Big Brother.",
+   "ref": "dernière phrase",
+   "note": "Ironie tragique : la défaite totale de Winston."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "or-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Where does Winston work?",
+   "options": [
+    "Ministry of Love",
+    "Ministry of Truth",
+    "Ministry of Peace"
+   ],
+   "a": 1,
+   "why": "Au ministère de la Vérité, où il réécrit le passé."
+  },
+  {
+   "id": "or-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "What is Winston’s first act of rebellion?",
+   "options": [
+    "killing a guard",
+    "writing a diary",
+    "joining the proles"
+   ],
+   "a": 1,
+   "why": "Le journal intime."
+  },
+  {
+   "id": "or-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "What is doublethink?",
+   "options": [
+    "thinking twice before speaking",
+    "accepting two contradictory ideas at the same time",
+    "a secret code"
+   ],
+   "a": 1,
+   "why": "Croire en même temps deux choses contradictoires."
+  },
+  {
+   "id": "or-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "What is the purpose of Newspeak?",
+   "options": [
+    "to make communication faster",
+    "to make rebellious thought impossible",
+    "to teach foreign languages"
+   ],
+   "a": 1,
+   "why": "Réduire le vocabulaire pour réduire la pensée."
+  },
+  {
+   "id": "or-q5",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Who betrays Winston and Julia?",
+   "options": [
+    "Syme",
+    "Mr Charrington and O’Brien",
+    "Parsons"
+   ],
+   "a": 1,
+   "why": "Charrington est de la Police de la Pensée ; O’Brien les piège."
+  },
+  {
+   "id": "or-q6",
+   "type": "mcq",
+   "level": "B2",
+   "q": "What is in Room 101?",
+   "options": [
+    "the worst thing in the world for each prisoner",
+    "Goldstein’s book",
+    "the telescreen archives"
+   ],
+   "a": 0,
+   "why": "Pour Winston : les rats."
+  },
+  {
+   "id": "or-q7",
+   "type": "gap",
+   "level": "B1",
+   "q": "The final sentence is: \"He ___ Big Brother.\"",
+   "a": [
+    [
+     "loved"
+    ]
+   ],
+   "why": "He loved Big Brother."
+  },
+  {
+   "id": "or-q8",
+   "type": "classify",
+   "level": "B2",
+   "q": "Ministère → fonction réelle",
+   "cats": [
+    "propagande et mensonge",
+    "guerre",
+    "torture",
+    "famine"
+   ],
+   "items": [
+    [
+     "Ministry of Truth",
+     "propagande et mensonge"
+    ],
+    [
+     "Ministry of Peace",
+     "guerre"
+    ],
+    [
+     "Ministry of Love",
+     "torture"
+    ],
+    [
+     "Ministry of Plenty",
+     "famine"
+    ]
+   ],
+   "why": "Les noms des ministères sont des antiphrases (doublethink)."
+  }
+ ],
+ "prompts": [
+  "Which elements of 1984 can you recognise in today’s world?",
+  "Is Winston a hero or a victim?",
+  "Why does O’Brien want Winston to love Big Brother, and not only to obey?"
+ ],
+ "writing": [
+  "en-w-peel-1984",
+  "en-w-1984-ending",
+  "en-w-diary-julia",
+  "en-w-pov-obrien",
+  "en-w-propaganda",
+  "en-w-essay-surveillance",
+  "en-w-essay-memory"
+ ],
+ "links": [
+  {
+   "book": "giver",
+   "text": "Même contrôle de la mémoire ; mais Jonas réussit à fuir là où Winston est brisé."
+  }
+ ]
+}

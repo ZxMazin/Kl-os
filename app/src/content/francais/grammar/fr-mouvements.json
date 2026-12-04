@@ -1,0 +1,207 @@
+{
+ "id": "fr-mouvements",
+ "module": "analyse",
+ "title": "Mouvements littéraires",
+ "summary": "Situer une œuvre dans son époque et son courant.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Mouvement",
+     "Époque",
+     "Idées",
+     "Auteurs / œuvres"
+    ],
+    "rows": [
+     [
+      "Classicisme",
+      "XVIIe",
+      "ordre, raison, règles, imitation des Anciens, analyse des passions",
+      "Racine (*Phèdre*), Molière, La Fontaine"
+     ],
+     [
+      "Lumières",
+      "XVIIIe",
+      "raison critique, tolérance, progrès, combat contre les préjugés",
+      "Voltaire, Diderot, Montesquieu"
+     ],
+     [
+      "Romantisme",
+      "1820–1850",
+      "sentiment, moi, nature, mal du siècle, exclusion",
+      "Lamartine, Hugo, Mme de Duras (*Ourika*, 1823)"
+     ],
+     [
+      "Réalisme / naturalisme",
+      "1850–1890",
+      "représenter le réel, la société, l'hérédité",
+      "Balzac, Flaubert, Zola"
+     ],
+     [
+      "Symbolisme",
+      "fin XIXe",
+      "suggérer, correspondances, musique du vers",
+      "Baudelaire (précurseur : *Les Fleurs du mal*, 1857), Verlaine, Rimbaud"
+     ],
+     [
+      "Surréalisme",
+      "1920–1940",
+      "inconscient, rêve, écriture automatique",
+      "Breton, Éluard"
+     ],
+     [
+      "Absurde",
+      "1940–1960",
+      "l'homme face à un monde sans sens",
+      "Camus (*L'Étranger*, 1942), Beckett, Ionesco"
+     ],
+     [
+      "Roman contemporain",
+      "XXIe",
+      "écritures du réel, de l'intime, de la société",
+      "Maylis de Kerangal (*Réparer les vivants*, 2014)"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Baudelaire est à la croisée des chemins : héritier du romantisme (spleen, mélancolie), il annonce le symbolisme (*Correspondances*) et la modernité (la ville, la laideur transformée en beauté)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frmv-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Phèdre (1677) appartient au…",
+   "options": [
+    "romantisme",
+    "classicisme",
+    "surréalisme"
+   ],
+   "a": 1,
+   "why": "XVIIe siècle, règles classiques."
+  },
+  {
+   "id": "frmv-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "L’Étranger est associé à…",
+   "options": [
+    "l’absurde",
+    "les Lumières",
+    "le symbolisme"
+   ],
+   "a": 0,
+   "why": "Camus, philosophie de l’absurde."
+  },
+  {
+   "id": "frmv-03",
+   "type": "classify",
+   "level": "B2",
+   "q": "Associe l’œuvre au mouvement.",
+   "cats": [
+    "classicisme",
+    "romantisme",
+    "symbolisme (précurseur)",
+    "absurde"
+   ],
+   "items": [
+    [
+     "Phèdre",
+     "classicisme"
+    ],
+    [
+     "Ourika",
+     "romantisme"
+    ],
+    [
+     "Les Fleurs du mal",
+     "symbolisme (précurseur)"
+    ],
+    [
+     "L’Étranger",
+     "absurde"
+    ]
+   ],
+   "why": "Situe chaque œuvre."
+  },
+  {
+   "id": "frmv-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Le « mal du siècle » est une notion…",
+   "options": [
+    "romantique",
+    "classique",
+    "réaliste"
+   ],
+   "a": 0,
+   "why": "Mélancolie de la génération romantique."
+  },
+  {
+   "id": "frmv-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Le poème « Correspondances » annonce le symbolisme car…",
+   "options": [
+    "il affirme des liens secrets entre les sens et le monde spirituel",
+    "il respecte les trois unités",
+    "il décrit la société avec réalisme"
+   ],
+   "a": 0,
+   "why": "« Les parfums, les couleurs et les sons se répondent. »"
+  },
+  {
+   "id": "frmv-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Quelle idée résume l’absurde selon Camus ?",
+   "options": [
+    "le divorce entre l’homme qui cherche un sens et le monde qui n’en donne pas",
+    "la toute-puissance de la raison",
+    "le rêve comme vérité"
+   ],
+   "a": 0,
+   "why": "Cf. Le Mythe de Sisyphe."
+  },
+  {
+   "id": "frmv-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "Le mouvement du XVIIIe siècle qui défend la raison et la tolérance : les ___.",
+   "a": [
+    [
+     "Lumières"
+    ]
+   ],
+   "why": "Les Lumières."
+  },
+  {
+   "id": "frmv-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Pourquoi Ourika, écrit par une aristocrate, peut-il être dit romantique ?",
+   "options": [
+    "récit à la 1re personne d’une souffrance intime, solitude, exclusion, mélancolie",
+    "respect des trois unités",
+    "écriture automatique"
+   ],
+   "a": 0,
+   "why": "Sensibilité, moi souffrant, exclusion sociale."
+  },
+  {
+   "id": "frmv-09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Le classicisme valorise…",
+   "options": [
+    "l’ordre, la raison et la mesure",
+    "le rêve et l’inconscient",
+    "l’expression débridée du moi"
+   ],
+   "a": 0,
+   "why": "Ordre et raison."
+  }
+ ]
+}

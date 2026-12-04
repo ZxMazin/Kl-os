@@ -1,0 +1,79 @@
+[
+ {
+  "w": "township",
+  "pos": "nom",
+  "fr": "township (quartier noir ségrégué)",
+  "ex": "Soweto is the biggest township in South Africa.",
+  "lvl": "B2"
+ },
+ {
+  "w": "mixed race",
+  "pos": "adj",
+  "fr": "métis",
+  "ex": "As a mixed-race child, Trevor was illegal.",
+  "lvl": "B2"
+ },
+ {
+  "w": "Immorality Act",
+  "pos": "nom",
+  "fr": "loi sur l’immoralité (interdisait les relations interraciales)",
+  "ex": "The Immorality Act made his parents’ relationship a crime.",
+  "lvl": "C1"
+ },
+ {
+  "w": "to hide",
+  "pos": "verbe",
+  "fr": "cacher",
+  "ex": "His mother had to hide him from the police.",
+  "lvl": "B1"
+ },
+ {
+  "w": "hustle",
+  "pos": "nom",
+  "fr": "débrouille, petit business",
+  "ex": "In Alexandra, Trevor learns the hustle.",
+  "lvl": "C1"
+ },
+ {
+  "w": "stepfather",
+  "pos": "nom",
+  "fr": "beau-père",
+  "ex": "His stepfather Abel becomes violent.",
+  "lvl": "B1"
+ },
+ {
+  "w": "faith",
+  "pos": "nom",
+  "fr": "foi",
+  "ex": "His mother’s faith gives her strength.",
+  "lvl": "B2"
+ },
+ {
+  "w": "chameleon",
+  "pos": "nom",
+  "fr": "caméléon",
+  "ex": "Trevor uses languages to be a chameleon.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to fit in",
+  "pos": "verbe",
+  "fr": "s’intégrer",
+  "ex": "He never really fits in with any group.",
+  "lvl": "B2"
+ },
+ {
+  "w": "domestic violence",
+  "pos": "nom",
+  "fr": "violences conjugales",
+  "ex": "The last chapters deal with domestic violence.",
+  "lvl": "C1"
+ },
+ {
+  "w": "humour",
+  "pos": "nom",
+  "fr": "humour",
+  "ex": "Humour helps Trevor tell painful stories.",
+  "lvl": "B1"
+ }
+]

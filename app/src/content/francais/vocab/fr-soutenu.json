@@ -1,0 +1,90 @@
+[
+ {
+  "w": "inéluctable",
+  "pos": "adj",
+  "fr": "qu’on ne peut éviter",
+  "ex": "La mort de Phèdre semble inéluctable.",
+  "lvl": "C1",
+  "syn": [
+   "inévitable",
+   "fatal"
+  ]
+ },
+ {
+  "w": "exacerber",
+  "pos": "verbe",
+  "fr": "rendre plus intense, plus violent",
+  "ex": "La jalousie exacerbe sa passion.",
+  "lvl": "C1"
+ },
+ {
+  "w": "éphémère",
+  "pos": "adj",
+  "fr": "qui dure très peu de temps",
+  "ex": "La beauté est éphémère chez Baudelaire.",
+  "lvl": "B2"
+ },
+ {
+  "w": "ambivalent",
+  "pos": "adj",
+  "fr": "qui a deux valeurs opposées en même temps",
+  "ex": "Le sentiment de Phèdre est ambivalent.",
+  "lvl": "C1"
+ },
+ {
+  "w": "dichotomie",
+  "pos": "nom",
+  "fr": "division en deux éléments opposés",
+  "ex": "La dichotomie Spleen / Idéal structure le recueil.",
+  "lvl": "C1"
+ },
+ {
+  "w": "paradigme",
+  "pos": "nom",
+  "fr": "modèle, exemple de référence",
+  "ex": "Phèdre est le paradigme de l’héroïne tragique.",
+  "lvl": "C1"
+ },
+ {
+  "w": "lucidité",
+  "pos": "nom",
+  "fr": "capacité à voir les choses clairement, sans illusion",
+  "ex": "La lucidité de Meursault en prison.",
+  "lvl": "B2"
+ },
+ {
+  "w": "aliénation",
+  "pos": "nom",
+  "fr": "perte de liberté, de soi ; fait d’être rendu étranger à soi-même",
+  "ex": "L’aliénation d’Ourika, éduquée dans un monde qui la rejette.",
+  "lvl": "C1"
+ },
+ {
+  "w": "transgression",
+  "pos": "nom",
+  "fr": "fait d’enfreindre une loi, un interdit",
+  "ex": "L’amour de Phèdre est une transgression.",
+  "lvl": "B2"
+ },
+ {
+  "w": "fugace",
+  "pos": "adj",
+  "fr": "qui disparaît très vite",
+  "ex": "Une impression fugace, comme la passante de Baudelaire.",
+  "lvl": "C1"
+ },
+ {
+  "w": "vacuité",
+  "pos": "nom",
+  "fr": "état de ce qui est vide, absence de sens",
+  "ex": "La vacuité du monde dans la philosophie de l’absurde.",
+  "lvl": "C1"
+ },
+ {
+  "w": "altérité",
+  "pos": "nom",
+  "fr": "caractère de ce qui est autre ; rapport à l’autre",
+  "ex": "Ourika pose la question de l’altérité.",
+  "lvl": "C1"
+ }
+]

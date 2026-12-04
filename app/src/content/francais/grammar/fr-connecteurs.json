@@ -1,0 +1,188 @@
+{
+ "id": "fr-connecteurs",
+ "module": "langue",
+ "title": "Connecteurs logiques et argumentation",
+ "summary": "Relier les idées avec précision.",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Relation",
+     "Connecteurs"
+    ],
+    "rows": [
+     [
+      "Addition",
+      "de plus, en outre, par ailleurs, de surcroît"
+     ],
+     [
+      "Opposition / concession",
+      "mais, cependant, pourtant, toutefois, néanmoins, en revanche, certes… mais, bien que (+ subj.)"
+     ],
+     [
+      "Cause",
+      "car, parce que, puisque, en effet, étant donné que"
+     ],
+     [
+      "Conséquence",
+      "donc, ainsi, c'est pourquoi, par conséquent, si bien que, de sorte que"
+     ],
+     [
+      "Illustration",
+      "par exemple, ainsi, notamment, comme le montre…"
+     ],
+     [
+      "Conclusion",
+      "en somme, en définitive, finalement, bref"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**Certes… mais** : tu reconnais un argument adverse pour mieux le dépasser (concession). Indispensable en dissertation."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frcn-01",
+   "type": "classify",
+   "level": "B1",
+   "q": "Classe les connecteurs.",
+   "cats": [
+    "opposition",
+    "cause",
+    "conséquence",
+    "addition"
+   ],
+   "items": [
+    [
+     "cependant",
+     "opposition"
+    ],
+    [
+     "car",
+     "cause"
+    ],
+    [
+     "par conséquent",
+     "conséquence"
+    ],
+    [
+     "en outre",
+     "addition"
+    ],
+    [
+     "néanmoins",
+     "opposition"
+    ],
+    [
+     "puisque",
+     "cause"
+    ]
+   ],
+   "why": "Retiens la relation logique."
+  },
+  {
+   "id": "frcn-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Il a beaucoup travaillé, ___ il a réussi.",
+   "options": [
+    "donc",
+    "pourtant",
+    "car"
+   ],
+   "a": 0,
+   "why": "Conséquence."
+  },
+  {
+   "id": "frcn-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Il a beaucoup travaillé ; ___, il a échoué.",
+   "options": [
+    "pourtant",
+    "ainsi",
+    "en effet"
+   ],
+   "a": 0,
+   "why": "Opposition au résultat attendu."
+  },
+  {
+   "id": "frcn-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Phèdre semble coupable ; ___, elle subit la volonté de Vénus.",
+   "options": [
+    "en revanche",
+    "toutefois",
+    "de plus"
+   ],
+   "a": 1,
+   "why": "Concession/nuance."
+  },
+  {
+   "id": "frcn-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "___, la passion détruit Phèdre ; mais elle lui donne aussi une grandeur tragique.",
+   "a": [
+    [
+     "Certes"
+    ]
+   ],
+   "why": "Certes… mais : concession."
+  },
+  {
+   "id": "frcn-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« En effet » introduit…",
+   "options": [
+    "une explication / justification",
+    "une opposition",
+    "une conclusion"
+   ],
+   "a": 0,
+   "why": "Il justifie ce qui précède."
+  },
+  {
+   "id": "frcn-07",
+   "type": "error",
+   "level": "B2",
+   "q": "Il est malade, donc il n’est pas venu en cours, car il est resté chez lui.",
+   "a": [
+    "Il est malade, donc il est resté chez lui."
+   ],
+   "why": "Répétition et incohérence logique : un seul lien clair.",
+   "task": "Simplifie la phrase pour un lien logique clair (réécris-la)."
+  },
+  {
+   "id": "frcn-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Lequel exprime la conséquence ?",
+   "options": [
+    "si bien que",
+    "bien que",
+    "alors que"
+   ],
+   "a": 0,
+   "why": "« si bien que » + indicatif = conséquence ; « bien que » = concession."
+  },
+  {
+   "id": "frcn-09",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Pour donner un exemple, on peut écrire…",
+   "options": [
+    "par exemple / notamment",
+    "néanmoins",
+    "bref"
+   ],
+   "a": 0,
+   "why": "Illustration."
+  }
+ ]
+}

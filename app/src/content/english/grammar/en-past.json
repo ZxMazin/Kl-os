@@ -1,0 +1,232 @@
+{
+ "id": "en-past",
+ "module": "tenses",
+ "title": "Past simple, past continuous, past perfect",
+ "summary": "Raconter au passé : actions successives, action en cours, antériorité.",
+ "rule": [
+  {
+   "p": "Pour raconter : **past simple** pour les actions successives et terminées ; **past continuous** pour le décor ou l'action en cours interrompue ; **past perfect** pour ce qui s'est passé **avant** un autre moment passé."
+  },
+  {
+   "table": {
+    "head": [
+     "Temps",
+     "Forme",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Past simple",
+      "V-ed / forme irrégulière",
+      "Holmes **looked** at the stranger."
+     ],
+     [
+      "Past continuous",
+      "was/were + V-ing",
+      "Watson **was reading** when the bell **rang**."
+     ],
+     [
+      "Past perfect",
+      "had + participe passé",
+      "When the police arrived, the thief **had** already **escaped**."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Après **did / didn't**, le verbe est à la base : *Did he go?* / *He didn't go* (pas ~~didn't went~~)."
+  },
+  {
+   "h": "Verbes irréguliers à connaître"
+  },
+  {
+   "p": "go–went–gone, see–saw–seen, think–thought–thought, find–found–found, catch–caught–caught, teach–taught–taught, write–wrote–written, choose–chose–chosen, lead–led–led, fall–fell–fallen, hide–hid–hidden, steal–stole–stolen."
+  },
+  {
+   "ex": [
+    "It **was raining** when Trevor's mother **jumped** out of the minibus.",
+    "Winston realised that he **had** never really **known** his mother."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enpa-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Yesterday Jonas ___ (see) colour for the first time.",
+   "a": [
+    [
+     "saw"
+    ]
+   ],
+   "why": "see – saw – seen. Action terminée → past simple."
+  },
+  {
+   "id": "enpa-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Watson ___ (read) the newspaper when Holmes ___ (come) in.",
+   "a": [
+    [
+     "was reading"
+    ],
+    [
+     "came"
+    ]
+   ],
+   "why": "Action en cours (past continuous) interrompue par une action brève (past simple)."
+  },
+  {
+   "id": "enpa-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "He didn’t ___ (go) to the party.",
+   "a": [
+    [
+     "go"
+    ]
+   ],
+   "why": "Après didn’t : base verbale."
+  },
+  {
+   "id": "enpa-04",
+   "type": "error",
+   "level": "B1",
+   "q": "Did she found the key?",
+   "a": [
+    "Did she find the key?"
+   ],
+   "why": "Après did : base verbale (find)."
+  },
+  {
+   "id": "enpa-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "When the police arrived, the thief ___ already ___ (escape).",
+   "a": [
+    [
+     "had"
+    ],
+    [
+     "escaped"
+    ]
+   ],
+   "why": "Antériorité dans le passé → past perfect."
+  },
+  {
+   "id": "enpa-06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "By the time Julia arrived, Winston ___ the room twice.",
+   "options": [
+    "checked",
+    "had checked",
+    "has checked"
+   ],
+   "a": 1,
+   "why": "Action antérieure à un moment passé (by the time…) → past perfect."
+  },
+  {
+   "id": "enpa-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "Orwell ___ (write) \"1984\" in 1948.",
+   "a": [
+    [
+     "wrote"
+    ]
+   ],
+   "why": "write – wrote – written."
+  },
+  {
+   "id": "enpa-08",
+   "type": "gap",
+   "level": "B2",
+   "q": "Trevor ___ (not / know) that his birth was illegal until he ___ (grow) up.",
+   "a": [
+    [
+     "didn't know",
+     "did not know"
+    ],
+    [
+     "grew"
+    ]
+   ],
+   "why": "Past simple, négation avec didn’t ; grow – grew – grown."
+  },
+  {
+   "id": "enpa-09",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "She",
+    "had",
+    "never",
+    "seen",
+    "snow",
+    "before",
+    "that",
+    "winter"
+   ],
+   "why": "Past perfect : had + never + participe passé."
+  },
+  {
+   "id": "enpa-10",
+   "type": "error",
+   "level": "B2",
+   "q": "While I walked home, it started to rain.",
+   "a": [
+    "While I was walking home, it started to rain."
+   ],
+   "why": "Action en cours (décor) → past continuous après while."
+  },
+  {
+   "id": "enpa-11",
+   "type": "classify",
+   "level": "B1",
+   "q": "Classe les formes du verbe (past simple / participe passé).",
+   "cats": [
+    "Past simple",
+    "Participe passé"
+   ],
+   "items": [
+    [
+     "caught",
+     "Past simple"
+    ],
+    [
+     "chosen",
+     "Participe passé"
+    ],
+    [
+     "taught",
+     "Past simple"
+    ],
+    [
+     "written",
+     "Participe passé"
+    ],
+    [
+     "fell",
+     "Past simple"
+    ],
+    [
+     "hidden",
+     "Participe passé"
+    ]
+   ],
+   "why": "catch–caught–caught, choose–chose–chosen, teach–taught–taught, write–wrote–written, fall–fell–fallen, hide–hid–hidden."
+  },
+  {
+   "id": "enpa-12",
+   "type": "transform",
+   "level": "C1",
+   "q": "He ate his breakfast. Then he left the house. (After + past perfect)",
+   "a": [
+    "After he had eaten his breakfast, he left the house."
+   ],
+   "why": "After + past perfect souligne l’antériorité."
+  }
+ ]
+}

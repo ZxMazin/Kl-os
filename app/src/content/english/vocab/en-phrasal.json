@@ -1,0 +1,114 @@
+[
+ {
+  "w": "give up",
+  "pos": "verbe",
+  "fr": "abandonner, renoncer",
+  "ex": "Don’t give up now!",
+  "lvl": "B1"
+ },
+ {
+  "w": "find out",
+  "pos": "verbe",
+  "fr": "découvrir (une information)",
+  "ex": "Jonas finds out the truth about release.",
+  "lvl": "B1"
+ },
+ {
+  "w": "carry on",
+  "pos": "verbe",
+  "fr": "continuer",
+  "ex": "Carry on reading until the end.",
+  "lvl": "B1"
+ },
+ {
+  "w": "turn out",
+  "pos": "verbe",
+  "fr": "s’avérer, se révéler",
+  "ex": "The visitor turned out to be a spy.",
+  "lvl": "B2"
+ },
+ {
+  "w": "look into",
+  "pos": "verbe",
+  "fr": "examiner, enquêter sur",
+  "ex": "Holmes agreed to look into the case.",
+  "lvl": "B2"
+ },
+ {
+  "w": "come up with",
+  "pos": "verbe",
+  "fr": "trouver, imaginer (une idée)",
+  "ex": "She came up with a clever plan.",
+  "lvl": "B2"
+ },
+ {
+  "w": "put up with",
+  "pos": "verbe",
+  "fr": "supporter, tolérer",
+  "ex": "Trevor had to put up with constant racism.",
+  "lvl": "B2"
+ },
+ {
+  "w": "get away with",
+  "pos": "verbe",
+  "fr": "s’en tirer impunément",
+  "ex": "The murderer almost got away with it.",
+  "lvl": "C1"
+ },
+ {
+  "w": "run away",
+  "pos": "verbe",
+  "fr": "s’enfuir",
+  "ex": "Jonas runs away with Gabriel.",
+  "lvl": "B1"
+ },
+ {
+  "w": "break down",
+  "pos": "verbe",
+  "fr": "s’effondrer, tomber en panne",
+  "ex": "Winston breaks down in Room 101.",
+  "lvl": "B2"
+ },
+ {
+  "w": "bring up",
+  "pos": "verbe",
+  "fr": "élever (un enfant) ; aborder (un sujet)",
+  "ex": "Trevor was brought up by his mother and grandmother.",
+  "lvl": "B2"
+ },
+ {
+  "w": "stand out",
+  "pos": "verbe",
+  "fr": "se distinguer, ressortir",
+  "ex": "Jonas’s pale eyes make him stand out.",
+  "lvl": "B2"
+ },
+ {
+  "w": "give in",
+  "pos": "verbe",
+  "fr": "céder",
+  "ex": "In the end, Winston gives in.",
+  "lvl": "B2"
+ },
+ {
+  "w": "figure out",
+  "pos": "verbe",
+  "fr": "comprendre, résoudre",
+  "ex": "Holmes figured out who the thief was.",
+  "lvl": "B2"
+ },
+ {
+  "w": "set off",
+  "pos": "verbe",
+  "fr": "partir (en voyage)",
+  "ex": "They set off at dawn.",
+  "lvl": "B2"
+ },
+ {
+  "w": "look up to",
+  "pos": "verbe",
+  "fr": "admirer",
+  "ex": "Trevor looks up to his mother.",
+  "lvl": "B2"
+ }
+]

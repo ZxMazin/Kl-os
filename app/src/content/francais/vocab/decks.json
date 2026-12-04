@@ -1,0 +1,55 @@
+[
+ {
+  "id": "fr-analyse",
+  "title": "Vocabulaire de l’analyse littéraire",
+  "description": "Les mots indispensables pour commenter un texte.",
+  "focus": true
+ },
+ {
+  "id": "fr-figures",
+  "title": "Figures de style — définitions",
+  "description": "Le nom de chaque figure et sa définition, à connaître par cœur.",
+  "focus": true
+ },
+ {
+  "id": "fr-verbes",
+  "title": "Verbes d’analyse",
+  "description": "Remplacer « montrer » et « dire » par des verbes précis.",
+  "focus": true
+ },
+ {
+  "id": "fr-soutenu",
+  "title": "Vocabulaire soutenu",
+  "description": "Mots pour enrichir tes dissertations."
+ },
+ {
+  "id": "phedre",
+  "title": "Phèdre — vocabulaire",
+  "description": "Le vocabulaire de la tragédie et de la passion."
+ },
+ {
+  "id": "ourika",
+  "title": "Ourika — vocabulaire",
+  "description": "Le vocabulaire de l’exclusion et de l’intime."
+ },
+ {
+  "id": "fleurs",
+  "title": "Les Fleurs du mal — vocabulaire",
+  "description": "Spleen, idéal, correspondances."
+ },
+ {
+  "id": "etranger",
+  "title": "L’Étranger — vocabulaire",
+  "description": "Absurde, indifférence, procès."
+ },
+ {
+  "id": "reparer",
+  "title": "Réparer les vivants — vocabulaire",
+  "description": "Le cœur, la greffe, le deuil."
+ },
+ {
+  "id": "deuxsecondes",
+  "title": "Deux secondes d’air qui brûle — vocabulaire",
+  "description": "Quartier, violences, voix."
+ }
+]

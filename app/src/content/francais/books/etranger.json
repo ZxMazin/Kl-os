@@ -1,0 +1,244 @@
+{
+ "id": "etranger",
+ "title": "L’Étranger",
+ "author": "Albert Camus",
+ "year": 1942,
+ "genre": "Roman",
+ "epoch": "XXe siècle, Seconde Guerre mondiale ; Algérie française",
+ "deck": "etranger",
+ "order": 4,
+ "icon": "globe",
+ "color": "#c27c0e",
+ "textLang": "fr",
+ "intro": [
+  {
+   "p": "**Meursault**, employé de bureau à Alger, apprend la mort de sa mère. Il assiste à l'enterrement sans pleurer, puis reprend sa vie : une baignade, une liaison avec **Marie**, un film comique. Il se lie avec son voisin **Raymond**, un homme violent qui a des ennuis avec le frère d'une femme qu'il a maltraitée."
+  },
+  {
+   "p": "Sur une plage, écrasé par le soleil, Meursault tue un Arabe de plusieurs coups de revolver. La deuxième partie raconte la prison et le **procès** : on juge moins son crime que son indifférence à l'enterrement de sa mère. Condamné à mort, il refuse les consolations de l'aumônier et accepte avec lucidité « la tendre indifférence du monde »."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Première partie : avant le crime",
+   "blocks": [
+    {
+     "p": "Six chapitres : l'enterrement de la mère, Marie, Raymond, le vieux Salamano et son chien, le dimanche à la plage et le meurtre."
+    }
+   ],
+   "keywords": [
+    "enterrement",
+    "Marie",
+    "Raymond",
+    "soleil",
+    "meurtre"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Deuxième partie : la prison et le procès",
+   "blocks": [
+    {
+     "p": "Cinq chapitres : l'instruction, la prison, le procès, la condamnation, la révolte contre l'aumônier et l'apaisement final."
+    }
+   ],
+   "keywords": [
+    "prison",
+    "procès",
+    "condamnation",
+    "aumônier"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Meursault",
+   "desc": "Narrateur ; refuse de mentir et de jouer la comédie sociale ; paraît indifférent."
+  },
+  {
+   "name": "Marie Cardona",
+   "desc": "Jeune femme qui l’aime ; il dit que cela « ne signifie rien »."
+  },
+  {
+   "name": "Raymond Sintès",
+   "desc": "Voisin brutal ; il entraîne Meursault dans son conflit."
+  },
+  {
+   "name": "Salamano",
+   "desc": "Vieillard qui maltraite son chien, puis le pleure quand il le perd."
+  },
+  {
+   "name": "L’aumônier",
+   "desc": "Prêtre ; Meursault refuse ses consolations."
+  },
+  {
+   "name": "Le procureur",
+   "desc": "Fait de Meursault un « monstre » à cause de son attitude à l’enterrement."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "L’absurde",
+   "desc": "Un monde sans sens donné ; l’homme lucide l’accepte."
+  },
+  {
+   "name": "Le soleil",
+   "desc": "Plaisir des corps, mais aussi force écrasante au moment du meurtre."
+  },
+  {
+   "name": "La vérité",
+   "desc": "Meursault refuse de dire plus qu’il ne ressent."
+  },
+  {
+   "name": "La justice",
+   "desc": "Un procès qui juge l’homme et ses écarts aux normes."
+  }
+ ],
+ "context": [
+  {
+   "p": "Albert Camus (1913–1960), né en Algérie, prix Nobel 1957. *L'Étranger* forme le « cycle de l'absurde » avec *Le Mythe de Sisyphe* (essai) et *Caligula* (théâtre). Le style — phrases courtes, passé composé, peu de liaisons — crée une voix neutre et détachée. La victime, « l'Arabe », n'a pas de nom : une absence aujourd'hui souvent discutée (cf. Kamel Daoud, *Meursault, contre-enquête*, 2013)."
+  }
+ ],
+ "bausteine": [
+  "Le passé composé et les phrases brèves créent un style neutre.",
+  "Meursault est condamné pour ce qu’il est plus que pour ce qu’il a fait.",
+  "Le soleil joue un rôle ambivalent : plaisir et menace.",
+  "La fin montre une prise de conscience lucide de l’absurde."
+ ],
+ "quotes": [
+  {
+   "text": "Aujourd’hui, maman est morte. Ou peut-être hier, je ne sais pas.",
+   "ref": "I, 1 (incipit)",
+   "note": "Incertitude et détachement dès la première ligne."
+  },
+  {
+   "text": "C’était comme quatre coups brefs que je frappais sur la porte du malheur.",
+   "ref": "I, 6",
+   "note": "Fin de la première partie : le basculement."
+  },
+  {
+   "text": "la tendre indifférence du monde",
+   "ref": "II, 5",
+   "note": "Oxymore final : l’accord avec l’absurde."
+  }
+ ],
+ "extracts": [],
+ "verify": "Œuvre protégée : seules de courtes citations sont reprises ici. Pour un commentaire, colle le passage de ton édition dans « Mes extraits ».",
+ "quiz": [
+  {
+   "id": "et-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Qui est le narrateur ?",
+   "options": [
+    "Meursault",
+    "Camus",
+    "Raymond"
+   ],
+   "a": 0,
+   "why": "Récit à la 1re personne."
+  },
+  {
+   "id": "et-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Où se déroule le roman ?",
+   "options": [
+    "à Alger",
+    "à Paris",
+    "à Oran"
+   ],
+   "a": 0,
+   "why": "Alger."
+  },
+  {
+   "id": "et-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Que reproche surtout le procureur à Meursault ?",
+   "options": [
+    "son insensibilité à l’enterrement de sa mère",
+    "un vol",
+    "sa religion"
+   ],
+   "a": 0,
+   "why": "On juge l’homme."
+  },
+  {
+   "id": "et-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel temps domine le récit ?",
+   "options": [
+    "le passé composé",
+    "le passé simple",
+    "le futur"
+   ],
+   "a": 0,
+   "why": "Effet de détachement."
+  },
+  {
+   "id": "et-q5",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« la tendre indifférence du monde » est…",
+   "options": [
+    "un oxymore",
+    "une litote",
+    "une métonymie"
+   ],
+   "a": 0,
+   "why": "tendre / indifférence."
+  },
+  {
+   "id": "et-q6",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Comment se termine le roman ?",
+   "options": [
+    "Meursault, condamné à mort, se sent heureux et lucide",
+    "Meursault s’évade",
+    "Meursault est acquitté"
+   ],
+   "a": 0,
+   "why": "Acceptation de l’absurde."
+  },
+  {
+   "id": "et-q7",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Le roman est lié à quel essai de Camus ?",
+   "options": [
+    "Le Mythe de Sisyphe",
+    "L’Homme révolté",
+    "Les Justes"
+   ],
+   "a": 0,
+   "why": "Le cycle de l’absurde."
+  }
+ ],
+ "prompts": [
+  "Meursault est-il un monstre ?",
+  "Pourquoi le roman s’appelle-t-il L’Étranger ?",
+  "La société juge-t-elle un crime ou une différence ?"
+ ],
+ "writing": [
+  "fr-w-diss-etranger",
+  "fr-w-creatif-marie"
+ ],
+ "links": [
+  {
+   "book": "ourika",
+   "text": "Deux étrangers à leur société."
+  },
+  {
+   "book": "phedre",
+   "text": "Culpabilité, jugement et mort."
+  },
+  {
+   "book": "deuxsecondes",
+   "text": "Justice, violence et regard de la société."
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "id": "ourika",
+ "title": "Ourika",
+ "author": "Claire de Duras",
+ "year": 1823,
+ "genre": "Roman bref (récit-confession)",
+ "epoch": "Restauration, début du romantisme",
+ "deck": "ourika",
+ "order": 2,
+ "icon": "bird",
+ "color": "#6d4c8d",
+ "textLang": "fr",
+ "intro": [
+  {
+   "p": "Un jeune médecin est appelé dans un couvent pour soigner une religieuse noire qui se meurt de chagrin. Elle lui raconte sa vie : c'est **Ourika**."
+  },
+  {
+   "p": "Enlevée au Sénégal enfant, rachetée par le gouverneur, elle est offerte à **Mme de B.**, une aristocrate qui l'élève comme sa fille. Ourika grandit heureuse et brillante dans les salons parisiens, sans conscience de sa différence — jusqu'au jour où elle surprend une conversation : à cause de sa couleur, elle ne pourra jamais se marier ni trouver sa place dans la société."
+  },
+  {
+   "p": "La Révolution, puis le mariage de **Charles**, le petit-fils de Mme de B. qu'elle considère comme un frère, l'enfoncent dans la solitude. Elle comprend qu'elle aime Charles d'un amour impossible, se réfugie dans la religion et meurt au couvent."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Le cadre : le médecin et le couvent",
+   "blocks": [
+    {
+     "p": "Le récit-cadre : un médecin raconte sa rencontre avec Ourika, malade, puis lui laisse la parole. Ce dispositif donne au récit la forme d'une **confession**."
+    }
+   ],
+   "keywords": [
+    "récit-cadre",
+    "couvent",
+    "médecin"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Une enfance heureuse",
+   "blocks": [
+    {
+     "p": "Ourika est élevée dans le luxe et la culture de l'aristocratie, admirée dans le salon de Mme de B. Elle ne se pense pas différente."
+    }
+   ],
+   "keywords": [
+    "salon",
+    "éducation",
+    "bonheur"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "La révélation",
+   "blocks": [
+    {
+     "p": "Elle surprend une conversation entre Mme de B. et une amie, la marquise : Ourika est condamnée à la solitude, car aucun homme de son rang ne l'épousera. Elle découvre le **préjugé** et se met à haïr sa couleur."
+    }
+   ],
+   "keywords": [
+    "conversation",
+    "préjugé",
+    "couleur"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "La Révolution et Charles",
+   "blocks": [
+    {
+     "p": "Les événements de la Révolution (et la révolte de Saint-Domingue) n'apportent pas d'issue. Charles se marie avec Anaïs ; Ourika, confidente, souffre en silence."
+    }
+   ],
+   "keywords": [
+    "Révolution",
+    "Charles",
+    "mariage"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Le couvent et la mort",
+   "blocks": [
+    {
+     "p": "Une amie de Mme de B. lui fait comprendre qu'elle aime Charles. Désespérée, elle se tourne vers Dieu, entre au couvent et s'éteint peu à peu."
+    }
+   ],
+   "keywords": [
+    "religion",
+    "passion cachée",
+    "mort"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Ourika",
+   "desc": "Narratrice ; jeune Sénégalaise élevée dans l’aristocratie ; intelligente, sensible, exclue par le préjugé de couleur."
+  },
+  {
+   "name": "Mme de B.",
+   "desc": "Bienfaitrice aimante, mais qui n’a pas pensé à l’avenir d’Ourika."
+  },
+  {
+   "name": "Charles",
+   "desc": "Petit-fils de Mme de B. ; ami fraternel d’Ourika, aimé d’elle sans le savoir."
+  },
+  {
+   "name": "La marquise",
+   "desc": "Amie de Mme de B. ; ses paroles révèlent à Ourika la vérité sur sa condition."
+  },
+  {
+   "name": "Le médecin",
+   "desc": "Narrateur du récit-cadre, témoin bienveillant."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Le regard des autres",
+   "desc": "Ourika se découvre à travers le regard de la société."
+  },
+  {
+   "name": "L’exclusion",
+   "desc": "Ni Africaine ni acceptée comme Française : nulle part sa place."
+  },
+  {
+   "name": "L’amour impossible",
+   "desc": "La passion inavouable pour Charles."
+  },
+  {
+   "name": "La parole et le silence",
+   "desc": "Elle n’a jamais pu parler ; la confession la libère enfin."
+  }
+ ],
+ "context": [
+  {
+   "p": "Claire de Duras (1777–1828) tient un salon célèbre sous la Restauration. Elle s'inspire d'une histoire vraie : une enfant sénégalaise ramenée par le chevalier de Boufflers et élevée chez la maréchale de Beauvau. **Ourika** connaît un grand succès en 1824. C'est l'un des premiers récits français donnant la parole à une héroïne noire et décrivant le préjugé racial de l'intérieur ; il s'inscrit dans la sensibilité **romantique** (moi souffrant, mélancolie, exclusion)."
+  }
+ ],
+ "bausteine": [
+  "Ourika découvre son identité à travers le regard des autres.",
+  "Le récit-cadre transforme le roman en confession.",
+  "La mélancolie d’Ourika annonce le mal du siècle romantique.",
+  "Le roman dénonce le préjugé de couleur sans discours militant."
+ ],
+ "quotes": [],
+ "extracts": [],
+ "verify": "Ourika est dans le domaine public : pour travailler un passage précis, colle-le depuis ton édition dans l’onglet « Mes extraits ». Vérifie aussi les noms et l’ordre des événements dans ton exemplaire.",
+ "quiz": [
+  {
+   "id": "ou-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "À qui Ourika raconte-t-elle sa vie ?",
+   "options": [
+    "à un médecin",
+    "à Charles",
+    "à un juge"
+   ],
+   "a": 0,
+   "why": "Récit-cadre."
+  },
+  {
+   "id": "ou-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "D’où vient Ourika ?",
+   "options": [
+    "du Sénégal",
+    "des Antilles",
+    "d’Égypte"
+   ],
+   "a": 0,
+   "why": "Enlevée enfant au Sénégal."
+  },
+  {
+   "id": "ou-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel événement fait basculer sa vie ?",
+   "options": [
+    "une conversation surprise sur son avenir",
+    "la mort de Mme de B.",
+    "un voyage en Afrique"
+   ],
+   "a": 0,
+   "why": "Elle découvre le préjugé."
+  },
+  {
+   "id": "ou-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Où Ourika finit-elle sa vie ?",
+   "options": [
+    "au couvent",
+    "en Afrique",
+    "chez Charles"
+   ],
+   "a": 0,
+   "why": "Au couvent."
+  },
+  {
+   "id": "ou-q5",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Pourquoi le récit enchâssé est-il important ?",
+   "options": [
+    "il donne la parole à Ourika et fait du lecteur un confident",
+    "il rend le récit comique",
+    "il cache la fin"
+   ],
+   "a": 0,
+   "why": "La confession libère sa parole."
+  },
+  {
+   "id": "ou-q6",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Ourika aime Charles d’un amour…",
+   "options": [
+    "impossible et longtemps inconscient",
+    "partagé",
+    "heureux"
+   ],
+   "a": 0,
+   "why": "Elle le découvre tard."
+  },
+  {
+   "id": "ou-q7",
+   "type": "mcq",
+   "level": "C1",
+   "q": "À quel mouvement le roman se rattache-t-il ?",
+   "options": [
+    "au romantisme naissant",
+    "au naturalisme",
+    "au surréalisme"
+   ],
+   "a": 0,
+   "why": "Moi souffrant, mélancolie."
+  }
+ ],
+ "prompts": [
+  "Ourika est-elle victime de la société ou de son éducation ?",
+  "Que gagne-t-on à faire raconter l’histoire par l’héroïne elle-même ?"
+ ],
+ "writing": [
+  "fr-w-diss-exclusion",
+  "fr-w-creatif-ourika"
+ ],
+ "links": [
+  {
+   "book": "phedre",
+   "text": "Un amour impossible vécu comme une faute ; la honte et la mort."
+  },
+  {
+   "book": "etranger",
+   "text": "Deux « étrangers » à la société : l’une rejetée malgré elle, l’autre qui refuse ses codes."
+  },
+  {
+   "book": "deuxsecondes",
+   "text": "Le regard de la société sur un corps, une couleur, un quartier : la stigmatisation."
+  }
+ ]
+}

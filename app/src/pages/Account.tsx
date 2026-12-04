@@ -416,7 +416,7 @@ export function Welcome({ onBack, initial = 'login' }: { onBack?: () => void; in
         <div className="auth-logo">
           <img src="./icon.svg" alt="" />
           <h1>Kléos</h1>
-          <p className="muted" style={{ fontWeight: 700 }}>{t('L’allemand de A1 à C2 — leçons courtes, jeux, oral et classement.', 'Deutsch von A1 bis C2 — kurze Lektionen, Spiele, Sprechen und Rangliste.')}</p>
+          <p className="muted" style={{ fontWeight: 700 }}>{t('Allemand, anglais, français — leçons courtes, œuvres, écriture et classement.', 'Deutsch, Englisch, Französisch — kurze Lektionen, Lektüre, Schreiben und Rangliste.')}</p>
         </div>
         <div className="card raised">
           {up === null ? (

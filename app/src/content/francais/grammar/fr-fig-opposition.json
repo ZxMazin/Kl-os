@@ -1,0 +1,180 @@
+{
+ "id": "fr-fig-opposition",
+ "module": "figures",
+ "title": "Figures d’opposition : antithèse, oxymore, chiasme, paradoxe",
+ "summary": "Opposer pour faire ressortir un contraste ou une contradiction.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Figure",
+     "Définition",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Antithèse",
+      "opposition de deux termes ou idées dans une même phrase",
+      "« Je le vis, je rougis, je pâlis » — rougir / pâlir ; « transir et brûler » (Phèdre)"
+     ],
+     [
+      "Oxymore",
+      "deux termes contradictoires **réunis dans un même groupe**",
+      "« Cette obscure clarté qui tombe des étoiles » (Corneille)"
+     ],
+     [
+      "Chiasme",
+      "structure croisée A-B / B-A",
+      "« Il faut manger pour vivre et non pas vivre pour manger » (Molière)"
+     ],
+     [
+      "Paradoxe",
+      "idée contraire à l'opinion commune",
+      "« Je meurs de soif auprès de la fontaine » (Villon)"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Oxymore ≠ antithèse : l'oxymore **colle** les contraires (adjectif + nom : *obscure clarté*), l'antithèse les **oppose** à distance dans la phrase."
+  },
+  {
+   "p": "Effets : traduire un déchirement intérieur (Phèdre brûle et glace), une situation impossible, une vérité cachée, frapper l'esprit."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frfo-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Cette obscure clarté qui tombe des étoiles » contient…",
+   "options": [
+    "une antithèse",
+    "un oxymore",
+    "un chiasme"
+   ],
+   "a": 1,
+   "why": "Deux termes contradictoires réunis : obscure + clarté."
+  },
+  {
+   "id": "frfo-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Je sentis tout mon corps et transir et brûler » (Phèdre) :",
+   "options": [
+    "antithèse",
+    "litote",
+    "anaphore"
+   ],
+   "a": 0,
+   "why": "transir (geler) / brûler : opposition dans la phrase."
+  },
+  {
+   "id": "frfo-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Il faut manger pour vivre et non pas vivre pour manger » :",
+   "options": [
+    "chiasme",
+    "oxymore",
+    "gradation"
+   ],
+   "a": 0,
+   "why": "Structure croisée manger–vivre / vivre–manger."
+  },
+  {
+   "id": "frfo-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Classe chaque exemple.",
+   "cats": [
+    "oxymore",
+    "antithèse",
+    "chiasme",
+    "paradoxe"
+   ],
+   "items": [
+    [
+     "un silence assourdissant",
+     "oxymore"
+    ],
+    [
+     "Je vis, je meurs ; je me brûle et me noie (Louise Labé)",
+     "antithèse"
+    ],
+    [
+     "Un roi chantait en bas, en haut mourait un dieu (Hugo)",
+     "chiasme"
+    ],
+    [
+     "Je meurs de soif auprès de la fontaine",
+     "paradoxe"
+    ]
+   ],
+   "why": "Repère la structure plus que le sens."
+  },
+  {
+   "id": "frfo-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel effet produit l’antithèse « rougis / pâlis » dans l’aveu de Phèdre ?",
+   "options": [
+    "Elle montre un corps bouleversé par une passion contradictoire.",
+    "Elle décrit une maladie de peau.",
+    "Elle crée un effet comique."
+   ],
+   "a": 0,
+   "why": "Le corps traduit le trouble violent et incontrôlable de la passion."
+  },
+  {
+   "id": "frfo-06",
+   "type": "gap",
+   "level": "B1",
+   "q": "Un « soleil noir » est un ___.",
+   "a": [
+    [
+     "oxymore",
+     "oxymoron"
+    ]
+   ],
+   "why": "Deux termes contradictoires dans le même groupe."
+  },
+  {
+   "id": "frfo-07",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Ils ne se verront plus. — Ils s’aimeront toujours. » (Phèdre, IV, 6) associe…",
+   "options": [
+    "une antithèse et un parallélisme",
+    "une métonymie",
+    "une litote"
+   ],
+   "a": 0,
+   "why": "Même construction, sens opposés (ne… plus / toujours) : antithèse renforcée par le parallélisme."
+  },
+  {
+   "id": "frfo-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Être ou ne pas être » repose sur…",
+   "options": [
+    "une antithèse",
+    "une hyperbole",
+    "une périphrase"
+   ],
+   "a": 0,
+   "why": "Opposition être / ne pas être."
+  },
+  {
+   "id": "frfo-09",
+   "type": "error",
+   "level": "B2",
+   "q": "L’oxymore est une opposition entre deux phrases séparées.",
+   "a": [
+    "L’oxymore réunit deux termes contradictoires dans un même groupe de mots."
+   ],
+   "why": "Définition corrigée : réunion dans un même groupe.",
+   "task": "Corrige la définition (réécris la phrase juste)."
+  }
+ ]
+}

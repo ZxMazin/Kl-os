@@ -1,0 +1,217 @@
+{
+ "id": "fr-registres",
+ "module": "analyse",
+ "title": "Les registres (tonalités)",
+ "summary": "Identifier l’émotion qu’un texte cherche à produire chez le lecteur.",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Registre",
+     "Effet recherché",
+     "Indices"
+    ],
+    "rows": [
+     [
+      "Lyrique",
+      "exprimer les sentiments personnels",
+      "1re personne, exclamations, apostrophes, champ lexical des émotions, musicalité"
+     ],
+     [
+      "Tragique",
+      "montrer l'homme écrasé par une fatalité",
+      "destin, dieux, mort, impuissance, dilemme"
+     ],
+     [
+      "Pathétique",
+      "émouvoir, susciter la pitié",
+      "souffrance, larmes, détresse, hyperboles"
+     ],
+     [
+      "Épique",
+      "célébrer des exploits",
+      "hyperboles, combats, pluriels, héros surhumain"
+     ],
+     [
+      "Comique",
+      "faire rire",
+      "jeux de mots, quiproquo, exagération, décalage"
+     ],
+     [
+      "Satirique / ironique",
+      "critiquer en se moquant",
+      "antiphrase, caricature"
+     ],
+     [
+      "Polémique",
+      "attaquer, débattre",
+      "vocabulaire péjoratif, questions rhétoriques, impératif"
+     ],
+     [
+      "Fantastique",
+      "faire hésiter entre explication rationnelle et surnaturelle",
+      "modalisateurs (« il me sembla »), peur, doute"
+     ],
+     [
+      "Didactique",
+      "enseigner",
+      "présent de vérité générale, exemples"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**Tragique ≠ pathétique** : le tragique montre un personnage pris au piège d'une force supérieure (Phèdre et Vénus) ; le pathétique cherche seulement à faire pleurer sur une souffrance. Un même texte peut mêler les deux."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frrg-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Ô temps, suspends ton vol ! » (Lamartine) : registre ?",
+   "options": [
+    "lyrique",
+    "comique",
+    "didactique"
+   ],
+   "a": 0,
+   "why": "Apostrophe, sentiments personnels."
+  },
+  {
+   "id": "frrg-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Un texte qui fait rire grâce à un quiproquo relève du registre…",
+   "options": [
+    "tragique",
+    "comique",
+    "épique"
+   ],
+   "a": 1,
+   "why": "Le quiproquo est un ressort comique."
+  },
+  {
+   "id": "frrg-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Phèdre, condamnée par Vénus à aimer son beau-fils malgré elle : registre ?",
+   "options": [
+    "tragique",
+    "satirique",
+    "didactique"
+   ],
+   "a": 0,
+   "why": "Fatalité divine, impuissance : tragique."
+  },
+  {
+   "id": "frrg-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Associe chaque extrait à son registre.",
+   "cats": [
+    "lyrique",
+    "épique",
+    "polémique",
+    "fantastique"
+   ],
+   "items": [
+    [
+     "Mon cœur se serre à ton souvenir, ô ma mère !",
+     "lyrique"
+    ],
+    [
+     "Seul contre mille, il fendit les rangs ennemis.",
+     "épique"
+    ],
+    [
+     "Jusqu’à quand tolérerons-nous cette honte ?",
+     "polémique"
+    ],
+    [
+     "Il me sembla que la statue avait bougé…",
+     "fantastique"
+    ]
+   ],
+   "why": "Cherche l’émotion visée et les indices."
+  },
+  {
+   "id": "frrg-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quelle est la différence entre tragique et pathétique ?",
+   "options": [
+    "Aucune.",
+    "Le tragique implique une fatalité ; le pathétique vise surtout la pitié.",
+    "Le pathétique fait rire."
+   ],
+   "a": 1,
+   "why": "Fatalité vs émotion de pitié."
+  },
+  {
+   "id": "frrg-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Ourika : « je n’avais plus de place dans le monde ». Quel registre domine ?",
+   "options": [
+    "pathétique et lyrique",
+    "comique",
+    "épique"
+   ],
+   "a": 0,
+   "why": "Confession douloureuse à la 1re personne qui appelle la compassion."
+  },
+  {
+   "id": "frrg-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "Le registre qui vise à enseigner s’appelle le registre ___.",
+   "a": [
+    [
+     "didactique"
+    ]
+   ],
+   "why": "Didactique."
+  },
+  {
+   "id": "frrg-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Les modalisateurs « il me sembla », « peut-être », « je crus voir » sont typiques du…",
+   "options": [
+    "fantastique",
+    "comique",
+    "épique"
+   ],
+   "a": 0,
+   "why": "Ils installent l’hésitation."
+  },
+  {
+   "id": "frrg-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Voltaire décrit la guerre comme une « boucherie héroïque » : registre ?",
+   "options": [
+    "satirique/ironique",
+    "lyrique",
+    "didactique"
+   ],
+   "a": 0,
+   "why": "L’oxymore dénonce en se moquant."
+  },
+  {
+   "id": "frrg-10",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Le registre pathétique cherche à…",
+   "options": [
+    "faire rire",
+    "émouvoir, susciter la pitié",
+    "enseigner"
+   ],
+   "a": 1,
+   "why": "Pathos = souffrance."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "w": "exclusion",
+  "pos": "nom",
+  "fr": "fait d’être rejeté d’un groupe",
+  "ex": "Ourika découvre son exclusion sociale.",
+  "lvl": "B1"
+ },
+ {
+  "w": "préjugé",
+  "pos": "nom",
+  "fr": "opinion préconçue, souvent négative, sans examen",
+  "ex": "Le préjugé de couleur condamne Ourika.",
+  "lvl": "B2"
+ },
+ {
+  "w": "mélancolie",
+  "pos": "nom",
+  "fr": "tristesse profonde et durable",
+  "ex": "Ourika sombre dans la mélancolie.",
+  "lvl": "B2"
+ },
+ {
+  "w": "salon",
+  "pos": "nom",
+  "fr": "réunion mondaine d’aristocrates et d’écrivains au XVIIIe siècle",
+  "ex": "Ourika brille dans les salons.",
+  "lvl": "B2"
+ },
+ {
+  "w": "confession",
+  "pos": "nom",
+  "fr": "récit dans lequel on révèle sa vie intime",
+  "ex": "Le roman prend la forme d’une confession au médecin.",
+  "lvl": "B2"
+ },
+ {
+  "w": "couvent",
+  "pos": "nom",
+  "fr": "maison où vivent des religieuses",
+  "ex": "Ourika finit ses jours au couvent.",
+  "lvl": "B1"
+ },
+ {
+  "w": "déracinement",
+  "pos": "nom",
+  "fr": "fait d’être arraché à son pays, à son milieu d’origine",
+  "ex": "Le déracinement d’Ourika, enlevée au Sénégal.",
+  "lvl": "C1"
+ },
+ {
+  "w": "dépérir",
+  "pos": "verbe",
+  "fr": "s’affaiblir peu à peu",
+  "ex": "Ourika dépérit de chagrin.",
+  "lvl": "C1"
+ }
+]

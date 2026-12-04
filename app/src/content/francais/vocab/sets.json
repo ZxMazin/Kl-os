@@ -1,0 +1,196 @@
+[
+ {
+  "id": "fr-synonymes",
+  "title": "Éviter les répétitions",
+  "summary": "Trouver le verbe ou le mot précis.",
+  "deck": "fr-verbes",
+  "exercises": [
+   {
+    "id": "frsy-01",
+    "type": "mcq",
+    "level": "B1",
+    "q": "Remplace « montre » : « Cette image ___ la souffrance du poète. »",
+    "options": [
+     "traduit",
+     "fait",
+     "dit"
+    ],
+    "a": 0,
+    "why": "Traduire = exprimer à travers une forme."
+   },
+   {
+    "id": "frsy-02",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Remplace « dit » : « L’auteur ___ les préjugés de son époque. »",
+    "options": [
+     "dénonce",
+     "fait",
+     "a"
+    ],
+    "a": 0,
+    "why": "Dénoncer une injustice."
+   },
+   {
+    "id": "frsy-03",
+    "type": "mcq",
+    "level": "B2",
+    "q": "« Une mort qu’on ne peut éviter » = une mort…",
+    "options": [
+     "inéluctable",
+     "éphémère",
+     "fugace"
+    ],
+    "a": 0,
+    "why": "Inéluctable."
+   },
+   {
+    "id": "frsy-04",
+    "type": "gap",
+    "level": "B2",
+    "q": "Un sentiment qui a deux valeurs opposées est ___.",
+    "a": [
+     [
+      "ambivalent"
+     ]
+    ],
+    "why": "Ambivalent."
+   },
+   {
+    "id": "frsy-05",
+    "type": "mcq",
+    "level": "C1",
+    "q": "« Baudelaire ___ la laideur en beauté. »",
+    "options": [
+     "transfigure",
+     "transforme seulement",
+     "fait"
+    ],
+    "a": 0,
+    "why": "Transfigurer."
+   },
+   {
+    "id": "frsy-06",
+    "type": "gap",
+    "level": "B1",
+    "q": "Un mot qui présente les choses de façon favorable est ___.",
+    "a": [
+     [
+      "mélioratif"
+     ]
+    ],
+    "why": "Mélioratif ≠ péjoratif."
+   },
+   {
+    "id": "frsy-07",
+    "type": "mcq",
+    "level": "C1",
+    "q": "Le contraire de « mélioratif » :",
+    "options": [
+     "péjoratif",
+     "dénotatif",
+     "neutre"
+    ],
+    "a": 0,
+    "why": "Péjoratif."
+   },
+   {
+    "id": "frsy-08",
+    "type": "mcq",
+    "level": "B2",
+    "q": "« Il faut ___ cette idée : elle n’est vraie qu’en partie. »",
+    "options": [
+     "nuancer",
+     "souligner",
+     "dénoncer"
+    ],
+    "a": 0,
+    "why": "Nuancer."
+   }
+  ]
+ },
+ {
+  "id": "fr-expressions",
+  "title": "Expressions de la dissertation",
+  "summary": "Formules utiles pour introduire, nuancer, conclure.",
+  "deck": "fr-analyse",
+  "exercises": [
+   {
+    "id": "frex-01",
+    "type": "gap",
+    "level": "B1",
+    "q": "___, Phèdre est coupable ; mais elle est aussi victime.",
+    "a": [
+     [
+      "Certes"
+     ]
+    ],
+    "why": "Certes… mais."
+   },
+   {
+    "id": "frex-02",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Pour introduire un exemple :",
+    "options": [
+     "C’est ce qu’illustre…",
+     "Bref,",
+     "Or,"
+    ],
+    "a": 0,
+    "why": "Illustration."
+   },
+   {
+    "id": "frex-03",
+    "type": "mcq",
+    "level": "B2",
+    "q": "Pour conclure une partie :",
+    "options": [
+     "Ainsi, …",
+     "Néanmoins, …",
+     "D’une part, …"
+    ],
+    "a": 0,
+    "why": "Ainsi = conclusion."
+   },
+   {
+    "id": "frex-04",
+    "type": "mcq",
+    "level": "C1",
+    "q": "Pour nuancer :",
+    "options": [
+     "Encore faut-il préciser que…",
+     "Par conséquent…",
+     "En effet…"
+    ],
+    "a": 0,
+    "why": "Formule de nuance (inversion après « encore »)."
+   },
+   {
+    "id": "frex-05",
+    "type": "gap",
+    "level": "B2",
+    "q": "« Nous verrons d’abord…, puis…, ___… » (annonce du plan)",
+    "a": [
+     [
+      "enfin"
+     ]
+    ],
+    "why": "D’abord, puis/ensuite, enfin."
+   },
+   {
+    "id": "frex-06",
+    "type": "mcq",
+    "level": "C1",
+    "q": "« Loin de… , … » sert à…",
+    "options": [
+     "réfuter une idée et affirmer son contraire",
+     "ajouter un exemple",
+     "conclure"
+    ],
+    "a": 0,
+    "why": "« Loin d’être coupable, Hippolyte est la victime innocente… »"
+   }
+  ]
+ }
+]

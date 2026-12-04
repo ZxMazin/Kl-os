@@ -1,0 +1,27 @@
+[
+ {
+  "id": "tenses",
+  "title": "Les temps",
+  "description": "Présent, passé, present perfect, past perfect, futurs."
+ },
+ {
+  "id": "structures",
+  "title": "Structures de phrase",
+  "description": "Conditionnels, passif, discours indirect, relatives, ordre des mots."
+ },
+ {
+  "id": "verbs",
+  "title": "Verbes et modaux",
+  "description": "Modaux, gérondif ou infinitif, phrasal verbs."
+ },
+ {
+  "id": "words",
+  "title": "Mots-outils",
+  "description": "Articles, prépositions, linking words, faux amis."
+ },
+ {
+  "id": "method",
+  "title": "Méthode d'analyse et d'écriture",
+  "description": "Analyser un texte littéraire, rédiger un paragraphe argumenté, un opinion essay."
+ }
+]

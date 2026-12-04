@@ -1,0 +1,177 @@
+{
+ "id": "en-prepositions",
+ "module": "words",
+ "title": "Prepositions",
+ "summary": "in/on/at, durée, adjectifs et verbes + préposition.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "",
+     "at",
+     "on",
+     "in"
+    ],
+    "rows": [
+     [
+      "Temps",
+      "at 6 o'clock, at night, at Christmas",
+      "on Monday, on 4 May",
+      "in May, in 2024, in the morning, in summer"
+     ],
+     [
+      "Lieu",
+      "at home, at school, at the station",
+      "on the table, on the wall, on page 5",
+      "in London, in the box, in a book"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Verbes et adjectifs + préposition"
+  },
+  {
+   "list": [
+    "depend **on**, rely **on**, insist **on**, focus **on**",
+    "listen **to**, belong **to**, refer **to**",
+    "interested **in**, believe **in**, succeed **in**",
+    "afraid **of**, proud **of**, aware **of**, accuse sb **of**",
+    "good **at**, arrive **at/in**, look **at**",
+    "responsible **for**, wait **for**, apologise **for**"
+   ]
+  },
+  {
+   "tip": "**discuss** sth, **enter** a room, **marry** sb, **answer** a question : **pas de préposition** (contrairement au français)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enpr-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "The story begins ___ 1984.",
+   "a": [
+    [
+     "in"
+    ]
+   ],
+   "why": "Année → in."
+  },
+  {
+   "id": "enpr-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "See you ___ Monday!",
+   "a": [
+    [
+     "on"
+    ]
+   ],
+   "why": "Jour → on."
+  },
+  {
+   "id": "enpr-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "The train leaves ___ 7.45.",
+   "a": [
+    [
+     "at"
+    ]
+   ],
+   "why": "Heure → at."
+  },
+  {
+   "id": "enpr-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "It depends ___ the context.",
+   "a": [
+    [
+     "on"
+    ]
+   ],
+   "why": "depend on."
+  },
+  {
+   "id": "enpr-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "He was accused ___ thoughtcrime.",
+   "a": [
+    [
+     "of"
+    ]
+   ],
+   "why": "accuse sb of sth."
+  },
+  {
+   "id": "enpr-06",
+   "type": "error",
+   "level": "B2",
+   "q": "We discussed about the ending of the novel.",
+   "a": [
+    "We discussed the ending of the novel."
+   ],
+   "why": "discuss + COD direct."
+  },
+  {
+   "id": "enpr-07",
+   "type": "error",
+   "level": "B1",
+   "q": "I am interested by literature.",
+   "a": [
+    "I am interested in literature."
+   ],
+   "why": "interested in."
+  },
+  {
+   "id": "enpr-08",
+   "type": "gap",
+   "level": "B2",
+   "q": "Jonas is responsible ___ the memories.",
+   "a": [
+    [
+     "for"
+    ]
+   ],
+   "why": "responsible for."
+  },
+  {
+   "id": "enpr-09",
+   "type": "mcq",
+   "level": "B1",
+   "q": "She is very good ___ chess.",
+   "options": [
+    "in",
+    "at",
+    "on"
+   ],
+   "a": 1,
+   "why": "good at."
+  },
+  {
+   "id": "enpr-10",
+   "type": "error",
+   "level": "B2",
+   "q": "Winston entered into the room.",
+   "a": [
+    "Winston entered the room."
+   ],
+   "why": "enter + COD direct."
+  },
+  {
+   "id": "enpr-11",
+   "type": "gap",
+   "level": "B1",
+   "q": "Trevor is proud ___ his mother.",
+   "a": [
+    [
+     "of"
+    ]
+   ],
+   "why": "proud of."
+  }
+ ]
+}

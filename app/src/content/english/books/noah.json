@@ -1,0 +1,224 @@
+{
+ "id": "noah",
+ "title": "Born a Crime",
+ "author": "Trevor Noah",
+ "year": 2016,
+ "genre": "Récit autobiographique (memoir) humoristique",
+ "epoch": "Afrique du Sud, fin de l’apartheid (années 1980–2000)",
+ "deck": "noah",
+ "order": 3,
+ "icon": "globe",
+ "color": "#b8661f",
+ "textLang": "en",
+ "intro": [
+  {
+   "p": "Sous-titre : *Stories from a South African Childhood*. L'humoriste **Trevor Noah** (né en 1984 à Johannesburg) raconte son enfance : fils d'une mère **xhosa**, Patricia, et d'un père **suisse-allemand**, il est né alors que les relations entre Noirs et Blancs étaient **illégales** (Immorality Act). Sa naissance même était un crime."
+  },
+  {
+   "p": "Le livre est une suite de **récits courts** et souvent drôles, chacun précédé d'un texte explicatif sur l'apartheid. Au centre : sa **mère**, femme libre, très croyante et indomptable."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Partie I : naître illégal",
+   "blocks": [
+    {
+     "p": "L'apartheid, système de ségrégation. Trevor, enfant métis, doit être caché ; il ne peut pas être vu en public avec ses parents. Vie à Soweto chez sa grand-mère. Anecdote célèbre : sa mère le jette hors d'un minibus en marche pour fuir des chauffeurs dangereux. La foi de sa mère : église plusieurs fois le dimanche."
+    }
+   ],
+   "keywords": [
+    "apartheid",
+    "Soweto",
+    "hide",
+    "faith"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Partie II : le caméléon",
+   "blocks": [
+    {
+     "p": "Trevor découvre que la **langue** est plus forte que la couleur : parler la langue de l'autre fait de lui « un des leurs ». Scolarité, sentiment de n'appartenir à aucun groupe. Adolescence, premières amours ratées, débrouille à Alexandra (vente de CD piratés, la « hustle »). L'épisode de son ami Hitler qui danse lors d'un spectacle dans une école juive."
+    }
+   ],
+   "keywords": [
+    "language",
+    "chameleon",
+    "outsider",
+    "hustle"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Partie III : la mère",
+   "blocks": [
+    {
+     "p": "Le beau-père, **Abel**, mécanicien, devient violent et alcoolique. Patricia le quitte ; il finit par lui tirer dessus. Elle survit, presque miraculeusement. Le livre se termine sur l'humour et l'amour entre la mère et le fils."
+    }
+   ],
+   "keywords": [
+    "stepfather",
+    "domestic violence",
+    "survival",
+    "love"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Trevor",
+   "desc": "Narrateur ; enfant malin et turbulent, puis adolescent débrouillard ; il utilise l'humour et les langues pour survivre."
+  },
+  {
+   "name": "Patricia Nombuyiselo Noah",
+   "desc": "Sa mère : indépendante, rebelle face à l'apartheid, très croyante, drôle et sévère. Le vrai héros du livre."
+  },
+  {
+   "name": "Robert",
+   "desc": "Son père suisse-allemand, discret ; Trevor le voit peu mais le retrouve adulte."
+  },
+  {
+   "name": "Abel",
+   "desc": "Beau-père, mécanicien, charmant puis violent."
+  },
+  {
+   "name": "Grand-mère (Frances) et Koko",
+   "desc": "La famille de Soweto, où Trevor passe une grande partie de son enfance."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Identity and belonging",
+   "desc": "Ni noir ni blanc aux yeux des autres : Trevor cherche sa place."
+  },
+  {
+   "name": "Language as power",
+   "desc": "Les langues lui permettent de franchir les barrières raciales."
+  },
+  {
+   "name": "Apartheid and its legacy",
+   "desc": "Un système absurde que l'humour rend visible ; ses effets continuent après 1994."
+  },
+  {
+   "name": "Mother’s love and faith",
+   "desc": "La relation mère-fils structure tout le livre."
+  },
+  {
+   "name": "Humour",
+   "desc": "Rire des situations terribles sans les minimiser."
+  }
+ ],
+ "context": [
+  {
+   "p": "L'**apartheid** (1948–1994) est le régime de ségrégation raciale d'Afrique du Sud. Nelson Mandela est libéré en 1990 et devient président en 1994. Trevor Noah grandit donc pendant la transition."
+  },
+  {
+   "p": "Trevor Noah est devenu célèbre comme présentateur du *Daily Show* aux États-Unis (2015–2022)."
+  }
+ ],
+ "bausteine": [
+  "Noah combines humour and serious reflection on apartheid.",
+  "Each chapter opens with a short historical explanation.",
+  "Language allows Trevor to cross racial boundaries.",
+  "His mother is portrayed as a rebel and a hero.",
+  "The memoir is told in the first person, with an adult narrator looking back."
+ ],
+ "verify": "Œuvre protégée par le droit d’auteur : pas de citations longues ici. Relève toi-même 5 à 8 citations courtes dans ton exemplaire (onglet « Mes extraits »).",
+ "quiz": [
+  {
+   "id": "bc-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Why was Trevor’s birth \"a crime\"?",
+   "options": [
+    "His parents were not married.",
+    "Relationships between black and white people were illegal.",
+    "He was born in prison."
+   ],
+   "a": 1,
+   "why": "Immorality Act sous l’apartheid."
+  },
+  {
+   "id": "bc-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Where was Trevor’s father from?",
+   "options": [
+    "Germany",
+    "Switzerland",
+    "England"
+   ],
+   "a": 1,
+   "why": "Un père suisse-allemand."
+  },
+  {
+   "id": "bc-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "What does Trevor use to \"fit in\" with different groups?",
+   "options": [
+    "money",
+    "languages",
+    "sport"
+   ],
+   "a": 1,
+   "why": "Les langues font de lui un caméléon."
+  },
+  {
+   "id": "bc-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Who is Abel?",
+   "options": [
+    "his brother",
+    "his stepfather",
+    "his teacher"
+   ],
+   "a": 1,
+   "why": "Le beau-père violent."
+  },
+  {
+   "id": "bc-q5",
+   "type": "mcq",
+   "level": "B2",
+   "q": "What is the tone of most chapters?",
+   "options": [
+    "tragic only",
+    "humorous but serious",
+    "neutral and scientific"
+   ],
+   "a": 1,
+   "why": "Humour sur fond grave."
+  },
+  {
+   "id": "bc-q6",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Which genre is \"Born a Crime\"?",
+   "options": [
+    "novel",
+    "memoir",
+    "play"
+   ],
+   "a": 1,
+   "why": "Récit autobiographique."
+  }
+ ],
+ "prompts": [
+  "Is humour a good way to talk about racism?",
+  "How does language create or break barriers in your own life?",
+  "What makes Patricia an extraordinary mother?"
+ ],
+ "writing": [
+  "en-w-memoir",
+  "en-w-essay-identity",
+  "en-w-roleplay-noah"
+ ],
+ "links": [
+  {
+   "book": "giver",
+   "text": "Deux enfants qui découvrent l'absurdité des règles de leur société."
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+[
+ {
+  "id": "B1",
+  "title": "Consolider",
+  "subtitle": "Temps, questions, articles, prépositions",
+  "color": "#2f9e5f",
+  "units": [
+   {
+    "id": "enb1u1",
+    "title": "Le présent et le passé",
+    "desc": "Present simple/continuous, past simple, verbes irréguliers.",
+    "lessons": [
+     {
+      "id": "enb1u1-1",
+      "kind": "grammar",
+      "topic": "en-present",
+      "level": "B1",
+      "title": "Present simple vs continuous"
+     },
+     {
+      "id": "enb1u1-2",
+      "kind": "grammar",
+      "topic": "en-past",
+      "level": "B1",
+      "title": "Past simple et past continuous"
+     },
+     {
+      "id": "enb1u1-3",
+      "kind": "grammar",
+      "topic": "en-perfect",
+      "level": "B1",
+      "title": "Present perfect vs past simple"
+     },
+     {
+      "id": "enb1u1-4",
+      "kind": "vocab",
+      "deck": "en-literary",
+      "level": "B1",
+      "title": "Mots de l’analyse (1)"
+     }
+    ]
+   },
+   {
+    "id": "enb1u2",
+    "title": "Mots-outils",
+    "desc": "Articles, prépositions, faux amis.",
+    "lessons": [
+     {
+      "id": "enb1u2-1",
+      "kind": "grammar",
+      "topic": "en-articles",
+      "level": "B1",
+      "title": "a, an, the, Ø"
+     },
+     {
+      "id": "enb1u2-2",
+      "kind": "grammar",
+      "topic": "en-prepositions",
+      "level": "B1",
+      "title": "in, on, at"
+     },
+     {
+      "id": "enb1u2-3",
+      "kind": "grammar",
+      "topic": "en-fauxamis",
+      "level": "B1",
+      "title": "Faux amis"
+     },
+     {
+      "id": "enb1u2-4",
+      "kind": "vocab",
+      "deck": "en-linking",
+      "level": "B1",
+      "title": "Linking words (1)"
+     }
+    ]
+   },
+   {
+    "id": "enb1u3",
+    "title": "The Giver",
+    "desc": "Lire, comprendre, écrire.",
+    "lessons": [
+     {
+      "id": "enb1u3-1",
+      "kind": "book",
+      "book": "giver",
+      "title": "Fiche : The Giver"
+     },
+     {
+      "id": "enb1u3-2",
+      "kind": "vocab",
+      "deck": "giver",
+      "level": "B2",
+      "title": "Vocabulaire de The Giver"
+     },
+     {
+      "id": "enb1u3-3",
+      "kind": "bookquiz",
+      "book": "giver",
+      "title": "Quiz : The Giver"
+     },
+     {
+      "id": "enb1u3-4",
+      "kind": "grammar",
+      "topic": "en-future",
+      "level": "B1",
+      "title": "Les futurs"
+     },
+     {
+      "id": "enb1u3-5",
+      "kind": "write",
+      "write": "en-w-letter-jonas",
+      "title": "Lettre de Jonas à Fiona"
+     },
+     {
+      "id": "enb1u3-6",
+      "kind": "checkpoint",
+      "section": "B1",
+      "title": "Contrôle B1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B2",
+  "title": "Approfondir",
+  "subtitle": "Conditionnels, passif, discours indirect, analyse",
+  "color": "#c2185b",
+  "units": [
+   {
+    "id": "enb2u1",
+    "title": "Hypothèses et regrets",
+    "desc": "Conditionnels, modaux, gérondif/infinitif.",
+    "lessons": [
+     {
+      "id": "enb2u1-1",
+      "kind": "grammar",
+      "topic": "en-conditionals",
+      "level": "B2",
+      "title": "Les conditionnels"
+     },
+     {
+      "id": "enb2u1-2",
+      "kind": "grammar",
+      "topic": "en-modals",
+      "level": "B2",
+      "title": "Modal verbs"
+     },
+     {
+      "id": "enb2u1-3",
+      "kind": "grammar",
+      "topic": "en-gerund",
+      "level": "B2",
+      "title": "Gerund or infinitive?"
+     },
+     {
+      "id": "enb2u1-4",
+      "kind": "set",
+      "set": "en-collocations",
+      "title": "Collocations"
+     }
+    ]
+   },
+   {
+    "id": "enb2u2",
+    "title": "1984",
+    "desc": "Passif, discours indirect, Newspeak.",
+    "lessons": [
+     {
+      "id": "enb2u2-1",
+      "kind": "book",
+      "book": "orwell",
+      "title": "Fiche : 1984"
+     },
+     {
+      "id": "enb2u2-2",
+      "kind": "vocab",
+      "deck": "orwell",
+      "level": "B2",
+      "title": "Vocabulaire de 1984"
+     },
+     {
+      "id": "enb2u2-3",
+      "kind": "grammar",
+      "topic": "en-passive",
+      "level": "B2",
+      "title": "Passive voice"
+     },
+     {
+      "id": "enb2u2-4",
+      "kind": "grammar",
+      "topic": "en-reported",
+      "level": "B2",
+      "title": "Reported speech"
+     },
+     {
+      "id": "enb2u2-5",
+      "kind": "bookquiz",
+      "book": "orwell",
+      "title": "Quiz : 1984"
+     },
+     {
+      "id": "enb2u2-6",
+      "kind": "write",
+      "write": "en-w-propaganda",
+      "title": "Affiche de propagande et Newspeak"
+     }
+    ]
+   },
+   {
+    "id": "enb2u3",
+    "title": "Analyser et argumenter",
+    "desc": "Méthode PEEL, linking words, relatives.",
+    "lessons": [
+     {
+      "id": "enb2u3-1",
+      "kind": "grammar",
+      "topic": "en-analysis",
+      "level": "B2",
+      "title": "Analysing a literary text"
+     },
+     {
+      "id": "enb2u3-2",
+      "kind": "grammar",
+      "topic": "en-linking",
+      "level": "B2",
+      "title": "Linking words"
+     },
+     {
+      "id": "enb2u3-3",
+      "kind": "grammar",
+      "topic": "en-relatives",
+      "level": "B2",
+      "title": "Relative clauses"
+     },
+     {
+      "id": "enb2u3-4",
+      "kind": "vocab",
+      "deck": "en-themes",
+      "level": "B2",
+      "title": "Thèmes : liberté, mémoire, identité"
+     },
+     {
+      "id": "enb2u3-5",
+      "kind": "write",
+      "write": "en-w-peel-giver",
+      "title": "Paragraphe PEEL"
+     },
+     {
+      "id": "enb2u3-6",
+      "kind": "write",
+      "write": "en-w-essay-surveillance",
+      "title": "Opinion essay : surveillance"
+     }
+    ]
+   },
+   {
+    "id": "enb2u4",
+    "title": "Born a Crime",
+    "desc": "Récit autobiographique et humour.",
+    "lessons": [
+     {
+      "id": "enb2u4-1",
+      "kind": "book",
+      "book": "noah",
+      "title": "Fiche : Born a Crime"
+     },
+     {
+      "id": "enb2u4-2",
+      "kind": "vocab",
+      "deck": "noah",
+      "level": "B2",
+      "title": "Vocabulaire de Born a Crime"
+     },
+     {
+      "id": "enb2u4-3",
+      "kind": "bookquiz",
+      "book": "noah",
+      "title": "Quiz : Born a Crime"
+     },
+     {
+      "id": "enb2u4-4",
+      "kind": "grammar",
+      "topic": "en-phrasal",
+      "level": "B2",
+      "title": "Phrasal verbs"
+     },
+     {
+      "id": "enb2u4-5",
+      "kind": "write",
+      "write": "en-w-memoir",
+      "title": "Mon anecdote à la Trevor Noah"
+     },
+     {
+      "id": "enb2u4-6",
+      "kind": "checkpoint",
+      "section": "B2",
+      "title": "Contrôle B2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C1",
+  "title": "Maîtriser",
+  "subtitle": "Style, inversion, essais, création",
+  "color": "#7a4fd0",
+  "units": [
+   {
+    "id": "enc1u1",
+    "title": "Sherlock Holmes",
+    "desc": "Déduire, observer, raconter.",
+    "lessons": [
+     {
+      "id": "enc1u1-1",
+      "kind": "book",
+      "book": "holmes",
+      "title": "Fiche : Sherlock Holmes"
+     },
+     {
+      "id": "enc1u1-2",
+      "kind": "vocab",
+      "deck": "holmes",
+      "level": "B2",
+      "title": "Vocabulaire de l’enquête"
+     },
+     {
+      "id": "enc1u1-3",
+      "kind": "grammar",
+      "topic": "en-modals",
+      "level": "C1",
+      "title": "Modaux au passé"
+     },
+     {
+      "id": "enc1u1-4",
+      "kind": "write",
+      "write": "en-w-mystery-1",
+      "title": "Enquête : le violon disparu"
+     },
+     {
+      "id": "enc1u1-5",
+      "kind": "bookquiz",
+      "book": "holmes",
+      "title": "Quiz : Holmes"
+     }
+    ]
+   },
+   {
+    "id": "enc1u2",
+    "title": "Style soutenu",
+    "desc": "Inversion, conditionnels avancés, passif.",
+    "lessons": [
+     {
+      "id": "enc1u2-1",
+      "kind": "grammar",
+      "topic": "en-wordorder",
+      "level": "C1",
+      "title": "Inversion"
+     },
+     {
+      "id": "enc1u2-2",
+      "kind": "grammar",
+      "topic": "en-conditionals",
+      "level": "C1",
+      "title": "Conditionnels avancés"
+     },
+     {
+      "id": "enc1u2-3",
+      "kind": "grammar",
+      "topic": "en-passive",
+      "level": "C1",
+      "title": "Passif avancé"
+     },
+     {
+      "id": "enc1u2-4",
+      "kind": "set",
+      "set": "en-synonyms",
+      "title": "Éviter les répétitions"
+     },
+     {
+      "id": "enc1u2-5",
+      "kind": "vocab",
+      "deck": "en-style",
+      "level": "C1",
+      "title": "Synonymes et expressions"
+     }
+    ]
+   },
+   {
+    "id": "enc1u3",
+    "title": "Écrire comme un auteur",
+    "desc": "Point de vue, fin alternative, essais.",
+    "lessons": [
+     {
+      "id": "enc1u3-1",
+      "kind": "grammar",
+      "topic": "en-analysis",
+      "level": "C1",
+      "title": "Analyse avancée"
+     },
+     {
+      "id": "enc1u3-2",
+      "kind": "write",
+      "write": "en-w-pov-watson",
+      "title": "Holmes raconte"
+     },
+     {
+      "id": "enc1u3-3",
+      "kind": "write",
+      "write": "en-w-1984-ending",
+      "title": "Fin alternative de 1984"
+     },
+     {
+      "id": "enc1u3-4",
+      "kind": "write",
+      "write": "en-w-essay-memory",
+      "title": "Essai : la mémoire"
+     },
+     {
+      "id": "enc1u3-5",
+      "kind": "checkpoint",
+      "section": "C1",
+      "title": "Contrôle C1"
+     }
+    ]
+   }
+  ]
+ }
+]
