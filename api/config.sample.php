@@ -42,5 +42,8 @@ return [
     // ---------- Correction des textes par IA (API Claude d'Anthropic) ----------
     // De préférence, mets la clé dans la variable d'environnement ANTHROPIC_API_KEY du serveur.
     // Si ton hébergement ne le permet pas, mets-la ici (ce fichier n'est jamais dans Git ni servi au navigateur).
-    // 'ai' => ['api_key' => 'sk-ant-…'],
+    // 'model' : 'economique' (Claude Haiku, par défaut, quelques dixièmes de centime par correction),
+    //          'equilibre' (Claude Sonnet, ~20× plus cher, analyse plus fine) ou 'premium' (Claude Opus, ~40× plus cher).
+    // 'daily_limit' : corrections par élève et par jour (20 par défaut).
+    // 'ai' => ['api_key' => 'sk-ant-…', 'model' => 'economique', 'daily_limit' => 20],
 ];

@@ -5,9 +5,22 @@ declare(strict_types=1);
 // (ou, sur un hébergement sans variables d'environnement, 'ai' => ['api_key' => …] dans api/config.php, hors Git).
 // Appel HTTP direct (cURL PHP) : l'hébergement n'a pas de Composer, donc pas de SDK installable.
 
-const AI_MODEL = 'claude-opus-5-5';
+// Trois niveaux, à choisir dans api/config.php : 'ai' => ['model' => 'economique' | 'equilibre' | 'premium'].
+// Prix indicatifs par million de tokens (entrée / sortie) : Haiku 0,10 $ / 0,50 $ ; Sonnet 2 $ / 10 $ ; Opus 4 $ / 20 $.
+// Une correction ≈ 5 000 tokens en entrée et 3 000 à 5 000 en sortie : bien moins d'un centime avec Haiku.
+const AI_MODELS = [
+    'economique' => ['model' => 'claude-haiku-5-5', 'effort' => 'medium', 'fallback' => false], // pas de repli serveur pour Haiku
+    'equilibre'  => ['model' => 'claude-sonnet-5-5', 'effort' => 'medium', 'fallback' => true],
+    'premium'    => ['model' => 'claude-opus-5-5', 'effort' => 'medium', 'fallback' => true],
+];
 const AI_MAX_CHARS = 12000;
-const AI_DAILY_LIMIT = 40; // corrections par élève et par jour
+
+function ai_conf(): array {
+    $c = config()['ai'] ?? [];
+    $tier = (string)($c['model'] ?? 'economique');
+    $m = AI_MODELS[$tier] ?? AI_MODELS['economique'];
+    return $m + ['tier' => isset(AI_MODELS[$tier]) ? $tier : 'economique', 'limit' => max(1, (int)($c['daily_limit'] ?? 20))];
+}
 
 function ai_key(): string {
     $k = getenv('ANTHROPIC_API_KEY');
@@ -68,7 +81,8 @@ function ai_correct(): array {
     $q = $pdo->prepare('SELECT n FROM ai_usage WHERE user_id = ? AND day = ?');
     $q->execute([$u['id'], $day]);
     $used = (int)($q->fetchColumn() ?: 0);
-    if ($used >= AI_DAILY_LIMIT && $u['role'] !== 'admin') fail(429, msg("Limite de corrections atteinte pour aujourd'hui. Reviens demain !", 'Tageslimit für Korrekturen erreicht.'));
+    $conf = ai_conf();
+    if ($used >= $conf['limit'] && $u['role'] !== 'admin') fail(429, msg("Limite de corrections atteinte pour aujourd'hui. Reviens demain !", 'Tageslimit für Korrekturen erreicht.'));
 
     [$name, $desc] = AI_SUBJECTS[$subject];
     $system = "Tu es un professeur de $desc au gymnase en Suisse romande. Tu corriges le travail écrit d'un élève de 4e année.\n"
@@ -89,24 +103,24 @@ function ai_correct(): array {
         . "\nTexte de l'élève :\n<<<\n$text\n>>>";
 
     $payload = [
-        'model' => AI_MODEL,
-        'max_tokens' => 16000,
-        'output_config' => ['effort' => 'medium', 'format' => ['type' => 'json_schema', 'schema' => ai_schema()]],
-        'fallbacks' => 'default',
+        'model' => $conf['model'],
+        'max_tokens' => 10000, // plafond : réflexion + correction JSON
+        'output_config' => ['effort' => $conf['effort'], 'format' => ['type' => 'json_schema', 'schema' => ai_schema()]],
         'system' => $system,
         'messages' => [['role' => 'user', 'content' => $user]],
     ];
+    $headers = ['Content-Type: application/json', 'x-api-key: ' . ai_key(), 'anthropic-version: 2026-10-21'];
+    if ($conf['fallback']) {
+        // si le modèle refuse ou est indisponible, l'API relance la demande sur un modèle de secours
+        $payload['fallbacks'] = 'default';
+        $headers[] = 'anthropic-beta: server-side-fallback-2026-07-01';
+    }
     $ch = curl_init('https://api.anthropic.com/v1/messages');
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 170,
-        CURLOPT_HTTPHEADER => [
-            'Content-Type: application/json',
-            'x-api-key: ' . ai_key(),
-            'anthropic-version: 2026-10-21',
-            'anthropic-beta: server-side-fallback-2026-07-01',
-        ],
+        CURLOPT_HTTPHEADER => $headers,
         CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
     ]);
     @set_time_limit(180);
@@ -121,6 +135,7 @@ function ai_correct(): array {
         fail(502, msg('La correction a échoué (service IA). Réessaie dans un moment.', 'Die Korrektur ist fehlgeschlagen.'));
     }
     if (($res['stop_reason'] ?? '') === 'refusal') fail(422, msg("Le correcteur a refusé ce texte.", 'Der Korrektor hat diesen Text abgelehnt.'));
+    if (($res['stop_reason'] ?? '') === 'max_tokens') fail(502, msg('Correction trop longue, interrompue. Essaie avec un texte plus court.', 'Korrektur abgebrochen (zu lang).'));
     $json = '';
     foreach ($res['content'] ?? [] as $blk) if (($blk['type'] ?? '') === 'text') $json .= $blk['text'];
     $out = json_decode($json, true);
@@ -128,5 +143,5 @@ function ai_correct(): array {
 
     $pdo->prepare('DELETE FROM ai_usage WHERE user_id = ? AND day = ?')->execute([$u['id'], $day]);
     $pdo->prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, ?)')->execute([$u['id'], $day, $used + 1]);
-    return ['correction' => $out, 'remaining' => max(0, AI_DAILY_LIMIT - $used - 1)];
+    return ['correction' => $out, 'remaining' => max(0, $conf['limit'] - $used - 1), 'tier' => $conf['tier']];
 }
