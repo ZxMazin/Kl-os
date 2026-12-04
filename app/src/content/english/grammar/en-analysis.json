@@ -1,0 +1,312 @@
+{
+ "id": "en-analysis",
+ "module": "method",
+ "title": "Analysing a literary text",
+ "summary": "Le paragraphe PEEL, le vocabulaire de l’analyse, intégrer une citation.",
+ "rule": [
+  {
+   "p": "Un paragraphe d'analyse en anglais suit la structure **PEEL** :"
+  },
+  {
+   "table": {
+    "head": [
+     "Étape",
+     "Rôle",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "**P**oint",
+      "l'idée du paragraphe",
+      "Orwell presents the Party as all-powerful."
+     ],
+     [
+      "**E**vidence",
+      "une citation courte",
+      "The slogan \"Big Brother is watching you\" is everywhere."
+     ],
+     [
+      "**E**xplanation",
+      "analyse : procédé + effet",
+      "The present continuous suggests constant, endless surveillance."
+     ],
+     [
+      "**L**ink",
+      "retour à la question / ouverture",
+      "This creates a climate of fear that destroys privacy."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Intégrer une citation"
+  },
+  {
+   "list": [
+    "*The narrator describes the room as \"…\", which suggests…*",
+    "*This is shown when Jonas says \"…\".*",
+    "*The word \"…\" highlights / emphasises / conveys…*"
+   ]
+  },
+  {
+   "h": "Verbes d'analyse (au présent !)"
+  },
+  {
+   "p": "suggest, imply, highlight, emphasise, convey, reveal, portray, depict, criticise, foreshadow, symbolise. On analyse **au présent** : *Orwell **shows**…* (pas ~~showed~~)."
+  },
+  {
+   "tip": "Évite « I think » en début de chaque phrase ; préfère *It could be argued that…*, *This suggests that…*."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enan-01",
+   "type": "classify",
+   "level": "B2",
+   "q": "Remets chaque phrase dans la bonne étape PEEL.",
+   "cats": [
+    "Point",
+    "Evidence",
+    "Explanation",
+    "Link"
+   ],
+   "items": [
+    [
+     "Lowry shows that a world without pain is also a world without love.",
+     "Point"
+    ],
+    [
+     "Jonas thinks: \"They felt nothing.\"",
+     "Evidence"
+    ],
+    [
+     "The short sentence stresses the emptiness of the community.",
+     "Explanation"
+    ],
+    [
+     "This proves that Sameness has a terrible price.",
+     "Link"
+    ]
+   ],
+   "why": "Point → citation → analyse → lien."
+  },
+  {
+   "id": "enan-02",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which tense do we use to analyse a novel?",
+   "options": [
+    "the past simple",
+    "the present simple",
+    "the future"
+   ],
+   "a": 1,
+   "why": "On analyse au présent de narration : the author shows…"
+  },
+  {
+   "id": "enan-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "The red colour ___ (symbolise) danger and passion.",
+   "a": [
+    [
+     "symbolises",
+     "symbolizes"
+    ]
+   ],
+   "why": "Présent, 3e personne : symbolises."
+  },
+  {
+   "id": "enan-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Ce passage préfigure la fin du roman.\"",
+   "options": [
+    "This passage foreshadows the ending.",
+    "This passage pretends the ending.",
+    "This passage resumes the ending."
+   ],
+   "a": 0,
+   "why": "foreshadow = préfigurer, annoncer."
+  },
+  {
+   "id": "enan-05",
+   "type": "error",
+   "level": "C1",
+   "q": "Orwell showed that language can control thought.",
+   "a": [
+    "Orwell shows that language can control thought."
+   ],
+   "why": "Analyse au présent."
+  },
+  {
+   "id": "enan-06",
+   "type": "classify",
+   "level": "B2",
+   "q": "Verbe d’analyse → sens",
+   "cats": [
+    "suggérer",
+    "souligner",
+    "représenter",
+    "critiquer"
+   ],
+   "items": [
+    [
+     "imply",
+     "suggérer"
+    ],
+    [
+     "highlight",
+     "souligner"
+    ],
+    [
+     "portray",
+     "représenter"
+    ],
+    [
+     "criticise",
+     "critiquer"
+    ]
+   ],
+   "why": "Varie les verbes d’analyse."
+  },
+  {
+   "id": "enan-07",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Best way to introduce a personal opinion in an essay:",
+   "options": [
+    "I think that I think…",
+    "It could be argued that…",
+    "In my opinion I find personally…"
+   ],
+   "a": 1,
+   "why": "Formulation impersonnelle et nuancée."
+  },
+  {
+   "id": "enan-08",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "The",
+    "word",
+    "\"release\"",
+    "conveys",
+    "a",
+    "false",
+    "sense",
+    "of",
+    "freedom"
+   ],
+   "why": "Sujet + verbe d’analyse + COD."
+  },
+  {
+   "id": "enan-09",
+   "type": "gap",
+   "level": "B2",
+   "q": "This is shown ___ Jonas receives his first memory.",
+   "a": [
+    [
+     "when"
+    ]
+   ],
+   "why": "This is shown when… pour introduire un passage."
+  },
+  {
+   "id": "enan-10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which is the \"Point\" of a PEEL paragraph?",
+   "options": [
+    "\"They felt nothing.\"",
+    "Lowry criticises a society that suppresses emotions.",
+    "This proves my idea."
+   ],
+   "a": 1,
+   "why": "Le Point énonce l’idée générale du paragraphe."
+  },
+  {
+   "id": "enan-c1",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Which sentence analyses (and does not just retell)?",
+   "options": [
+    "Jonas sees the apple change.",
+    "The changing apple symbolises Jonas’s growing ability to perceive what others cannot.",
+    "Then the apple changes and Jonas is surprised."
+   ],
+   "a": 1,
+   "why": "Analyser = interpréter, nommer un procédé et son effet."
+  },
+  {
+   "id": "enan-c2",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Best way to integrate a quotation:",
+   "options": [
+    "Quote: \"He loved Big Brother.\" This is sad.",
+    "The final sentence, \"He loved Big Brother\", is bitterly ironic because…",
+    "\"He loved Big Brother.\" (end of the book)"
+   ],
+   "a": 1,
+   "why": "Citation intégrée dans la phrase + analyse."
+  },
+  {
+   "id": "enan-c3",
+   "type": "gap",
+   "level": "C1",
+   "q": "The repetition of \"nothing\" ___ (emphasise) the emptiness of the community.",
+   "a": [
+    [
+     "emphasises",
+     "emphasizes"
+    ]
+   ],
+   "why": "Présent, 3e personne."
+  },
+  {
+   "id": "enan-c4",
+   "type": "classify",
+   "level": "C1",
+   "q": "Procédé → nom anglais",
+   "cats": [
+    "euphemism",
+    "paradox",
+    "repetition",
+    "metaphor"
+   ],
+   "items": [
+    [
+     "\"release\" for killing",
+     "euphemism"
+    ],
+    [
+     "\"War is peace\"",
+     "paradox"
+    ],
+    [
+     "\"nothing… nothing… nothing\"",
+     "repetition"
+    ],
+    [
+     "\"the heart of the community\"",
+     "metaphor"
+    ]
+   ],
+   "why": "Nommer précisément les procédés."
+  },
+  {
+   "id": "enan-c5",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"Ce passage révèle l’ambivalence du personnage.\"",
+   "options": [
+    "This passage reveals the character’s ambivalence.",
+    "This passage resumes the character’s ambivalence.",
+    "This passage pretends the character’s ambivalence."
+   ],
+   "a": 0,
+   "why": "reveal = révéler."
+  }
+ ]
+}

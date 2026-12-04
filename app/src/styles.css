@@ -628,3 +628,43 @@ tr:last-child td { border-bottom: 0; }
 .node-pop .d .ic-svg { vertical-align: -0.2em; }
 .combo .ic-svg, .timer .ic-svg { vertical-align: -0.2em; }
 .badge .ic-svg { vertical-align: -0.15em; }
+
+/* ===== Trois langues : couleur de chaque interface ===== */
+:root[data-subject='en'] { --primary: #c2185b; --primary-dark: #9c1349; --primary-soft: rgba(194, 24, 91, 0.1); --blue: #c2185b; --blue-dark: #9c1349; }
+:root[data-subject='fr'] { --primary: #0f7b6c; --primary-dark: #0b5f53; --primary-soft: rgba(15, 123, 108, 0.1); --blue: #0f7b6c; --blue-dark: #0b5f53; }
+@media (prefers-color-scheme: dark) {
+  :root[data-subject='en'] { --primary: #f06292; --primary-dark: #d94b7b; --primary-soft: rgba(240, 98, 146, 0.15); --blue: #f06292; --blue-dark: #d94b7b; }
+  :root[data-subject='fr'] { --primary: #3cc7b3; --primary-dark: #26a896; --primary-soft: rgba(60, 199, 179, 0.15); --blue: #3cc7b3; --blue-dark: #26a896; }
+}
+.subject-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 0.88rem; white-space: nowrap; }
+.subject-chip:hover { background: var(--primary); color: #fff; }
+.hub { max-width: 980px; margin: 0 auto; padding: 24px 16px 40px; }
+.hub-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.hub-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); border-top: 6px solid var(--c); transition: transform 0.15s, box-shadow 0.15s; }
+.hub-card:hover, .hub-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.hub-card.active { box-shadow: 0 0 0 2px var(--c), var(--shadow); }
+.hub-card:disabled { opacity: 0.7; cursor: progress; }
+.hub-ic { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; border-radius: 14px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+.hub-name { font-size: 1.5rem; font-weight: 800; color: var(--c); margin-top: 6px; }
+.hub-native { font-family: var(--serif); font-style: italic; color: var(--muted); margin-top: -4px; }
+.hub-tag { color: var(--text); font-size: 0.93rem; min-height: 2.6em; }
+.hub-stats { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-weight: 700; font-size: 0.9rem; align-items: center; }
+.hub-stats > span { display: inline-flex; gap: 4px; align-items: center; }
+.hub-due { background: var(--bad-soft); color: var(--bad) !important; padding: 1px 8px; border-radius: 999px; }
+.hub-go { margin-top: 8px; font-weight: 800; color: var(--c); }
+
+/* ===== Atelier d'écriture ===== */
+.write-area { width: 100%; min-height: 260px; font-family: var(--serif); font-size: 1.05rem; line-height: 1.6; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); resize: vertical; box-sizing: border-box; }
+.write-area:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.write-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 0.88rem; font-weight: 700; margin: 6px 0 12px; flex-wrap: wrap; }
+.support { font-family: var(--serif); white-space: pre-wrap; line-height: 1.6; background: var(--surface-2); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 8px; }
+.ai-col h3 { display: flex; align-items: center; gap: 8px; }
+.ai-item { padding: 10px 0; border-top: 1px solid var(--hair); }
+.ai-item:first-of-type { border-top: 0; }
+.ai-item del { color: var(--bad); }
+.ai-item ins { color: var(--ok); text-decoration: none; font-weight: 700; }
+.grade { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+.crit { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--hair); cursor: pointer; }
+.crit input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--primary); }
+.quote { font-family: var(--serif); font-size: 1.08rem; border-left: 4px solid var(--primary); padding: 4px 0 4px 14px; margin: 14px 0; }
+.quote cite { display: block; font-style: normal; color: var(--muted); font-size: 0.86rem; margin-top: 4px; font-family: var(--font); }

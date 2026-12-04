@@ -1,0 +1,188 @@
+{
+ "id": "fr-accords-pp",
+ "module": "langue",
+ "title": "L’accord du participe passé",
+ "summary": "Être, avoir, pronominaux : les règles qui coûtent des points.",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Cas",
+     "Règle",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Sans auxiliaire",
+      "accord avec le nom (comme un adjectif)",
+      "des lettres **écrites**"
+     ],
+     [
+      "Avec **être**",
+      "accord avec le **sujet**",
+      "Elles sont **parties**."
+     ],
+     [
+      "Avec **avoir**",
+      "**pas** d'accord avec le sujet ; accord avec le **COD s'il est placé avant**",
+      "Les fleurs **que** j'ai **cueillies** ; J'ai **cueilli** des fleurs."
+     ],
+     [
+      "Pronominal",
+      "en général comme avec être ; mais si le pronom est COI, pas d'accord",
+      "Elles se sont **lavées**. / Elles se sont **lavé** les mains. / Ils se sont **parlé**."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Avec avoir, pose la question **« quoi ? »** après le verbe et regarde **où** est la réponse : avant → accord ; après ou absente → pas d'accord."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frpp-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Elles sont ___ (partir) tôt.",
+   "a": [
+    [
+     "parties"
+    ]
+   ],
+   "why": "Être : accord avec le sujet (fém. pl.)."
+  },
+  {
+   "id": "frpp-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "J’ai ___ (lire) ces romans.",
+   "a": [
+    [
+     "lu"
+    ]
+   ],
+   "why": "Avoir, COD après : pas d’accord."
+  },
+  {
+   "id": "frpp-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "Les romans que j’ai ___ (lire) m’ont plu.",
+   "a": [
+    [
+     "lus"
+    ]
+   ],
+   "why": "COD « que » (= les romans) placé avant : accord masc. pl."
+  },
+  {
+   "id": "frpp-04",
+   "type": "gap",
+   "level": "B2",
+   "q": "Cette lettre, je l’ai ___ (écrire) hier.",
+   "a": [
+    [
+     "écrite"
+    ]
+   ],
+   "why": "COD « l’ » (= la lettre) placé avant."
+  },
+  {
+   "id": "frpp-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "Elles se sont ___ (laver).",
+   "a": [
+    [
+     "lavées"
+    ]
+   ],
+   "why": "Pronominal, « se » COD : accord."
+  },
+  {
+   "id": "frpp-06",
+   "type": "gap",
+   "level": "C1",
+   "q": "Elles se sont ___ (laver) les mains.",
+   "a": [
+    [
+     "lavé"
+    ]
+   ],
+   "why": "Le COD est « les mains » (après) ; « se » est COI : pas d’accord."
+  },
+  {
+   "id": "frpp-07",
+   "type": "gap",
+   "level": "C1",
+   "q": "Ils se sont ___ (parler) longtemps.",
+   "a": [
+    [
+     "parlé"
+    ]
+   ],
+   "why": "Parler à quelqu’un : « se » COI, pas d’accord."
+  },
+  {
+   "id": "frpp-08",
+   "type": "error",
+   "level": "B2",
+   "q": "Les décisions qu’ils ont pris étaient injustes.",
+   "a": [
+    "Les décisions qu’ils ont prises étaient injustes."
+   ],
+   "why": "COD « qu’ » (= les décisions) avant avoir : accord fém. pl.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frpp-09",
+   "type": "error",
+   "level": "B1",
+   "q": "Ma sœur est arrivé hier soir.",
+   "a": [
+    "Ma sœur est arrivée hier soir."
+   ],
+   "why": "Être : accord avec le sujet féminin.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frpp-10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Les efforts qu’il a ___ » :",
+   "options": [
+    "fait",
+    "faits",
+    "faite"
+   ],
+   "a": 1,
+   "why": "« qu’ » = les efforts, COD placé avant."
+  },
+  {
+   "id": "frpp-11",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« La chaleur qu’il a ___ » (faire, impersonnel) :",
+   "options": [
+    "fait",
+    "faite",
+    "faites"
+   ],
+   "a": 0,
+   "why": "Le participe de « faire » impersonnel reste invariable."
+  },
+  {
+   "id": "frpp-12",
+   "type": "error",
+   "level": "B1",
+   "q": "Nous avons mangés au restaurant.",
+   "a": [
+    "Nous avons mangé au restaurant."
+   ],
+   "why": "Avoir : jamais d’accord avec le sujet.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  }
+ ]
+}

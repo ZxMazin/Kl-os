@@ -1,3 +1,4 @@
+import { subject } from './subject';
 import { t as tr } from './i18n';
 // Synthèse vocale (modèle de prononciation) et reconnaissance vocale (Web Speech API).
 
@@ -16,9 +17,11 @@ if (ttsAvailable()) window.speechSynthesis.onvoiceschanged = () => loadVoices();
 
 /** Meilleure voix allemande disponible (de-DE de préférence, puis de-CH / de-AT). */
 export function germanVoice(): SpeechSynthesisVoice | undefined {
-  const voices = loadVoices().filter((v) => v.lang.toLowerCase().startsWith('de'));
+  // langue travaillée : allemand, anglais ou français
+  const loc = subject().locale;
+  const voices = loadVoices().filter((v) => v.lang.toLowerCase().startsWith(loc.slice(0, 2)));
   const score = (v: SpeechSynthesisVoice) =>
-    (v.lang === 'de-DE' ? 4 : 0) + (/google|neural|natural|premium|enhanced/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+    (v.lang === loc ? 4 : 0) + (/google|neural|natural|premium|enhanced/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
   return voices.sort((a, b) => score(b) - score(a))[0];
 }
 
@@ -27,7 +30,7 @@ export function speak(text: string, rate = 0.95): Promise<void> {
     if (!ttsAvailable()) return resolve();
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'de-DE';
+    u.lang = subject().locale;
     const v = germanVoice();
     if (v) u.voice = v;
     u.rate = rate;

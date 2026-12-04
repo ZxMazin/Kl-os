@@ -1,0 +1,220 @@
+{
+ "id": "en-passive",
+ "module": "structures",
+ "title": "Passive voice",
+ "summary": "be + participe passé ; by + agent ; passif à tous les temps.",
+ "rule": [
+  {
+   "p": "Le passif met en avant **ce qui subit** l'action. Forme : **be** (au temps voulu) + **participe passé**. L'agent est introduit par **by** (souvent omis)."
+  },
+  {
+   "table": {
+    "head": [
+     "Temps",
+     "Actif",
+     "Passif"
+    ],
+    "rows": [
+     [
+      "Present",
+      "They watch us.",
+      "We **are watched**."
+     ],
+     [
+      "Past",
+      "Big Brother controlled the past.",
+      "The past **was controlled** by Big Brother."
+     ],
+     [
+      "Present perfect",
+      "They have changed the records.",
+      "The records **have been changed**."
+     ],
+     [
+      "Modal",
+      "They will release him.",
+      "He **will be released**."
+     ],
+     [
+      "Continuous",
+      "They are rewriting history.",
+      "History **is being rewritten**."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Constructions utiles en analyse"
+  },
+  {
+   "list": [
+    "*It is said that…* / *He is said to be…* — On dit que…",
+    "*The novel was published in 1949.*",
+    "*The theme of memory is developed through…*"
+   ]
+  },
+  {
+   "tip": "« On » français se traduit souvent par un passif : *On m'a dit* → *I was told*. ~~One told me~~ est maladroit."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enpv-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "English ___ (speak) all over the world.",
+   "a": [
+    [
+     "is spoken"
+    ]
+   ],
+   "why": "Passif présent : is + spoken."
+  },
+  {
+   "id": "enpv-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "\"1984\" ___ (write) by George Orwell.",
+   "a": [
+    [
+     "was written"
+    ]
+   ],
+   "why": "Passif passé : was + written."
+  },
+  {
+   "id": "enpv-03",
+   "type": "transform",
+   "level": "B2",
+   "q": "The Party rewrites the newspapers every day. (passive)",
+   "a": [
+    "The newspapers are rewritten by the Party every day."
+   ],
+   "why": "Le complément devient sujet ; are + rewritten."
+  },
+  {
+   "id": "enpv-04",
+   "type": "transform",
+   "level": "B2",
+   "q": "They have arrested the suspect. (passive)",
+   "a": [
+    "The suspect has been arrested."
+   ],
+   "why": "Present perfect passif : has been + p.p."
+  },
+  {
+   "id": "enpv-05",
+   "type": "error",
+   "level": "B1",
+   "q": "The book was wrote in 1993.",
+   "a": [
+    "The book was written in 1993."
+   ],
+   "why": "Participe passé de write : written."
+  },
+  {
+   "id": "enpv-06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"On m’a donné un nouveau livre.\"",
+   "options": [
+    "One gave me a new book.",
+    "I was given a new book.",
+    "I gave a new book."
+   ],
+   "a": 1,
+   "why": "« On » → passif ; give a deux compléments : I was given…"
+  },
+  {
+   "id": "enpv-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "The bridge ___ (build) at the moment.",
+   "a": [
+    [
+     "is being built"
+    ]
+   ],
+   "why": "Passif continu : is being + p.p."
+  },
+  {
+   "id": "enpv-08",
+   "type": "gap",
+   "level": "C1",
+   "q": "Holmes is said ___ (be) the greatest detective ever.",
+   "a": [
+    [
+     "to be"
+    ]
+   ],
+   "why": "He is said to be… = On dit qu’il est…"
+  },
+  {
+   "id": "enpv-09",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "Every",
+    "citizen",
+    "is",
+    "watched",
+    "by",
+    "the",
+    "telescreens"
+   ],
+   "why": "Passif présent + by + agent."
+  },
+  {
+   "id": "enpv-10",
+   "type": "transform",
+   "level": "C1",
+   "q": "People believe that the Giver is wise. (The Giver is believed…)",
+   "a": [
+    "The Giver is believed to be wise."
+   ],
+   "why": "Passif personnel : is believed to be."
+  },
+  {
+   "id": "enpv-c1",
+   "type": "transform",
+   "level": "C1",
+   "q": "Somebody must have warned the thief. (passive)",
+   "a": [
+    "The thief must have been warned."
+   ],
+   "why": "Passif d’un modal au passé : must have been + p.p."
+  },
+  {
+   "id": "enpv-c2",
+   "type": "gap",
+   "level": "C1",
+   "q": "Winston had his diary ___ (find) by the Thought Police.",
+   "a": [
+    [
+     "found"
+    ]
+   ],
+   "why": "have something done : causatif / subi."
+  },
+  {
+   "id": "enpv-c3",
+   "type": "transform",
+   "level": "C1",
+   "q": "It is thought that the Brotherhood does not exist. (The Brotherhood…)",
+   "a": [
+    "The Brotherhood is thought not to exist."
+   ],
+   "why": "Passif personnel : is thought not to + base."
+  },
+  {
+   "id": "enpv-c4",
+   "type": "error",
+   "level": "C1",
+   "q": "The suspect is believed to have been escaped.",
+   "a": [
+    "The suspect is believed to have escaped."
+   ],
+   "why": "escape est intransitif : to have escaped."
+  }
+ ]
+}

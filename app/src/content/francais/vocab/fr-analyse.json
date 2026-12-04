@@ -1,0 +1,107 @@
+[
+ {
+  "w": "champ lexical",
+  "pos": "nom",
+  "fr": "ensemble des mots qui se rapportent à un même thème",
+  "ex": "Le champ lexical de la prison domine dans « Spleen ».",
+  "lvl": "B1"
+ },
+ {
+  "w": "connotation",
+  "pos": "nom",
+  "fr": "sens second, valeur affective ou culturelle qu’un mot ajoute à son sens premier",
+  "ex": "Le mot « charogne » a des connotations de dégoût.",
+  "lvl": "B2"
+ },
+ {
+  "w": "dénotation",
+  "pos": "nom",
+  "fr": "sens premier, objectif d’un mot",
+  "ex": "La dénotation de « rouge » est une couleur.",
+  "lvl": "B2"
+ },
+ {
+  "w": "mélioratif",
+  "pos": "adj",
+  "fr": "qui présente quelque chose de façon favorable",
+  "ex": "« Majestueux » est un terme mélioratif.",
+  "lvl": "B1"
+ },
+ {
+  "w": "péjoratif",
+  "pos": "adj",
+  "fr": "qui présente quelque chose de façon défavorable, dépréciative",
+  "ex": "« Bouquin » peut être péjoratif.",
+  "lvl": "B1"
+ },
+ {
+  "w": "énonciation",
+  "pos": "nom",
+  "fr": "situation dans laquelle un discours est produit (qui parle, à qui, quand, où)",
+  "ex": "Les marques de l’énonciation révèlent la présence du poète.",
+  "lvl": "C1"
+ },
+ {
+  "w": "modalisateur",
+  "pos": "nom",
+  "fr": "mot qui exprime le degré de certitude ou le jugement de l’énonciateur",
+  "ex": "« Peut-être », « sans doute » sont des modalisateurs.",
+  "lvl": "C1"
+ },
+ {
+  "w": "incipit",
+  "pos": "nom",
+  "fr": "début d’un roman",
+  "ex": "L’incipit de L’Étranger est célèbre.",
+  "lvl": "B2"
+ },
+ {
+  "w": "excipit",
+  "pos": "nom",
+  "fr": "dernières lignes d’un roman",
+  "ex": "L’excipit montre Meursault apaisé.",
+  "lvl": "C1"
+ },
+ {
+  "w": "protagoniste",
+  "pos": "nom",
+  "fr": "personnage principal",
+  "ex": "Simon Limbres est-il le vrai protagoniste ?",
+  "lvl": "B1"
+ },
+ {
+  "w": "dénouement",
+  "pos": "nom",
+  "fr": "résolution finale de l’intrigue",
+  "ex": "Le dénouement de Phèdre est tragique.",
+  "lvl": "B1"
+ },
+ {
+  "w": "héros tragique",
+  "pos": "nom",
+  "fr": "personnage écrasé par une fatalité qui le dépasse",
+  "ex": "Phèdre est l’héroïne tragique par excellence.",
+  "lvl": "B2"
+ },
+ {
+  "w": "thèse",
+  "pos": "nom",
+  "fr": "idée défendue dans un texte argumentatif",
+  "ex": "Quelle est la thèse de l’auteur ?",
+  "lvl": "B1"
+ },
+ {
+  "w": "problématique",
+  "pos": "nom",
+  "fr": "question qui organise toute la réflexion d’un devoir",
+  "ex": "Ta problématique doit faire apparaître un débat.",
+  "lvl": "B1"
+ },
+ {
+  "w": "polysémie",
+  "pos": "nom",
+  "fr": "fait pour un mot d’avoir plusieurs sens",
+  "ex": "La polysémie du mot « réparer » enrichit le titre.",
+  "lvl": "C1"
+ }
+]

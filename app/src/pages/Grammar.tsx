@@ -14,6 +14,7 @@ import type { Finish } from './Lesson';
 import { addXp } from '../lib/db';
 import { t as tr } from '../lib/i18n';
 import { Icon } from '../components/Icon';
+import { levelShort, subject } from '../lib/subject';
 
 export const ruleHref = (topic: string) => `#/grammaire/${topic}`;
 
@@ -22,7 +23,7 @@ export function GrammarIndex({ store }: { store: Store }) {
   return (
     <div>
       <div className="page-head">
-        <h1>{tr('Grammaire', 'Grammatik')}</h1>
+        <h1>{subject().id === 'de' ? tr('Grammaire', 'Grammatik') : 'Fiches de cours'}</h1>
         <p>{tr('Chaque fiche : la règle, puis des exercices par palier. Le palier suivant s’ouvre à 80 %.', 'Jede Regel: zuerst die Erklärung, dann Übungen nach Stufen. Die nächste Stufe öffnet sich bei 80 %.')}</p>
       </div>
       <DrillList />
@@ -51,7 +52,7 @@ export function GrammarIndex({ store }: { store: Store }) {
                         const open = isTierUnlocked(t.id, levels, l, store.tiers);
                         return (
                           <span key={l} className={`badge ${tier && tier.best >= PASS ? 'ok' : open ? 'lvl' : ''}`}>
-                            {open ? null : <Icon name="lock" size={13} />} {l}
+                            {open ? null : <Icon name="lock" size={13} />} {levelShort(l)}
                           </span>
                         );
                       })}
@@ -69,6 +70,10 @@ export function GrammarIndex({ store }: { store: Store }) {
 }
 
 export function DrillList() {
+  if (!subject().drills) return null;
+  return <DrillListInner />;
+}
+function DrillListInner() {
   const [best, setBest] = useState<Record<string, number>>({});
   useEffect(() => {
     Promise.all(DRILLS.map((d) => getKv<{ best: number }>(`drill:${d.id}`))).then((r) =>
@@ -167,14 +172,14 @@ export function GrammarPractice({ id, level }: { id: string; level: Level }) {
     return (
       <div>
         <a className="back" href={`#/grammaire/${t.id}`}>← {t.title}</a>
-        <TheoryPager topic={t} onDone={() => setLearn(false)} intro={`${t.summary} — ${tr('palier', 'Stufe')} ${level}`} />
+        <TheoryPager topic={t} onDone={() => setLearn(false)} intro={`${t.summary} — ${tr('palier', 'Stufe')} ${levelShort(level)}`} />
       </div>
     );
   return (
     <div>
       <a className="back" href={`#/grammaire/${t.id}`}>← {t.title}</a>
       <div className="page-head">
-        <h1>{t.title} · {level}</h1>
+        <h1>{t.title} · {levelShort(level)}</h1>
       </div>
       <Session
         key={seed}

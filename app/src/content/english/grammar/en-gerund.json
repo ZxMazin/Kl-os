@@ -1,0 +1,241 @@
+{
+ "id": "en-gerund",
+ "module": "verbs",
+ "title": "Gerund or infinitive?",
+ "summary": "enjoy doing, decide to do, stop doing / stop to do…",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "+ V-ing (gérondif)",
+     "+ to + base (infinitif)"
+    ],
+    "rows": [
+     [
+      "enjoy, avoid, mind, finish, keep, suggest, consider, can't help, be used to, look forward to",
+      "want, decide, hope, plan, refuse, promise, manage, agree, seem, expect, afford"
+     ],
+     [
+      "après une **préposition** : *interested **in** reading, before **leaving**, without **saying***",
+      "après un adjectif : *easy **to** understand* ; but : *in order **to***"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Changement de sens"
+  },
+  {
+   "list": [
+    "**stop doing** (arrêter de faire) / **stop to do** (s'arrêter pour faire)",
+    "**remember doing** (se souvenir d'avoir fait) / **remember to do** (penser à faire)",
+    "**try doing** (essayer, pour voir) / **try to do** (s'efforcer de)"
+   ]
+  },
+  {
+   "tip": "**look forward to + V-ing** : *I look forward to **hearing** from you* (to est ici une préposition)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "engi-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "I enjoy ___ (read) detective stories.",
+   "a": [
+    [
+     "reading"
+    ]
+   ],
+   "why": "enjoy + V-ing."
+  },
+  {
+   "id": "engi-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Jonas decided ___ (leave) the community.",
+   "a": [
+    [
+     "to leave"
+    ]
+   ],
+   "why": "decide + to + base."
+  },
+  {
+   "id": "engi-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "Winston is afraid of ___ (be) caught.",
+   "a": [
+    [
+     "being"
+    ]
+   ],
+   "why": "Après une préposition (of) → V-ing."
+  },
+  {
+   "id": "engi-04",
+   "type": "error",
+   "level": "B2",
+   "q": "I look forward to hear from you.",
+   "a": [
+    "I look forward to hearing from you."
+   ],
+   "why": "look forward to + V-ing."
+  },
+  {
+   "id": "engi-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Il s’est arrêté pour fumer.\"",
+   "options": [
+    "He stopped smoking.",
+    "He stopped to smoke.",
+    "He stopped smoke."
+   ],
+   "a": 1,
+   "why": "stop to do = s’arrêter pour faire."
+  },
+  {
+   "id": "engi-06",
+   "type": "gap",
+   "level": "B2",
+   "q": "Did you remember ___ (lock) the door? (penser à)",
+   "a": [
+    [
+     "to lock"
+    ]
+   ],
+   "why": "remember to do = ne pas oublier de faire."
+  },
+  {
+   "id": "engi-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "She refused ___ (answer).",
+   "a": [
+    [
+     "to answer"
+    ]
+   ],
+   "why": "refuse + to."
+  },
+  {
+   "id": "engi-08",
+   "type": "gap",
+   "level": "B2",
+   "q": "He avoided ___ (look) at the telescreen.",
+   "a": [
+    [
+     "looking"
+    ]
+   ],
+   "why": "avoid + V-ing."
+  },
+  {
+   "id": "engi-09",
+   "type": "classify",
+   "level": "B1",
+   "q": "Gérondif ou infinitif ?",
+   "cats": [
+    "+ V-ing",
+    "+ to"
+   ],
+   "items": [
+    [
+     "enjoy",
+     "+ V-ing"
+    ],
+    [
+     "want",
+     "+ to"
+    ],
+    [
+     "avoid",
+     "+ V-ing"
+    ],
+    [
+     "hope",
+     "+ to"
+    ],
+    [
+     "finish",
+     "+ V-ing"
+    ],
+    [
+     "manage",
+     "+ to"
+    ],
+    [
+     "suggest",
+     "+ V-ing"
+    ],
+    [
+     "promise",
+     "+ to"
+    ]
+   ],
+   "why": "À apprendre par cœur (liste de la fiche)."
+  },
+  {
+   "id": "engi-10",
+   "type": "gap",
+   "level": "C1",
+   "q": "I remember ___ (meet) her at a party years ago.",
+   "a": [
+    [
+     "meeting"
+    ]
+   ],
+   "why": "remember doing = se souvenir d’avoir fait."
+  },
+  {
+   "id": "engi-11",
+   "type": "error",
+   "level": "B2",
+   "q": "He is used to get up early.",
+   "a": [
+    "He is used to getting up early."
+   ],
+   "why": "be used to + V-ing (être habitué à)."
+  },
+  {
+   "id": "engi-c1",
+   "type": "gap",
+   "level": "C1",
+   "q": "There’s no point in ___ (argue) with O’Brien.",
+   "a": [
+    [
+     "arguing"
+    ]
+   ],
+   "why": "There’s no point in + V-ing."
+  },
+  {
+   "id": "engi-c2",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"Il regrette de lui avoir menti.\"",
+   "options": [
+    "He regrets to lie to her.",
+    "He regrets lying to her.",
+    "He regrets having lie to her."
+   ],
+   "a": 1,
+   "why": "regret + V-ing = regretter d’avoir fait."
+  },
+  {
+   "id": "engi-c3",
+   "type": "gap",
+   "level": "C1",
+   "q": "The Giver made Jonas ___ (feel) pain.",
+   "a": [
+    [
+     "feel"
+    ]
+   ],
+   "why": "make sb do (sans to)."
+  }
+ ]
+}

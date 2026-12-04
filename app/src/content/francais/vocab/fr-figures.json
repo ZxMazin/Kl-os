@@ -1,0 +1,128 @@
+[
+ {
+  "w": "comparaison",
+  "pos": "nom",
+  "fr": "rapprochement de deux éléments à l’aide d’un outil (comme, tel, pareil à…)",
+  "ex": "« Le Poète est semblable au prince des nuées »",
+  "lvl": "B1"
+ },
+ {
+  "w": "métaphore",
+  "pos": "nom",
+  "fr": "rapprochement de deux éléments sans outil de comparaison",
+  "ex": "« ces rois de l’azur »",
+  "lvl": "B1"
+ },
+ {
+  "w": "personnification",
+  "pos": "nom",
+  "fr": "attribution de traits humains à une chose ou un animal",
+  "ex": "« Le Temps mange la vie »",
+  "lvl": "B1"
+ },
+ {
+  "w": "allégorie",
+  "pos": "nom",
+  "fr": "représentation concrète d’une idée abstraite, souvent avec une majuscule",
+  "ex": "« l’Angoisse atroce, despotique »",
+  "lvl": "B2"
+ },
+ {
+  "w": "antithèse",
+  "pos": "nom",
+  "fr": "opposition de deux termes ou idées dans une même phrase",
+  "ex": "« transir et brûler »",
+  "lvl": "B1"
+ },
+ {
+  "w": "oxymore",
+  "pos": "nom",
+  "fr": "réunion de deux termes contradictoires dans un même groupe",
+  "ex": "« cette obscure clarté »",
+  "lvl": "B1"
+ },
+ {
+  "w": "chiasme",
+  "pos": "nom",
+  "fr": "construction croisée A-B / B-A",
+  "ex": "« manger pour vivre et non vivre pour manger »",
+  "lvl": "B2"
+ },
+ {
+  "w": "anaphore",
+  "pos": "nom",
+  "fr": "répétition d’un mot en début de vers ou de phrase",
+  "ex": "« Quand… / Quand… / Quand… »",
+  "lvl": "B1"
+ },
+ {
+  "w": "gradation",
+  "pos": "nom",
+  "fr": "suite de termes d’intensité croissante ou décroissante",
+  "ex": "« Va, cours, vole »",
+  "lvl": "B1"
+ },
+ {
+  "w": "hyperbole",
+  "pos": "nom",
+  "fr": "exagération",
+  "ex": "« J’ai plus de souvenirs que si j’avais mille ans »",
+  "lvl": "B1"
+ },
+ {
+  "w": "litote",
+  "pos": "nom",
+  "fr": "dire moins pour suggérer plus",
+  "ex": "« Va, je ne te hais point »",
+  "lvl": "B2"
+ },
+ {
+  "w": "euphémisme",
+  "pos": "nom",
+  "fr": "atténuation d’une réalité pénible",
+  "ex": "« il nous a quittés »",
+  "lvl": "B2"
+ },
+ {
+  "w": "métonymie",
+  "pos": "nom",
+  "fr": "désignation d’une chose par une autre qui lui est liée (contenant, lieu, auteur…)",
+  "ex": "« boire un verre »",
+  "lvl": "B2"
+ },
+ {
+  "w": "périphrase",
+  "pos": "nom",
+  "fr": "expression qui remplace un mot en le décrivant",
+  "ex": "« le fils d’Égée » (Thésée)",
+  "lvl": "B2"
+ },
+ {
+  "w": "allitération",
+  "pos": "nom",
+  "fr": "répétition d’un son consonne",
+  "ex": "« ces serpents qui sifflent »",
+  "lvl": "B1"
+ },
+ {
+  "w": "assonance",
+  "pos": "nom",
+  "fr": "répétition d’un son voyelle",
+  "ex": "« Les sanglots longs des violons »",
+  "lvl": "B1"
+ },
+ {
+  "w": "hypallage",
+  "pos": "nom",
+  "fr": "adjectif rattaché à un autre mot que celui qu’il qualifie logiquement",
+  "ex": "« Ils allaient obscurs sous la nuit solitaire »",
+  "lvl": "C1"
+ },
+ {
+  "w": "zeugma",
+  "pos": "nom",
+  "fr": "deux compléments de nature différente rattachés à un même mot",
+  "ex": "« Vêtu de probité candide et de lin blanc »",
+  "lvl": "C1"
+ }
+]

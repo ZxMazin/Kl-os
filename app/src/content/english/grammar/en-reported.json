@@ -1,0 +1,196 @@
+{
+ "id": "en-reported",
+ "module": "structures",
+ "title": "Reported speech",
+ "summary": "Discours indirect : concordance des temps, questions, ordres.",
+ "rule": [
+  {
+   "p": "Quand le verbe introducteur est au passé (*said, told, asked*), on **recule** les temps d'un cran."
+  },
+  {
+   "table": {
+    "head": [
+     "Discours direct",
+     "Discours indirect"
+    ],
+    "rows": [
+     [
+      "present (I am tired)",
+      "past (he said he **was** tired)"
+     ],
+     [
+      "past / present perfect",
+      "past perfect (**had** done)"
+     ],
+     [
+      "will",
+      "would"
+     ],
+     [
+      "can / may",
+      "could / might"
+     ],
+     [
+      "now, today, tomorrow, here",
+      "then, that day, the next day, there"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**say** something / **tell** someone something : *She said that…* / *She told me that…* (pas ~~she said me~~)."
+  },
+  {
+   "h": "Questions et ordres"
+  },
+  {
+   "list": [
+    "Question : ordre **affirmatif**, sans do : *\"Where do you live?\"* → *He asked where I **lived**.*",
+    "Question fermée : **if/whether** : *He asked if I was ready.*",
+    "Ordre : **to** + base : *\"Sit down!\"* → *She told me **to sit** down.*"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enrs-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "\"I am tired.\" → She said that she ___ tired.",
+   "a": [
+    [
+     "was"
+    ]
+   ],
+   "why": "Recul : am → was."
+  },
+  {
+   "id": "enrs-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "\"I will help you.\" → He said he ___ help me.",
+   "a": [
+    [
+     "would"
+    ]
+   ],
+   "why": "will → would."
+  },
+  {
+   "id": "enrs-03",
+   "type": "error",
+   "level": "B1",
+   "q": "She said me that she was leaving.",
+   "a": [
+    "She told me that she was leaving."
+   ],
+   "why": "tell + personne ; say sans personne (ou say to me)."
+  },
+  {
+   "id": "enrs-04",
+   "type": "transform",
+   "level": "B2",
+   "q": "\"Where do you live?\" he asked me. (reported)",
+   "a": [
+    "He asked me where I lived."
+   ],
+   "why": "Question indirecte : ordre affirmatif, pas de do, recul du temps."
+  },
+  {
+   "id": "enrs-05",
+   "type": "transform",
+   "level": "B2",
+   "q": "\"Are you ready?\" she asked. (reported)",
+   "a": [
+    "She asked if I was ready.",
+    "She asked whether I was ready."
+   ],
+   "why": "Question fermée → if/whether."
+  },
+  {
+   "id": "enrs-06",
+   "type": "transform",
+   "level": "B2",
+   "q": "\"Don’t trust anyone,\" O’Brien told Winston. (reported)",
+   "a": [
+    "O’Brien told Winston not to trust anyone."
+   ],
+   "why": "Ordre négatif → not to + base."
+  },
+  {
+   "id": "enrs-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"I saw him yesterday.\" → She said she ___ ___ him the day before.",
+   "a": [
+    [
+     "had"
+    ],
+    [
+     "seen"
+    ]
+   ],
+   "why": "past → past perfect ; yesterday → the day before."
+  },
+  {
+   "id": "enrs-08",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"I can swim.\" → He said he ___ swim.",
+   "options": [
+    "can",
+    "could",
+    "could to"
+   ],
+   "a": 1,
+   "why": "can → could."
+  },
+  {
+   "id": "enrs-09",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "The",
+    "Giver",
+    "asked",
+    "Jonas",
+    "if",
+    "he",
+    "was",
+    "ready"
+   ],
+   "why": "Question fermée indirecte : asked + if + sujet + verbe."
+  },
+  {
+   "id": "enrs-10",
+   "type": "classify",
+   "level": "B2",
+   "q": "Transformation des repères temporels",
+   "cats": [
+    "now",
+    "today",
+    "tomorrow",
+    "here"
+   ],
+   "items": [
+    [
+     "then",
+     "now"
+    ],
+    [
+     "that day",
+     "today"
+    ],
+    [
+     "the next day",
+     "tomorrow"
+    ],
+    [
+     "there",
+     "here"
+    ]
+   ],
+   "why": "Les repères changent quand on rapporte plus tard ou ailleurs."
+  }
+ ]
+}

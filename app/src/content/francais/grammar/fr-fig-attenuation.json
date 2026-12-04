@@ -1,0 +1,170 @@
+{
+ "id": "fr-fig-attenuation",
+ "module": "figures",
+ "title": "Figures d’atténuation : litote, euphémisme, ironie, antiphrase",
+ "summary": "Dire moins pour suggérer plus, ou dire le contraire de ce qu’on pense.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Figure",
+     "Définition",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Litote",
+      "dire **moins pour suggérer plus**, souvent par la négation",
+      "« Va, je ne te hais point » (= je t'aime) — Le Cid"
+     ],
+     [
+      "Euphémisme",
+      "atténuer une réalité **déplaisante**",
+      "« Il nous a quittés » (= il est mort)"
+     ],
+     [
+      "Ironie",
+      "dire le contraire de ce qu'on pense pour critiquer ou se moquer",
+      "« Rien n'était si beau… que les deux armées » (Voltaire)"
+     ],
+     [
+      "Antiphrase",
+      "forme d'ironie : un mot pour son contraire",
+      "« C'est du joli ! »"
+     ],
+     [
+      "Prétérition",
+      "dire qu'on ne va pas dire… en le disant",
+      "« Je ne vous parlerai pas de sa lâcheté… »"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Litote ≠ euphémisme : la litote **renforce** (elle dit peu pour dire beaucoup), l'euphémisme **adoucit** (pour ne pas choquer)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frft-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Va, je ne te hais point » :",
+   "options": [
+    "litote",
+    "euphémisme",
+    "hyperbole"
+   ],
+   "a": 0,
+   "why": "Chimène suggère son amour en disant moins."
+  },
+  {
+   "id": "frft-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Il s’est éteint paisiblement » pour « il est mort » :",
+   "options": [
+    "litote",
+    "euphémisme",
+    "oxymore"
+   ],
+   "a": 1,
+   "why": "On adoucit une réalité pénible."
+  },
+  {
+   "id": "frft-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Ce n’est pas mauvais du tout » pour dire « c’est excellent » :",
+   "options": [
+    "litote",
+    "antiphrase",
+    "gradation"
+   ],
+   "a": 0,
+   "why": "Négation qui suggère davantage."
+  },
+  {
+   "id": "frft-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Devant une catastrophe : « Bravo, quelle réussite ! »",
+   "options": [
+    "antiphrase (ironie)",
+    "euphémisme",
+    "métonymie"
+   ],
+   "a": 0,
+   "why": "On dit le contraire de ce qu’on pense."
+  },
+  {
+   "id": "frft-05",
+   "type": "classify",
+   "level": "B2",
+   "q": "Classe chaque exemple.",
+   "cats": [
+    "litote",
+    "euphémisme",
+    "ironie",
+    "prétérition"
+   ],
+   "items": [
+    [
+     "Il n’est pas idiot.",
+     "litote"
+    ],
+    [
+     "les personnes à mobilité réduite",
+     "euphémisme"
+    ],
+    [
+     "Quel temps magnifique ! (sous la pluie)",
+     "ironie"
+    ],
+    [
+     "Inutile de rappeler qu’il a menti…",
+     "prétérition"
+    ]
+   ],
+   "why": "Atténuer, adoucir, inverser, prétendre taire."
+  },
+  {
+   "id": "frft-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Quel est l’effet de l’euphémisme dans le discours officiel ?",
+   "options": [
+    "rendre une réalité violente acceptable, voire invisible",
+    "rendre le texte comique",
+    "embellir le style sans enjeu"
+   ],
+   "a": 0,
+   "why": "Cf. « release » dans *The Giver* ou le vocabulaire administratif."
+  },
+  {
+   "id": "frft-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "Dire moins pour faire entendre plus, c’est une ___.",
+   "a": [
+    [
+     "litote"
+    ]
+   ],
+   "why": "Litote."
+  },
+  {
+   "id": "frft-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quelle figure domine dans la satire de Voltaire ?",
+   "options": [
+    "l’ironie",
+    "l’anaphore",
+    "l’allitération"
+   ],
+   "a": 0,
+   "why": "Voltaire critique en feignant d’approuver."
+  }
+ ]
+}

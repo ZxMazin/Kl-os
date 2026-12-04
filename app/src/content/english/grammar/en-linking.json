@@ -1,0 +1,323 @@
+{
+ "id": "en-linking",
+ "module": "words",
+ "title": "Linking words",
+ "summary": "Connecteurs pour argumenter : however, although, despite, therefore…",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Fonction",
+     "Connecteurs",
+     "Construction"
+    ],
+    "rows": [
+     [
+      "addition",
+      "moreover, furthermore, in addition, besides",
+      "+ phrase"
+     ],
+     [
+      "opposition",
+      "however, nevertheless, yet, on the other hand",
+      "+ phrase (however en tête, virgule)"
+     ],
+     [
+      "concession",
+      "although, even though, whereas",
+      "+ sujet + verbe"
+     ],
+     [
+      "concession",
+      "despite, in spite of",
+      "+ **nom** ou **V-ing**"
+     ],
+     [
+      "cause",
+      "because, since, as",
+      "+ phrase"
+     ],
+     [
+      "cause",
+      "because of, due to",
+      "+ **nom**"
+     ],
+     [
+      "conséquence",
+      "therefore, thus, as a result, consequently, so",
+      "+ phrase"
+     ],
+     [
+      "but",
+      "so that, in order to, so as to",
+      "so that + phrase ; in order to + base"
+     ],
+     [
+      "exemple",
+      "for instance, for example, such as",
+      "such as + nom"
+     ],
+     [
+      "conclusion",
+      "to sum up, all in all, in conclusion",
+      "+ phrase"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**despite + nom/V-ing** mais **although + phrase** : *Despite **the rain**… / Although **it was raining**…* Jamais ~~despite it was~~ ni ~~despite of~~."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enlw-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "___ it was raining, we went out.",
+   "a": [
+    [
+     "Although",
+     "Even though",
+     "Though"
+    ]
+   ],
+   "why": "although + sujet + verbe."
+  },
+  {
+   "id": "enlw-02",
+   "type": "gap",
+   "level": "B2",
+   "q": "___ the rain, we went out.",
+   "a": [
+    [
+     "Despite",
+     "In spite of"
+    ]
+   ],
+   "why": "despite + nom."
+  },
+  {
+   "id": "enlw-03",
+   "type": "error",
+   "level": "B2",
+   "q": "Despite of his fear, Winston writes in his diary.",
+   "a": [
+    "Despite his fear, Winston writes in his diary."
+   ],
+   "why": "despite (sans of) ou in spite of."
+  },
+  {
+   "id": "enlw-04",
+   "type": "error",
+   "level": "B2",
+   "q": "Despite he was tired, he continued.",
+   "a": [
+    "Although he was tired, he continued.",
+    "Despite being tired, he continued.",
+    "Even though he was tired, he continued."
+   ],
+   "why": "despite + nom/V-ing ; although + phrase."
+  },
+  {
+   "id": "enlw-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "The community is safe. ___, people have no freedom.",
+   "options": [
+    "However",
+    "Although",
+    "Despite"
+   ],
+   "a": 0,
+   "why": "Opposition entre deux phrases → However, + phrase."
+  },
+  {
+   "id": "enlw-06",
+   "type": "classify",
+   "level": "B2",
+   "q": "Quelle fonction ?",
+   "cats": [
+    "addition",
+    "opposition",
+    "cause",
+    "conséquence"
+   ],
+   "items": [
+    [
+     "moreover",
+     "addition"
+    ],
+    [
+     "nevertheless",
+     "opposition"
+    ],
+    [
+     "due to",
+     "cause"
+    ],
+    [
+     "therefore",
+     "conséquence"
+    ],
+    [
+     "furthermore",
+     "addition"
+    ],
+    [
+     "whereas",
+     "opposition"
+    ],
+    [
+     "since",
+     "cause"
+    ],
+    [
+     "as a result",
+     "conséquence"
+    ]
+   ],
+   "why": "Classer les connecteurs permet de structurer ses paragraphes."
+  },
+  {
+   "id": "enlw-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "He was late ___ of the traffic.",
+   "a": [
+    [
+     "because"
+    ]
+   ],
+   "why": "because of + nom."
+  },
+  {
+   "id": "enlw-08",
+   "type": "transform",
+   "level": "C1",
+   "q": "Winston hates Big Brother. He pretends to love him. (Although…)",
+   "a": [
+    "Although Winston hates Big Brother, he pretends to love him.",
+    "Although he hates Big Brother, Winston pretends to love him."
+   ],
+   "why": "Concession : Although + phrase, phrase principale."
+  },
+  {
+   "id": "enlw-09",
+   "type": "gap",
+   "level": "B2",
+   "q": "She studied hard ___ that she could pass the exam.",
+   "a": [
+    [
+     "so"
+    ]
+   ],
+   "why": "so that + phrase (but)."
+  },
+  {
+   "id": "enlw-10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Some citizens accept Sameness, ___ others start to question it.",
+   "options": [
+    "whereas",
+    "despite",
+    "because of"
+   ],
+   "a": 0,
+   "why": "whereas = tandis que (opposition entre deux faits)."
+  },
+  {
+   "id": "enlw-11",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "In",
+    "addition,",
+    "the",
+    "novel",
+    "criticises",
+    "totalitarian",
+    "regimes"
+   ],
+   "why": "Connecteur d’addition en tête de phrase (suivi d’une virgule à l’écrit)."
+  },
+  {
+   "id": "enlw-c1",
+   "type": "transform",
+   "level": "C1",
+   "q": "Jonas is afraid. Nevertheless, he leaves. (Despite…)",
+   "a": [
+    "Despite being afraid, Jonas leaves.",
+    "Despite his fear, Jonas leaves."
+   ],
+   "why": "Despite + V-ing ou nom."
+  },
+  {
+   "id": "enlw-c2",
+   "type": "mcq",
+   "level": "C1",
+   "q": "___ Winston rebels, he is ultimately defeated.",
+   "options": [
+    "Whereas",
+    "Even though",
+    "In spite of"
+   ],
+   "a": 1,
+   "why": "Concession + phrase : even though."
+  },
+  {
+   "id": "enlw-c3",
+   "type": "gap",
+   "level": "C1",
+   "q": "The Party rewrites history; ___, no one can prove it is lying.",
+   "a": [
+    [
+     "therefore",
+     "consequently",
+     "thus",
+     "as a result"
+    ]
+   ],
+   "why": "Conséquence logique."
+  },
+  {
+   "id": "enlw-c4",
+   "type": "classify",
+   "level": "C1",
+   "q": "Registre : neutre ou soutenu ?",
+   "cats": [
+    "neutre",
+    "soutenu"
+   ],
+   "items": [
+    [
+     "but",
+     "neutre"
+    ],
+    [
+     "nevertheless",
+     "soutenu"
+    ],
+    [
+     "so",
+     "neutre"
+    ],
+    [
+     "consequently",
+     "soutenu"
+    ],
+    [
+     "also",
+     "neutre"
+    ],
+    [
+     "furthermore",
+     "soutenu"
+    ]
+   ],
+   "why": "Dans un essay, préfère les connecteurs soutenus."
+  }
+ ]
+}

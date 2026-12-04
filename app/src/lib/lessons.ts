@@ -13,6 +13,7 @@ import { XP } from './xp';
 import { t } from './i18n';
 
 const rule = (t: string) => `#/grammaire/${t}`;
+import { levelName } from './subject';
 
 export function grammarItems(topic: string, level: Level, n = 10): SessionItem[] {
   const t = TOPIC_BY_ID.get(topic);
@@ -97,7 +98,7 @@ export async function completeLesson(lesson: Lesson, score: number, passOverride
   const levelUp = after.validated && after.validated !== before.validated ? after.validated : null;
   if (levelUp)
     await logNotif(
-      { id: `level-${levelUp}`, icon: 'trophy', title: t(`Niveau ${levelUp} validé !`, `Niveau ${levelUp} geschafft!`), body: t('Bravo ! La section suivante du parcours est ouverte.', 'Bravo! Der nächste Abschnitt des Lernpfads ist offen.'), href: '#/', ts: Date.now() },
+      { id: `level-${levelUp}`, icon: 'trophy', title: t(`${levelName(levelUp)} validé !`, `Niveau ${levelUp} geschafft!`), body: t('Bravo ! La section suivante du parcours est ouverte.', 'Bravo! Der nächste Abschnitt des Lernpfads ist offen.'), href: '#/', ts: Date.now() },
       true,
     );
   pushStats();
@@ -126,6 +127,7 @@ export const KIND_ICON: Record<string, string> = {
   book: 'book',
   bookquiz: 'help',
   checkpoint: 'trophy',
+  write: 'feather',
 };
 export const KIND_LABEL: Record<string, string> = {
   grammar: t('Grammaire', 'Grammatik'),
@@ -138,6 +140,7 @@ export const KIND_LABEL: Record<string, string> = {
   book: t('Lecture', 'Lektüre'),
   bookquiz: t('Quiz de lecture', 'Lektüre-Quiz'),
   checkpoint: t('Contrôle de niveau', 'Niveautest'),
+  write: t('Écriture', 'Schreiben'),
 };
 
 /** Enregistre le résultat du test de niveau et ouvre le parcours au bon endroit (ne retire jamais de progression). */

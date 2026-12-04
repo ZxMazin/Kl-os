@@ -1,0 +1,163 @@
+{
+ "id": "fr-fig-sons",
+ "module": "figures",
+ "title": "Figures de sonorité : allitération, assonance, harmonie imitative",
+ "summary": "Les sons au service du sens.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Figure",
+     "Définition",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Allitération",
+      "répétition d'un **son consonne**",
+      "« Pour qui sont ces serpents qui sifflent sur vos têtes ? » [s] (Racine, Andromaque)"
+     ],
+     [
+      "Assonance",
+      "répétition d'un **son voyelle**",
+      "« Je fais souvent ce rêve étrange et pénétrant » [ɛ] (Verlaine)"
+     ],
+     [
+      "Harmonie imitative",
+      "les sons imitent ce qui est décrit",
+      "les [s] imitent le sifflement des serpents"
+     ],
+     [
+      "Paronomase",
+      "rapprochement de mots aux sons proches",
+      "« Qui vole un œuf vole un bœuf »"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "On parle de **sons**, pas de lettres : « ss », « c » doux, « ç », « t » de « nation » peuvent faire [s]. Écris le son entre crochets : [s], [r], [ã]."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frfn-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Pour qui sont ces serpents qui sifflent sur vos têtes ? » :",
+   "options": [
+    "allitération en [s]",
+    "assonance en [i]",
+    "anaphore"
+   ],
+   "a": 0,
+   "why": "Répétition du son consonne [s]."
+  },
+  {
+   "id": "frfn-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "La répétition d’un son voyelle s’appelle…",
+   "options": [
+    "une allitération",
+    "une assonance",
+    "une paronomase"
+   ],
+   "a": 1,
+   "why": "Assonance = voyelle."
+  },
+  {
+   "id": "frfn-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel est l’effet de l’allitération en [s] dans le vers de Racine ?",
+   "options": [
+    "harmonie imitative : on entend le sifflement des serpents (les Furies)",
+    "effet comique",
+    "apaisement"
+   ],
+   "a": 0,
+   "why": "Les sons imitent ce qui est décrit : Oreste sombre dans la folie."
+  },
+  {
+   "id": "frfn-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "« Qui vole un œuf vole un bœuf » : rapprochement de sons proches = ___.",
+   "a": [
+    [
+     "paronomase"
+    ]
+   ],
+   "why": "Paronomase."
+  },
+  {
+   "id": "frfn-05",
+   "type": "classify",
+   "level": "B2",
+   "q": "Allitération ou assonance ?",
+   "cats": [
+    "allitération",
+    "assonance"
+   ],
+   "items": [
+    [
+     "Rapide, le rat rongeait la roche rugueuse",
+     "allitération"
+    ],
+    [
+     "Je fais souvent ce rêve étrange et pénétrant",
+     "assonance"
+    ],
+    [
+     "Le vent violent venait du val",
+     "allitération"
+    ],
+    [
+     "Les sanglots longs / Des violons (Verlaine) — sons [ɔ̃]",
+     "assonance"
+    ]
+   ],
+   "why": "Consonne → allitération ; voyelle → assonance (on peut trouver les deux)."
+  },
+  {
+   "id": "frfn-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Dans « Le navire glissant sur les gouffres amers », les sons [g] et [s]…",
+   "options": [
+    "peuvent suggérer le glissement du bateau et la profondeur menaçante",
+    "sont sans intérêt",
+    "créent un effet comique"
+   ],
+   "a": 0,
+   "why": "Toujours relier le son au sens, avec prudence (« peut suggérer »)."
+  },
+  {
+   "id": "frfn-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Dans un commentaire, comment présenter un son ?",
+   "options": [
+    "entre crochets : [s]",
+    "en majuscules : S",
+    "entre guillemets : « s »"
+   ],
+   "a": 0,
+   "why": "Notation phonétique entre crochets."
+  },
+  {
+   "id": "frfn-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "L’harmonie imitative, c’est…",
+   "options": [
+    "quand les sons imitent ce qui est décrit",
+    "une rime riche",
+    "une métaphore musicale"
+   ],
+   "a": 0,
+   "why": "Le son devient image."
+  }
+ ]
+}

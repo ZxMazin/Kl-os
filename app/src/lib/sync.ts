@@ -17,6 +17,8 @@ import {
 import { cefrProgress, type LessonMap } from './path';
 import { streak } from './stats';
 import { isoWeekId, totalXp, weekStart } from './xp';
+import { dbSuffix, onBeforeSubjectSwitch, SUBJECTS, type SubjectId } from './subject';
+import { subjectOverview } from './db';
 
 interface SyncState {
   serverAt: number;
@@ -34,9 +36,22 @@ export async function summary() {
     getKv<LessonMap>('lessons'),
   ]);
   const c = cefrProgress(lessons ?? {});
+  // XP du classement : les trois langues additionnées
+  let xpTotal = totalXp(answers, xp);
+  let xpWeek = totalXp(answers, xp, weekStart());
+  for (const s of Object.keys(SUBJECTS) as SubjectId[]) {
+    if (dbSuffix(s) === dbSuffix()) continue;
+    try {
+      const o = await subjectOverview(s);
+      xpTotal += totalXp(o.answers, o.xp);
+      xpWeek += totalXp(o.answers, o.xp, weekStart());
+    } catch {
+      /* base absente */
+    }
+  }
   return {
-    xpTotal: totalXp(answers, xp),
-    xpWeek: totalXp(answers, xp, weekStart()),
+    xpTotal,
+    xpWeek,
     weekId: isoWeekId(),
     cefr: c.level,
     cefrPct: c.pct,
@@ -60,9 +75,29 @@ export function onSyncStatus(l: (s: Status) => void) {
   return () => void statusListeners.delete(l);
 }
 
+// L'état de synchro est commun aux trois langues (la sauvegarde du serveur les contient toutes) :
+// il est gardé dans localStorage, par compte.
+const syncKey = () => `kleos-sync-u${getAuth()?.user.id ?? 0}`;
 async function getSync(): Promise<SyncState> {
+  try {
+    const raw = localStorage.getItem(syncKey());
+    if (raw) return JSON.parse(raw) as SyncState;
+  } catch {
+    /* */
+  }
   return (await getKv<SyncState>(SYNC_KEY)) ?? { serverAt: 0, dirty: false, lastPush: 0 };
 }
+async function saveSync(s: SyncState) {
+  try {
+    localStorage.setItem(syncKey(), JSON.stringify(s));
+  } catch {
+    await setKv(SYNC_KEY, s);
+  }
+}
+// avant de changer de langue : envoyer ce qui a été fait
+onBeforeSubjectSwitch(async () => {
+  if (getAuth()) await push();
+});
 
 /** Récupère la progression du serveur si elle est plus récente que la copie locale. */
 export async function pull(): Promise<'imported' | 'kept-local' | 'none'> {
@@ -74,7 +109,7 @@ export async function pull(): Promise<'imported' | 'kept-local' | 'none'> {
   importing = true;
   try {
     await importAll(r.data);
-    await setKv(SYNC_KEY, { serverAt: r.updatedAt, dirty: false, lastPush: s.lastPush });
+    await saveSync({ serverAt: r.updatedAt, dirty: false, lastPush: s.lastPush });
   } finally {
     setTimeout(() => (importing = false), 400);
   }
@@ -87,7 +122,7 @@ export async function push(): Promise<void> {
   try {
     const [data, stats] = await Promise.all([exportAll(), summary()]);
     const r = await api<{ updatedAt: number }>('progress', { method: 'PUT', body: { data, stats } });
-    await setKv(SYNC_KEY, { serverAt: r.updatedAt, dirty: false, lastPush: Date.now() });
+    await saveSync({ serverAt: r.updatedAt, dirty: false, lastPush: Date.now() });
     setStatus('idle');
   } catch (e: any) {
     setStatus(e?.status === 0 ? 'offline' : 'error');
@@ -107,7 +142,7 @@ export function startSync() {
     if (kind !== 'data' || importing || !getAuth()) return;
     if (currentDbName() !== dbNameFor(getAuth())) return;
     const s = await getSync();
-    if (!s.dirty) await setKv(SYNC_KEY, { ...s, dirty: true });
+    if (!s.dirty) await saveSync({ ...s, dirty: true });
     schedule();
   });
   window.addEventListener('online', () => getAuth() && push());
@@ -128,7 +163,7 @@ export async function afterLogin(copyGuestIfEmpty: () => Promise<boolean>) {
     const r = await pull();
     if (r === 'none' && !(await hasData())) {
       // compte vide sur le serveur et sur l'appareil : reprendre la progression invitée ?
-      switchDatabase('kleos');
+      switchDatabase('kleos' + dbSuffix());
       const guestHas = await hasData();
       const guestData = guestHas ? await exportAll() : null;
       switchDatabase(dbNameFor(a));

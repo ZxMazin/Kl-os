@@ -1,0 +1,58 @@
+[
+ {
+  "w": "absurde",
+  "pos": "nom",
+  "fr": "sentiment né de la confrontation entre le besoin de sens de l’homme et le silence du monde",
+  "ex": "Camus est le philosophe de l’absurde.",
+  "lvl": "B2"
+ },
+ {
+  "w": "indifférence",
+  "pos": "nom",
+  "fr": "absence d’intérêt, d’émotion",
+  "ex": "On reproche à Meursault son indifférence.",
+  "lvl": "B1"
+ },
+ {
+  "w": "procès",
+  "pos": "nom",
+  "fr": "jugement d’une affaire devant un tribunal",
+  "ex": "Le procès juge l’homme plus que le crime.",
+  "lvl": "B1"
+ },
+ {
+  "w": "réquisitoire",
+  "pos": "nom",
+  "fr": "discours du procureur qui accuse",
+  "ex": "Le réquisitoire fait de Meursault un monstre.",
+  "lvl": "C1"
+ },
+ {
+  "w": "aumônier",
+  "pos": "nom",
+  "fr": "prêtre attaché à une prison, une armée…",
+  "ex": "Meursault refuse les consolations de l’aumônier.",
+  "lvl": "C1"
+ },
+ {
+  "w": "détachement",
+  "pos": "nom",
+  "fr": "fait de rester à distance, sans engagement affectif",
+  "ex": "Le style traduit le détachement du narrateur.",
+  "lvl": "B2"
+ },
+ {
+  "w": "lucide",
+  "pos": "adj",
+  "fr": "qui voit clairement la réalité",
+  "ex": "À la fin, Meursault est lucide et heureux.",
+  "lvl": "B2"
+ },
+ {
+  "w": "écrasant",
+  "pos": "adj",
+  "fr": "qui accable par son poids, son intensité",
+  "ex": "Le soleil écrasant de la plage.",
+  "lvl": "B2"
+ }
+]

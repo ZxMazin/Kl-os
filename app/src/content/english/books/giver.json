@@ -1,0 +1,322 @@
+{
+ "id": "giver",
+ "title": "The Giver",
+ "author": "Lois Lowry",
+ "year": 1993,
+ "genre": "Roman dystopique (young adult)",
+ "epoch": "Fin du XXe siècle, États-Unis",
+ "deck": "giver",
+ "order": 1,
+ "icon": "sparkles",
+ "color": "#5b7f95",
+ "textLang": "en",
+ "intro": [
+  {
+   "p": "Jonas, 11 ans, vit dans une **communauté** parfaite en apparence : pas de guerre, pas de douleur, pas de faim. Tout est réglé par les **Elders** : le métier, le conjoint, les enfants, même le langage (« precise language »). Le prix de cette sécurité est l'**Uniformité (Sameness)** : plus de couleurs, plus de saisons, plus de souvenirs, plus de vrais sentiments."
+  },
+  {
+   "p": "À la **Cérémonie des Douze**, Jonas n'est pas affecté à un métier ordinaire : il est choisi comme **Receiver of Memory**. Le vieux **Giver** lui transmet les souvenirs de l'humanité — la neige, les couleurs, l'amour, mais aussi la guerre et la douleur. Jonas découvre la vérité sur la « release » et décide de fuir."
+  },
+  {
+   "list": [
+    "Prix Newbery 1994 ; premier tome du *Giver Quartet*.",
+    "Narration à la **3e personne**, focalisée sur Jonas (on découvre le monde avec lui).",
+    "Une **utopie qui se révèle dystopie**."
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Chapitres 1–8 : la communauté et la Cérémonie",
+   "blocks": [
+    {
+     "p": "Jonas est « apprehensive » avant la Cérémonie des Douze. On découvre la vie réglée : family units (deux enfants), dream-telling et feelings-sharing, excuses obligatoires, pilule contre les « Stirrings ». Son père, Nurturer, ramène Gabriel, un nouveau-né fragile. Lors de la Cérémonie, Jonas est sauté… puis choisi comme Receiver of Memory : honneur, solitude et douleur l'attendent."
+    }
+   ],
+   "keywords": [
+    "apprehensive",
+    "Ceremony",
+    "Assignment",
+    "selected"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Chapitres 9–16 : les souvenirs",
+   "blocks": [
+    {
+     "p": "Les règles de Jonas : il peut mentir, ne doit pas parler de sa formation. Le Giver lui transmet la luge et la neige, le soleil et le coup de soleil, puis la couleur rouge (la pomme, les cheveux de Fiona). Jonas reçoit aussi la faim, la guerre, la mort d'un éléphant, et un souvenir heureux : une famille fêtant Noël, l'**amour**. On apprend l'échec de **Rosemary**, la précédente candidate, qui a demandé à être « released »."
+    }
+   ],
+   "keywords": [
+    "memory",
+    "sled",
+    "colour",
+    "love",
+    "Rosemary"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Chapitres 17–20 : la vérité sur la release",
+   "blocks": [
+    {
+     "p": "Jonas regarde l'enregistrement de la release d'un jumeau par son père : une injection mortelle, puis le corps jeté dans une trappe. Jonas comprend que la release est un **meurtre**. Avec le Giver, il prépare un plan : s'enfuir pour que les souvenirs retournent à la communauté, qui devra enfin ressentir."
+    }
+   ],
+   "keywords": [
+    "release",
+    "twin",
+    "plan",
+    "escape"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Chapitres 21–23 : la fuite",
+   "blocks": [
+    {
+     "p": "Gabriel doit être relâché : Jonas part plus tôt que prévu avec le bébé, à vélo. Faim, froid, avions de recherche. Il transmet à Gabe des souvenirs de chaleur. Au sommet d'une colline enneigée, il trouve une luge, descend vers des **lumières** et une **musique**… La **fin ouverte** laisse le lecteur décider : sauvé ou mourant ?"
+    }
+   ],
+   "keywords": [
+    "Elsewhere",
+    "sled",
+    "music",
+    "open ending"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Jonas",
+   "desc": "Garçon sensible et intelligent, aux yeux clairs. Il voit « beyond » (la couleur) ; il devient Receiver et passe de l'obéissance à la révolte."
+  },
+  {
+   "name": "The Giver",
+   "desc": "Ancien Receiver, vieux et épuisé par le poids des souvenirs. Mentor de Jonas, il l'aide à fuir mais reste pour guider la communauté."
+  },
+  {
+   "name": "Gabriel (Gabe)",
+   "desc": "Nouveau-né que la famille garde la nuit ; il a lui aussi les yeux clairs. Sa release prochaine déclenche la fuite."
+  },
+  {
+   "name": "Father",
+   "desc": "Nurturer doux et attentionné… qui « release » un bébé sans comprendre ce qu'il fait."
+  },
+  {
+   "name": "Mother",
+   "desc": "Travaille au Department of Justice ; rationnelle, attachée au langage précis."
+  },
+  {
+   "name": "Lily",
+   "desc": "Petite sœur de Jonas, bavarde et spontanée."
+  },
+  {
+   "name": "Asher",
+   "desc": "Meilleur ami de Jonas, joyeux et étourdi ; Assistant Director of Recreation."
+  },
+  {
+   "name": "Fiona",
+   "desc": "Amie de Jonas, Caretaker of the Old ; ses cheveux sont la première chose rouge qu'il voit."
+  },
+  {
+   "name": "Rosemary",
+   "desc": "Fille du Giver, ancienne candidate Receiver ; incapable de supporter la douleur, elle a choisi la release."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Memory",
+   "desc": "Sans souvenirs, pas de sagesse ni de vrais choix. La mémoire est douloureuse mais rend humain."
+  },
+  {
+   "name": "Colour and seeing beyond",
+   "desc": "La couleur symbolise l'émotion et la différence ; voir « beyond », c'est voir la vérité."
+  },
+  {
+   "name": "Language and euphemism",
+   "desc": "« Release » cache la mort ; le « precise language » empêche de dire « love ». Le langage contrôle la pensée (comme le Newspeak de *1984*)."
+  },
+  {
+   "name": "Choice and freedom",
+   "desc": "La communauté a supprimé le choix pour éviter les erreurs ; Jonas revendique le droit de choisir, même mal."
+  },
+  {
+   "name": "Sameness",
+   "desc": "Égalité totale = absence de différence, de passion et d'individualité."
+  }
+ ],
+ "context": [
+  {
+   "p": "Lois Lowry (née en 1937) écrit le roman en 1993. Elle a raconté que l'idée lui est venue en voyant son père âgé perdre la mémoire : que serait une vie sans souvenirs ?"
+  },
+  {
+   "p": "Le roman appartient à la tradition de la **dystopie** (*Brave New World* de Huxley, *1984* d'Orwell) et ouvre la vague des dystopies pour adolescents."
+  }
+ ],
+ "bausteine": [
+  "The novel is set in a seemingly perfect community.",
+  "Lowry uses Jonas’s limited point of view to make the reader discover the truth with him.",
+  "The euphemism \"release\" hides the reality of death.",
+  "The colour red symbolises emotion and life.",
+  "The open ending invites the reader to decide whether Jonas survives."
+ ],
+ "quotes": [
+  {
+   "text": "The worst part of holding the memories is not the pain. It’s the loneliness of it.",
+   "ref": "The Giver, ch. 20",
+   "note": "Le savoir isole : thème de la solitude du Receiver."
+  },
+  {
+   "text": "Precision of language.",
+   "ref": "leitmotiv de la communauté",
+   "note": "La règle qui empêche de dire « love »."
+  }
+ ],
+ "verify": "Pour les citations, vérifie toujours la page dans ton exemplaire avant de les utiliser dans un devoir.",
+ "quiz": [
+  {
+   "id": "gv-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "What does Jonas become at the Ceremony of Twelve?",
+   "options": [
+    "a Nurturer",
+    "the Receiver of Memory",
+    "an Elder"
+   ],
+   "a": 1,
+   "why": "Il est choisi comme Receiver of Memory."
+  },
+  {
+   "id": "gv-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "What is the first memory the Giver transmits?",
+   "options": [
+    "a war",
+    "a sled ride in the snow",
+    "a birthday party"
+   ],
+   "a": 1,
+   "why": "La luge dans la neige."
+  },
+  {
+   "id": "gv-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "What does \"release\" really mean?",
+   "options": [
+    "retirement",
+    "death by lethal injection",
+    "a holiday Elsewhere"
+   ],
+   "a": 1,
+   "why": "C’est un euphémisme pour la mise à mort."
+  },
+  {
+   "id": "gv-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Why does Jonas leave earlier than planned?",
+   "options": [
+    "Gabriel is going to be released.",
+    "His father discovers the plan.",
+    "The Giver dies."
+   ],
+   "a": 0,
+   "why": "Gabe doit être relâché le lendemain."
+  },
+  {
+   "id": "gv-q5",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Who was Rosemary?",
+   "options": [
+    "Jonas’s mother",
+    "the Giver’s daughter and a former Receiver",
+    "Fiona’s sister"
+   ],
+   "a": 1,
+   "why": "Fille du Giver, elle a demandé la release."
+  },
+  {
+   "id": "gv-q6",
+   "type": "mcq",
+   "level": "B1",
+   "q": "What colour does Jonas see first?",
+   "options": [
+    "blue",
+    "red",
+    "green"
+   ],
+   "a": 1,
+   "why": "Le rouge : la pomme, les cheveux de Fiona."
+  },
+  {
+   "id": "gv-q7",
+   "type": "classify",
+   "level": "B2",
+   "q": "Personnage → rôle",
+   "cats": [
+    "Nurturer",
+    "Caretaker of the Old",
+    "Recreation",
+    "Justice"
+   ],
+   "items": [
+    [
+     "Father",
+     "Nurturer"
+    ],
+    [
+     "Fiona",
+     "Caretaker of the Old"
+    ],
+    [
+     "Asher",
+     "Recreation"
+    ],
+    [
+     "Mother",
+     "Justice"
+    ]
+   ],
+   "why": "Les Assignments des proches de Jonas."
+  },
+  {
+   "id": "gv-q8",
+   "type": "gap",
+   "level": "B2",
+   "q": "The ending is ___: we do not know if Jonas survives.",
+   "a": [
+    [
+     "open"
+    ]
+   ],
+   "why": "open ending = fin ouverte."
+  }
+ ],
+ "prompts": [
+  "Would you prefer a safe life without pain or a free life with pain? Why?",
+  "Is the Giver a hero? Is Jonas’s father a villain?",
+  "Which rules of the community exist, in a softer form, in our society?"
+ ],
+ "writing": [
+  "en-w-peel-giver",
+  "en-w-giver-missing",
+  "en-w-letter-jonas",
+  "en-w-pov-giver",
+  "en-w-roleplay-giver",
+  "en-w-essay-memory",
+  "en-w-dystopia-rules"
+ ],
+ "links": [
+  {
+   "book": "orwell",
+   "text": "Deux sociétés qui contrôlent la mémoire et le langage ; mais la communauté de Lowry contrôle par le **confort**, Oceania par la **peur**."
+  }
+ ]
+}

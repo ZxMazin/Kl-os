@@ -1,0 +1,163 @@
+[
+ {
+  "w": "narrator",
+  "pos": "nom",
+  "fr": "narrateur",
+  "ex": "The narrator of \"Born a Crime\" is Trevor himself.",
+  "lvl": "B1"
+ },
+ {
+  "w": "first-person narrative",
+  "pos": "nom",
+  "fr": "récit à la première personne",
+  "ex": "\"Born a Crime\" is a first-person narrative.",
+  "lvl": "B2"
+ },
+ {
+  "w": "point of view",
+  "pos": "nom",
+  "fr": "point de vue",
+  "ex": "The story is told from Jonas’s point of view.",
+  "lvl": "B1"
+ },
+ {
+  "w": "protagonist",
+  "pos": "nom",
+  "fr": "protagoniste, personnage principal",
+  "ex": "Winston Smith is the protagonist of \"1984\".",
+  "lvl": "B2"
+ },
+ {
+  "w": "setting",
+  "pos": "nom",
+  "fr": "cadre (lieu et époque)",
+  "ex": "The setting is London, in a totalitarian state called Oceania.",
+  "lvl": "B1"
+ },
+ {
+  "w": "plot",
+  "pos": "nom",
+  "fr": "intrigue",
+  "ex": "The plot follows Winston’s secret rebellion.",
+  "lvl": "B1"
+ },
+ {
+  "w": "foreshadowing",
+  "pos": "nom",
+  "fr": "préfiguration, annonce",
+  "ex": "The apple that changes foreshadows Jonas’s gift.",
+  "lvl": "C1"
+ },
+ {
+  "w": "irony",
+  "pos": "nom",
+  "fr": "ironie",
+  "ex": "The irony is that the Ministry of Love tortures people.",
+  "lvl": "B2"
+ },
+ {
+  "w": "characterisation",
+  "pos": "nom",
+  "fr": "caractérisation (façon de construire un personnage)",
+  "ex": "Doyle’s characterisation of Holmes stresses his logic.",
+  "lvl": "C1"
+ },
+ {
+  "w": "dystopia",
+  "pos": "nom",
+  "fr": "dystopie, contre-utopie",
+  "ex": "\"The Giver\" is a dystopia disguised as a utopia.",
+  "lvl": "B2"
+ },
+ {
+  "w": "utopia",
+  "pos": "nom",
+  "fr": "utopie",
+  "ex": "At first, the community looks like a utopia.",
+  "lvl": "B2"
+ },
+ {
+  "w": "theme",
+  "pos": "nom",
+  "fr": "thème",
+  "ex": "Memory is a central theme of the novel.",
+  "lvl": "B1"
+ },
+ {
+  "w": "symbol",
+  "pos": "nom",
+  "fr": "symbole",
+  "ex": "The sled is a symbol of memory and hope.",
+  "lvl": "B2"
+ },
+ {
+  "w": "tone",
+  "pos": "nom",
+  "fr": "ton",
+  "ex": "The tone of \"Born a Crime\" is often humorous.",
+  "lvl": "B2"
+ },
+ {
+  "w": "climax",
+  "pos": "nom",
+  "fr": "point culminant",
+  "ex": "The climax is Winston’s betrayal in Room 101.",
+  "lvl": "B2"
+ },
+ {
+  "w": "flashback",
+  "pos": "nom",
+  "fr": "retour en arrière",
+  "ex": "Trevor uses flashbacks to tell his childhood.",
+  "lvl": "B2"
+ },
+ {
+  "w": "stream of consciousness",
+  "pos": "nom",
+  "fr": "flux de conscience",
+  "ex": "Some passages read like a stream of consciousness.",
+  "lvl": "C1"
+ },
+ {
+  "w": "open ending",
+  "pos": "nom",
+  "fr": "fin ouverte",
+  "ex": "\"The Giver\" has an open ending.",
+  "lvl": "B2"
+ },
+ {
+  "w": "anecdote",
+  "pos": "nom",
+  "fr": "anecdote",
+  "ex": "Each chapter starts with a funny anecdote.",
+  "lvl": "B1"
+ },
+ {
+  "w": "memoir",
+  "pos": "nom",
+  "fr": "mémoires, récit autobiographique",
+  "ex": "\"Born a Crime\" is a memoir.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to convey",
+  "pos": "verbe",
+  "fr": "transmettre, exprimer",
+  "ex": "The short sentences convey Winston’s fear.",
+  "lvl": "C1"
+ },
+ {
+  "w": "to portray",
+  "pos": "verbe",
+  "fr": "dépeindre, représenter",
+  "ex": "Orwell portrays a world without privacy.",
+  "lvl": "B2"
+ },
+ {
+  "w": "to highlight",
+  "pos": "verbe",
+  "fr": "souligner, mettre en évidence",
+  "ex": "This scene highlights Jonas’s loneliness.",
+  "lvl": "B2"
+ }
+]

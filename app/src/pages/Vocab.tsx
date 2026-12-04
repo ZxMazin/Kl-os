@@ -10,6 +10,11 @@ import { Session, type SessionItem } from '../components/Session';
 import { rate, topicScores } from '../lib/stats';
 import { NotFound } from './Grammar';
 import { t } from '../lib/i18n';
+import { subject as subjectConf } from '../lib/subject';
+const SUBJ_V = subjectConf();
+const IS_DE = SUBJ_V.id === 'de';
+const WORD_LABEL = SUBJ_V.id === 'en' ? 'Mot anglais' : 'Mot ou expression';
+const WORD_PH = SUBJ_V.id === 'en' ? 'foreshadowing' : 'hypallage';
 import { Icon } from '../components/Icon';
 
 /** Filtre : « tout », un deck, ou « liste:Nom » (mots personnels). */
@@ -254,7 +259,7 @@ export function VocabReview({ filter, store }: { filter?: string; store: Store }
       <a className="back" href="#/vocabulaire">{t('← Vocabulaire', '← Wortschatz')}</a>
       <div className="page-head">
         <h1>{t('Cartes', 'Karten')} · {filterTitle(filter)}</h1>
-        <p>{dir === 'fr-de' ? t('Trouve le mot allemand avec son article et son pluriel.', 'Finde das deutsche Wort mit Artikel und Plural.') : t('Trouve le sens en français.', 'Finde die Bedeutung auf Französisch.')}</p>
+        <p>{dir === 'fr-de' ? (IS_DE ? t('Trouve le mot allemand avec son article et son pluriel.', 'Finde das deutsche Wort mit Artikel und Plural.') : SUBJ_V.id === 'fr' ? 'Trouve le mot à partir de sa définition.' : 'Trouve le mot anglais.') : (SUBJ_V.id === 'fr' ? 'Retrouve la définition.' : t('Trouve le sens en français.', 'Finde die Bedeutung auf Französisch.'))}</p>
       </div>
       {!c ? (
         <div className="card empty">
@@ -447,7 +452,7 @@ export function MyWords({ store }: { store: Store }) {
               <option value="expr">{t('expression', 'Ausdruck')}</option>
             </select>
           </label>
-          {f.pos === 'nom' && (
+          {f.pos === 'nom' && IS_DE && (
             <label className="field">{t('Article', 'Artikel')}
               <select value={f.article} onChange={set('article')}>
                 <option value="">—</option>
@@ -457,15 +462,15 @@ export function MyWords({ store }: { store: Store }) {
               </select>
             </label>
           )}
-          <label className="field">{t('Mot allemand', 'Deutsches Wort')} *
-            <input type="text" value={f.de} onChange={set('de')} placeholder={f.pos === 'nom' ? 'Anagnorisis' : 'vermählen'} required autoCapitalize="off" />
+          <label className="field">{IS_DE ? t('Mot allemand', 'Deutsches Wort') : WORD_LABEL} *
+            <input type="text" value={f.de} onChange={set('de')} placeholder={IS_DE ? (f.pos === 'nom' ? 'Anagnorisis' : 'vermählen') : WORD_PH} required autoCapitalize="off" />
           </label>
-          {f.pos === 'nom' && (
+          {f.pos === 'nom' && IS_DE && (
             <label className="field">{t('Pluriel', 'Plural')} <span className="hint">{t('« — » si aucun', '„—“ wenn keiner')}</span>
               <input type="text" value={f.plural} onChange={set('plural')} placeholder="Wörter" />
             </label>
           )}
-          <label className="field">{t('Traduction (français)', 'Übersetzung (Französisch)')} *
+          <label className="field">{SUBJ_V.id === 'fr' ? 'Définition' : t('Traduction (français)', 'Übersetzung (Französisch)')} *
             <input type="text" value={f.fr} onChange={set('fr')} required />
           </label>
           <label className="field">{t('Liste', 'Liste')}
@@ -473,7 +478,7 @@ export function MyWords({ store }: { store: Store }) {
             <datalist id="lists">{lists.map((l) => <option key={l} value={l} />)}</datalist>
           </label>
         </div>
-        {f.pos === 'verbe' && (
+        {f.pos === 'verbe' && IS_DE && (
           <div className="form-grid" style={{ marginTop: 12 }}>
             <label className="field">{t('er (présent)', 'er (Präsens)')}<input type="text" value={f.prs3} onChange={set('prs3')} placeholder="trifft" /></label>
             <label className="field">Präteritum<input type="text" value={f.prt} onChange={set('prt')} placeholder="traf" /></label>

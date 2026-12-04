@@ -1,0 +1,235 @@
+{
+ "id": "fr-subjonctif",
+ "module": "langue",
+ "title": "Indicatif ou subjonctif ?",
+ "summary": "Le mode après les verbes, les conjonctions et dans les relatives.",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Subjonctif après…",
+     "Exemples"
+    ],
+    "rows": [
+     [
+      "volonté, souhait, ordre",
+      "je veux que tu **viennes**"
+     ],
+     [
+      "sentiment",
+      "je regrette qu'il **soit** parti"
+     ],
+     [
+      "doute, possibilité",
+      "il est possible qu'elle **ait** raison ; je doute qu'il **sache**"
+     ],
+     [
+      "nécessité",
+      "il faut que nous **fassions**"
+     ],
+     [
+      "conjonctions de but, concession, condition, temps (avant)",
+      "pour que, afin que, bien que, quoique, à condition que, avant que, sans que, jusqu'à ce que"
+     ]
+    ]
+   }
+  },
+  {
+   "table": {
+    "head": [
+     "Indicatif après…",
+     "Exemples"
+    ],
+    "rows": [
+     [
+      "certitude, déclaration, perception",
+      "je sais/pense/crois qu'il **viendra**"
+     ],
+     [
+      "après que (!)",
+      "après qu'il **est** parti"
+     ],
+     [
+      "parce que, puisque, pendant que, alors que, si (condition)",
+      "parce qu'il **pleut**"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**Penser / croire** : indicatif à la forme affirmative, souvent subjonctif à la négative ou interrogative : *Je ne pense pas qu'il **vienne**.*"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frsj-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Il faut que tu ___ (faire) attention.",
+   "a": [
+    [
+     "fasses"
+    ]
+   ],
+   "why": "Il faut que + subjonctif."
+  },
+  {
+   "id": "frsj-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Je veux qu’elle ___ (venir).",
+   "a": [
+    [
+     "vienne"
+    ]
+   ],
+   "why": "Volonté → subjonctif."
+  },
+  {
+   "id": "frsj-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Je sais qu’il ___ (être) là.",
+   "a": [
+    [
+     "est"
+    ]
+   ],
+   "why": "Certitude → indicatif."
+  },
+  {
+   "id": "frsj-04",
+   "type": "gap",
+   "level": "B2",
+   "q": "Bien qu’il ___ (pleuvoir), nous sortons.",
+   "a": [
+    [
+     "pleuve"
+    ]
+   ],
+   "why": "Bien que + subjonctif."
+  },
+  {
+   "id": "frsj-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "Après qu’il ___ (partir), nous avons dîné.",
+   "a": [
+    [
+     "est parti"
+    ]
+   ],
+   "why": "Après que + indicatif."
+  },
+  {
+   "id": "frsj-06",
+   "type": "gap",
+   "level": "B2",
+   "q": "Je ne pense pas qu’il ___ (avoir) raison.",
+   "a": [
+    [
+     "ait"
+    ]
+   ],
+   "why": "Pensée à la forme négative → subjonctif."
+  },
+  {
+   "id": "frsj-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Avant que tu ___, appelle-moi.",
+   "options": [
+    "pars",
+    "partes",
+    "partiras"
+   ],
+   "a": 1,
+   "why": "Avant que + subjonctif."
+  },
+  {
+   "id": "frsj-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Je cherche un livre qui ___ ce sujet. (on n’est pas sûr qu’il existe)",
+   "options": [
+    "traite",
+    "traitera",
+    "a traité"
+   ],
+   "a": 0,
+   "why": "Relative exprimant un objectif incertain : subjonctif."
+  },
+  {
+   "id": "frsj-09",
+   "type": "error",
+   "level": "B2",
+   "q": "Je crois qu’il vienne demain.",
+   "a": [
+    "Je crois qu’il viendra demain."
+   ],
+   "why": "Croire (affirmatif) → indicatif.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frsj-10",
+   "type": "classify",
+   "level": "B1",
+   "q": "Indicatif ou subjonctif ?",
+   "cats": [
+    "indicatif",
+    "subjonctif"
+   ],
+   "items": [
+    [
+     "pour que",
+     "subjonctif"
+    ],
+    [
+     "parce que",
+     "indicatif"
+    ],
+    [
+     "à condition que",
+     "subjonctif"
+    ],
+    [
+     "pendant que",
+     "indicatif"
+    ],
+    [
+     "sans que",
+     "subjonctif"
+    ],
+    [
+     "après que",
+     "indicatif"
+    ]
+   ],
+   "why": "But, condition, manière (sans que) → subjonctif ; cause, temps simultané, après que → indicatif."
+  },
+  {
+   "id": "frsj-11",
+   "type": "gap",
+   "level": "C1",
+   "q": "Quoi qu’il ___ (dire), je ne le crois pas.",
+   "a": [
+    [
+     "dise"
+    ]
+   ],
+   "why": "Quoi que + subjonctif (concession)."
+  },
+  {
+   "id": "frsj-12",
+   "type": "error",
+   "level": "C1",
+   "q": "Après qu’il soit arrivé, la réunion a commencé.",
+   "a": [
+    "Après qu’il est arrivé, la réunion a commencé."
+   ],
+   "why": "« Après que » se construit avec l’indicatif (le fait est réel).",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "id": "fr-narration",
+ "module": "analyse",
+ "title": "Narration : narrateur, focalisation, discours rapporté",
+ "summary": "Qui raconte ? Qui voit ? Comment les paroles sont-elles rapportées ?",
+ "rule": [
+  {
+   "h": "Le narrateur"
+  },
+  {
+   "list": [
+    "**Interne au récit** (personnage, souvent 1re personne) : *L'Étranger*, *Ourika* (récit dans le récit).",
+    "**Externe** (3e personne) : le narrateur ne participe pas à l'histoire.",
+    "Ne confonds pas **narrateur** et **auteur** : Meursault n'est pas Camus."
+   ]
+  },
+  {
+   "h": "La focalisation (le point de vue)"
+  },
+  {
+   "table": {
+    "head": [
+     "Focalisation",
+     "Le lecteur sait…",
+     "Indices"
+    ],
+    "rows": [
+     [
+      "Zéro (omnisciente)",
+      "tout : pensées de tous, passé, avenir",
+      "« il ignorait que… », plusieurs intériorités"
+     ],
+     [
+      "Interne",
+      "ce que voit et pense **un** personnage",
+      "verbes de perception, pensées d'un seul"
+     ],
+     [
+      "Externe",
+      "seulement ce qu'une caméra verrait",
+      "pas de pensées, description du dehors"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Les paroles rapportées"
+  },
+  {
+   "list": [
+    "**Discours direct** : guillemets, tirets, verbe de parole. *Il dit : « Je viendrai. »*",
+    "**Indirect** : subordonnée, changement de personnes et de temps. *Il dit qu'il viendrait.*",
+    "**Indirect libre** : sans verbe introducteur ni guillemets, avec les temps du récit. *Il viendrait, c'était sûr.*"
+   ]
+  },
+  {
+   "tip": "*Réparer les vivants* mêle constamment narration et discours indirect libre : les pensées des personnages se fondent dans la phrase du narrateur."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frnr-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Aujourd’hui, maman est morte. » (L’Étranger) : le narrateur est…",
+   "options": [
+    "un personnage qui raconte à la 1re personne",
+    "un narrateur externe omniscient",
+    "l’auteur lui-même"
+   ],
+   "a": 0,
+   "why": "Meursault raconte ; ne pas le confondre avec Camus."
+  },
+  {
+   "id": "frnr-02",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Le narrateur révèle les pensées de plusieurs personnages et annonce l’avenir : focalisation…",
+   "options": [
+    "zéro",
+    "interne",
+    "externe"
+   ],
+   "a": 0,
+   "why": "Omniscience."
+  },
+  {
+   "id": "frnr-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "On ne voit que les gestes d’un homme, sans jamais connaître ses pensées : focalisation…",
+   "options": [
+    "externe",
+    "interne",
+    "zéro"
+   ],
+   "a": 0,
+   "why": "Regard « caméra »."
+  },
+  {
+   "id": "frnr-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Quel type de discours ?",
+   "cats": [
+    "direct",
+    "indirect",
+    "indirect libre"
+   ],
+   "items": [
+    [
+     "Elle s’écria : « Je pars ! »",
+     "direct"
+    ],
+    [
+     "Elle annonça qu’elle partait.",
+     "indirect"
+    ],
+    [
+     "Elle partirait, rien ne la retiendrait.",
+     "indirect libre"
+    ]
+   ],
+   "why": "Guillemets / subordonnée / ni l’un ni l’autre."
+  },
+  {
+   "id": "frnr-05",
+   "type": "transform",
+   "level": "B2",
+   "q": "Il dit : « Je suis fatigué. »",
+   "a": [
+    "Il dit qu’il était fatigué."
+   ],
+   "why": "Discours indirect : que + changement de personne ; au passé, le présent devient imparfait.",
+   "task": "Mets au discours indirect (verbe introducteur au passé)."
+  },
+  {
+   "id": "frnr-06",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Narrateur et auteur sont…",
+   "options": [
+    "toujours la même personne",
+    "deux instances distinctes",
+    "synonymes"
+   ],
+   "a": 1,
+   "why": "L’auteur écrit, le narrateur raconte."
+  },
+  {
+   "id": "frnr-07",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Quel effet produit le discours indirect libre ?",
+   "options": [
+    "Il fond la voix du personnage dans celle du narrateur et crée une proximité ambiguë.",
+    "Il sépare nettement les voix.",
+    "Il supprime la subjectivité."
+   ],
+   "a": 0,
+   "why": "Brouillage des voix, intériorité."
+  },
+  {
+   "id": "frnr-08",
+   "type": "gap",
+   "level": "B1",
+   "q": "Quand on suit les pensées d’un seul personnage, la focalisation est ___.",
+   "a": [
+    [
+     "interne"
+    ]
+   ],
+   "why": "Focalisation interne."
+  },
+  {
+   "id": "frnr-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Dans Ourika, l’héroïne raconte sa vie à un médecin qui rapporte ensuite son récit. On parle de…",
+   "options": [
+    "récit enchâssé (récit cadre)",
+    "focalisation externe",
+    "discours indirect"
+   ],
+   "a": 0,
+   "why": "Un récit dans le récit."
+  },
+  {
+   "id": "frnr-10",
+   "type": "error",
+   "level": "B2",
+   "q": "Il demanda : « Viendras-tu ? » → Il demanda est-ce que je viendrai.",
+   "a": [
+    "Il demanda si je viendrais."
+   ],
+   "why": "Question indirecte : si + pas d’inversion ; concordance (futur → conditionnel).",
+   "task": "Corrige le passage au discours indirect."
+  }
+ ]
+}

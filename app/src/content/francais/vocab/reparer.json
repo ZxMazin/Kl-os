@@ -1,0 +1,65 @@
+[
+ {
+  "w": "greffe",
+  "pos": "nom",
+  "fr": "opération qui consiste à remplacer un organe malade par un organe sain",
+  "ex": "La greffe du cœur de Simon.",
+  "lvl": "B1"
+ },
+ {
+  "w": "mort cérébrale",
+  "pos": "nom",
+  "fr": "arrêt définitif de toute activité du cerveau, alors que le cœur peut encore battre",
+  "ex": "Les médecins annoncent la mort cérébrale.",
+  "lvl": "B2"
+ },
+ {
+  "w": "prélèvement",
+  "pos": "nom",
+  "fr": "fait de retirer un organe pour le greffer",
+  "ex": "Les parents doivent consentir au prélèvement.",
+  "lvl": "B2"
+ },
+ {
+  "w": "don d’organes",
+  "pos": "nom",
+  "fr": "fait de donner ses organes pour sauver d’autres vies",
+  "ex": "Le roman parle du don d’organes.",
+  "lvl": "B1"
+ },
+ {
+  "w": "deuil",
+  "pos": "nom",
+  "fr": "douleur après la mort d’un proche ; période qui suit",
+  "ex": "Marianne et Sean entrent dans le deuil.",
+  "lvl": "B1"
+ },
+ {
+  "w": "réanimation",
+  "pos": "nom",
+  "fr": "service hospitalier qui maintient en vie les patients en danger",
+  "ex": "Simon est en réanimation au Havre.",
+  "lvl": "B2"
+ },
+ {
+  "w": "receveur",
+  "pos": "nom",
+  "fr": "personne qui reçoit un organe",
+  "ex": "Claire est la receveuse du cœur.",
+  "lvl": "B2"
+ },
+ {
+  "w": "consentement",
+  "pos": "nom",
+  "fr": "accord donné librement",
+  "ex": "Le consentement est au centre du roman.",
+  "lvl": "B2"
+ },
+ {
+  "w": "choral",
+  "pos": "adj",
+  "fr": "(roman choral) raconté à travers de nombreux personnages",
+  "ex": "Un roman choral aux nombreuses voix.",
+  "lvl": "C1"
+ }
+]

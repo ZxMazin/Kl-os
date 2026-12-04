@@ -1,0 +1,253 @@
+{
+ "id": "en-fauxamis",
+ "module": "words",
+ "title": "Faux amis français-anglais",
+ "summary": "actually ≠ actuellement, eventually ≠ éventuellement…",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Anglais",
+     "Veut dire",
+     "≠ français",
+     "Pour dire ça"
+    ],
+    "rows": [
+     [
+      "actually",
+      "en fait",
+      "actuellement",
+      "currently, nowadays"
+     ],
+     [
+      "eventually",
+      "finalement",
+      "éventuellement",
+      "possibly"
+     ],
+     [
+      "sensible",
+      "raisonnable",
+      "sensible",
+      "sensitive"
+     ],
+     [
+      "library",
+      "bibliothèque",
+      "librairie",
+      "bookshop"
+     ],
+     [
+      "to attend",
+      "assister à",
+      "attendre",
+      "to wait"
+     ],
+     [
+      "to realise",
+      "se rendre compte",
+      "réaliser (un projet)",
+      "to achieve, to carry out"
+     ],
+     [
+      "actual",
+      "réel, véritable",
+      "actuel",
+      "current"
+     ],
+     [
+      "a novel",
+      "un roman",
+      "une nouvelle",
+      "a short story"
+     ],
+     [
+      "to pretend",
+      "faire semblant",
+      "prétendre",
+      "to claim"
+     ],
+     [
+      "a journey",
+      "un voyage",
+      "une journée",
+      "a day"
+     ],
+     [
+      "control",
+      "maîtriser / contrôler",
+      "un contrôle (test)",
+      "a test"
+     ],
+     [
+      "a lecture",
+      "un cours magistral",
+      "une lecture",
+      "reading"
+     ],
+     [
+      "deception",
+      "tromperie",
+      "déception",
+      "disappointment"
+     ],
+     [
+      "to resume",
+      "reprendre",
+      "résumer",
+      "to sum up, to summarise"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "En analyse : « l'auteur prétend » = *the author **claims*** ; « un roman » = *a **novel*** ; « le lecteur se rend compte » = *the reader **realises***."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enfa-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Actuellement, je lis un roman.\"",
+   "options": [
+    "Actually, I am reading a novel.",
+    "Currently, I am reading a novel.",
+    "Actually, I am reading a new."
+   ],
+   "a": 1,
+   "why": "actually = en fait ; actuellement = currently."
+  },
+  {
+   "id": "enfa-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Il est très sensible.\"",
+   "options": [
+    "He is very sensible.",
+    "He is very sensitive.",
+    "He is very sensibly."
+   ],
+   "a": 1,
+   "why": "sensible = raisonnable ; sensible (fr) = sensitive."
+  },
+  {
+   "id": "enfa-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Le Parti prétend que le passé peut être modifié.\"",
+   "options": [
+    "The Party pretends that the past can be changed.",
+    "The Party claims that the past can be changed.",
+    "The Party resumes that the past can be changed."
+   ],
+   "a": 1,
+   "why": "pretend = faire semblant ; prétendre (affirmer) = claim."
+  },
+  {
+   "id": "enfa-04",
+   "type": "gap",
+   "level": "B1",
+   "q": "I borrowed this book from the school ___. (bibliothèque)",
+   "a": [
+    [
+     "library"
+    ]
+   ],
+   "why": "library = bibliothèque."
+  },
+  {
+   "id": "enfa-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Finalement, Jonas s’enfuit.\"",
+   "options": [
+    "Eventually, Jonas runs away.",
+    "Possibly, Jonas runs away.",
+    "Actually, Jonas runs away."
+   ],
+   "a": 0,
+   "why": "eventually = finalement."
+  },
+  {
+   "id": "enfa-06",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"1984\" is a dystopian ___. (roman)",
+   "a": [
+    [
+     "novel"
+    ]
+   ],
+   "why": "novel = roman ; nouvelle = short story."
+  },
+  {
+   "id": "enfa-07",
+   "type": "error",
+   "level": "B2",
+   "q": "I was very deceived by the ending.",
+   "a": [
+    "I was very disappointed by the ending.",
+    "I was very disappointed with the ending."
+   ],
+   "why": "déçu = disappointed ; deceived = trompé."
+  },
+  {
+   "id": "enfa-08",
+   "type": "classify",
+   "level": "B2",
+   "q": "Vrai sens anglais",
+   "cats": [
+    "en fait",
+    "finalement",
+    "faire semblant",
+    "assister à"
+   ],
+   "items": [
+    [
+     "actually",
+     "en fait"
+    ],
+    [
+     "eventually",
+     "finalement"
+    ],
+    [
+     "to pretend",
+     "faire semblant"
+    ],
+    [
+     "to attend",
+     "assister à"
+    ]
+   ],
+   "why": "Les faux amis les plus fréquents aux examens."
+  },
+  {
+   "id": "enfa-09",
+   "type": "gap",
+   "level": "B2",
+   "q": "Trevor ___ that he will never be fully accepted. (se rend compte)",
+   "a": [
+    [
+     "realises",
+     "realizes"
+    ]
+   ],
+   "why": "realise = se rendre compte."
+  },
+  {
+   "id": "enfa-10",
+   "type": "error",
+   "level": "B2",
+   "q": "Can you resume the story in five sentences?",
+   "a": [
+    "Can you summarise the story in five sentences?",
+    "Can you summarize the story in five sentences?",
+    "Can you sum up the story in five sentences?"
+   ],
+   "why": "résumer = summarise / sum up ; resume = reprendre."
+  }
+ ]
+}

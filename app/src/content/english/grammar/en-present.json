@@ -1,0 +1,239 @@
+{
+ "id": "en-present",
+ "module": "tenses",
+ "title": "Present simple vs present continuous",
+ "summary": "Habitudes et vérités générales vs action en cours ; verbes d’état.",
+ "rule": [
+  {
+   "p": "Le **present simple** exprime une habitude, une vérité générale, un état. Le **present continuous** (be + V-ing) exprime une action **en cours** ou temporaire."
+  },
+  {
+   "table": {
+    "head": [
+     "",
+     "Present simple",
+     "Present continuous"
+    ],
+    "rows": [
+     [
+      "Forme",
+      "I work / she work**s**",
+      "I am working / she is working"
+     ],
+     [
+      "Négation",
+      "she **doesn't** work",
+      "she **isn't** working"
+     ],
+     [
+      "Emploi",
+      "habitude, vérité, état",
+      "action en cours, temporaire, projet fixé"
+     ],
+     [
+      "Marqueurs",
+      "always, usually, every day, never",
+      "now, at the moment, currently, this week"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**3e personne du singulier : -s !** he think**s**, she watch**es**, it go**es**. C'est l'erreur la plus fréquente des francophones."
+  },
+  {
+   "h": "Verbes d'état (pas de forme en -ing)"
+  },
+  {
+   "p": "know, believe, understand, want, like, love, hate, need, belong, seem, mean, own… → *I know* (pas ~~I am knowing~~)."
+  },
+  {
+   "ex": [
+    "Jonas **lives** in a community where everything is controlled. — Jonas vit dans une communauté où tout est contrôlé.",
+    "Look! Winston **is writing** in his diary. — Regarde ! Winston est en train d'écrire dans son journal.",
+    "Holmes **doesn't believe** in coincidences. — Holmes ne croit pas aux coïncidences."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enp-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Winston ___ (work) at the Ministry of Truth.",
+   "a": [
+    [
+     "works"
+    ]
+   ],
+   "why": "Vérité générale / situation stable → present simple, 3e pers. : works."
+  },
+  {
+   "id": "enp-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Be quiet! The Giver ___ (transmit) a memory.",
+   "a": [
+    [
+     "is transmitting",
+     "'s transmitting"
+    ]
+   ],
+   "why": "« Be quiet! » → action en cours : is transmitting."
+  },
+  {
+   "id": "enp-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "She ___ (not / understand) the question.",
+   "a": [
+    [
+     "doesn't understand",
+     "does not understand"
+    ]
+   ],
+   "why": "understand = verbe d’état → pas de -ing. Négation : doesn’t + base verbale."
+  },
+  {
+   "id": "enp-04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Which sentence is correct?",
+   "options": [
+    "I am knowing the answer.",
+    "I know the answer.",
+    "I knowing the answer."
+   ],
+   "a": 1,
+   "why": "know est un verbe d’état : present simple."
+  },
+  {
+   "id": "enp-05",
+   "type": "error",
+   "level": "B1",
+   "q": "Holmes play the violin when he is bored.",
+   "a": [
+    "Holmes plays the violin when he is bored."
+   ],
+   "why": "Habitude, 3e personne du singulier → plays."
+  },
+  {
+   "id": "enp-06",
+   "type": "gap",
+   "level": "B1",
+   "q": "___ you usually ___ (read) before going to bed?",
+   "a": [
+    [
+     "Do"
+    ],
+    [
+     "read"
+    ]
+   ],
+   "why": "Question au present simple : Do + sujet + base verbale."
+  },
+  {
+   "id": "enp-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "This week I ___ (stay) with my cousins in London.",
+   "a": [
+    [
+     "am staying",
+     "'m staying"
+    ]
+   ],
+   "why": "Situation temporaire (this week) → present continuous."
+  },
+  {
+   "id": "enp-08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Trevor ___ to sound more British than he is.\" (en ce moment, attitude agaçante)",
+   "options": [
+    "always tries",
+    "is always trying",
+    "always try"
+   ],
+   "a": 1,
+   "why": "always + present continuous = habitude agaçante ou qui frappe."
+  },
+  {
+   "id": "enp-09",
+   "type": "error",
+   "level": "B2",
+   "q": "The water is boiling at 100 degrees.",
+   "a": [
+    "The water boils at 100 degrees."
+   ],
+   "why": "Vérité générale → present simple."
+  },
+  {
+   "id": "enp-10",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "Jonas",
+    "does",
+    "not",
+    "want",
+    "to",
+    "be",
+    "released"
+   ],
+   "why": "Négation au present simple : does not + base verbale (want)."
+  },
+  {
+   "id": "enp-11",
+   "type": "gap",
+   "level": "B2",
+   "q": "What ___ this word ___ (mean)?",
+   "a": [
+    [
+     "does"
+    ],
+    [
+     "mean"
+    ]
+   ],
+   "why": "mean (signifier) est un verbe d’état → present simple."
+  },
+  {
+   "id": "enp-12",
+   "type": "classify",
+   "level": "B1",
+   "q": "Simple ou continuous ?",
+   "cats": [
+    "Present simple",
+    "Present continuous"
+   ],
+   "items": [
+    [
+     "every morning",
+     "Present simple"
+    ],
+    [
+     "right now",
+     "Present continuous"
+    ],
+    [
+     "usually",
+     "Present simple"
+    ],
+    [
+     "at the moment",
+     "Present continuous"
+    ],
+    [
+     "never",
+     "Present simple"
+    ],
+    [
+     "currently",
+     "Present continuous"
+    ]
+   ],
+   "why": "Les marqueurs de fréquence appellent le simple ; les marqueurs du « maintenant », le continuous."
+  }
+ ]
+}

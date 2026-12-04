@@ -1,0 +1,202 @@
+{
+ "id": "fr-theatre",
+ "module": "analyse",
+ "title": "Le théâtre classique",
+ "summary": "Règles, structure et vocabulaire du théâtre au XVIIe siècle.",
+ "rule": [
+  {
+   "list": [
+    "**Règle des trois unités** : une seule action, un seul lieu, un seul jour (24 h). Boileau : « Qu'en un lieu, qu'en un jour, un seul fait accompli / Tienne jusqu'à la fin le théâtre rempli. »",
+    "**Bienséance** : pas de sang ni de mort sur scène (la mort d'Hippolyte est racontée par Théramène : c'est un **récit**).",
+    "**Vraisemblance** : l'action doit paraître crédible.",
+    "Tragédie classique : **5 actes**, en **alexandrins**, personnages nobles, dénouement souvent funeste."
+   ]
+  },
+  {
+   "h": "Structure"
+  },
+  {
+   "table": {
+    "head": [
+     "Moment",
+     "Rôle"
+    ],
+    "rows": [
+     [
+      "Exposition",
+      "présente les personnages, la situation, le conflit (acte I)"
+     ],
+     [
+      "Nœud",
+      "le conflit se complique, obstacles, péripéties"
+     ],
+     [
+      "Dénouement",
+      "résout le conflit (mort, mariage, aveu…)"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Vocabulaire"
+  },
+  {
+   "list": [
+    "**Tirade** : longue réplique ; **stichomythie** : échange de répliques très courtes (vers par vers).",
+    "**Monologue** : personnage seul ; **aparté** : réplique que les autres ne sont pas censés entendre.",
+    "**Didascalie** : indication scénique ; **double énonciation** : le personnage parle à un autre, mais l'auteur parle au public.",
+    "**Catharsis** : purification des passions du spectateur (Aristote).",
+    "**Confident(e)** : Œnone pour Phèdre, Théramène pour Hippolyte."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frth-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Combien d’actes dans une tragédie classique ?",
+   "options": [
+    "3",
+    "5",
+    "7"
+   ],
+   "a": 1,
+   "why": "Cinq actes."
+  },
+  {
+   "id": "frth-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "La règle des trois unités concerne…",
+   "options": [
+    "action, lieu, temps",
+    "acteurs, décor, costumes",
+    "vers, rimes, strophes"
+   ],
+   "a": 0,
+   "why": "Unité d’action, de lieu, de temps."
+  },
+  {
+   "id": "frth-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Pourquoi la mort d’Hippolyte est-elle racontée (récit de Théramène) et non montrée ?",
+   "options": [
+    "par bienséance",
+    "par manque d’acteurs",
+    "par vraisemblance"
+   ],
+   "a": 0,
+   "why": "La violence ne se montre pas sur scène."
+  },
+  {
+   "id": "frth-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Associe le terme à sa définition.",
+   "cats": [
+    "tirade",
+    "stichomythie",
+    "aparté",
+    "didascalie"
+   ],
+   "items": [
+    [
+     "longue réplique d’un personnage",
+     "tirade"
+    ],
+    [
+     "échange de répliques brèves",
+     "stichomythie"
+    ],
+    [
+     "réplique que les autres personnages n’entendent pas",
+     "aparté"
+    ],
+    [
+     "indication de mise en scène",
+     "didascalie"
+    ]
+   ],
+   "why": "Vocabulaire du théâtre."
+  },
+  {
+   "id": "frth-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Œnone, dans Phèdre, est…",
+   "options": [
+    "la confidente de Phèdre",
+    "la mère d’Hippolyte",
+    "une déesse"
+   ],
+   "a": 0,
+   "why": "Le confident permet au héros d’exprimer ses pensées."
+  },
+  {
+   "id": "frth-06",
+   "type": "mcq",
+   "level": "C1",
+   "q": "La double énonciation signifie que…",
+   "options": [
+    "le personnage s’adresse à un autre personnage et, à travers lui, au public",
+    "deux personnages parlent en même temps",
+    "l’auteur apparaît sur scène"
+   ],
+   "a": 0,
+   "why": "Le spectateur est toujours destinataire."
+  },
+  {
+   "id": "frth-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "La partie qui présente la situation au début de la pièce s’appelle l’___.",
+   "a": [
+    [
+     "exposition"
+    ]
+   ],
+   "why": "Exposition."
+  },
+  {
+   "id": "frth-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "La catharsis, selon Aristote, c’est…",
+   "options": [
+    "la purgation des passions du spectateur par la terreur et la pitié",
+    "le dénouement heureux",
+    "la règle des trois unités"
+   ],
+   "a": 0,
+   "why": "Effet de la tragédie sur le public."
+  },
+  {
+   "id": "frth-09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Phèdre est écrite en…",
+   "options": [
+    "prose",
+    "alexandrins",
+    "octosyllabes"
+   ],
+   "a": 1,
+   "why": "Alexandrins, comme toute tragédie classique."
+  },
+  {
+   "id": "frth-10",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Le dénouement d’une tragédie est souvent…",
+   "options": [
+    "heureux",
+    "funeste (mort)",
+    "comique"
+   ],
+   "a": 1,
+   "why": "Mort ou ruine des héros."
+  }
+ ]
+}

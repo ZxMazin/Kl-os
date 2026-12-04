@@ -1,0 +1,178 @@
+{
+ "id": "fr-homophones",
+ "module": "langue",
+ "title": "Homophones et orthographe grammaticale",
+ "summary": "a/à, et/est, ou/où, ces/ses, leur/leurs, -é/-er.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Homophones",
+     "Astuce"
+    ],
+    "rows": [
+     [
+      "a / à",
+      "**a** = avait (verbe avoir)"
+     ],
+     [
+      "et / est",
+      "**est** = était"
+     ],
+     [
+      "ou / où",
+      "**ou** = ou bien ; **où** = lieu/temps"
+     ],
+     [
+      "ces / ses / c'est / s'est",
+      "**ses** = les siens ; **ces** = ceux-là"
+     ],
+     [
+      "leur / leurs",
+      "**leur** devant un verbe = invariable (= lui) ; **leurs** devant un nom pluriel"
+     ],
+     [
+      "-é / -er",
+      "remplace par **vendre / vendu** : *vendre* → -er ; *vendu* → -é"
+     ],
+     [
+      "quel(le) / qu'elle",
+      "**qu'elle** = qu'il"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frho-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Il ___ oublié son livre ___ la maison.",
+   "a": [
+    [
+     "a"
+    ],
+    [
+     "à"
+    ]
+   ],
+   "why": "a = avait ; à = préposition."
+  },
+  {
+   "id": "frho-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Elle ___ partie ___ elle ne reviendra pas.",
+   "a": [
+    [
+     "est"
+    ],
+    [
+     "et"
+    ]
+   ],
+   "why": "est = était ; et = et puis."
+  },
+  {
+   "id": "frho-03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Je leur ___ (donner) leurs cahiers hier.",
+   "a": [
+    [
+     "ai donné"
+    ]
+   ],
+   "why": "Passé composé ; leur = à eux (invariable), leurs + nom pluriel."
+  },
+  {
+   "id": "frho-04",
+   "type": "gap",
+   "level": "B2",
+   "q": "Il faut ___ (étudier) avant d’avoir ___ (terminer).",
+   "a": [
+    [
+     "étudier"
+    ],
+    [
+     "terminé"
+    ]
+   ],
+   "why": "Test vendre/vendu."
+  },
+  {
+   "id": "frho-05",
+   "type": "mcq",
+   "level": "B1",
+   "q": "La ville ___ je suis né.",
+   "options": [
+    "ou",
+    "où"
+   ],
+   "a": 1,
+   "why": "Lieu → où."
+  },
+  {
+   "id": "frho-06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Il a pris ___ affaires et il est parti.",
+   "options": [
+    "ses",
+    "ces",
+    "c’est"
+   ],
+   "a": 0,
+   "why": "Les siennes → ses."
+  },
+  {
+   "id": "frho-07",
+   "type": "error",
+   "level": "B2",
+   "q": "Je leurs ai dit de venir.",
+   "a": [
+    "Je leur ai dit de venir."
+   ],
+   "why": "leur devant un verbe = à eux, invariable.",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frho-08",
+   "type": "error",
+   "level": "B2",
+   "q": "Elle a décidé de partir et de tout recommencé.",
+   "a": [
+    "Elle a décidé de partir et de tout recommencer."
+   ],
+   "why": "Après « de » : infinitif (= de tout vendre).",
+   "task": "Trouve et corrige l’erreur (réécris la phrase)."
+  },
+  {
+   "id": "frho-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« ___ soit la décision, je l’accepterai. »",
+   "options": [
+    "Quelle que",
+    "Quel que",
+    "Quelque"
+   ],
+   "a": 0,
+   "why": "Quel que + être, accordé avec le sujet (la décision)."
+  },
+  {
+   "id": "frho-10",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« ___ efforts qu’il fasse, il échoue. »",
+   "options": [
+    "Quelques",
+    "Quels que",
+    "Quelque"
+   ],
+   "a": 0,
+   "why": "Quelque + nom (accordé) + que : « quelques efforts qu’il fasse »."
+  }
+ ]
+}

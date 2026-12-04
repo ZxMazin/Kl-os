@@ -1,0 +1,369 @@
+[
+ {
+  "id": "en-w-peel-giver",
+  "title": "PEEL paragraph: the price of Sameness",
+  "kind": "answer",
+  "level": "B2",
+  "prompt": "**Question :** How does Lois Lowry show that Sameness has a price? Write **one PEEL paragraph** (Point, Evidence, Explanation, Link) with at least one short quotation or precise reference.",
+  "minWords": 120,
+  "criteria": [
+   "There is a clear Point in the first sentence.",
+   "There is at least one quotation or precise reference to the novel.",
+   "The explanation analyses a technique or a word (not only the story).",
+   "The last sentence links back to the question.",
+   "Analysis is written in the present tense.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "giver",
+  "tips": [
+   "Point : *Lowry suggests that a world without pain is also a world without love.*",
+   "Evidence : une scène précise (la release des jumeaux, la première couleur…).",
+   "Explanation : *The euphemism \"release\"… conveys / hides…*"
+  ],
+  "model": "Lowry suggests that the comfort of Sameness is paid for with the loss of real feelings. When Jonas watches his father \"release\" a newborn twin, the gentle, official word contrasts with the brutal act. The euphemism reveals how language hides violence and prevents citizens from understanding what they do. Therefore, Sameness does not create a perfect world: it creates people who are unable to love or to judge.",
+  "fiches": [
+   "en-analysis",
+   "en-linking"
+  ]
+ },
+ {
+  "id": "en-w-peel-1984",
+  "title": "PEEL paragraph: language as a weapon",
+  "kind": "answer",
+  "level": "C1",
+  "prompt": "**Question :** In *1984*, how does the Party use language to control people? Write **two PEEL paragraphs** with short quotations.",
+  "minWords": 200,
+  "criteria": [
+   "Each paragraph starts with a clear Point.",
+   "Short quotations are integrated in the sentences.",
+   "Newspeak or slogans are analysed (effect on thought).",
+   "Linking words connect the two paragraphs.",
+   "Present tense for the analysis.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "orwell",
+  "fiches": [
+   "en-analysis",
+   "en-linking"
+  ]
+ },
+ {
+  "id": "en-w-giver-missing",
+  "title": "Missing scene: Jonas in Elsewhere",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "Write the **missing scene** that could follow the last chapter of *The Giver*: Jonas wakes up in Elsewhere. What does he see, hear and feel for the first time? Use the **past tense** and **sensory details**.",
+  "minWords": 250,
+  "criteria": [
+   "The scene follows logically from the ending of the novel.",
+   "There are sensory details (colours, sounds, warmth, music…).",
+   "Jonas’s emotions are shown, not just told.",
+   "Narrative tenses are correct (past simple / past continuous / past perfect).",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "giver",
+  "tips": [
+   "« Show, don’t tell » : au lieu de *He was happy*, montre-le par des gestes et des sensations.",
+   "Utilise le past perfect pour les souvenirs : *He had never felt…*"
+  ],
+  "fiches": [
+   "en-past"
+  ]
+ },
+ {
+  "id": "en-w-1984-ending",
+  "title": "Alternative ending: Winston does not break",
+  "kind": "creative",
+  "level": "C1",
+  "prompt": "Write an **alternative ending** to *1984*: in Room 101, Winston refuses to betray Julia. What happens next? Keep Orwell’s dark tone.",
+  "minWords": 300,
+  "criteria": [
+   "The new ending starts from a precise moment of the novel.",
+   "The tone stays coherent with the novel (fear, control, irony).",
+   "The ending says something about freedom or resistance.",
+   "Dialogue is correctly punctuated.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "orwell"
+ },
+ {
+  "id": "en-w-diary-julia",
+  "title": "Diary entry: Julia",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "Write **Julia’s secret diary entry** on the evening after her first meeting with Winston in the countryside. What does she really think of him and of the Party?",
+  "minWords": 180,
+  "criteria": [
+   "It is written in the first person, with a date and a personal tone.",
+   "Julia’s personality is recognisable (practical, rebellious, not interested in theory).",
+   "Details from the novel are used.",
+   "Tenses are correct (present for feelings, past for events).",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "orwell"
+ },
+ {
+  "id": "en-w-letter-jonas",
+  "title": "Letter: Jonas to Fiona",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "Jonas could not say goodbye. Write the **letter** he would leave for Fiona to explain why he is leaving, what he has learnt and what he hopes for her.",
+  "minWords": 200,
+  "criteria": [
+   "Letter format (greeting, paragraphs, closing).",
+   "Jonas explains his reasons with references to the novel.",
+   "Emotions are expressed in a way that fits Jonas.",
+   "Conditionals are used correctly (If you could see…).",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "giver",
+  "fiches": [
+   "en-conditionals"
+  ]
+ },
+ {
+  "id": "en-w-pov-watson",
+  "title": "Change the point of view: Holmes tells it",
+  "kind": "creative",
+  "level": "C1",
+  "prompt": "The Holmes stories are told by Watson. Rewrite a scene (the first meeting, or the arrival of a client) from **Holmes’s point of view**: what does he notice, and how does he judge Watson?",
+  "minWords": 250,
+  "criteria": [
+   "First person, Holmes’s voice (precise, a bit arrogant, logical).",
+   "Holmes explains at least three deductions from small details.",
+   "The scene is recognisable.",
+   "Varied vocabulary of observation (notice, deduce, perceive…).",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "holmes"
+ },
+ {
+  "id": "en-w-pov-giver",
+  "title": "Change the point of view: the Giver",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "Rewrite the scene of Jonas’s **first memory** (the sled) from **the Giver’s point of view**. What does the old man feel when he gives away a memory?",
+  "minWords": 200,
+  "criteria": [
+   "First person, the Giver’s voice.",
+   "The scene keeps the main facts of the novel.",
+   "The Giver’s feelings (relief, loneliness, hope) are developed.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "giver"
+ },
+ {
+  "id": "en-w-pov-obrien",
+  "title": "Change the point of view: O’Brien",
+  "kind": "creative",
+  "level": "C1",
+  "prompt": "Rewrite a conversation between Winston and O’Brien from **O’Brien’s point of view**. How does he see Winston? Does he believe what he says?",
+  "minWords": 250,
+  "criteria": [
+   "First person, O’Brien’s cold and intelligent voice.",
+   "Reference to a real moment of the novel.",
+   "Reflection on power and truth.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "orwell"
+ },
+ {
+  "id": "en-w-mystery-1",
+  "title": "The Case of the Missing Violin",
+  "kind": "mystery",
+  "level": "B2",
+  "prompt": "Read the clues. **Who stole the violin, and how do you know?** Explain your reasoning step by step, like Holmes (use *must have / can’t have / might have*).",
+  "minWords": 150,
+  "criteria": [
+   "The culprit is identified.",
+   "Each step of the reasoning is based on a clue.",
+   "At least two suspects are eliminated with a reason.",
+   "Modal perfects are used correctly (must have, can’t have).",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "support": "Last night, Mrs Hudson’s nephew, Arthur, left his precious violin in its case in the sitting room at 221B. This morning the case was empty.\n\nSuspects:\n1. The cook, Mrs Bell — she says she slept in the kitchen all night. Her shoes are clean.\n2. Tom, the delivery boy — he brought coal at 7 a.m. He is left-handed. His hands are black with coal dust.\n3. Mr Grey, a lodger — he says he went to the opera and came back at midnight. He plays the piano.\n\nClues:\n• The violin case was opened carefully: no scratches on the lock.\n• There are no black marks on the white case.\n• A ticket for last night’s opera was found in Mr Grey’s coat — it was not torn at the entrance.\n• Fresh mud from the garden is on the stairs leading to the lodgers’ rooms only.\n• It rained between 11 p.m. and 1 a.m.",
+  "model": "The thief must have been Mr Grey. His opera ticket was not torn, so he can’t have gone to the opera: his alibi is false. The mud on the stairs leading only to the lodgers’ rooms shows that someone came in from the garden during the rain, between 11 and 1, and went up to those rooms. Tom can’t have taken the violin, because his hands were black with coal dust and there are no black marks on the white case. Mrs Bell’s shoes are clean, so she did not walk through the muddy garden.",
+  "fiches": [
+   "en-modals"
+  ]
+ },
+ {
+  "id": "en-w-mystery-2",
+  "title": "The Poisoned Tea at Baskerville Lodge",
+  "kind": "mystery",
+  "level": "C1",
+  "prompt": "Read the clues and **explain who poisoned the tea**. Write your solution as Holmes would explain it to Watson.",
+  "minWords": 200,
+  "criteria": [
+   "The culprit and the method are identified.",
+   "The timeline is reconstructed.",
+   "Every suspect is discussed.",
+   "The reasoning uses linking words (therefore, however, since…).",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "support": "Lady Agatha fell ill after drinking her tea at 5 p.m. The doctor found a sleeping drug in her cup — but not in the teapot.\n\nSuspects:\n1. Her nephew Charles — he poured the tea from the teapot into all the cups. He drank a cup too and is fine.\n2. Her maid Emily — she carried the tray from the kitchen. She was alone with the tray for one minute in the corridor.\n3. Her friend Mrs Lane — she offered Lady Agatha her own sugar from a small silver box, \"because the house sugar is too coarse\". Lady Agatha always takes two lumps. Mrs Lane never takes sugar.\n\nClues:\n• The sugar bowl of the house is untouched; the silver box is now empty.\n• Charles inherits nothing; Mrs Lane will receive Lady Agatha’s jewels.\n• Emily has served the family for thirty years.",
+  "fiches": [
+   "en-linking",
+   "en-modals"
+  ]
+ },
+ {
+  "id": "en-w-dystopia-rules",
+  "title": "Invent a dystopian society",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "Invent your own dystopian society, inspired by *The Giver* and *1984*. Write its **ten official rules** and a short paragraph explaining **why the citizens accept them**.",
+  "minWords": 200,
+  "criteria": [
+   "There are ten clear rules (imperatives, must / mustn’t / are not allowed to).",
+   "The society has a coherent logic (safety, happiness, equality…).",
+   "The paragraph explains how people are controlled (propaganda, fear, comfort).",
+   "Links with The Giver or 1984 are visible.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "fiches": [
+   "en-modals"
+  ]
+ },
+ {
+  "id": "en-w-propaganda",
+  "title": "Propaganda poster and Newspeak",
+  "kind": "creative",
+  "level": "C1",
+  "prompt": "Create a **propaganda poster** for the Party (slogan + short text), then rewrite a short news article in **Newspeak** (use words like *doubleplusgood, unperson, thoughtcrime*). Finally, explain in 3–4 sentences how your texts manipulate the reader.",
+  "minWords": 180,
+  "criteria": [
+   "The slogan is short and memorable (parallelism, imperative, paradox).",
+   "The Newspeak text reduces nuance as in the novel.",
+   "The explanation analyses the techniques of manipulation.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "orwell"
+ },
+ {
+  "id": "en-w-memoir",
+  "title": "A funny story from my childhood",
+  "kind": "creative",
+  "level": "B2",
+  "prompt": "In the style of *Born a Crime*, tell a **true anecdote from your childhood** that was a problem at the time but is funny now. Start with a short general reflection, then tell the story, and end with what you learnt.",
+  "minWords": 250,
+  "criteria": [
+   "Structure like Trevor Noah: reflection → story → lesson.",
+   "Humour (exaggeration, irony, timing).",
+   "Narrative tenses are correct.",
+   "There is a clear lesson or reflection at the end.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "noah",
+  "fiches": [
+   "en-past"
+  ]
+ },
+ {
+  "id": "en-w-essay-surveillance",
+  "title": "Opinion essay: surveillance",
+  "kind": "essay",
+  "level": "B2",
+  "prompt": "**\"We should accept more surveillance if it makes us safer.\"** Discuss. Write an opinion essay (introduction, two or three arguments with examples, counter-argument, conclusion). Refer to *1984* or *The Giver*.",
+  "minWords": 280,
+  "criteria": [
+   "Introduction with a hook and a clear position.",
+   "Each paragraph has one argument + example.",
+   "A counter-argument is discussed (However, … / On the other hand, …).",
+   "Conclusion sums up and opens.",
+   "References to at least one novel.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "fiches": [
+   "en-linking",
+   "en-analysis"
+  ]
+ },
+ {
+  "id": "en-w-essay-memory",
+  "title": "Opinion essay: memory",
+  "kind": "essay",
+  "level": "C1",
+  "prompt": "**\"A society without painful memories would be a happier society.\"** To what extent do you agree? Use *The Giver* and *1984*.",
+  "minWords": 300,
+  "criteria": [
+   "Nuanced position (to what extent).",
+   "Arguments from both novels.",
+   "Linking words of concession.",
+   "Conclusion with personal opinion.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "fiches": [
+   "en-linking"
+  ]
+ },
+ {
+  "id": "en-w-essay-identity",
+  "title": "Debate: identity and racism",
+  "kind": "essay",
+  "level": "C1",
+  "prompt": "Trevor Noah writes that he did not fit in any group. **Is identity something we choose, or something others impose on us?** Use *Born a Crime* and your own experience.",
+  "minWords": 280,
+  "criteria": [
+   "Clear structure (introduction, arguments, conclusion).",
+   "Precise examples from Born a Crime.",
+   "Personal reflection.",
+   "Nuance (both sides).",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "noah"
+ },
+ {
+  "id": "en-w-roleplay-noah",
+  "title": "Interview with Trevor Noah",
+  "kind": "roleplay",
+  "level": "B2",
+  "prompt": "Write an **interview** (at least 8 questions and answers) between a journalist from your school paper and Trevor Noah about his childhood. Use what you know from the book.",
+  "minWords": 250,
+  "criteria": [
+   "Questions are correctly formed (auxiliary + subject + verb).",
+   "Answers are coherent with the book.",
+   "Trevor’s humour is present.",
+   "Direct speech is correctly punctuated.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "noah",
+  "fiches": [
+   "en-wordorder"
+  ]
+ },
+ {
+  "id": "en-w-roleplay-giver",
+  "title": "Dialogue: Jonas and his parents",
+  "kind": "roleplay",
+  "level": "B2",
+  "prompt": "Write the dialogue in which Jonas asks his parents: **\"Do you love me?\"** — and continue the conversation further than in the novel.",
+  "minWords": 200,
+  "criteria": [
+   "The parents’ answers reflect the rule of precise language.",
+   "Jonas’s reactions show what he has understood.",
+   "Dialogue punctuation is correct.",
+   "The grammar is correct (tenses, 3rd person -s, word order).",
+   "The vocabulary is varied (no repetition of the same words)."
+  ],
+  "book": "giver"
+ }
+]

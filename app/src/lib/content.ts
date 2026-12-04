@@ -1,6 +1,6 @@
-import modulesData from '../content/modules.json';
-import decksData from '../content/vocab/decks.json';
-import setsData from '../content/vocab/sets.json';
+import modulesDeBase from '../content/modules.json';
+import decksDeBase from '../content/vocab/decks.json';
+import setsDeBase from '../content/vocab/sets.json';
 import type {
   Exercise,
   GrammarModule,
@@ -13,6 +13,7 @@ import type {
 import { LEVELS } from './types';
 import { isDe, t as tr } from './i18n';
 import { localizeExercise, localizeList, localizeSets, localizeTopic, type TopicDe } from './localize';
+import { subject, subjectId, type SubjectId } from './subject';
 import modulesDe from '../content/de/modules.json';
 import decksDe from '../content/de/decks.json';
 import setsDe from '../content/de/sets.json';
@@ -20,13 +21,35 @@ import curriculumDe from '../content/de/curriculum.json';
 import speechDe from '../content/de/speech.json';
 import bahnwaerterDe from '../content/de/books/bahnwaerter.json';
 
-// Les fiches sont chargées automatiquement : ajouter un fichier JSON dans
-// src/content/grammar/ suffit pour qu'il apparaisse dans l'app.
-const grammarFiles = import.meta.glob('../content/grammar/*.json', { eager: true, import: 'default' });
-const cardFiles = import.meta.glob('../content/vocab/*.json', { eager: true, import: 'default' });
-// Surcouches allemandes (explications, titres, corrections)
+// Contenu de chaque langue (fichiers JSON) — ajouter un fichier suffit pour qu'il apparaisse dans l'app :
+//   Allemand : src/content/grammar, vocab, books (+ surcouches d'interface allemande dans content/de)
+//   Anglais  : src/content/english/…   Français : src/content/francais/…
+const ALL_JSON = import.meta.glob(
+  ['../content/grammar/*.json', '../content/vocab/*.json', '../content/books/*.json', '../content/curriculum.json', '../content/english/**/*.json', '../content/francais/**/*.json'],
+  { eager: true, import: 'default' },
+) as Record<string, unknown>;
+
+const SUBJ: SubjectId = subjectId();
+const ROOT = subject().dir ? `../content/${subject().dir}/` : '../content/';
+/** Fichiers d'un dossier de la langue courante, triés par nom. */
+function filesIn(folder: string): [string, unknown][] {
+  const pre = ROOT + folder + '/';
+  return Object.entries(ALL_JSON)
+    .filter(([p]) => p.startsWith(pre) && !p.slice(pre.length).includes('/'))
+    .sort(([a], [b]) => a.localeCompare(b));
+}
+function fileAt<T>(path: string, fallback: T): T {
+  return (ALL_JSON[ROOT + path] as T) ?? fallback;
+}
+
+const grammarFiles = Object.fromEntries(filesIn('grammar'));
+const cardFiles = Object.fromEntries(filesIn('vocab').filter(([p]) => !/\/(decks|sets)\.json$/.test(p)));
+const modulesData = SUBJ === 'de' ? modulesDeBase : fileAt('modules.json', [] as GrammarModule[]);
+const decksData = SUBJ === 'de' ? decksDeBase : fileAt('vocab/decks.json', [] as VocabDeck[]);
+const setsData = SUBJ === 'de' ? setsDeBase : fileAt('vocab/sets.json', [] as VocabExerciseSet[]);
+// Surcouches allemandes (explications, titres, corrections) — interface allemande seulement
 const grammarDe = import.meta.glob('../content/de/grammar/*.json', { eager: true, import: 'default' }) as Record<string, TopicDe>;
-const DE = isDe();
+const DE = isDe() && SUBJ === 'de';
 const deFor = (id: string) => (DE ? grammarDe[`../content/de/grammar/${id}.json`] : undefined);
 
 export const MODULES = DE ? localizeList(modulesData as GrammarModule[], modulesDe as any) : (modulesData as GrammarModule[]);
@@ -38,7 +61,7 @@ export const TOPICS: GrammarTopic[] = (Object.values(grammarFiles) as GrammarTop
     (a, b) =>
       MODULE_ORDER.indexOf(a.module) - MODULE_ORDER.indexOf(b.module) ||
       Number(!!b.focus) - Number(!!a.focus) ||
-      a.title.localeCompare(b.title, DE ? 'de' : 'fr'),
+      a.title.localeCompare(b.title, DE ? 'de' : subject().locale),
   );
 export const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
 
@@ -50,7 +73,9 @@ export const DECKS = DE ? localizeList(decksData as VocabDeck[], decksDe as any)
 export const DECK_BY_ID = new Map(DECKS.map((d) => [d.id, d]));
 
 interface RawCard {
-  de: string;
+  /** le mot (« de » pour l'allemand historique, « w » pour l'anglais et le français) */
+  de?: string;
+  w?: string;
   art?: 'der' | 'die' | 'das';
   pl?: string;
   pos: VocabCard['pos'];
@@ -72,9 +97,10 @@ export function parseForms(f: string): VocabCard['forms'] {
 }
 
 export function rawToCard(r: RawCard, deck: string): VocabCard {
+  const w = r.de ?? r.w ?? '';
   return {
-    id: `${deck}:${r.de}`,
-    de: r.de,
+    id: `${deck}:${w}`,
+    de: w,
     article: r.art,
     plural: r.pl,
     pos: r.pos,
@@ -108,7 +134,7 @@ export function displayNoun(c: VocabCard): string {
 export function displayPlural(c: VocabCard): string | undefined {
   if (!c.plural) return undefined;
   if (c.plural === '—' || c.plural === '-') return tr('pas de pluriel', 'kein Plural');
-  return `die ${c.plural}`;
+  return SUBJ === 'de' ? `die ${c.plural}` : c.plural;
 }
 export function displayForms(c: VocabCard): string | undefined {
   if (!c.forms) return undefined;
@@ -118,9 +144,10 @@ export function displayForms(c: VocabCard): string | undefined {
 }
 
 // ---------- Parcours, lectures, oral ----------
-import curriculumData from '../content/curriculum.json';
-import speechData from '../content/speech.json';
+import speechDeBase from '../content/speech.json';
 import type { RuleBlock } from './types';
+const curriculumData = fileAt('curriculum.json', [] as Section[]);
+const speechData = SUBJ === 'de' ? speechDeBase : { pronunciation: [], scenarios: [] };
 
 export type LessonKind =
   | 'grammar'
@@ -132,7 +159,8 @@ export type LessonKind =
   | 'discuss'
   | 'book'
   | 'bookquiz'
-  | 'checkpoint';
+  | 'checkpoint'
+  | 'write';
 
 export interface Lesson {
   id: string;
@@ -148,6 +176,8 @@ export interface Lesson {
   scenario?: string;
   book?: string;
   section?: string;
+  /** atelier d'écriture : id du sujet (content/<langue>/writing.json) */
+  write?: string;
 }
 export interface Unit {
   id: string;
@@ -178,7 +208,7 @@ function localizeCurriculum(c: Section[], o: CurriculumDe): Section[] {
     })),
   }));
 }
-export const CURRICULUM = DE ? localizeCurriculum(curriculumData as Section[], curriculumDe as CurriculumDe) : (curriculumData as Section[]);
+export const CURRICULUM: Section[] = DE ? localizeCurriculum(curriculumData as Section[], curriculumDe as CurriculumDe) : (curriculumData as Section[]);
 export const ALL_LESSONS: (Lesson & { unit: Unit; sec: Section })[] = CURRICULUM.flatMap((s) =>
   s.units.flatMap((u) => u.lessons.map((l) => ({ ...l, unit: u, sec: s }))),
 );
@@ -235,6 +265,18 @@ export interface Book {
   bausteine: string[];
   quiz: Exercise[];
   prompts: string[];
+  /** Citations clés (courtes pour les œuvres protégées). */
+  quotes?: { text: string; ref?: string; note?: string }[];
+  /** Extraits à commenter (domaine public seulement). */
+  extracts?: { title: string; text: string; source?: string; questions?: string[] }[];
+  /** Sujets d'écriture (dissertation, creative writing…) : ids de content/<langue>/writing.json */
+  writing?: string[];
+  /** Liens avec les autres œuvres du programme */
+  links?: { book: string; text: string }[];
+  /** Points à vérifier dans ton exemplaire */
+  verify?: string;
+  /** Langue de l'œuvre (synthèse vocale) */
+  textLang?: string;
 }
 interface BookDe {
   title?: string;
@@ -262,7 +304,7 @@ function localizeBook(b: Book, o: BookDe): Book {
   };
 }
 // Fiches de lecture : base allemande + traduction française (content/fr/books), sauf Bahnwärter Thiel (base française + overlay allemand).
-const BOOK_FILES = import.meta.glob('../content/books/*.json', { eager: true, import: 'default' }) as Record<string, Book>;
+const BOOK_FILES = Object.fromEntries(filesIn('books')) as Record<string, Book>;
 const BOOK_FR = import.meta.glob('../content/fr/books/*.json', { eager: true, import: 'default' }) as Record<string, BookDe>;
 const BOOK_DE: Record<string, BookDe> = { bahnwaerter: bahnwaerterDe as BookDe };
 const fileId = (path: string) => path.split('/').pop()!.replace('.json', '');
@@ -273,8 +315,35 @@ export const BOOKS: Book[] = Object.values(BOOK_FILES)
     return b;
   })
   .map((b) => {
+    if (SUBJ !== 'de') return b;
     if ((b.lang ?? 'fr') === 'fr') return DE && BOOK_DE[b.id] ? localizeBook(b, BOOK_DE[b.id]) : b;
     return !DE && frOverlay[b.id] ? localizeBook(b, frOverlay[b.id]) : b;
   })
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 export const BOOK_BY_ID = new Map(BOOKS.map((b) => [b.id, b]));
+
+// ---------- Atelier d'écriture (réponses rédigées, creative writing, dissertation…) ----------
+export interface WritingTask {
+  id: string;
+  title: string;
+  /** type de travail : sert au regroupement et à la consigne donnée au correcteur */
+  kind: 'creative' | 'essay' | 'dissertation' | 'commentaire' | 'step' | 'answer' | 'mystery' | 'roleplay';
+  level?: Level;
+  /** œuvre liée */
+  book?: string;
+  /** consigne */
+  prompt: string;
+  /** texte support (extrait, indices d'une enquête…) */
+  support?: string;
+  /** conseils de méthode */
+  tips?: string[];
+  minWords?: number;
+  /** grille d'auto-évaluation */
+  criteria: string[];
+  /** exemple de réponse (ou d'amorce) */
+  model?: string;
+  /** fiches de cours liées (ids de grammar/) */
+  fiches?: string[];
+}
+export const WRITING: WritingTask[] = fileAt('writing.json', [] as WritingTask[]);
+export const WRITING_BY_ID = new Map(WRITING.map((w) => [w.id, w]));

@@ -1,10 +1,20 @@
-# Kléos — Deutsch A1 → C2
+# Kléos — Allemand, anglais, français
 
-Application web (PWA) pour apprendre l'allemand comme un jeu : **parcours guidé A1 → C2** (style Duolingo),
-grammaire, vocabulaire en répétition espacée, **oral** (prononciation et discussion avec reconnaissance vocale),
-**jeux**, fiche de lecture **Bahnwärter Thiel**, **comptes**, **classement** entre élèves, **espace admin** et
-**notifications**. Interface sombre, en français ; exercices en allemand. Fonctionne sur ordinateur et téléphone,
-s'installe comme une application et marche hors ligne.
+Application web (PWA) pour progresser au gymnase en **trois langues** : **allemand** (B1 → C1, parcours A1 → C2),
+**anglais** et **français**. La page d'accueil permet de choisir la langue ; chaque interface a sa couleur
+(bleu, framboise, vert), son parcours, son vocabulaire, son carnet d'erreurs et son test de la semaine, mais
+toutes partagent le même moteur. Fonctionne sur ordinateur et téléphone, s'installe comme une application et
+marche hors ligne.
+
+- **Allemand** : explications en français, exercices en allemand ; grammaire ~50 %, vocabulaire 30 %, écriture 20 % ;
+  points faibles prioritaires (connecteurs, HS-HS/HS-NS, Nomengruppe ↔ Nebensatz, Konsekutivsatz…) ; oral et jeux.
+- **Anglais** : grammaire B1 → C1, vocabulaire d'analyse et des œuvres, *The Giver*, *1984*, *Born a Crime*,
+  *Sherlock Holmes* ; une grande partie **écriture créative** (scènes manquantes, fins alternatives, point de vue,
+  enquêtes, propagande et Newspeak, mémoires, essais, jeux de rôle).
+- **Français** : figures de style, méthodes de la **dissertation** et du **commentaire composé** pas à pas, analyse
+  littéraire (registres, focalisation, versification, théâtre classique, mouvements), langue (accords, subjonctif,
+  concordance, propositions, ponctuation, connecteurs) ; *Phèdre*, *Ourika*, *Les Fleurs du mal*, *L'Étranger*,
+  *Réparer les vivants*, *Deux secondes d'air qui brûle* ; thèmes transversaux pour la dissertation.
 
 ---
 
@@ -78,7 +88,12 @@ Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration
 | **Notifications** | Centre de notifications (objectif, cartes, erreurs, test, niveau validé, dépassement au classement, annonces) et rappel quotidien du navigateur. |
 | **App de bureau** | Installable depuis Chrome/Edge (bouton Installer), Safari (Ajouter au Dock) et sur téléphone. Fonctionne hors ligne. |
 
-Limites connues : la reconnaissance vocale fonctionne dans Chrome, Edge et Safari (pas Firefox) ; les rappels
+| **Trois langues** | Page de choix des langues (série, XP, leçons et révisions de chacune), bouton de langue en haut de l'écran. Une base locale par langue ; l'export / la synchronisation regroupent les trois. |
+| **Écrire** | Sujets de dissertation, commentaire, étapes de méthode, essais et écriture créative ; brouillon enregistré, compteur de mots, grille de critères, réponse modèle ; textes conservés dans « Mes textes ». |
+| **Correction par IA** | Optionnelle : note, points forts et remarques séparées en **langue / contenu / méthode**, chacune reliée à la fiche de cours correspondante, et version corrigée. 40 corrections par élève et par jour. |
+| **Œuvres** | Fiche par livre : repères, résumé, personnages, thèmes, contexte, citations clés courtes, extraits (domaine public seulement), quiz, vocabulaire, sujets d'écriture, liens entre œuvres, et « Mes extraits » pour coller ses propres passages. |
+
+Limites connues : l'oral et les jeux n'existent qu'en allemand ; la reconnaissance vocale fonctionne dans Chrome, Edge et Safari (pas Firefox) ; les rappels
 arrivent quand l'app est ouverte ou installée (Chrome/Edge peuvent aussi les afficher en arrière-plan) — de vraies
 notifications « push » serveur demanderaient un service supplémentaire.
 
@@ -96,8 +111,18 @@ npm run build    # recompile le site à la racine du dépôt — à committer av
 
 Le code source est dans `app/` (React + TypeScript + Vite), l'API dans `api/` (PHP 8.1+, PDO MySQL/SQLite).
 
+### Correction des textes par IA (optionnelle)
+La clé de l'API Anthropic n'est **jamais dans le code** ni dans Git. Deux façons de la fournir au serveur :
+- variable d'environnement **`ANTHROPIC_API_KEY`** (si l'hébergeur le permet) ;
+- sinon dans `api/config.php` (hors Git, jamais servi) : `'ai' => ['api_key' => 'sk-ant-…']`.
+
+Sans clé, le bouton de correction est simplement masqué. Les appels utilisent le repli automatique côté serveur
+(`fallbacks: 'default'`) : si le modèle principal est surchargé, la requête passe sur un modèle de secours au lieu
+d'échouer.
+
 ### Ajouter du contenu
-Tout est en JSON dans `app/src/content/` :
+Tout est en JSON dans `app/src/content/` : l'allemand à la racine, l'anglais dans `english/`, le français dans
+`francais/` (même structure : `modules.json`, `grammar/`, `vocab/`, `books/`, `writing.json`, `curriculum.json`).
 
 | Fichier | Contenu |
 |---|---|
@@ -107,6 +132,7 @@ Tout est en JSON dans `app/src/content/` :
 | `speech.json` | leçons de prononciation et scénarios de discussion |
 | `books/<id>.json` | fiches de lecture |
 | `verbs.json` | verbes des drills |
+| `writing.json` | sujets d'écriture (`kind` : `creative`, `essay`, `dissertation`, `commentaire`, `step`…), critères, conseils, modèle |
 
 `npm test` vérifie que chaque exercice est bien formé, que sa réponse modèle est acceptée et que chaque leçon du
 parcours pointe vers un contenu existant.

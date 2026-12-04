@@ -1,0 +1,250 @@
+{
+ "id": "holmes",
+ "title": "Sherlock Holmes",
+ "author": "Arthur Conan Doyle",
+ "year": 1887,
+ "genre": "Nouvelles et romans policiers",
+ "epoch": "Angleterre victorienne",
+ "deck": "holmes",
+ "order": 4,
+ "icon": "target",
+ "color": "#4a5a3c",
+ "textLang": "en",
+ "intro": [
+  {
+   "p": "Sherlock Holmes apparaît en 1887 dans *A Study in Scarlet*. Avec son ami le **Dr Watson**, narrateur des histoires, il résout des énigmes au 221B Baker Street grâce à l'**observation** et à la **déduction**. Œuvres principales : *The Sign of Four* (1890), *The Adventures of Sherlock Holmes* (1892), *The Hound of the Baskervilles* (1902)."
+  },
+  {
+   "p": "Les textes sont dans le **domaine public** : tu peux les lire gratuitement (Project Gutenberg) et les extraits ci-dessous sont reproduits librement."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "A Study in Scarlet (1887)",
+   "blocks": [
+    {
+     "p": "Première rencontre : Watson, médecin militaire revenu d'Afghanistan, partage un appartement avec Holmes. Holmes devine d'où il vient au premier regard. Une enquête sur un meurtre à Londres dont la cause remonte à l'Utah."
+    }
+   ],
+   "keywords": [
+    "Afghanistan",
+    "deduction",
+    "flatmate"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "A Scandal in Bohemia (1891)",
+   "blocks": [
+    {
+     "p": "Le roi de Bohême veut récupérer une photo compromettante détenue par Irene Adler. Holmes est battu par son intelligence : elle devient pour lui « the woman »."
+    }
+   ],
+   "keywords": [
+    "Irene Adler",
+    "photograph",
+    "disguise"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The Hound of the Baskervilles (1902)",
+   "blocks": [
+    {
+     "p": "Une légende de chien infernal sur les landes du Devon ; Sir Charles Baskerville est mort de peur. Holmes démontre que derrière le surnaturel se cache un criminel bien humain."
+    }
+   ],
+   "keywords": [
+    "legend",
+    "moor",
+    "hound"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Sherlock Holmes",
+   "desc": "Détective consultant ; rationnel, excentrique (violon, humeurs), maître du déguisement et de la déduction."
+  },
+  {
+   "name": "Dr John Watson",
+   "desc": "Narrateur, ancien médecin militaire ; loyal, admiratif ; il représente le lecteur."
+  },
+  {
+   "name": "Inspector Lestrade",
+   "desc": "Policier de Scotland Yard, moins brillant que Holmes."
+  },
+  {
+   "name": "Irene Adler",
+   "desc": "La seule personne qui ait battu Holmes par l'intelligence."
+  },
+  {
+   "name": "Professor Moriarty",
+   "desc": "Génie du crime, « the Napoleon of crime »."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Observation vs seeing",
+   "desc": "Tout le monde voit ; Holmes observe. Les détails révèlent la vérité."
+  },
+  {
+   "name": "Reason vs superstition",
+   "desc": "Le mystère apparent a toujours une explication logique."
+  },
+  {
+   "name": "Victorian London",
+   "desc": "Brouillard, fiacres, contrastes sociaux : un décor devenu mythique."
+  },
+  {
+   "name": "Friendship",
+   "desc": "Le duo Holmes–Watson : le génie et l'homme ordinaire."
+  }
+ ],
+ "context": [
+  {
+   "p": "Arthur Conan Doyle (1859–1930), médecin écossais, s'inspire de son professeur Joseph Bell, capable de deviner la vie de ses patients par l'observation. L'époque victorienne croit au progrès et à la science."
+  }
+ ],
+ "bausteine": [
+  "Holmes reasons from small details to general conclusions.",
+  "Watson’s narration creates suspense because he understands less than Holmes.",
+  "The supernatural is always explained rationally.",
+  "Doyle’s stories are structured: the client’s story, the investigation, the solution, the explanation."
+ ],
+ "quotes": [
+  {
+   "text": "You see, but you do not observe.",
+   "ref": "A Scandal in Bohemia",
+   "note": "La méthode de Holmes en une phrase."
+  },
+  {
+   "text": "It is a capital mistake to theorize before one has data.",
+   "ref": "A Scandal in Bohemia",
+   "note": "Les faits avant la théorie."
+  },
+  {
+   "text": "When you have eliminated the impossible, whatever remains, however improbable, must be the truth.",
+   "ref": "The Sign of Four",
+   "note": "Raisonner par élimination."
+  },
+  {
+   "text": "You have been in Afghanistan, I perceive.",
+   "ref": "A Study in Scarlet",
+   "note": "Première déduction, première rencontre avec Watson."
+  }
+ ],
+ "extracts": [
+  {
+   "title": "A Scandal in Bohemia — incipit",
+   "text": "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex.",
+   "source": "Arthur Conan Doyle, The Adventures of Sherlock Holmes, 1892 (domaine public)",
+   "questions": [
+    "Who is the narrator? What is the effect of beginning with \"the woman\" without a name?",
+    "Which words show Holmes’s exceptional opinion of her?",
+    "What expectations does this opening create?"
+   ]
+  },
+  {
+   "title": "A Scandal in Bohemia — seeing and observing",
+   "text": "\"You see, but you do not observe. The distinction is clear. For example, you have frequently seen the steps which lead up from the hall to this room.\"\n\"Frequently.\"\n\"How often?\"\n\"Well, some hundreds of times.\"\n\"Then how many are there?\"\n\"How many? I don't know.\"\n\"Quite so! You have not observed. And yet you have seen. That is just my point. Now, I know that there are seventeen steps, because I have both seen and observed.\"",
+   "source": "Arthur Conan Doyle, 1891 (domaine public)",
+   "questions": [
+    "What is the difference between \"see\" and \"observe\"?",
+    "How is the dialogue built to make the point clear?",
+    "How does this scene characterise Holmes and Watson?"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "sh-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Who narrates most Holmes stories?",
+   "options": [
+    "Holmes",
+    "Dr Watson",
+    "Lestrade"
+   ],
+   "a": 1,
+   "why": "Watson est le narrateur."
+  },
+  {
+   "id": "sh-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Where does Holmes live?",
+   "options": [
+    "10 Downing Street",
+    "221B Baker Street",
+    "Scotland Yard"
+   ],
+   "a": 1,
+   "why": "221B Baker Street."
+  },
+  {
+   "id": "sh-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Holmes’s method is based on…",
+   "options": [
+    "intuition and luck",
+    "observation and deduction",
+    "confessions"
+   ],
+   "a": 1,
+   "why": "Observation et déduction."
+  },
+  {
+   "id": "sh-q4",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Who is \"the woman\"?",
+   "options": [
+    "Mrs Hudson",
+    "Irene Adler",
+    "Mary Morstan"
+   ],
+   "a": 1,
+   "why": "Irene Adler, dans A Scandal in Bohemia."
+  },
+  {
+   "id": "sh-q5",
+   "type": "mcq",
+   "level": "B2",
+   "q": "What did Holmes guess about Watson at their first meeting?",
+   "options": [
+    "He had been in Afghanistan.",
+    "He was married.",
+    "He played the violin."
+   ],
+   "a": 0,
+   "why": "« You have been in Afghanistan, I perceive. »"
+  },
+  {
+   "id": "sh-q6",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"When you have eliminated the ___, whatever remains… must be the truth.\"",
+   "a": [
+    [
+     "impossible"
+    ]
+   ],
+   "why": "The Sign of Four."
+  }
+ ],
+ "prompts": [
+  "Is Holmes a likeable character?",
+  "Why do we still love detective stories today?",
+  "Could Holmes’s method work in real life?"
+ ],
+ "writing": [
+  "en-w-mystery-1",
+  "en-w-mystery-2",
+  "en-w-pov-watson"
+ ],
+ "links": []
+}

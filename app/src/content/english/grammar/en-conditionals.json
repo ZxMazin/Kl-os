@@ -1,0 +1,299 @@
+{
+ "id": "en-conditionals",
+ "module": "structures",
+ "title": "Les conditionnels (0, 1, 2, 3, mixed)",
+ "summary": "If + présent / prétérit / past perfect : réel, hypothétique, irréel du passé.",
+ "focus": true,
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Type",
+     "If-clause",
+     "Main clause",
+     "Sens"
+    ],
+    "rows": [
+     [
+      "0",
+      "present",
+      "present",
+      "vérité générale : *If you heat ice, it melts.*"
+     ],
+     [
+      "1",
+      "present",
+      "will + base",
+      "possible : *If it rains, we will stay home.*"
+     ],
+     [
+      "2",
+      "past (were)",
+      "would + base",
+      "hypothèse, irréel du présent : *If I were rich, I would travel.*"
+     ],
+     [
+      "3",
+      "past perfect",
+      "would have + p.p.",
+      "irréel du passé : *If he had listened, he would have understood.*"
+     ],
+     [
+      "mixed",
+      "past perfect",
+      "would + base",
+      "passé → conséquence présente : *If Jonas hadn't left, he would be a Receiver now.*"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**Jamais de would dans la proposition en if !** ~~If I would have~~ → *If I had*. Comme en français : « Si j'avais » (pas ~~si j'aurais~~)."
+  },
+  {
+   "p": "**unless** = if not. **I wish / If only** + past (regret présent) ou past perfect (regret passé) : *I wish I knew. I wish I had known.*"
+  },
+  {
+   "ex": [
+    "If Winston **had trusted** no one, he **would not have been** arrested.",
+    "If people **remembered** the past, they **would** not **accept** Sameness."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enco-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "If it ___ (rain) tomorrow, we will stay at home.",
+   "a": [
+    [
+     "rains"
+    ]
+   ],
+   "why": "Type 1 : if + présent, will dans la principale."
+  },
+  {
+   "id": "enco-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "If I ___ (be) you, I would read the book again.",
+   "a": [
+    [
+     "were",
+     "was"
+    ]
+   ],
+   "why": "Type 2 : if + past ; « If I were you » est la forme recommandée."
+  },
+  {
+   "id": "enco-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "If Winston had been more careful, he ___ (not / be) caught.",
+   "a": [
+    [
+     "would not have been",
+     "wouldn't have been"
+    ]
+   ],
+   "why": "Type 3 : would have + participe passé."
+  },
+  {
+   "id": "enco-04",
+   "type": "error",
+   "level": "B2",
+   "q": "If I would have known, I would have told you.",
+   "a": [
+    "If I had known, I would have told you."
+   ],
+   "why": "Pas de would dans la proposition en if : past perfect."
+  },
+  {
+   "id": "enco-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "If Jonas hadn’t escaped, he ___ the Receiver now.",
+   "options": [
+    "would be",
+    "would have been",
+    "will be"
+   ],
+   "a": 0,
+   "why": "Mixed : condition passée → conséquence présente (now)."
+  },
+  {
+   "id": "enco-06",
+   "type": "gap",
+   "level": "B1",
+   "q": "If you heat water to 100°C, it ___ (boil).",
+   "a": [
+    [
+     "boils"
+    ]
+   ],
+   "why": "Type 0 : vérité générale, présent + présent."
+  },
+  {
+   "id": "enco-07",
+   "type": "transform",
+   "level": "B2",
+   "q": "I don’t have time, so I can’t help you. (If I…)",
+   "a": [
+    "If I had time, I could help you.",
+    "If I had time, I would help you."
+   ],
+   "why": "Irréel du présent → type 2."
+  },
+  {
+   "id": "enco-08",
+   "type": "transform",
+   "level": "C1",
+   "q": "She didn’t study, so she failed. (If she…)",
+   "a": [
+    "If she had studied, she wouldn't have failed.",
+    "If she had studied, she would not have failed.",
+    "If she had studied, she would have passed."
+   ],
+   "why": "Irréel du passé → type 3."
+  },
+  {
+   "id": "enco-09",
+   "type": "gap",
+   "level": "B2",
+   "q": "We won’t go ___ the weather improves.",
+   "a": [
+    [
+     "unless"
+    ]
+   ],
+   "why": "unless = if… not."
+  },
+  {
+   "id": "enco-10",
+   "type": "gap",
+   "level": "C1",
+   "q": "I wish I ___ (know) the truth about my parents earlier.",
+   "a": [
+    [
+     "had known"
+    ]
+   ],
+   "why": "Regret passé → I wish + past perfect."
+  },
+  {
+   "id": "enco-11",
+   "type": "classify",
+   "level": "B2",
+   "q": "Quel conditionnel ?",
+   "cats": [
+    "Type 1",
+    "Type 2",
+    "Type 3"
+   ],
+   "items": [
+    [
+     "If she calls, I will answer.",
+     "Type 1"
+    ],
+    [
+     "If she called, I would answer.",
+     "Type 2"
+    ],
+    [
+     "If she had called, I would have answered.",
+     "Type 3"
+    ],
+    [
+     "If we leave now, we will catch the train.",
+     "Type 1"
+    ],
+    [
+     "If I were taller, I would play basketball.",
+     "Type 2"
+    ],
+    [
+     "If they had known, they would have helped.",
+     "Type 3"
+    ]
+   ],
+   "why": "Regarde le temps dans la proposition en if."
+  },
+  {
+   "id": "enco-12",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "If",
+    "I",
+    "were",
+    "the",
+    "Giver",
+    "I",
+    "would",
+    "share",
+    "the",
+    "memories"
+   ],
+   "why": "Type 2 : If + were…, would + base."
+  },
+  {
+   "id": "enco-13",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Had I known, I ___ differently.",
+   "options": [
+    "would act",
+    "would have acted",
+    "will act"
+   ],
+   "a": 1,
+   "why": "Inversion (Had I known = If I had known) → type 3."
+  },
+  {
+   "id": "enco-c1",
+   "type": "gap",
+   "level": "C1",
+   "q": "But for his mother’s courage, Trevor ___ (not / survive).",
+   "a": [
+    [
+     "wouldn't have survived",
+     "would not have survived"
+    ]
+   ],
+   "why": "But for + nom = If it hadn’t been for… → type 3."
+  },
+  {
+   "id": "enco-c2",
+   "type": "transform",
+   "level": "C1",
+   "q": "If you should see Julia, tell her I love her. (Should…)",
+   "a": [
+    "Should you see Julia, tell her I love her."
+   ],
+   "why": "Inversion : Should you… = If you (should)…"
+  },
+  {
+   "id": "enco-c3",
+   "type": "gap",
+   "level": "C1",
+   "q": "Were I in Jonas’s position, I ___ (do) the same.",
+   "a": [
+    [
+     "would do"
+    ]
+   ],
+   "why": "Were I… = If I were… (type 2)."
+  },
+  {
+   "id": "enco-c4",
+   "type": "error",
+   "level": "C1",
+   "q": "If the community would have kept its memories, it would be wiser.",
+   "a": [
+    "If the community had kept its memories, it would be wiser."
+   ],
+   "why": "Mixed conditional : if + past perfect, would + base."
+  }
+ ]
+}

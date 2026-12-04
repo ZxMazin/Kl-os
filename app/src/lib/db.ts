@@ -15,6 +15,7 @@ import type {
 import { DEFAULT_SETTINGS } from './types';
 import { errorMissed, errorSucceeded } from './srs';
 import { t } from './i18n';
+import { dbSuffix, SUBJECTS, type SubjectId } from './subject';
 
 interface KleosDB extends DBSchema {
   answers: { key: number; value: AnswerLog; indexes: { ts: number; topic: string } };
@@ -53,9 +54,8 @@ export function switchDatabase(name: string) {
 }
 export const currentDbName = () => dbName;
 
-export function db() {
-  if (!dbp) {
-    dbp = openDB<KleosDB>(dbName, 2, {
+function openNamed(name: string) {
+  return openDB<KleosDB>(name, 2, {
       upgrade(d, oldVersion) {
         if (oldVersion < 1) {
           const a = d.createObjectStore('answers', { keyPath: 'id', autoIncrement: true });
@@ -76,7 +76,10 @@ export function db() {
         }
       },
     });
-  }
+}
+
+export function db() {
+  if (!dbp) dbp = openNamed(dbName);
   return dbp;
 }
 
@@ -253,9 +256,10 @@ export async function allDays(): Promise<DayStat[]> {
 }
 
 // ---------- Export / import ----------
-export async function exportAll(): Promise<string> {
-  const d = await db();
-  const out: Record<string, unknown> = { app: 'kleos', version: 1, exported: new Date().toISOString() };
+type Snapshot = Record<string, unknown>;
+
+async function snapshotOf(d: IDBPDatabase<KleosDB>): Promise<Snapshot> {
+  const out: Snapshot = {};
   for (const s of STORES) {
     if (s === 'kv') {
       const keys = await d.getAllKeys('kv');
@@ -265,13 +269,10 @@ export async function exportAll(): Promise<string> {
       out[s] = await d.getAll(s);
     }
   }
-  return JSON.stringify(out);
+  return out;
 }
 
-export async function importAll(json: string) {
-  const data = JSON.parse(json);
-  if (data?.app !== 'kleos') throw new Error(t('Ce fichier n’est pas une sauvegarde Kléos.', 'Diese Datei ist keine Kléos-Sicherung.'));
-  const d = await db();
+async function restoreInto(d: IDBPDatabase<KleosDB>, data: Snapshot) {
   const tx = d.transaction([...STORES], 'readwrite');
   for (const s of STORES) {
     const st = tx.objectStore(s);
@@ -284,7 +285,60 @@ export async function importAll(json: string) {
     }
   }
   await tx.done;
+}
+
+/** Nom de base de chaque langue pour le compte courant (« kleos-u3 », « kleos-u3-en »…). */
+function baseName() {
+  return dbName.replace(/-(en|fr)$/, '');
+}
+const subjectDbName = (s: SubjectId) => baseName() + dbSuffix(s);
+
+/** Exécute f sur la base d'une langue (celle ouverte, ou une autre ouverte le temps de l'appel). */
+export async function withSubjectDb<T>(s: SubjectId, f: (d: IDBPDatabase<KleosDB>) => Promise<T>): Promise<T> {
+  const name = subjectDbName(s);
+  if (name === dbName) return f(await db());
+  const d = await openNamed(name);
+  try {
+    return await f(d);
+  } finally {
+    d.close();
+  }
+}
+
+/**
+ * Sauvegarde complète : les trois langues dans un seul fichier (version 2).
+ * Les sauvegardes de version 1 (allemand seul) restent lisibles.
+ */
+export async function exportAll(): Promise<string> {
+  const subjects: Record<string, Snapshot> = {};
+  for (const s of Object.keys(SUBJECTS) as SubjectId[]) subjects[s] = await withSubjectDb(s, snapshotOf);
+  return JSON.stringify({ app: 'kleos', version: 2, exported: new Date().toISOString(), subjects });
+}
+
+export async function importAll(json: string) {
+  const data = JSON.parse(json);
+  if (data?.app !== 'kleos') throw new Error(t('Ce fichier n’est pas une sauvegarde Kléos.', 'Diese Datei ist keine Kléos-Sicherung.'));
+  if (data.version >= 2 && data.subjects) {
+    for (const s of Object.keys(SUBJECTS) as SubjectId[])
+      if (data.subjects[s]) await withSubjectDb(s, (d) => restoreInto(d, data.subjects[s]));
+  } else {
+    // ancienne sauvegarde : progression d'allemand
+    await withSubjectDb('de', (d) => restoreInto(d, data));
+  }
   emitChange();
+}
+
+/** Résumé d'une langue sans l'ouvrir dans l'interface (page d'accueil). */
+export async function subjectOverview(s: SubjectId) {
+  return withSubjectDb(s, async (d) => ({
+    answers: await d.getAll('answers'),
+    xp: await d.getAll('xp'),
+    days: await d.getAll('days'),
+    srs: await d.getAll('srs'),
+    errors: await d.getAll('errors'),
+    lessons: ((await d.get('kv', 'lessons')) ?? {}) as Record<string, { done: boolean }>,
+    settings: { ...DEFAULT_SETTINGS, ...(((await d.get('kv', 'settings')) as Partial<Settings>) ?? {}) },
+  }));
 }
 
 export async function resetAll() {

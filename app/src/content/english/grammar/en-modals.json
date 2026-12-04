@@ -1,0 +1,274 @@
+{
+ "id": "en-modals",
+ "module": "verbs",
+ "title": "Modal verbs",
+ "summary": "can, could, must, have to, should, may, might + modaux au passé.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Sens",
+     "Modal",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "capacité",
+      "can / could / be able to",
+      "Jonas **can** see beyond."
+     ],
+     [
+      "obligation (interne)",
+      "must",
+      "I **must** finish this essay."
+     ],
+     [
+      "obligation (externe)",
+      "have to",
+      "Citizens **have to** take a pill."
+     ],
+     [
+      "absence d'obligation",
+      "don't have to",
+      "You **don't have to** come."
+     ],
+     [
+      "interdiction",
+      "mustn't",
+      "You **mustn't** lie."
+     ],
+     [
+      "conseil",
+      "should / ought to",
+      "You **should** read it."
+     ],
+     [
+      "probabilité",
+      "may / might / could",
+      "It **might** be a trap."
+     ],
+     [
+      "déduction",
+      "must / can't",
+      "He **must** be the thief. / It **can't** be true."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Modaux au passé : modal + have + participe passé"
+  },
+  {
+   "list": [
+    "**should have done** : reproche/regret (aurait dû)",
+    "**must have done** : déduction sur le passé (a dû)",
+    "**can't have done** : impossibilité (n'a pas pu)",
+    "**might/could have done** : possibilité passée"
+   ]
+  },
+  {
+   "tip": "**mustn't ≠ don't have to** ! *You mustn't go* = c'est interdit ; *You don't have to go* = ce n'est pas nécessaire."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enmo-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "You ___ smoke here. It’s forbidden.",
+   "a": [
+    [
+     "mustn't",
+     "must not"
+    ]
+   ],
+   "why": "Interdiction → mustn’t."
+  },
+  {
+   "id": "enmo-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "It’s Sunday: you ___ get up early. (pas nécessaire)",
+   "a": [
+    [
+     "don't have to",
+     "do not have to"
+    ]
+   ],
+   "why": "Absence d’obligation → don’t have to."
+  },
+  {
+   "id": "enmo-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "The footprints are huge. The thief ___ be a very big man.",
+   "options": [
+    "must",
+    "should",
+    "has to"
+   ],
+   "a": 0,
+   "why": "Déduction logique → must."
+  },
+  {
+   "id": "enmo-04",
+   "type": "gap",
+   "level": "B2",
+   "q": "You failed. You ___ ___ ___ (study) more.",
+   "a": [
+    [
+     "should"
+    ],
+    [
+     "have"
+    ],
+    [
+     "studied"
+    ]
+   ],
+   "why": "Reproche sur le passé : should have + p.p."
+  },
+  {
+   "id": "enmo-05",
+   "type": "gap",
+   "level": "C1",
+   "q": "He ___ ___ ___ (steal) the jewels: he was in prison that night.",
+   "a": [
+    [
+     "can't",
+     "cannot",
+     "couldn't"
+    ],
+    [
+     "have"
+    ],
+    [
+     "stolen"
+    ]
+   ],
+   "why": "Impossibilité dans le passé : can’t have + p.p."
+  },
+  {
+   "id": "enmo-06",
+   "type": "error",
+   "level": "B1",
+   "q": "She can to speak three languages.",
+   "a": [
+    "She can speak three languages."
+   ],
+   "why": "Modal + base verbale, sans to."
+  },
+  {
+   "id": "enmo-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Holmes noticed the tan. Watson ___ been in Afghanistan.",
+   "options": [
+    "must have",
+    "should have",
+    "can have"
+   ],
+   "a": 0,
+   "why": "Déduction sur le passé → must have."
+  },
+  {
+   "id": "enmo-08",
+   "type": "transform",
+   "level": "B2",
+   "q": "It is possible that she forgot. (might)",
+   "a": [
+    "She might have forgotten."
+   ],
+   "why": "Possibilité passée : might have + p.p."
+  },
+  {
+   "id": "enmo-09",
+   "type": "classify",
+   "level": "B1",
+   "q": "Quel sens ?",
+   "cats": [
+    "obligation",
+    "interdiction",
+    "conseil",
+    "possibilité"
+   ],
+   "items": [
+    [
+     "must",
+     "obligation"
+    ],
+    [
+     "mustn't",
+     "interdiction"
+    ],
+    [
+     "should",
+     "conseil"
+    ],
+    [
+     "might",
+     "possibilité"
+    ]
+   ],
+   "why": "Chaque modal porte une nuance."
+  },
+  {
+   "id": "enmo-10",
+   "type": "gap",
+   "level": "B1",
+   "q": "When I was young, I ___ run very fast.",
+   "a": [
+    [
+     "could"
+    ]
+   ],
+   "why": "Capacité passée → could."
+  },
+  {
+   "id": "enmo-c1",
+   "type": "gap",
+   "level": "C1",
+   "q": "You ___ (needn’t / bring) a present — but it was kind of you!",
+   "a": [
+    [
+     "needn't have brought"
+    ]
+   ],
+   "why": "needn’t have + p.p. : c’était inutile (mais on l’a fait)."
+  },
+  {
+   "id": "enmo-c2",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"Il aurait pu nous prévenir !\"",
+   "options": [
+    "He could have warned us!",
+    "He could warn us!",
+    "He must warn us!"
+   ],
+   "a": 0,
+   "why": "Reproche/possibilité passée : could have + p.p."
+  },
+  {
+   "id": "enmo-c3",
+   "type": "error",
+   "level": "C1",
+   "q": "She must have went home early.",
+   "a": [
+    "She must have gone home early."
+   ],
+   "why": "must have + participe passé (gone)."
+  },
+  {
+   "id": "enmo-c4",
+   "type": "transform",
+   "level": "C1",
+   "q": "I’m sure he wasn’t at home. (can’t have)",
+   "a": [
+    "He can't have been at home.",
+    "He cannot have been at home."
+   ],
+   "why": "Certitude négative sur le passé : can’t have been."
+  }
+ ]
+}

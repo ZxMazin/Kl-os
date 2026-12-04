@@ -1,0 +1,190 @@
+{
+ "id": "deuxsecondes",
+ "title": "Deux secondes d’air qui brûle",
+ "author": "Diaty Diallo",
+ "year": 2022,
+ "genre": "Roman",
+ "epoch": "XXIe siècle",
+ "deck": "deuxsecondes",
+ "order": 6,
+ "icon": "zap",
+ "color": "#b4432c",
+ "textLang": "fr",
+ "intro": [
+  {
+   "p": "Premier roman de Diaty Diallo. Il suit une bande de jeunes dans un quartier populaire, pendant un été, et la manière dont une violence policière fait basculer leur vie et celle du quartier."
+  },
+  {
+   "p": "Le roman se distingue par son **écriture du son et du rythme** : la langue du quartier, la musique, le collectif."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Le quartier et la bande",
+   "blocks": [
+    {
+     "p": "La vie quotidienne, l'amitié, les sons et la musique du quartier."
+    }
+   ],
+   "keywords": [
+    "quartier",
+    "bande",
+    "musique"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Le basculement",
+   "blocks": [
+    {
+     "p": "Une intervention policière tourne au drame."
+    }
+   ],
+   "keywords": [
+    "police",
+    "violence",
+    "drame"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Après",
+   "blocks": [
+    {
+     "p": "La colère, le deuil et la parole collective."
+    }
+   ],
+   "keywords": [
+    "colère",
+    "deuil",
+    "révolte"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "La bande",
+   "desc": "Les jeunes du quartier : une voix collective (vérifie les noms dans ton édition)."
+  }
+ ],
+ "motifs": [
+  {
+   "name": "Le son et la musique",
+   "desc": "Le roman est construit comme un morceau, avec un fort rythme."
+  },
+  {
+   "name": "Les violences policières",
+   "desc": "Le drame au centre du roman."
+  },
+  {
+   "name": "Le collectif",
+   "desc": "Le « nous » du quartier."
+  },
+  {
+   "name": "Le regard extérieur",
+   "desc": "La stigmatisation des quartiers populaires."
+  }
+ ],
+ "context": [
+  {
+   "p": "Roman paru en 2022, dans un contexte de débats publics en France sur les violences policières et sur la représentation des quartiers populaires en littérature."
+  }
+ ],
+ "bausteine": [
+  "Le roman fait entendre une voix collective.",
+  "Le rythme de la phrase rappelle la musique.",
+  "Le roman interroge la violence et la justice."
+ ],
+ "quotes": [],
+ "extracts": [],
+ "verify": "⚠️ Fiche volontairement prudente : je ne suis pas sûr de tous les détails de l’intrigue (noms des personnages, déroulement exact). Complète-la avec ton cours et colle tes passages étudiés dans « Mes extraits » ; on pourra ensuite enrichir le fichier content/francais/books/deuxsecondes.json.",
+ "quiz": [
+  {
+   "id": "ds-q1",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Qui a écrit Deux secondes d’air qui brûle ?",
+   "options": [
+    "Diaty Diallo",
+    "Maylis de Kerangal",
+    "Albert Camus"
+   ],
+   "a": 0,
+   "why": "Premier roman de Diaty Diallo (2022)."
+  },
+  {
+   "id": "ds-q2",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Où se déroule principalement le roman ?",
+   "options": [
+    "dans un quartier populaire",
+    "dans un château",
+    "à la montagne"
+   ],
+   "a": 0,
+   "why": "Le quartier."
+  },
+  {
+   "id": "ds-q3",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel thème est au cœur du roman ?",
+   "options": [
+    "les violences policières",
+    "la guerre de Troie",
+    "le surf"
+   ],
+   "a": 0,
+   "why": "Le drame central."
+  },
+  {
+   "id": "ds-q4",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Qu’est-ce qui caractérise l’écriture du roman ?",
+   "options": [
+    "le rythme, le son, l’oralité",
+    "l’alexandrin",
+    "le style administratif"
+   ],
+   "a": 0,
+   "why": "Une prose musicale."
+  },
+  {
+   "id": "ds-q5",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Une « voix collective » signifie que…",
+   "options": [
+    "le récit fait entendre un groupe, un « nous »",
+    "un seul narrateur omniscient parle",
+    "il n’y a pas de narrateur"
+   ],
+   "a": 0,
+   "why": "Le collectif."
+  }
+ ],
+ "prompts": [
+  "La littérature peut-elle donner une voix à ceux qu’on n’écoute pas ?",
+  "Comment écrire la colère ?"
+ ],
+ "writing": [
+  "fr-w-diss-voix"
+ ],
+ "links": [
+  {
+   "book": "ourika",
+   "text": "Le regard de la société et le préjugé."
+  },
+  {
+   "book": "etranger",
+   "text": "Violence, justice, et la victime sans nom chez Camus."
+  },
+  {
+   "book": "reparer",
+   "text": "Une jeunesse fauchée brutalement."
+  }
+ ]
+}

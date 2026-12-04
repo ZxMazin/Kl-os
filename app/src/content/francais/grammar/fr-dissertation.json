@@ -1,0 +1,244 @@
+{
+ "id": "fr-dissertation",
+ "module": "methode",
+ "title": "La dissertation : méthode pas à pas",
+ "summary": "Analyser le sujet, problématiser, construire un plan, rédiger introduction, transitions et conclusion.",
+ "focus": true,
+ "rule": [
+  {
+   "h": "1. Analyser le sujet (15 min)"
+  },
+  {
+   "list": [
+    "Recopie le sujet, **souligne les mots-clés**, définis-les (et leurs nuances).",
+    "Repère le **type de sujet** : citation à discuter, question ouverte, « dans quelle mesure… ».",
+    "Cherche le **paradoxe** ou la tension : ce que le sujet affirme / ce qu'on pourrait lui opposer."
+   ]
+  },
+  {
+   "h": "2. La problématique"
+  },
+  {
+   "p": "Une **question** qui fait apparaître le débat, pas une simple reformulation. *Sujet : « Le héros tragique est-il coupable ? » → Problématique : Le héros tragique est-il l'auteur de sa perte ou la victime d'une fatalité qui le dépasse ?*"
+  },
+  {
+   "h": "3. Le plan"
+  },
+  {
+   "table": {
+    "head": [
+     "Plan",
+     "Quand ?",
+     "Structure"
+    ],
+    "rows": [
+     [
+      "Dialectique",
+      "sujet qui appelle un débat (oui/non)",
+      "I. thèse — II. antithèse (nuance, limites) — III. dépassement"
+     ],
+     [
+      "Thématique / analytique",
+      "question « comment », « pourquoi »",
+      "I, II, III = trois aspects d'une même idée"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Chaque partie : 2–3 **sous-parties** = 1 argument + 1 **exemple précis** tiré des œuvres (citation ou scène) + analyse + lien."
+  },
+  {
+   "h": "4. L'introduction (en 5 temps)"
+  },
+  {
+   "list": [
+    "**Amorce** (accroche liée au sujet, pas « De tout temps… »)",
+    "**Citation / présentation du sujet**",
+    "**Analyse rapide** des termes",
+    "**Problématique**",
+    "**Annonce du plan**"
+   ]
+  },
+  {
+   "h": "5. Transitions et conclusion"
+  },
+  {
+   "list": [
+    "**Transition** : bilan de la partie + question qui lance la suivante.",
+    "**Conclusion** : bilan des parties → **réponse nette** à la problématique → **ouverture** (autre œuvre, autre question)."
+   ]
+  },
+  {
+   "tip": "Un paragraphe = **A.E.A.** : **A**rgument, **E**xemple, **A**nalyse. Jamais d'exemple sans analyse, jamais d'argument sans exemple."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frds-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Quelle est la première étape d’une dissertation ?",
+   "options": [
+    "rédiger l’introduction",
+    "analyser les termes du sujet",
+    "choisir des citations"
+   ],
+   "a": 1,
+   "why": "Tout part de l’analyse du sujet."
+  },
+  {
+   "id": "frds-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Une problématique est…",
+   "options": [
+    "une question qui fait apparaître un débat",
+    "le résumé du plan",
+    "la conclusion"
+   ],
+   "a": 0,
+   "why": "Elle pose un problème à résoudre."
+  },
+  {
+   "id": "frds-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Sujet : « Le héros tragique est-il coupable ? » Quelle problématique est la meilleure ?",
+   "options": [
+    "Le héros tragique est-il coupable ?",
+    "Le héros tragique est-il l’auteur de sa perte ou la victime d’une fatalité qui le dépasse ?",
+    "Qui est Phèdre ?"
+   ],
+   "a": 1,
+   "why": "Elle reformule en faisant apparaître la tension."
+  },
+  {
+   "id": "frds-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Remets les éléments de l’introduction dans leurs catégories.",
+   "cats": [
+    "amorce",
+    "problématique",
+    "annonce du plan"
+   ],
+   "items": [
+    [
+     "Dès l’Antiquité, Aristote voyait dans le héros tragique un homme « ni tout à fait bon, ni tout à fait méchant ».",
+     "amorce"
+    ],
+    [
+     "Le héros tragique est-il responsable de sa chute ?",
+     "problématique"
+    ],
+    [
+     "Nous verrons d’abord…, puis…, enfin…",
+     "annonce du plan"
+    ]
+   ],
+   "why": "Les 5 temps : amorce, sujet, analyse, problématique, annonce."
+  },
+  {
+   "id": "frds-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel type de plan convient à « Dans quelle mesure la littérature peut-elle réparer ? »",
+   "options": [
+    "dialectique (oui / mais / dépassement)",
+    "chronologique",
+    "descriptif"
+   ],
+   "a": 0,
+   "why": "« Dans quelle mesure » appelle une réponse nuancée."
+  },
+  {
+   "id": "frds-06",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "Argument",
+    "exemple",
+    "analyse",
+    "lien"
+   ],
+   "why": "Ordre d’un paragraphe argumentatif.",
+   "task": "Remets les étapes d’un paragraphe dans l’ordre."
+  },
+  {
+   "id": "frds-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Une bonne transition…",
+   "options": [
+    "résume la partie et introduit la suivante",
+    "annonce la conclusion",
+    "répète la problématique mot pour mot"
+   ],
+   "a": 0,
+   "why": "Bilan + relance."
+  },
+  {
+   "id": "frds-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Que doit contenir une conclusion ?",
+   "options": [
+    "un bilan, une réponse claire à la problématique et une ouverture",
+    "de nouveaux arguments",
+    "uniquement une citation"
+   ],
+   "a": 0,
+   "why": "Jamais de nouvel argument en conclusion."
+  },
+  {
+   "id": "frds-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Quelle amorce est à éviter ?",
+   "options": [
+    "« De tout temps, les hommes ont aimé. »",
+    "une citation précise d’un auteur",
+    "un fait littéraire daté"
+   ],
+   "a": 0,
+   "why": "Trop vague, banal et faux."
+  },
+  {
+   "id": "frds-10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Dans un plan dialectique, la troisième partie…",
+   "options": [
+    "dépasse l’opposition entre la thèse et l’antithèse",
+    "répète la première",
+    "raconte la biographie de l’auteur"
+   ],
+   "a": 0,
+   "why": "Synthèse / dépassement, pas un compromis mou."
+  },
+  {
+   "id": "frds-11",
+   "type": "transform",
+   "level": "C1",
+   "q": "Dans Phèdre, l’héroïne est coupable car elle aime Hippolyte. (Fin du paragraphe.)",
+   "a": [
+    "Dans Phèdre, l’héroïne semble coupable car elle aime Hippolyte ; pourtant, l’aveu « C’est Vénus tout entière à sa proie attachée » montre qu’elle subit une passion imposée par les dieux."
+   ],
+   "why": "Il manque un exemple précis (citation) et une analyse.",
+   "task": "Améliore ce paragraphe trop court : ajoute citation et analyse (propose une version)."
+  },
+  {
+   "id": "frds-12",
+   "type": "gap",
+   "level": "B1",
+   "q": "Un paragraphe de dissertation suit le modèle A.E.A. : Argument, ___, Analyse.",
+   "a": [
+    [
+     "Exemple"
+    ]
+   ],
+   "why": "Argument, Exemple, Analyse."
+  }
+ ]
+}

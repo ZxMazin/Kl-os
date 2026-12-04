@@ -1,0 +1,188 @@
+{
+ "id": "fr-fig-insistance",
+ "module": "figures",
+ "title": "Figures d’insistance : hyperbole, anaphore, gradation, accumulation",
+ "summary": "Amplifier, répéter, intensifier.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Figure",
+     "Définition",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "Hyperbole",
+      "exagération",
+      "« J'ai plus de souvenirs que si j'avais mille ans » (Baudelaire)"
+     ],
+     [
+      "Anaphore",
+      "répétition d'un mot **en début** de vers ou de phrase",
+      "« Quand le ciel… / Quand la terre… / Quand la pluie… » (Spleen)"
+     ],
+     [
+      "Gradation",
+      "termes d'intensité **croissante** (ou décroissante)",
+      "« Va, cours, vole, et nous venge » (Corneille)"
+     ],
+     [
+      "Accumulation (énumération)",
+      "suite de termes de même nature",
+      "« Luxe, calme et volupté »"
+     ],
+     [
+      "Répétition",
+      "reprise d'un mot pour insister",
+      "« Ô douleur ! ô douleur ! »"
+     ],
+     [
+      "Rythme ternaire",
+      "groupe de trois éléments",
+      "« Je le vis, je rougis, je pâlis à sa vue »"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Pour la gradation, montre l'**ordre** : *va → cours → vole* = de plus en plus vite ; l'impatience de Don Diègue grandit."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frfi-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« J’ai plus de souvenirs que si j’avais mille ans » :",
+   "options": [
+    "hyperbole",
+    "litote",
+    "euphémisme"
+   ],
+   "a": 0,
+   "why": "Exagération."
+  },
+  {
+   "id": "frfi-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Quand le ciel… / Quand la terre… / Quand la pluie… » :",
+   "options": [
+    "anaphore",
+    "chiasme",
+    "oxymore"
+   ],
+   "a": 0,
+   "why": "Répétition en début de strophe : anaphore."
+  },
+  {
+   "id": "frfi-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Va, cours, vole, et nous venge » :",
+   "options": [
+    "gradation",
+    "antithèse",
+    "périphrase"
+   ],
+   "a": 0,
+   "why": "Intensité croissante."
+  },
+  {
+   "id": "frfi-04",
+   "type": "classify",
+   "level": "B2",
+   "q": "Classe chaque exemple.",
+   "cats": [
+    "hyperbole",
+    "anaphore",
+    "gradation",
+    "accumulation"
+   ],
+   "items": [
+    [
+     "Je meurs de faim !",
+     "hyperbole"
+    ],
+    [
+     "Rome, l’unique objet… / Rome, à qui… / Rome… (Corneille)",
+     "anaphore"
+    ],
+    [
+     "C’est un roc ! c’est un pic ! c’est un cap ! (Rostand)",
+     "gradation"
+    ],
+    [
+     "les parfums, les couleurs et les sons",
+     "accumulation"
+    ]
+   ],
+   "why": "Repère la répétition, l’ordre ou l’exagération."
+  },
+  {
+   "id": "frfi-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Effet de l’anaphore « Quand… » dans « Spleen » ?",
+   "options": [
+    "un sentiment de légèreté",
+    "une oppression qui s’accumule et retarde la chute de la phrase",
+    "une note d’humour"
+   ],
+   "a": 1,
+   "why": "La phrase est suspendue, l’angoisse monte jusqu’à l’explosion des cloches."
+  },
+  {
+   "id": "frfi-06",
+   "type": "mcq",
+   "level": "B1",
+   "q": "« Je le vis, je rougis, je pâlis à sa vue » est un…",
+   "options": [
+    "rythme ternaire",
+    "chiasme",
+    "zeugma"
+   ],
+   "a": 0,
+   "why": "Trois verbes au passé simple, rythme ternaire et accéléré."
+  },
+  {
+   "id": "frfi-07",
+   "type": "gap",
+   "level": "B1",
+   "q": "La répétition d’un mot en début de vers s’appelle une ___.",
+   "a": [
+    [
+     "anaphore"
+    ]
+   ],
+   "why": "Anaphore."
+  },
+  {
+   "id": "frfi-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Dans « Luxe, calme et volupté », l’accumulation…",
+   "options": [
+    "crée un idéal harmonieux et sensuel",
+    "exprime la colère",
+    "annonce une catastrophe"
+   ],
+   "a": 0,
+   "why": "Trois noms abstraits qui résument le paradis rêvé de l’Invitation au voyage."
+  },
+  {
+   "id": "frfi-09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Laquelle est une gradation descendante ?",
+   "options": [
+    "Je me meurs, je suis mort, je suis enterré.",
+    "un murmure, un cri, un hurlement",
+    "Il ne bougeait plus, ne parlait plus, ne respirait presque plus."
+   ],
+   "a": 2,
+   "why": "Intensité qui décroît jusqu’à l’effacement."
+  }
+ ]
+}

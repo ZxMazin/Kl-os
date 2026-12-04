@@ -1,0 +1,265 @@
+{
+ "id": "en-perfect",
+ "module": "tenses",
+ "title": "Present perfect vs past simple",
+ "summary": "Le piège n° 1 des francophones : « j’ai vu » ne se traduit pas toujours par « I have seen ».",
+ "focus": true,
+ "rule": [
+  {
+   "p": "Le **past simple** situe une action dans un passé **terminé et daté** (yesterday, in 2010, last week, when I was a child, ago). Le **present perfect** (have/has + participe passé) relie le passé au **présent** : bilan, expérience, action qui dure jusqu'à maintenant."
+  },
+  {
+   "table": {
+    "head": [
+     "Past simple",
+     "Present perfect"
+    ],
+    "rows": [
+     [
+      "I **saw** that film **last week**.",
+      "I **have seen** that film (déjà, dans ma vie)."
+     ],
+     [
+      "She **lived** in Paris for two years (elle n'y vit plus).",
+      "She **has lived** in Paris **for** two years (elle y vit encore)."
+     ],
+     [
+      "**When did** you **arrive**?",
+      "**How long have** you **been** here?"
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "**for** + durée (for three years) / **since** + point de départ (since 2020, since I was ten). Français « depuis » + présent → anglais **present perfect** : *J'habite ici depuis 2020* = *I **have lived** here **since** 2020*."
+  },
+  {
+   "h": "Present perfect continuous"
+  },
+  {
+   "p": "have/has been + V-ing : insiste sur la **durée** ou l'activité : *I have been waiting for an hour.*"
+  },
+  {
+   "ex": [
+    "The Party **has controlled** the past for decades. — Le Parti contrôle le passé depuis des décennies.",
+    "Trevor **was born** in 1984. — Trevor est né en 1984."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enpf-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "I ___ (live) in Lausanne since 2015.",
+   "a": [
+    [
+     "have lived",
+     "'ve lived",
+     "have been living",
+     "'ve been living"
+    ]
+   ],
+   "why": "since + présent qui dure → present perfect."
+  },
+  {
+   "id": "enpf-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "We ___ (visit) London last summer.",
+   "a": [
+    [
+     "visited"
+    ]
+   ],
+   "why": "last summer = passé daté → past simple."
+  },
+  {
+   "id": "enpf-03",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Depuis combien de temps lis-tu ce livre ?\"",
+   "options": [
+    "How long do you read this book?",
+    "How long have you been reading this book?",
+    "Since when you read this book?"
+   ],
+   "a": 1,
+   "why": "Depuis + présent → present perfect (continuous) : How long have you been reading…?"
+  },
+  {
+   "id": "enpf-04",
+   "type": "error",
+   "level": "B1",
+   "q": "I have seen him yesterday.",
+   "a": [
+    "I saw him yesterday."
+   ],
+   "why": "yesterday = moment passé précis → past simple."
+  },
+  {
+   "id": "enpf-05",
+   "type": "gap",
+   "level": "B1",
+   "q": "She has studied English ___ six years.",
+   "a": [
+    [
+     "for"
+    ]
+   ],
+   "why": "for + durée."
+  },
+  {
+   "id": "enpf-06",
+   "type": "gap",
+   "level": "B1",
+   "q": "She has studied English ___ she was eleven.",
+   "a": [
+    [
+     "since"
+    ]
+   ],
+   "why": "since + point de départ."
+  },
+  {
+   "id": "enpf-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which is correct?",
+   "options": [
+    "Orwell has written 1984 in 1948.",
+    "Orwell wrote 1984 in 1948.",
+    "Orwell had wrote 1984 in 1948."
+   ],
+   "a": 1,
+   "why": "Date précise, auteur mort → past simple."
+  },
+  {
+   "id": "enpf-08",
+   "type": "gap",
+   "level": "B2",
+   "q": "___ you ever ___ (read) a dystopian novel?",
+   "a": [
+    [
+     "Have"
+    ],
+    [
+     "read"
+    ]
+   ],
+   "why": "ever = expérience → present perfect."
+  },
+  {
+   "id": "enpf-09",
+   "type": "error",
+   "level": "B2",
+   "q": "I am waiting for you since two hours!",
+   "a": [
+    "I have been waiting for you for two hours!",
+    "I've been waiting for you for two hours!"
+   ],
+   "why": "Depuis + durée → present perfect continuous + for."
+  },
+  {
+   "id": "enpf-10",
+   "type": "transform",
+   "level": "B2",
+   "q": "I started learning English five years ago. (I have…)",
+   "a": [
+    "I have been learning English for five years.",
+    "I have learnt English for five years.",
+    "I have learned English for five years."
+   ],
+   "why": "ago → for + present perfect."
+  },
+  {
+   "id": "enpf-11",
+   "type": "classify",
+   "level": "B1",
+   "q": "Quel temps appelle chaque marqueur ?",
+   "cats": [
+    "Past simple",
+    "Present perfect"
+   ],
+   "items": [
+    [
+     "yesterday",
+     "Past simple"
+    ],
+    [
+     "ever",
+     "Present perfect"
+    ],
+    [
+     "in 1984",
+     "Past simple"
+    ],
+    [
+     "since Monday",
+     "Present perfect"
+    ],
+    [
+     "two days ago",
+     "Past simple"
+    ],
+    [
+     "so far",
+     "Present perfect"
+    ]
+   ],
+   "why": "Marqueurs datés → past simple ; marqueurs reliés au présent → present perfect."
+  },
+  {
+   "id": "enpf-12",
+   "type": "gap",
+   "level": "C1",
+   "q": "This is the first time I ___ (see) such a beautiful sunset.",
+   "a": [
+    [
+     "have seen",
+     "'ve seen"
+    ]
+   ],
+   "why": "This is the first time + present perfect."
+  },
+  {
+   "id": "enpf-c1",
+   "type": "gap",
+   "level": "C1",
+   "q": "By the time you read this, I ___ (leave) the community.",
+   "a": [
+    [
+     "will have left",
+     "'ll have left"
+    ]
+   ],
+   "why": "Future perfect."
+  },
+  {
+   "id": "enpf-c2",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"C’est la troisième fois qu’il ment.\"",
+   "options": [
+    "It’s the third time he lies.",
+    "It’s the third time he has lied.",
+    "It’s the third time he lied."
+   ],
+   "a": 1,
+   "why": "It’s the … time + present perfect."
+  },
+  {
+   "id": "enpf-c3",
+   "type": "gap",
+   "level": "C1",
+   "q": "She ___ (work) on her essay all day and she’s exhausted.",
+   "a": [
+    [
+     "has been working",
+     "'s been working"
+    ]
+   ],
+   "why": "Present perfect continuous : activité prolongée, résultat visible."
+  }
+ ]
+}

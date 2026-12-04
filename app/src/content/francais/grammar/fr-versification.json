@@ -1,0 +1,244 @@
+{
+ "id": "fr-versification",
+ "module": "analyse",
+ "title": "Versification",
+ "summary": "Compter, nommer, analyser les vers.",
+ "rule": [
+  {
+   "h": "Compter les syllabes"
+  },
+  {
+   "list": [
+    "Le **e muet** se prononce devant une consonne : *u/ne/ fem/me* … *fem/me/ di/vi/ne*.",
+    "Il **s'élide** devant une voyelle ou un h muet : *u/n(e) â/me*.",
+    "En **fin de vers**, il ne compte pas.",
+    "**Diérèse** : on prononce deux syllabes là où on en dit une (*pa/ssi/on* → *pa/ssi/-on*) — met un mot en relief. **Synérèse** : l'inverse."
+   ]
+  },
+  {
+   "table": {
+    "head": [
+     "Vers",
+     "Syllabes"
+    ],
+    "rows": [
+     [
+      "Alexandrin",
+      "12 (deux hémistiches de 6, coupe à la césure)"
+     ],
+     [
+      "Décasyllabe",
+      "10"
+     ],
+     [
+      "Octosyllabe",
+      "8"
+     ],
+     [
+      "Vers impair (Verlaine)",
+      "5, 7, 9, 11"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Rimes"
+  },
+  {
+   "list": [
+    "Disposition : **plates** AABB, **croisées** ABAB, **embrassées** ABBA.",
+    "Richesse : pauvre (1 son), suffisante (2), riche (3+).",
+    "Genre : **féminine** (finit par e muet), masculine."
+   ]
+  },
+  {
+   "h": "Strophes et formes"
+  },
+  {
+   "list": [
+    "distique (2), tercet (3), quatrain (4), quintil (5), sizain (6)",
+    "**Sonnet** : 2 quatrains + 2 tercets, dernier vers = **chute**. Beaucoup de *Fleurs du mal* sont des sonnets."
+   ]
+  },
+  {
+   "h": "Effets de rythme"
+  },
+  {
+   "list": [
+    "**Enjambement** : la phrase déborde sur le vers suivant.",
+    "**Rejet** : un mot court rejeté au début du vers suivant (mis en relief).",
+    "**Contre-rejet** : un mot court en fin de vers annonce la phrase du vers suivant."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frvs-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Combien de syllabes dans un alexandrin ?",
+   "options": [
+    "8",
+    "10",
+    "12"
+   ],
+   "a": 2,
+   "why": "Alexandrin = 12 syllabes."
+  },
+  {
+   "id": "frvs-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "ABAB : rimes…",
+   "options": [
+    "plates",
+    "croisées",
+    "embrassées"
+   ],
+   "a": 1,
+   "why": "Croisées."
+  },
+  {
+   "id": "frvs-03",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Un sonnet se compose de…",
+   "options": [
+    "deux quatrains et deux tercets",
+    "quatre quatrains",
+    "trois tercets"
+   ],
+   "a": 0,
+   "why": "14 vers."
+  },
+  {
+   "id": "frvs-04",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« Souvent, pour s’amuser, les hommes d’équipage » : combien de syllabes ?",
+   "options": [
+    "11",
+    "12",
+    "13"
+   ],
+   "a": 1,
+   "why": "Sou/vent/ pour/ s’a/mu/ser/ les/ hom/mes/ d’é/qui/pag(e) = 12 (e final muet)."
+  },
+  {
+   "id": "frvs-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "La coupe centrale de l’alexandrin s’appelle…",
+   "options": [
+    "l’hémistiche",
+    "la césure",
+    "la diérèse"
+   ],
+   "a": 1,
+   "why": "La césure sépare deux hémistiches."
+  },
+  {
+   "id": "frvs-06",
+   "type": "classify",
+   "level": "B2",
+   "q": "Disposition des rimes ?",
+   "cats": [
+    "plates",
+    "croisées",
+    "embrassées"
+   ],
+   "items": [
+    [
+     "AABB",
+     "plates"
+    ],
+    [
+     "ABAB",
+     "croisées"
+    ],
+    [
+     "ABBA",
+     "embrassées"
+    ]
+   ],
+   "why": "À connaître par cœur."
+  },
+  {
+   "id": "frvs-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "« vie / folie » est une rime…",
+   "options": [
+    "masculine",
+    "féminine",
+    "pauvre et masculine"
+   ],
+   "a": 1,
+   "why": "Elle finit par un e muet."
+  },
+  {
+   "id": "frvs-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Prononcer « pass-i-on » en trois syllabes, c’est…",
+   "options": [
+    "une diérèse, qui met le mot en relief",
+    "une synérèse",
+    "une élision"
+   ],
+   "a": 0,
+   "why": "Diérèse."
+  },
+  {
+   "id": "frvs-09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Un mot court placé au début du vers suivant et qui termine la phrase s’appelle…",
+   "options": [
+    "un rejet",
+    "un contre-rejet",
+    "un enjambement simple"
+   ],
+   "a": 0,
+   "why": "Le rejet met le mot en valeur."
+  },
+  {
+   "id": "frvs-10",
+   "type": "gap",
+   "level": "B1",
+   "q": "Une strophe de quatre vers est un ___.",
+   "a": [
+    [
+     "quatrain"
+    ]
+   ],
+   "why": "Quatrain."
+  },
+  {
+   "id": "frvs-11",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Le dernier vers d’un sonnet, souvent frappant, s’appelle…",
+   "options": [
+    "la chute",
+    "la volta",
+    "le refrain"
+   ],
+   "a": 0,
+   "why": "La chute (ou pointe)."
+  },
+  {
+   "id": "frvs-12",
+   "type": "mcq",
+   "level": "C1",
+   "q": "« Je suis comme le roi d’un pays pluvieux » : combien de syllabes ?",
+   "options": [
+    "12",
+    "11",
+    "10"
+   ],
+   "a": 0,
+   "why": "Je/ suis/ com/me/ le/ roi/ d’un/ pa/ys/ plu/vi/eux = 12, avec deux diérèses (pa/ys, plu/vi/eux)."
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "id": "en-phrasal",
+ "module": "verbs",
+ "title": "Phrasal verbs",
+ "summary": "verbe + particule : give up, find out, carry on…",
+ "rule": [
+  {
+   "p": "Un **phrasal verb** = verbe + particule (up, out, off, on…), avec un sens souvent imprévisible. Indispensables pour écrire naturellement."
+  },
+  {
+   "table": {
+    "head": [
+     "Phrasal verb",
+     "Sens",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "find out",
+      "découvrir (une info)",
+      "Jonas **finds out** what release means."
+     ],
+     [
+      "give up",
+      "abandonner",
+      "Winston never **gives up** hope… until Room 101."
+     ],
+     [
+      "carry on",
+      "continuer",
+      "**Carry on** reading."
+     ],
+     [
+      "turn out",
+      "s'avérer",
+      "The servant **turned out** to be the thief."
+     ],
+     [
+      "look into",
+      "examiner, enquêter",
+      "Holmes **looked into** the case."
+     ],
+     [
+      "come up with",
+      "trouver (une idée)",
+      "She **came up with** a plan."
+     ],
+     [
+      "get away with",
+      "s'en tirer impunément",
+      "He thought he could **get away with** it."
+     ],
+     [
+      "put up with",
+      "supporter",
+      "Trevor **puts up with** racism."
+     ],
+     [
+      "run away",
+      "s'enfuir",
+      "Jonas **runs away** with Gabe."
+     ],
+     [
+      "break down",
+      "s'effondrer / tomber en panne",
+      "Winston **breaks down** under torture."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Avec un **pronom**, il se place entre le verbe et la particule : *turn it off* (pas ~~turn off it~~)."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enph-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Jonas wants to find ___ the truth about release.",
+   "a": [
+    [
+     "out"
+    ]
+   ],
+   "why": "find out = découvrir."
+  },
+  {
+   "id": "enph-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Never give ___ your dreams!",
+   "a": [
+    [
+     "up"
+    ]
+   ],
+   "why": "give up = abandonner."
+  },
+  {
+   "id": "enph-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "The butler turned ___ to be innocent.",
+   "options": [
+    "up",
+    "out",
+    "off"
+   ],
+   "a": 1,
+   "why": "turn out = s’avérer."
+  },
+  {
+   "id": "enph-04",
+   "type": "gap",
+   "level": "B2",
+   "q": "Holmes promised to look ___ the matter.",
+   "a": [
+    [
+     "into"
+    ]
+   ],
+   "why": "look into = enquêter."
+  },
+  {
+   "id": "enph-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "She came up ___ a brilliant idea.",
+   "a": [
+    [
+     "with"
+    ]
+   ],
+   "why": "come up with = trouver (une idée)."
+  },
+  {
+   "id": "enph-06",
+   "type": "error",
+   "level": "B2",
+   "q": "The TV is too loud, turn off it.",
+   "a": [
+    "The TV is too loud, turn it off."
+   ],
+   "why": "Pronom entre le verbe et la particule."
+  },
+  {
+   "id": "enph-07",
+   "type": "classify",
+   "level": "B2",
+   "q": "Associe chaque phrasal verb à son sens.",
+   "cats": [
+    "abandonner",
+    "découvrir",
+    "supporter",
+    "continuer"
+   ],
+   "items": [
+    [
+     "give up",
+     "abandonner"
+    ],
+    [
+     "find out",
+     "découvrir"
+    ],
+    [
+     "put up with",
+     "supporter"
+    ],
+    [
+     "carry on",
+     "continuer"
+    ]
+   ],
+   "why": "À apprendre avec un exemple."
+  },
+  {
+   "id": "enph-08",
+   "type": "gap",
+   "level": "C1",
+   "q": "Do you think he will get away ___ it?",
+   "a": [
+    [
+     "with"
+    ]
+   ],
+   "why": "get away with = s’en tirer."
+  },
+  {
+   "id": "enph-09",
+   "type": "gap",
+   "level": "B1",
+   "q": "The children ran ___ when they saw the police.",
+   "a": [
+    [
+     "away"
+    ]
+   ],
+   "why": "run away = s’enfuir."
+  },
+  {
+   "id": "enph-10",
+   "type": "gap",
+   "level": "B2",
+   "q": "I can’t put up ___ this noise any longer.",
+   "a": [
+    [
+     "with"
+    ]
+   ],
+   "why": "put up with = supporter."
+  }
+ ]
+}

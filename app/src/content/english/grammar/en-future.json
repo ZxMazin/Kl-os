@@ -1,0 +1,178 @@
+{
+ "id": "en-future",
+ "module": "tenses",
+ "title": "Les futurs",
+ "summary": "will, be going to, present continuous, futur proche, future perfect.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Forme",
+     "Emploi",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "will + base",
+      "décision sur le moment, prédiction, promesse",
+      "I'**ll** help you."
+     ],
+     [
+      "be going to + base",
+      "intention déjà décidée, prédiction fondée sur un indice",
+      "I'**m going to** study law. / Look at the clouds: it'**s going to** rain."
+     ],
+     [
+      "present continuous",
+      "rendez-vous organisé",
+      "I'**m meeting** Sam tomorrow."
+     ],
+     [
+      "present simple",
+      "horaire officiel",
+      "The train **leaves** at 8."
+     ],
+     [
+      "will have + p.p.",
+      "future perfect : accompli à un moment futur",
+      "By 2030, I **will have finished** my studies."
+     ]
+    ]
+   }
+  },
+  {
+   "tip": "Après **when, as soon as, if, until, before** (sens futur) : **présent**, pas will ! *When I **finish** school, I will travel.*"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enfu-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "I’ve decided: I ___ (study) medicine next year.",
+   "a": [
+    [
+     "am going to study",
+     "'m going to study"
+    ]
+   ],
+   "why": "Intention déjà décidée → be going to."
+  },
+  {
+   "id": "enfu-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "The phone is ringing. — I ___ (answer) it!",
+   "a": [
+    [
+     "will answer",
+     "'ll answer"
+    ]
+   ],
+   "why": "Décision prise sur le moment → will."
+  },
+  {
+   "id": "enfu-03",
+   "type": "error",
+   "level": "B1",
+   "q": "When I will finish school, I will travel.",
+   "a": [
+    "When I finish school, I will travel."
+   ],
+   "why": "Après when (sens futur) → présent."
+  },
+  {
+   "id": "enfu-04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Look at those clouds! It ___ rain.",
+   "options": [
+    "will",
+    "is going to",
+    "rains"
+   ],
+   "a": 1,
+   "why": "Prédiction fondée sur un indice visible → going to."
+  },
+  {
+   "id": "enfu-05",
+   "type": "gap",
+   "level": "B2",
+   "q": "By the end of the year, I ___ (read) all the set books.",
+   "a": [
+    [
+     "will have read",
+     "'ll have read"
+    ]
+   ],
+   "why": "Accompli avant un moment futur → future perfect."
+  },
+  {
+   "id": "enfu-06",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"I ___ my grandmother on Saturday — it’s all arranged.\"",
+   "options": [
+    "visit",
+    "am visiting",
+    "will visiting"
+   ],
+   "a": 1,
+   "why": "Rendez-vous organisé → present continuous."
+  },
+  {
+   "id": "enfu-07",
+   "type": "gap",
+   "level": "B2",
+   "q": "As soon as she ___ (arrive), we will start.",
+   "a": [
+    [
+     "arrives"
+    ]
+   ],
+   "why": "as soon as + présent pour le futur."
+  },
+  {
+   "id": "enfu-08",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "I",
+    "am",
+    "going",
+    "to",
+    "write",
+    "a",
+    "letter",
+    "to",
+    "the",
+    "Giver"
+   ],
+   "why": "be going to + base verbale."
+  },
+  {
+   "id": "enfu-09",
+   "type": "transform",
+   "level": "B2",
+   "q": "I promise to call you. (will)",
+   "a": [
+    "I will call you.",
+    "I'll call you."
+   ],
+   "why": "Promesse → will."
+  },
+  {
+   "id": "enfu-10",
+   "type": "gap",
+   "level": "C1",
+   "q": "This time tomorrow, we ___ (fly) over the Atlantic.",
+   "a": [
+    [
+     "will be flying",
+     "'ll be flying"
+    ]
+   ],
+   "why": "Action en cours à un moment futur → future continuous."
+  }
+ ]
+}

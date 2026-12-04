@@ -1,0 +1,220 @@
+{
+ "id": "fr-commentaire",
+ "module": "methode",
+ "title": "Le commentaire composé : méthode pas à pas",
+ "summary": "Lire, repérer les procédés, construire un projet de lecture et des axes.",
+ "focus": true,
+ "rule": [
+  {
+   "h": "1. Lire et situer"
+  },
+  {
+   "list": [
+    "Lis le texte **trois fois** : sens général, puis crayon en main.",
+    "Situe : auteur, œuvre, date, genre, mouvement, place de l'extrait.",
+    "Formule en une phrase **de quoi parle** le texte et **quel effet** il produit."
+   ]
+  },
+  {
+   "h": "2. Repérer (tableau à trois colonnes)"
+  },
+  {
+   "table": {
+    "head": [
+     "Citation",
+     "Procédé",
+     "Effet / interprétation"
+    ],
+    "rows": [
+     [
+      "« Quand le ciel bas et lourd pèse comme un couvercle »",
+      "comparaison + adjectifs + verbe « pèse »",
+      "sensation d'écrasement : le spleen enferme le poète"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "3. Le projet de lecture (problématique)"
+  },
+  {
+   "p": "*En quoi ce poème transforme-t-il un paysage de pluie en image de l'angoisse ?* Il annonce **ce que tu vas montrer**, pas une question de cours."
+  },
+  {
+   "h": "4. Deux ou trois axes"
+  },
+  {
+   "list": [
+    "Chaque axe = une **idée d'interprétation** (pas « les figures de style » ou « le vocabulaire »).",
+    "Ex. I. Un monde qui se referme comme une prison — II. Une angoisse qui monte jusqu'à l'explosion — III. La défaite du poète."
+   ]
+  },
+  {
+   "h": "5. Rédiger"
+  },
+  {
+   "p": "Chaque sous-partie : **idée** → **citation courte** intégrée → **procédé nommé** → **effet** → **interprétation**. Introduction : présentation, situation, projet de lecture, annonce des axes. Conclusion : bilan + ouverture."
+  },
+  {
+   "tip": "Erreur la plus fréquente : la **paraphrase** (redire le texte avec d'autres mots). Le commentaire explique **comment** le texte produit son sens."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "frcm-01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Qu’est-ce que la paraphrase ?",
+   "options": [
+    "répéter le texte avec d’autres mots, sans l’analyser",
+    "analyser un procédé",
+    "citer un vers"
+   ],
+   "a": 0,
+   "why": "C’est le défaut principal à éviter."
+  },
+  {
+   "id": "frcm-02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Un axe de commentaire doit être…",
+   "options": [
+    "une idée d’interprétation",
+    "une liste de figures de style",
+    "un résumé"
+   ],
+   "a": 0,
+   "why": "Un axe défend une lecture du texte."
+  },
+  {
+   "id": "frcm-03",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Quel axe est bien formulé ?",
+   "options": [
+    "I. Les figures de style",
+    "I. Un monde qui se referme comme une prison",
+    "I. Le vocabulaire"
+   ],
+   "a": 1,
+   "why": "Il interprète, il ne classe pas des outils."
+  },
+  {
+   "id": "frcm-04",
+   "type": "order",
+   "level": "B1",
+   "words": [
+    "citation",
+    "procédé",
+    "effet",
+    "interprétation"
+   ],
+   "why": "La chaîne d’analyse.",
+   "task": "Remets dans l’ordre la chaîne d’analyse."
+  },
+  {
+   "id": "frcm-05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Laquelle de ces phrases est une analyse (et non une paraphrase) ?",
+   "options": [
+    "Le poète dit que le ciel est bas.",
+    "La comparaison du ciel avec un « couvercle » transforme le paysage en boîte close : le poète étouffe.",
+    "Il pleut dans le poème."
+   ],
+   "a": 1,
+   "why": "Procédé + citation + effet."
+  },
+  {
+   "id": "frcm-06",
+   "type": "classify",
+   "level": "B2",
+   "q": "Paraphrase ou analyse ?",
+   "cats": [
+    "paraphrase",
+    "analyse"
+   ],
+   "items": [
+    [
+     "Meursault va à l’enterrement de sa mère.",
+     "paraphrase"
+    ],
+    [
+     "La phrase courte et le passé composé donnent un ton neutre, presque indifférent.",
+     "analyse"
+    ],
+    [
+     "Phèdre avoue son amour à Œnone.",
+     "paraphrase"
+    ],
+    [
+     "L’antithèse « transir / brûler » traduit un corps déchiré.",
+     "analyse"
+    ]
+   ],
+   "why": "L’analyse nomme un procédé et un effet."
+  },
+  {
+   "id": "frcm-07",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Comment intégrer une citation ?",
+   "options": [
+    "La citer entre guillemets, courte, dans la syntaxe de ta phrase, puis l’analyser.",
+    "Recopier un paragraphe entier.",
+    "Ne jamais citer."
+   ],
+   "a": 0,
+   "why": "Citations courtes et intégrées."
+  },
+  {
+   "id": "frcm-08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Le projet de lecture…",
+   "options": [
+    "annonce ce que l’analyse va démontrer",
+    "pose une question de connaissance",
+    "résume l’œuvre"
+   ],
+   "a": 0,
+   "why": "Il oriente toute la lecture."
+  },
+  {
+   "id": "frcm-09",
+   "type": "gap",
+   "level": "B1",
+   "q": "Dans le tableau de repérage, la troisième colonne contient l’___ produit.",
+   "a": [
+    [
+     "effet"
+    ]
+   ],
+   "why": "Citation, procédé, effet."
+  },
+  {
+   "id": "frcm-10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Que contient l’introduction d’un commentaire ?",
+   "options": [
+    "présentation et situation du texte, projet de lecture, annonce des axes",
+    "la biographie complète de l’auteur",
+    "les conclusions"
+   ],
+   "a": 0,
+   "why": "Quatre éléments."
+  },
+  {
+   "id": "frcm-11",
+   "type": "transform",
+   "level": "C1",
+   "q": "Dans ce poème, il y a une métaphore et une allitération.",
+   "a": [
+    "Dans ce poème, la métaphore du « cachot humide » et l’allitération en [r] rendent sensible l’enfermement du poète."
+   ],
+   "why": "Nommer un procédé ne suffit pas : il faut citer et dire l’effet.",
+   "task": "Améliore cette phrase (procédé + citation + effet)."
+  }
+ ]
+}

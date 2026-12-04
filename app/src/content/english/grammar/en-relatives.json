@@ -1,0 +1,226 @@
+{
+ "id": "en-relatives",
+ "module": "structures",
+ "title": "Relative clauses",
+ "summary": "who, which, that, whose, where ; relatives déterminatives ou explicatives.",
+ "rule": [
+  {
+   "table": {
+    "head": [
+     "Pronom",
+     "Pour",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "who",
+      "personnes",
+      "The man **who** gave me the book…"
+     ],
+     [
+      "which",
+      "choses",
+      "The book **which** I read…"
+     ],
+     [
+      "that",
+      "personnes/choses (déterminative)",
+      "The memory **that** hurt him most…"
+     ],
+     [
+      "whose",
+      "possession (dont le/la)",
+      "Trevor, **whose** mother was Xhosa…"
+     ],
+     [
+      "where / when",
+      "lieu / temps",
+      "the town **where** he grew up"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "**Déterminative** (defining) : indispensable au sens, **pas de virgules**, *that* possible, pronom omissible s'il est complément. **Explicative** (non-defining) : information en plus, **entre virgules**, **jamais that**."
+  },
+  {
+   "tip": "*Orwell, **who** wrote 1984, died in 1950.* (virgules, who) — ~~Orwell, that wrote~~."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "enrl-01",
+   "type": "gap",
+   "level": "B1",
+   "q": "The girl ___ lives next door is called Fiona.",
+   "a": [
+    [
+     "who",
+     "that"
+    ]
+   ],
+   "why": "Personne → who (ou that en déterminative)."
+  },
+  {
+   "id": "enrl-02",
+   "type": "gap",
+   "level": "B1",
+   "q": "The book ___ I am reading is about a dystopia.",
+   "a": [
+    [
+     "which",
+     "that"
+    ]
+   ],
+   "why": "Chose complément → which ou that (on peut aussi omettre le pronom : the book I am reading)."
+  },
+  {
+   "id": "enrl-03",
+   "type": "gap",
+   "level": "B2",
+   "q": "Trevor, ___ mother was black, was born in Soweto.",
+   "a": [
+    [
+     "whose"
+    ]
+   ],
+   "why": "Possession → whose."
+  },
+  {
+   "id": "enrl-04",
+   "type": "error",
+   "level": "B2",
+   "q": "My brother, that lives in Geneva, is a doctor.",
+   "a": [
+    "My brother, who lives in Geneva, is a doctor."
+   ],
+   "why": "Relative explicative (virgules) : jamais that."
+  },
+  {
+   "id": "enrl-05",
+   "type": "gap",
+   "level": "B1",
+   "q": "This is the house ___ Holmes lived.",
+   "a": [
+    [
+     "where"
+    ]
+   ],
+   "why": "Lieu → where."
+  },
+  {
+   "id": "enrl-06",
+   "type": "transform",
+   "level": "B2",
+   "q": "Orwell wrote 1984. He died in 1950. (non-defining relative)",
+   "a": [
+    "Orwell, who wrote 1984, died in 1950."
+   ],
+   "why": "Information supplémentaire entre virgules avec who."
+  },
+  {
+   "id": "enrl-07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "The community in ___ Jonas lives has no colours.",
+   "options": [
+    "that",
+    "which",
+    "where"
+   ],
+   "a": 1,
+   "why": "Après une préposition : which (personnes : whom)."
+  },
+  {
+   "id": "enrl-08",
+   "type": "order",
+   "level": "B2",
+   "words": [
+    "The",
+    "memory",
+    "that",
+    "hurt",
+    "him",
+    "most",
+    "was",
+    "war"
+   ],
+   "why": "Relative déterminative avec that."
+  },
+  {
+   "id": "enrl-09",
+   "type": "gap",
+   "level": "C1",
+   "q": "The man to ___ I spoke was very polite.",
+   "a": [
+    [
+     "whom"
+    ]
+   ],
+   "why": "Préposition + whom (registre soutenu)."
+  },
+  {
+   "id": "enrl-10",
+   "type": "classify",
+   "level": "B2",
+   "q": "Défining (pas de virgules) ou non-defining (virgules) ?",
+   "cats": [
+    "defining",
+    "non-defining"
+   ],
+   "items": [
+    [
+     "Students who cheat will be punished.",
+     "defining"
+    ],
+    [
+     "Holmes, who was a genius, solved it.",
+     "non-defining"
+    ],
+    [
+     "The pill that Jonas takes stops the Stirrings.",
+     "defining"
+    ],
+    [
+     "London, which is huge, never sleeps.",
+     "non-defining"
+    ]
+   ],
+   "why": "L’explicative ajoute une information non indispensable."
+  },
+  {
+   "id": "enrl-c1",
+   "type": "gap",
+   "level": "C1",
+   "q": "The memories, most of ___ were painful, changed Jonas.",
+   "a": [
+    [
+     "which"
+    ]
+   ],
+   "why": "most of which : quantité + of which/whom."
+  },
+  {
+   "id": "enrl-c2",
+   "type": "gap",
+   "level": "C1",
+   "q": "Trevor had many friends, none of ___ understood his situation.",
+   "a": [
+    [
+     "whom"
+    ]
+   ],
+   "why": "none of whom (personnes)."
+  },
+  {
+   "id": "enrl-c3",
+   "type": "transform",
+   "level": "C1",
+   "q": "Jonas lives in a community. Everything is controlled there. (where)",
+   "a": [
+    "Jonas lives in a community where everything is controlled."
+   ],
+   "why": "Relative de lieu avec where."
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+[
+ {
+  "id": "B1",
+  "title": "Palier 1 — Les bases de l’analyse",
+  "subtitle": "Figures, registres, langue, premières étapes de méthode",
+  "color": "#2f9e5f",
+  "units": [
+   {
+    "id": "frb1u1",
+    "title": "Reconnaître les figures",
+    "desc": "Analogie, opposition, insistance.",
+    "lessons": [
+     {
+      "id": "frb1u1-1",
+      "kind": "grammar",
+      "topic": "fr-fig-analogie",
+      "level": "B1",
+      "title": "Comparaison, métaphore, personnification"
+     },
+     {
+      "id": "frb1u1-2",
+      "kind": "grammar",
+      "topic": "fr-fig-opposition",
+      "level": "B1",
+      "title": "Antithèse, oxymore"
+     },
+     {
+      "id": "frb1u1-3",
+      "kind": "grammar",
+      "topic": "fr-fig-insistance",
+      "level": "B1",
+      "title": "Anaphore, hyperbole, gradation"
+     },
+     {
+      "id": "frb1u1-4",
+      "kind": "vocab",
+      "deck": "fr-figures",
+      "level": "B1",
+      "title": "Les figures : définitions"
+     },
+     {
+      "id": "frb1u1-5",
+      "kind": "vocab",
+      "deck": "fr-analyse",
+      "level": "B1",
+      "title": "Vocabulaire de l’analyse"
+     }
+    ]
+   },
+   {
+    "id": "frb1u2",
+    "title": "Langue : les accords et les modes",
+    "desc": "Participe passé, subjonctif, homophones.",
+    "lessons": [
+     {
+      "id": "frb1u2-1",
+      "kind": "grammar",
+      "topic": "fr-accords-pp",
+      "level": "B1",
+      "title": "Accord du participe passé"
+     },
+     {
+      "id": "frb1u2-2",
+      "kind": "grammar",
+      "topic": "fr-subjonctif",
+      "level": "B1",
+      "title": "Indicatif ou subjonctif ?"
+     },
+     {
+      "id": "frb1u2-3",
+      "kind": "grammar",
+      "topic": "fr-homophones",
+      "level": "B1",
+      "title": "Homophones"
+     },
+     {
+      "id": "frb1u2-4",
+      "kind": "grammar",
+      "topic": "fr-relatifs",
+      "level": "B1",
+      "title": "Pronoms relatifs"
+     }
+    ]
+   },
+   {
+    "id": "frb1u3",
+    "title": "Phèdre",
+    "desc": "Théâtre classique et tragique.",
+    "lessons": [
+     {
+      "id": "frb1u3-1",
+      "kind": "book",
+      "book": "phedre",
+      "title": "Fiche : Phèdre"
+     },
+     {
+      "id": "frb1u3-2",
+      "kind": "grammar",
+      "topic": "fr-theatre",
+      "level": "B1",
+      "title": "Le théâtre classique"
+     },
+     {
+      "id": "frb1u3-3",
+      "kind": "grammar",
+      "topic": "fr-registres",
+      "level": "B1",
+      "title": "Les registres"
+     },
+     {
+      "id": "frb1u3-4",
+      "kind": "vocab",
+      "deck": "phedre",
+      "level": "B2",
+      "title": "Vocabulaire de Phèdre"
+     },
+     {
+      "id": "frb1u3-5",
+      "kind": "bookquiz",
+      "book": "phedre",
+      "title": "Quiz : Phèdre"
+     }
+    ]
+   },
+   {
+    "id": "frb1u4",
+    "title": "Méthode : premiers pas",
+    "desc": "Analyser un sujet, paragraphe A.E.A., repérage.",
+    "lessons": [
+     {
+      "id": "frb1u4-1",
+      "kind": "grammar",
+      "topic": "fr-dissertation",
+      "level": "B1",
+      "title": "La dissertation : les étapes"
+     },
+     {
+      "id": "frb1u4-2",
+      "kind": "write",
+      "write": "fr-w-step-analyse",
+      "title": "Analyser un sujet"
+     },
+     {
+      "id": "frb1u4-3",
+      "kind": "write",
+      "write": "fr-w-step-problematique",
+      "title": "Formuler une problématique"
+     },
+     {
+      "id": "frb1u4-4",
+      "kind": "grammar",
+      "topic": "fr-commentaire",
+      "level": "B1",
+      "title": "Le commentaire : les étapes"
+     },
+     {
+      "id": "frb1u4-5",
+      "kind": "write",
+      "write": "fr-w-step-paragraphe",
+      "title": "Un paragraphe A.E.A."
+     },
+     {
+      "id": "frb1u4-6",
+      "kind": "checkpoint",
+      "section": "B1",
+      "title": "Contrôle — Palier 1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "B2",
+  "title": "Palier 2 — Analyser et argumenter",
+  "subtitle": "Poésie, narration, plans, introductions",
+  "color": "#0f7b6c",
+  "units": [
+   {
+    "id": "frb2u1",
+    "title": "Les Fleurs du mal",
+    "desc": "Versification, sons, images.",
+    "lessons": [
+     {
+      "id": "frb2u1-1",
+      "kind": "book",
+      "book": "fleurs",
+      "title": "Fiche : Les Fleurs du mal"
+     },
+     {
+      "id": "frb2u1-2",
+      "kind": "grammar",
+      "topic": "fr-versification",
+      "level": "B2",
+      "title": "Versification"
+     },
+     {
+      "id": "frb2u1-3",
+      "kind": "grammar",
+      "topic": "fr-fig-sons",
+      "level": "B2",
+      "title": "Allitérations et assonances"
+     },
+     {
+      "id": "frb2u1-4",
+      "kind": "vocab",
+      "deck": "fleurs",
+      "level": "B2",
+      "title": "Vocabulaire baudelairien"
+     },
+     {
+      "id": "frb2u1-5",
+      "kind": "write",
+      "write": "fr-w-step-reperage",
+      "title": "Tableau de repérage : L’Albatros"
+     },
+     {
+      "id": "frb2u1-6",
+      "kind": "bookquiz",
+      "book": "fleurs",
+      "title": "Quiz : Les Fleurs du mal"
+     }
+    ]
+   },
+   {
+    "id": "frb2u2",
+    "title": "Ourika et L’Étranger",
+    "desc": "Narration, focalisation, mouvements.",
+    "lessons": [
+     {
+      "id": "frb2u2-1",
+      "kind": "book",
+      "book": "ourika",
+      "title": "Fiche : Ourika"
+     },
+     {
+      "id": "frb2u2-2",
+      "kind": "grammar",
+      "topic": "fr-narration",
+      "level": "B2",
+      "title": "Narrateur et focalisation"
+     },
+     {
+      "id": "frb2u2-3",
+      "kind": "book",
+      "book": "etranger",
+      "title": "Fiche : L’Étranger"
+     },
+     {
+      "id": "frb2u2-4",
+      "kind": "grammar",
+      "topic": "fr-temps",
+      "level": "B2",
+      "title": "Valeurs des temps"
+     },
+     {
+      "id": "frb2u2-5",
+      "kind": "grammar",
+      "topic": "fr-mouvements",
+      "level": "B2",
+      "title": "Mouvements littéraires"
+     },
+     {
+      "id": "frb2u2-6",
+      "kind": "bookquiz",
+      "book": "etranger",
+      "title": "Quiz : L’Étranger"
+     }
+    ]
+   },
+   {
+    "id": "frb2u3",
+    "title": "Figures plus fines et langue",
+    "desc": "Atténuation, substitution, connecteurs, ponctuation.",
+    "lessons": [
+     {
+      "id": "frb2u3-1",
+      "kind": "grammar",
+      "topic": "fr-fig-attenuation",
+      "level": "B2",
+      "title": "Litote, euphémisme, ironie"
+     },
+     {
+      "id": "frb2u3-2",
+      "kind": "grammar",
+      "topic": "fr-fig-substitution",
+      "level": "B2",
+      "title": "Métonymie, périphrase, zeugma"
+     },
+     {
+      "id": "frb2u3-3",
+      "kind": "grammar",
+      "topic": "fr-connecteurs",
+      "level": "B2",
+      "title": "Connecteurs logiques"
+     },
+     {
+      "id": "frb2u3-4",
+      "kind": "grammar",
+      "topic": "fr-ponctuation",
+      "level": "B2",
+      "title": "La ponctuation"
+     },
+     {
+      "id": "frb2u3-5",
+      "kind": "set",
+      "set": "fr-synonymes",
+      "title": "Éviter les répétitions"
+     },
+     {
+      "id": "frb2u3-6",
+      "kind": "vocab",
+      "deck": "fr-verbes",
+      "level": "B2",
+      "title": "Verbes d’analyse"
+     }
+    ]
+   },
+   {
+    "id": "frb2u4",
+    "title": "Construire un devoir",
+    "desc": "Plan, introduction, transitions, axes.",
+    "lessons": [
+     {
+      "id": "frb2u4-1",
+      "kind": "grammar",
+      "topic": "fr-dissertation",
+      "level": "B2",
+      "title": "Problématique et plans"
+     },
+     {
+      "id": "frb2u4-2",
+      "kind": "write",
+      "write": "fr-w-step-plan",
+      "title": "Plan détaillé : le héros tragique"
+     },
+     {
+      "id": "frb2u4-3",
+      "kind": "write",
+      "write": "fr-w-step-intro",
+      "title": "Introduction : beauté et laideur"
+     },
+     {
+      "id": "frb2u4-4",
+      "kind": "grammar",
+      "topic": "fr-commentaire",
+      "level": "B2",
+      "title": "Axes et projet de lecture"
+     },
+     {
+      "id": "frb2u4-5",
+      "kind": "write",
+      "write": "fr-w-step-projet",
+      "title": "Projet de lecture : Spleen"
+     },
+     {
+      "id": "frb2u4-6",
+      "kind": "write",
+      "write": "fr-w-step-transition",
+      "title": "Transition et conclusion"
+     },
+     {
+      "id": "frb2u4-7",
+      "kind": "checkpoint",
+      "section": "B2",
+      "title": "Contrôle — Palier 2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C1",
+  "title": "Palier 3 — Rédiger des devoirs complets",
+  "subtitle": "Œuvres contemporaines, commentaires et dissertations",
+  "color": "#7a4fd0",
+  "units": [
+   {
+    "id": "frc1u1",
+    "title": "Œuvres contemporaines",
+    "desc": "Réparer les vivants, Deux secondes d’air qui brûle.",
+    "lessons": [
+     {
+      "id": "frc1u1-1",
+      "kind": "book",
+      "book": "reparer",
+      "title": "Fiche : Réparer les vivants"
+     },
+     {
+      "id": "frc1u1-2",
+      "kind": "vocab",
+      "deck": "reparer",
+      "level": "B2",
+      "title": "Vocabulaire de Réparer les vivants"
+     },
+     {
+      "id": "frc1u1-3",
+      "kind": "bookquiz",
+      "book": "reparer",
+      "title": "Quiz : Réparer les vivants"
+     },
+     {
+      "id": "frc1u1-4",
+      "kind": "book",
+      "book": "deuxsecondes",
+      "title": "Fiche : Deux secondes d’air qui brûle"
+     },
+     {
+      "id": "frc1u1-5",
+      "kind": "bookquiz",
+      "book": "deuxsecondes",
+      "title": "Quiz : Deux secondes d’air qui brûle"
+     },
+     {
+      "id": "frc1u1-6",
+      "kind": "write",
+      "write": "fr-w-creatif-reparer",
+      "title": "Écrire à la manière de Kerangal"
+     }
+    ]
+   },
+   {
+    "id": "frc1u2",
+    "title": "Langue experte",
+    "desc": "Accords difficiles, subjonctif, style soutenu.",
+    "lessons": [
+     {
+      "id": "frc1u2-1",
+      "kind": "grammar",
+      "topic": "fr-accords-pp",
+      "level": "C1",
+      "title": "Participes passés pronominaux"
+     },
+     {
+      "id": "frc1u2-2",
+      "kind": "grammar",
+      "topic": "fr-subjonctif",
+      "level": "C1",
+      "title": "Subjonctif : cas difficiles"
+     },
+     {
+      "id": "frc1u2-3",
+      "kind": "grammar",
+      "topic": "fr-versification",
+      "level": "C1",
+      "title": "Diérèse, rejet, contre-rejet"
+     },
+     {
+      "id": "frc1u2-4",
+      "kind": "vocab",
+      "deck": "fr-soutenu",
+      "level": "C1",
+      "title": "Vocabulaire soutenu"
+     },
+     {
+      "id": "frc1u2-5",
+      "kind": "set",
+      "set": "fr-expressions",
+      "title": "Expressions de la dissertation"
+     }
+    ]
+   },
+   {
+    "id": "frc1u3",
+    "title": "Devoirs complets",
+    "desc": "Commentaires et dissertations transversales.",
+    "lessons": [
+     {
+      "id": "frc1u3-1",
+      "kind": "grammar",
+      "topic": "fr-commentaire",
+      "level": "C1",
+      "title": "Commentaire : rédaction"
+     },
+     {
+      "id": "frc1u3-2",
+      "kind": "write",
+      "write": "fr-w-com-phedre",
+      "title": "Commentaire : l’aveu de Phèdre"
+     },
+     {
+      "id": "frc1u3-3",
+      "kind": "grammar",
+      "topic": "fr-dissertation",
+      "level": "C1",
+      "title": "Dissertation : rédaction"
+     },
+     {
+      "id": "frc1u3-4",
+      "kind": "write",
+      "write": "fr-w-diss-exclusion",
+      "title": "Dissertation : être étranger"
+     },
+     {
+      "id": "frc1u3-5",
+      "kind": "write",
+      "write": "fr-w-diss-passion",
+      "title": "Dissertation : la passion"
+     },
+     {
+      "id": "frc1u3-6",
+      "kind": "checkpoint",
+      "section": "C1",
+      "title": "Contrôle — Palier 3"
+     }
+    ]
+   }
+  ]
+ }
+]
