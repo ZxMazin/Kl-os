@@ -18,6 +18,8 @@ export function nextTestDue(tests: TestResult[]): number {
 export function TestPage({ store }: { store: Store }) {
   const [started, setStarted] = useState(false);
   const [saved, setSaved] = useState<TestResult | null>(null);
+  // auto-évaluation : l'élève prédit son score avant le test, puis compare (calibration)
+  const [guess, setGuess] = useState<number | null>(null);
   const isFirst = store.tests.length === 0;
   const due = nextTestDue(store.tests);
   const items = useMemo<SessionItem[]>(() => {
@@ -54,6 +56,7 @@ export function TestPage({ store }: { store: Store }) {
       byTopic,
       byLevel,
       estimate: estimateLevel(acc, 4),
+      ...(guess != null ? { predicted: Math.min(1, guess / (TEST_SIZE.grammar + TEST_SIZE.vocab)) } : {}),
     };
     await addTest(res);
     setSaved(res);
@@ -61,6 +64,7 @@ export function TestPage({ store }: { store: Store }) {
 
   if (!started) {
     const last = store.tests.length ? store.tests[store.tests.length - 1] : null;
+    const N = TEST_SIZE.grammar + TEST_SIZE.vocab;
     const daysLeft = Math.ceil((due - Date.now()) / 86400000);
     return (
       <div>
@@ -92,6 +96,14 @@ export function TestPage({ store }: { store: Store }) {
               </p>
             </>
           )}
+          <div className="info-box" style={{ margin: '12px 0' }}>
+            <strong>{t('Avant de commencer : combien de bonnes réponses penses-tu obtenir ?', 'Bevor du beginnst: Wie viele richtige Antworten erwartest du?')}</strong>
+            <div className="row" style={{ gap: 10, marginTop: 8, flexWrap: 'wrap' }}>
+              <input type="range" min={0} max={N} value={guess ?? Math.round(N * 0.7)} onChange={(e) => setGuess(Number(e.target.value))} style={{ flex: 1, minWidth: 160 }} aria-label={t('score prévu', 'erwartete Punktzahl')} />
+              <strong style={{ minWidth: 60 }}>{guess == null ? t('glisse ↔', 'schieben ↔') : `${guess} / ${N}`}</strong>
+            </div>
+            <small className="muted">{t('Facultatif. Comparer ta prévision à ton vrai résultat t’apprend à savoir ce que tu sais vraiment, et donc quoi réviser.', 'Freiwillig. Wenn du deine Schätzung mit dem Ergebnis vergleichst, lernst du einzuschätzen, was du wirklich kannst und was du wiederholen musst.')}</small>
+          </div>
           <button className="btn primary" onClick={() => setStarted(true)}>{t('Commencer le test', 'Test starten')}</button>
         </div>
         {store.tests.length > 0 && (
@@ -127,6 +139,7 @@ export function TestPage({ store }: { store: Store }) {
           saved && (
             <div style={{ marginTop: 14 }}>
               <p>{t('Niveau estimé', 'Geschätztes Niveau')}: <span className="badge lvl">{saved.estimate}</span></p>
+              {saved.predicted != null && <Calibration predicted={saved.predicted} actual={saved.score} total={saved.total} />}
               <h3>{t('Par thème', 'Nach Thema')}</h3>
               <div className="list">
                 {Object.entries(saved.byTopic)
@@ -150,6 +163,25 @@ export function TestPage({ store }: { store: Store }) {
           </>
         }
       />
+    </div>
+  );
+}
+
+/** Prévision de l'élève vs résultat réel. */
+function Calibration({ predicted, actual, total }: { predicted: number; actual: number; total: number }) {
+  const p = Math.round(predicted * total);
+  const a = Math.round(actual * total);
+  const d = a - p;
+  const msg =
+    Math.abs(d) <= 2
+      ? t('Bonne estimation : tu sais où tu en es.', 'Gute Einschätzung: Du weisst, wo du stehst.')
+      : d < 0
+        ? t('Tu t’es surestimé·e : certaines notions te semblent acquises mais ne le sont pas encore. Les erreurs de ce test sont dans ton carnet : ce sont elles à réviser en premier.', 'Du hast dich überschätzt: Manches scheint dir sicher, ist es aber noch nicht. Die Fehler aus diesem Test sind in deinem Fehlerheft: Wiederhole sie zuerst.')
+        : t('Tu t’es sous-estimé·e : tu en sais plus que tu ne le penses. Fais-toi confiance et passe à des exercices plus difficiles.', 'Du hast dich unterschätzt: Du kannst mehr, als du denkst. Trau dir schwierigere Übungen zu.');
+  return (
+    <div className={`info-box`} style={{ margin: '10px 0' }}>
+      <strong>{t('Prévu', 'Erwartet')} : {p} / {total} · {t('obtenu', 'erreicht')} : {a} / {total}</strong>
+      <div>{msg}</div>
     </div>
   );
 }

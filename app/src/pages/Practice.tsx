@@ -17,6 +17,7 @@ const ALL_TILES = [
   { href: '#/test', icon: 'test', title: t('Test de la semaine', 'Wochentest'), desc: t('20 questions ciblées sur tes points faibles.', '20 Fragen gezielt zu deinen Schwächen.'), color: '#d4870a' },
   { href: '#/lectures', icon: 'book', title: S.id === 'de' ? t('Lectures', 'Lektüre') : 'Œuvres', desc: BOOKS_DESC[S.id], color: '#e0680f' },
   { href: '#/ecrire', icon: 'feather', title: t('Écrire', 'Schreiben'), desc: t('Réponses rédigées, textes créatifs, dissertations, correction par IA.', 'Schreibaufgaben mit Raster und KI-Korrektur.'), color: '#0f7b6c' },
+  { href: '#/discussion', icon: 'message', title: t('Discuter avec l’IA', 'Mit der KI sprechen'), desc: t('Une vraie conversation, à l’oral ou à l’écrit : l’IA joue un rôle, te relance, puis fait le bilan.', 'Ein echtes Gespräch, mündlich oder schriftlich: Die KI spielt eine Rolle, fragt nach und gibt dir ein Feedback.'), color: '#c2185b' },
   { href: '#/oral', icon: 'mic', title: t('Oral', 'Sprechen'), desc: t('Prononciation et discussions avec reconnaissance vocale.', 'Aussprache und Gespräche mit Spracherkennung.'), color: '#7a4fd0' },
 ];
 const TILES = ALL_TILES.filter((x) => x.href !== '#/oral' || S.oral);

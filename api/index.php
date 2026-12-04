@@ -109,6 +109,7 @@ function route(string $m, string $r): array {
         // ---------- Classement ----------
         case 'GET leaderboard': return leaderboard();
         case 'POST ai/correct': return ai_correct();
+        case 'POST ai/chat': return ai_chat();
 
         // ---------- Annonces / notifications ----------
         case 'GET announcements':

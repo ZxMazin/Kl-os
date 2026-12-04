@@ -45,5 +45,7 @@ return [
     // 'model' : 'economique' (Claude Haiku, par défaut, quelques dixièmes de centime par correction),
     //          'equilibre' (Claude Sonnet, ~20× plus cher, analyse plus fine) ou 'premium' (Claude Opus, ~40× plus cher).
     // 'daily_limit' : corrections par élève et par jour (20 par défaut).
+    // Discussion avec l'IA : toujours 'economique' (Haiku) sauf 'chat_model' ; 'chat_daily_limit' = messages
+    // par élève et par jour (150 par défaut ; une discussion ≈ 10 à 15 messages + 1 bilan).
     // 'ai' => ['api_key' => 'sk-ant-…', 'model' => 'economique', 'daily_limit' => 20],
 ];

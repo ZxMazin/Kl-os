@@ -5,6 +5,7 @@ import { checkAnswer, shuffle, type CheckResult, type UserAnswer, type Verdict }
 import { Rich } from './Rich';
 import { t } from '../lib/i18n';
 import { Icon } from './Icon';
+import { subjectId } from '../lib/subject';
 
 const DEFAULT_TASK: Record<Exercise['type'], string> = {
   gap: t('Complète.', 'Ergänze.'),
@@ -149,7 +150,12 @@ function Feedback({ ex, res, selfOk, ruleHref, children }: { ex: Exercise; res: 
   );
 }
 
-const PRAISE = ['Richtig !', 'Super !', 'Genau !', 'Sehr gut !', 'Perfekt !', 'Toll !', 'Klasse !'];
+// félicitations dans la langue travaillée
+const PRAISE = {
+  de: ['Richtig!', 'Super!', 'Genau!', 'Sehr gut!', 'Perfekt!', 'Toll!', 'Klasse!'],
+  en: ['Correct!', 'Great!', 'Exactly!', 'Well done!', 'Perfect!', 'Spot on!', 'Nice!'],
+  fr: ['Juste !', 'Bravo !', 'Exactement !', 'Très bien !', 'Parfait !', 'Excellent !', 'Bien vu !'],
+}[subjectId()];
 
 function Body({ ex, res, onSubmit }: { ex: Exercise; res: CheckResult | null; onSubmit: (a: UserAnswer) => void }) {
   switch (ex.type) {
