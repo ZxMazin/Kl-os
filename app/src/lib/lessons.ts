@@ -5,7 +5,7 @@ import { addXp, emitChange, saveTierResult, setKv } from './db';
 import type { Placement } from './placement';
 import { loadLessons, saveLessons } from './hooks';
 import { logNotif } from './notify';
-import { cefrProgress, LESSON_PASS, recordLesson, sectionLessons, skipTo } from './path';
+import { cefrProgress, LESSON_PASS, recordLesson, sectionLessons, skipTo, type LessonMap } from './path';
 import { pushStats } from './sync';
 import type { Level, VocabCard } from './types';
 import { buildVocabSession } from './vocabEx';
@@ -21,6 +21,63 @@ export function grammarItems(topic: string, level: Level, n = 10): SessionItem[]
   return shuffle(t.exercises.filter((e) => e.level === level))
     .slice(0, n)
     .map((ex) => ({ ex, topic, level, source: 'grammar' as const, ruleHref: rule(topic) }));
+}
+
+const DAY_MS = 24 * 3600 * 1000;
+
+/**
+ * Leçon de grammaire du parcours : les exercices du palier, complétés par des « rappels ».
+ * Pédagogie : pratique de récupération espacée et entrelacée — on mélange des questions de fiches
+ * déjà travaillées (de préférence anciennes ou mal réussies) au nouveau contenu. Cela évite aussi
+ * les leçons de 2 ou 3 questions quand le palier contient peu d'exercices, et varie les essais.
+ */
+export function lessonGrammarItems(topic: string, level: Level, map: LessonMap, n = 10, now = Date.now()): SessionItem[] {
+  const core = grammarItems(topic, level, 8);
+  const want = Math.min(n - core.length, Math.max(2, 8 - core.length));
+  if (want <= 0) return core;
+  const seen = new Set(core.map((c) => c.ex.id));
+  const cands: { item: SessionItem; w: number }[] = [];
+  const add = (tp: string, lv: Level, w: number) => {
+    const top = TOPIC_BY_ID.get(tp);
+    if (!top) return;
+    for (const ex of top.exercises)
+      if (ex.level === lv && !seen.has(ex.id)) {
+        seen.add(ex.id);
+        cands.push({ item: { ex, topic: tp, level: lv, source: 'grammar', ruleHref: rule(tp), label: t('Rappel', 'Wiederholung') }, w });
+      }
+  };
+  // 1) même fiche, paliers inférieurs (déjà vus) ; 2) fiches des leçons déjà terminées
+  const lvls = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as Level[];
+  for (const lv of lvls.slice(0, lvls.indexOf(level))) add(topic, lv, 6);
+  for (const l of ALL_LESSONS) {
+    const p = map[l.id];
+    if (l.kind !== 'grammar' || !p?.done || !l.topic || !l.level || (l.topic === topic && l.level === level)) continue;
+    const age = Math.min(30, (now - (p.ts ?? now)) / DAY_MS);
+    add(l.topic, l.level, 1 + age / 3 + (1 - Math.min(1, p.best ?? 1)) * 8);
+  }
+  const picked: SessionItem[] = [];
+  while (picked.length < want && cands.length) {
+    let r = Math.random() * cands.reduce((a, c) => a + c.w, 0);
+    let k = 0;
+    while (k < cands.length - 1 && (r -= cands[k].w) > 0) k++;
+    const [c] = cands.splice(k, 1);
+    if (picked.filter((x) => x.topic === c.item.topic).length < 3) picked.push(c.item); // pas plus de 3 rappels par fiche
+  }
+  // élève débutant sans rien à rappeler : questions « Défi » du palier suivant, hors note
+  const nextLv = lvls[lvls.indexOf(level) + 1];
+  const top = TOPIC_BY_ID.get(topic);
+  if (core.length + picked.length < 6 && nextLv && top)
+    for (const ex of shuffle(top.exercises.filter((e) => e.level === nextLv && e.type !== 'transform')).slice(0, 6 - core.length - picked.length))
+      picked.push({ ex, topic, level: nextLv, source: 'grammar', ruleHref: rule(topic), label: t('Défi · hors note', 'Challenge · ohne Note'), bonus: true });
+  // le premier exercice reste une question du jour ; les rappels sont entrelacés ensuite
+  const [first, ...rest] = core;
+  return first ? [first, ...shuffle([...rest, ...picked])] : picked;
+}
+
+/** Score d'une série sans les questions bonus (« Défi »). */
+export function scoreOf(r: { outcomes: { item: SessionItem; outcome: { correct: boolean } }[] }): number {
+  const o = r.outcomes.filter((x) => !x.item.bonus);
+  return o.length ? o.filter((x) => x.outcome.correct).length / o.length : 0;
 }
 
 export function deckItems(deck: string, custom: VocabCard[], level?: Level, n = 10): SessionItem[] {

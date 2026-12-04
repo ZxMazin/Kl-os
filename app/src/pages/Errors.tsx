@@ -125,11 +125,32 @@ function ErrorRow({ e }: { e: ErrorEntry }) {
   );
 }
 
+/** Mélange en évitant autant que possible deux éléments consécutifs de la même catégorie. */
+export function interleave<T>(arr: T[], key: (x: T) => string, rnd = Math.random): T[] {
+  const groups = new Map<string, T[]>();
+  for (const x of [...arr].sort(() => rnd() - 0.5)) {
+    const k = key(x);
+    groups.set(k, [...(groups.get(k) ?? []), x]);
+  }
+  const out: T[] = [];
+  let prev: string | undefined;
+  while (out.length < arr.length) {
+    // le groupe le plus fourni d'abord (sinon il resterait groupé à la fin), mais jamais le même que le précédent
+    const cands = [...groups.entries()].filter(([k, g]) => g.length && k !== prev).sort((a, b) => b[1].length - a[1].length);
+    const [k, g] = cands[0] ?? [...groups.entries()].find(([, g]) => g.length)!;
+    out.push(g.shift()!);
+    prev = k;
+  }
+  return out;
+}
+
 export function ErrorReview({ store, all }: { store: Store; all?: boolean }) {
   const [seed, setSeed] = useState(0);
   const items = useMemo<SessionItem[]>(() => {
     const pool = (all ? store.errors.filter((e) => !e.mastered) : dueErrors(store.errors)).sort((a, b) => a.due - b.due);
-    return pool.slice(0, 15).map((e) => ({
+    // les 15 plus urgentes, puis entrelacées : on évite deux erreurs de la même fiche à la suite,
+    // pour que l'élève doive d'abord reconnaître quelle règle s'applique (pratique entrelacée)
+    return interleave(pool.slice(0, 15), (e) => e.topic).map((e) => ({
       ex: e.ex,
       topic: e.topic,
       level: e.ex.level,

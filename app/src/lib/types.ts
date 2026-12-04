@@ -181,6 +181,8 @@ export interface TestResult {
   byTopic: Record<string, { ok: number; n: number }>;
   byLevel: Record<string, { ok: number; n: number }>;
   estimate: string;
+  /** score prévu par l'élève avant le test (0..1), pour travailler l'auto-évaluation */
+  predicted?: number;
 }
 
 export interface DayStat {
@@ -200,6 +202,8 @@ export interface Settings {
   reminderHour: number;
   /** Effets sonores (bonne / mauvaise réponse) */
   sfx: boolean;
+  /** Prétest « Devine d'abord » avant la théorie des nouvelles leçons */
+  pretest?: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

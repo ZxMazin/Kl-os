@@ -16,6 +16,8 @@ export interface SessionItem {
   ruleHref?: string;
   /** Petit libellé affiché au-dessus de l'exercice */
   label?: string;
+  /** question bonus, hors note (ex. « Défi » du palier suivant) */
+  bonus?: boolean;
 }
 
 export interface SessionResult {
@@ -93,14 +95,14 @@ export function Session({ items, onFinish, summaryExtra, actions, noErrorLog, le
         ex: item.ex,
         correct: o.correct,
         given: o.given,
-        noErrorLog,
+        noErrorLog: noErrorLog || item.bonus,
       });
       next = [...outcomes, { item, outcome: o }];
       setOutcomes(next);
     }
     let q = queue;
     // en mode leçon, une question ratée revient une fois à la fin
-    if (lesson && !o.correct && !cur.retry) {
+    if (lesson && !o.correct && !cur.retry && !item.bonus) {
       q = [...queue, { item, retry: true }];
       setQueue(q);
     }

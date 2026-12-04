@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { GrammarTopic, RuleBlock, VocabCard } from '../lib/types';
+import type { Exercise, GrammarTopic, RuleBlock, VocabCard } from '../lib/types';
+import { ExerciseView } from './ExerciseView';
 import { RuleSheet } from './Rich';
 import { speak, ttsAvailable } from '../lib/speech';
 import { displayForms, displayNoun, displayPlural } from '../lib/content';
@@ -122,6 +123,42 @@ export function IntroCard({ icon, title, text, onDone }: { icon: string; title: 
         <span style={{ flex: 1 }} />
         <button className="btn primary lg" autoFocus onClick={onDone}>{t('Commencer', 'Starten')}</button>
       </div>
+    </div>
+  );
+}
+
+/**
+ * « Devine d'abord » : deux questions AVANT la théorie, sans note ni carnet d'erreurs.
+ * Effet du prétest : chercher une réponse avant d'apprendre la règle (même en se trompant)
+ * prépare l'attention et améliore la mémorisation de la règle qui suit.
+ */
+export function PreTest({ items, onDone }: { items: Exercise[]; onDone: () => void }) {
+  const [i, setI] = useState(-1);
+  if (i === -1)
+    return (
+      <div className="theory" style={{ textAlign: 'center', paddingTop: 30 }}>
+        <div style={{ color: 'var(--primary)' }}><Icon name="help" size={52} stroke={1.5} /></div>
+        <h1 className="lesson-title">{t('Devine d’abord !', 'Rate zuerst!')}</h1>
+        <p style={{ fontWeight: 700 }}>
+          {t(
+            `${items.length} question${items.length > 1 ? 's' : ''} avant la règle. Tu ne connais pas encore la réponse ? Normal : essaie quand même. Chercher avant d’apprendre aide à mieux retenir. Ça ne compte pas dans ta note.`,
+            `${items.length} Frage${items.length > 1 ? 'n' : ''} vor der Regel. Du kennst die Antwort noch nicht? Kein Problem: Versuch es trotzdem. Wer zuerst rät, merkt sich die Regel besser. Es zählt nicht für die Note.`,
+          )}
+        </p>
+        <div className="check-actions ex-actions theory-actions">
+          <button className="btn ghost" onClick={onDone}>{t('Passer', 'Überspringen')}</button>
+          <span style={{ flex: 1 }} />
+          <button className="btn primary lg" autoFocus onClick={() => setI(0)}>{t('Essayer', 'Versuchen')}</button>
+        </div>
+      </div>
+    );
+  return (
+    <div>
+      <div className="row" style={{ marginBottom: 8 }}>
+        <span className="badge warn">{t('Prétest', 'Vortest')} · {i + 1} / {items.length}</span>
+        <span className="muted" style={{ fontSize: '0.85rem' }}>{t('ne compte pas', 'zählt nicht')}</span>
+      </div>
+      <ExerciseView key={i} ex={items[i]} onDone={() => (i + 1 < items.length ? setI(i + 1) : onDone())} />
     </div>
   );
 }

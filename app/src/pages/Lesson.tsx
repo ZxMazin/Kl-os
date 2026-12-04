@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { go, type Store } from '../lib/hooks';
 import { CURRICULUM, TOPIC_BY_ID, VOCAB_SETS } from '../lib/content';
 import { DRILLS } from '../lib/drills';
-import { IntroCard, TheoryPager, VocabPreview } from '../components/Theory';
+import { IntroCard, PreTest, TheoryPager, VocabPreview } from '../components/Theory';
 import { RuleSheet } from '../components/Rich';
 import { speak, ttsAvailable } from '../lib/speech';
 import {
@@ -10,8 +10,9 @@ import {
   bookQuizItems,
   completeLesson,
   deckSession,
-  grammarItems,
   lessonById,
+  lessonGrammarItems,
+  scoreOf,
   sectionTestItems,
   setItems,
 } from '../lib/lessons';
@@ -41,6 +42,8 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
   const [out, setOut] = useState<{ o: LessonOutcome; levelUp: Level | null } | null>(null);
   // théorie avant les exercices (sautée quand on réessaie la leçon)
   const [learn, setLearn] = useState(true);
+  // prétest « Devine d'abord » : seulement la première fois qu'on ouvre une leçon de grammaire
+  const [pre, setPre] = useState(() => lesson?.kind === 'grammar' && !store.lessons[lesson.id] && store.settings.pretest !== false);
   const close = () => go('/');
 
   const vocab = useMemo(
@@ -52,7 +55,7 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
     if (!lesson) return [];
     switch (lesson.kind) {
       case 'grammar':
-        return grammarItems(lesson.topic!, lesson.level!, 10);
+        return lessonGrammarItems(lesson.topic!, lesson.level!, store.lessons, 10);
       case 'vocab':
         return vocab?.items ?? [];
       case 'set':
@@ -97,7 +100,16 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
   const topic = lesson.kind === 'grammar' ? TOPIC_BY_ID.get(lesson.topic!) : lesson.kind === 'drill' ? TOPIC_BY_ID.get(DRILLS.find((d) => d.id === lesson.drill)?.topic ?? '') : undefined;
   const done = () => setLearn(false);
 
-  // ---------- Théorie ----------
+  // ---------- Prétest, puis théorie ----------
+  if (learn && pre && attempt === 0) {
+    const pool = items.filter((x) => !x.label && x.ex.type !== 'classify').slice(0, 2).map((x) => x.ex);
+    if (pool.length)
+      return (
+        <LessonFrame onClose={close} key={`p-${key}`}>
+          <PreTest items={pool} onDone={() => setPre(false)} />
+        </LessonFrame>
+      );
+  }
   if (learn) {
     if (topic && (lesson.kind === 'grammar' || lesson.kind === 'drill'))
       return (
@@ -140,7 +152,7 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
           items={items}
           lesson={{ title: lesson.title, onClose: close }}
           theory={theoryNode}
-          onFinish={(r) => finish({ score: r.ok / r.total, xp: sessionXp(r), ms: r.ms })}
+          onFinish={(r) => finish({ score: scoreOf(r), xp: sessionXp(r), ms: r.ms })}
         />
       );
     case 'drill':

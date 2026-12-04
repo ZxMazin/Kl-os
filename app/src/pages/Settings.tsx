@@ -103,6 +103,13 @@ export function SettingsPage({ store }: { store: Store }) {
           <span>{t('Effets sonores', 'Soundeffekte')}</span>
           <input type="checkbox" checked={s.sfx} onChange={(e) => save({ ...s, sfx: e.target.checked })} />
         </label>
+        <label className="switch">
+          <span>
+            {t('« Devine d’abord » avant les nouvelles règles', '„Rate zuerst“ vor neuen Regeln')}
+            <small className="muted" style={{ display: 'block', fontWeight: 600 }}>{t('Deux questions sans note avant la théorie : chercher avant d’apprendre aide à retenir.', 'Zwei Fragen ohne Note vor der Theorie: Wer zuerst rät, merkt sich mehr.')}</small>
+          </span>
+          <input type="checkbox" checked={s.pretest !== false} onChange={(e) => save({ ...s, pretest: e.target.checked })} />
+        </label>
       </div>
 
       <div className="card">
