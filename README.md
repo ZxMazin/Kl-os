@@ -90,7 +90,7 @@ Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration
 
 | **Trois langues** | Page de choix des langues (série, XP, leçons et révisions de chacune), bouton de langue en haut de l'écran. Une base locale par langue ; l'export / la synchronisation regroupent les trois. |
 | **Écrire** | Sujets de dissertation, commentaire, étapes de méthode, essais et écriture créative ; brouillon enregistré, compteur de mots, grille de critères, réponse modèle ; textes conservés dans « Mes textes ». |
-| **Correction par IA** | Optionnelle : note, points forts et remarques séparées en **langue / contenu / méthode**, chacune reliée à la fiche de cours correspondante, et version corrigée. 40 corrections par élève et par jour. |
+| **Correction par IA** | Optionnelle : note, points forts et remarques séparées en **langue / contenu / méthode**, chacune reliée à la fiche de cours correspondante, et version corrigée. Modèle économique par défaut ; 20 corrections par élève et par jour (réglable). |
 | **Œuvres** | Fiche par livre : repères, résumé, personnages, thèmes, contexte, citations clés courtes, extraits (domaine public seulement), quiz, vocabulaire, sujets d'écriture, liens entre œuvres, et « Mes extraits » pour coller ses propres passages. |
 
 Limites connues : l'oral et les jeux n'existent qu'en allemand ; la reconnaissance vocale fonctionne dans Chrome, Edge et Safari (pas Firefox) ; les rappels
@@ -111,14 +111,35 @@ npm run build    # recompile le site à la racine du dépôt — à committer av
 
 Le code source est dans `app/` (React + TypeScript + Vite), l'API dans `api/` (PHP 8.1+, PDO MySQL/SQLite).
 
+### Correction rapide (gratuite, sans IA)
+Toujours disponible, même hors ligne (`app/src/lib/minicorrect.ts`) : des règles écrites pour chaque langue
+repèrent les erreurs fréquentes (participe/infinitif, « si + conditionnel », « dont », registre familier ;
+*he don't*, *since three years*, *didn't went* ; verbe à la fin après *weil/dass*, parfait avec *sein*,
+virgules, majuscules des noms…), puis la structure est vérifiée selon le type de devoir (paragraphes,
+problématique, annonce du plan, conclusion, citations, procédés nommés, connecteurs, répétitions, longueur).
+La note est indicative et ne suffit pas seule à valider une leçon. En option, l'élève peut ajouter la
+vérification d'orthographe de **LanguageTool** (service public gratuit, le texte lui est envoyé).
+Pour ajouter une règle : une ligne dans `RULES` (motif, correction, explication, fiche).
+
 ### Correction des textes par IA (optionnelle)
 La clé de l'API Anthropic n'est **jamais dans le code** ni dans Git. Deux façons de la fournir au serveur :
 - variable d'environnement **`ANTHROPIC_API_KEY`** (si l'hébergeur le permet) ;
 - sinon dans `api/config.php` (hors Git, jamais servi) : `'ai' => ['api_key' => 'sk-ant-…']`.
 
-Sans clé, le bouton de correction est simplement masqué. Les appels utilisent le repli automatique côté serveur
-(`fallbacks: 'default'`) : si le modèle principal est surchargé, la requête passe sur un modèle de secours au lieu
-d'échouer.
+Sans clé, le bouton de correction est simplement masqué.
+
+**Coût.** Le modèle se choisit dans `config.php` avec `'model'` :
+
+| Réglage | Modèle | Coût par correction (ordre de grandeur) |
+|---|---|---|
+| `economique` (défaut) | Claude Haiku | bien moins d'un centime |
+| `equilibre` | Claude Sonnet | environ 5 centimes |
+| `premium` | Claude Opus | environ 10 centimes |
+
+`'daily_limit'` fixe le nombre de corrections par élève et par jour (20 par défaut). Fixe aussi un plafond de
+dépenses mensuel dans la console Anthropic (*Limits*). Avec Sonnet et Opus, les appels utilisent le repli
+automatique côté serveur (`fallbacks: 'default'`) : si le modèle refuse ou est indisponible, la requête passe sur un
+modèle de secours au lieu d'échouer (Haiku ne propose pas ce repli).
 
 ### Ajouter du contenu
 Tout est en JSON dans `app/src/content/` : l'allemand à la racine, l'anglais dans `english/`, le français dans
