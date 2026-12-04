@@ -1,0 +1,97 @@
+[
+ {
+  "id": "fr-chat-oral-phedre",
+  "title": "Oral : Phèdre",
+  "level": "C1",
+  "icon": "flame",
+  "role": "un examinateur d'oral de maturité, exigeant et bienveillant, qui interroge sur Phèdre de Racine (tragédie, passion, fatalité, jansénisme)",
+  "goal": "Présenter et analyser l'œuvre à l'oral, avec des références précises et un vocabulaire d'analyse.",
+  "opening": "Bonjour. Nous allons parler de Phèdre. Pour commencer, en quoi Phèdre est-elle, selon vous, une héroïne tragique ?",
+  "book": "phedre",
+  "fiches": [
+   "fr-theatre",
+   "fr-registres"
+  ]
+ },
+ {
+  "id": "fr-chat-oral-etranger",
+  "title": "Oral : L’Étranger",
+  "level": "C1",
+  "icon": "globe",
+  "role": "un examinateur d'oral qui interroge sur L'Étranger de Camus (absurde, procès, narration, style)",
+  "goal": "Défendre une lecture de l'œuvre avec des exemples, répondre aux objections.",
+  "opening": "Bonjour. Meursault est condamné à mort. Selon vous, est-il jugé pour son crime ou pour autre chose ?",
+  "book": "etranger",
+  "fiches": [
+   "fr-narration",
+   "fr-temps"
+  ]
+ },
+ {
+  "id": "fr-chat-oral-fleurs",
+  "title": "Oral : Les Fleurs du mal",
+  "level": "C1",
+  "icon": "feather",
+  "role": "un examinateur d'oral qui interroge sur Les Fleurs du mal de Baudelaire (spleen et idéal, correspondances, beauté du mal, versification)",
+  "goal": "Analyser un poème ou un thème du recueil à l'oral, nommer des procédés et leurs effets.",
+  "opening": "Bonjour. Choisissez un poème des Fleurs du mal que vous avez étudié et dites-moi ce qui, selon vous, en fait la force.",
+  "book": "fleurs",
+  "fiches": [
+   "fr-fig-analogie",
+   "fr-versification"
+  ]
+ },
+ {
+  "id": "fr-chat-oral-ourika",
+  "title": "Oral : Ourika",
+  "level": "B2",
+  "icon": "bird",
+  "role": "un examinateur d'oral qui interroge sur Ourika de Claire de Duras (exclusion, préjugé, récit-confession, romantisme)",
+  "goal": "Expliquer les enjeux de l'œuvre et les relier à d'autres œuvres du programme.",
+  "opening": "Bonjour. Ourika découvre un jour qu'elle n'aura jamais sa place dans la société. Comment ce moment change-t-il le récit ?",
+  "book": "ourika",
+  "fiches": [
+   "fr-narration",
+   "fr-mouvements"
+  ]
+ },
+ {
+  "id": "fr-chat-oral-reparer",
+  "title": "Oral : Réparer les vivants",
+  "level": "B2",
+  "icon": "activity",
+  "role": "un examinateur d'oral qui interroge sur Réparer les vivants de Maylis de Kerangal (roman choral, don d'organes, écriture du corps, phrase longue)",
+  "goal": "Analyser le style et les thèmes du roman, avec des exemples.",
+  "opening": "Bonjour. Le titre « Réparer les vivants » vous paraît-il bien choisi ? Pourquoi ?",
+  "book": "reparer",
+  "fiches": [
+   "fr-narration",
+   "fr-ponctuation"
+  ]
+ },
+ {
+  "id": "fr-chat-debat-litt",
+  "title": "Débat : la littérature sert-elle encore à quelque chose ?",
+  "level": "B2",
+  "icon": "megaphone",
+  "role": "un contradicteur qui soutient que la littérature est inutile aujourd'hui (réseaux sociaux, séries, vidéos) et pousse l'élève à argumenter",
+  "goal": "Construire une argumentation orale : thèse, arguments, exemples tirés des œuvres, concession (certes… mais).",
+  "opening": "Soyons honnêtes : lire Racine ou Baudelaire en 2026, ça ne sert plus à rien. Une série dit la même chose en mieux. Qu'est-ce que vous me répondez ?",
+  "fiches": [
+   "fr-connecteurs",
+   "fr-dissertation"
+  ]
+ },
+ {
+  "id": "fr-chat-problematique",
+  "title": "Entraînement : trouver une problématique",
+  "level": "B2",
+  "icon": "idea",
+  "role": "un professeur de français qui aide l'élève à analyser un sujet de dissertation et à formuler une problématique, par questions successives, sans donner la réponse",
+  "goal": "Analyser les mots-clés d'un sujet, repérer la tension, formuler une problématique et un plan.",
+  "opening": "Prenons ce sujet : « La passion amoureuse est-elle toujours destructrice ? ». Quels sont, selon vous, les mots-clés à définir ?",
+  "fiches": [
+   "fr-dissertation"
+  ]
+ }
+]

@@ -60,7 +60,7 @@ export function listen(onInterim?: (t: string) => void, maxMs = 30000): Listenin
   const C = RecognitionCtor();
   if (!C) return { stop() {}, result: Promise.reject(new Error(tr('La reconnaissance vocale n’est pas disponible dans ce navigateur.', 'Die Spracherkennung ist in diesem Browser nicht verfügbar.'))) };
   const r = new C();
-  r.lang = 'de-DE';
+  r.lang = subject().locale;
   r.interimResults = true;
   r.continuous = true;
   r.maxAlternatives = 1;

@@ -25,7 +25,7 @@ import bahnwaerterDe from '../content/de/books/bahnwaerter.json';
 //   Allemand : src/content/grammar, vocab, books (+ surcouches d'interface allemande dans content/de)
 //   Anglais  : src/content/english/…   Français : src/content/francais/…
 const ALL_JSON = import.meta.glob(
-  ['../content/grammar/*.json', '../content/vocab/*.json', '../content/books/*.json', '../content/curriculum.json', '../content/english/**/*.json', '../content/francais/**/*.json'],
+  ['../content/grammar/*.json', '../content/vocab/*.json', '../content/books/*.json', '../content/curriculum.json', '../content/discussions.json', '../content/english/**/*.json', '../content/francais/**/*.json'],
   { eager: true, import: 'default' },
 ) as Record<string, unknown>;
 
@@ -347,3 +347,22 @@ export interface WritingTask {
 }
 export const WRITING: WritingTask[] = fileAt('writing.json', [] as WritingTask[]);
 export const WRITING_BY_ID = new Map(WRITING.map((w) => [w.id, w]));
+
+/** Discussion avec l'IA : l'IA joue un rôle (partenaire, examinateur, personnage) dans la langue travaillée. */
+export interface Discussion {
+  id: string;
+  title: string;
+  level: Level;
+  icon?: string;
+  /** rôle joué par l'IA (envoyé au serveur) */
+  role: string;
+  /** objectif pour l'élève */
+  goal: string;
+  /** première réplique de l'IA, dans la langue travaillée */
+  opening: string;
+  hint?: string;
+  book?: string;
+  fiches?: string[];
+}
+export const DISCUSSIONS: Discussion[] = fileAt('discussions.json', [] as Discussion[]);
+export const DISCUSSION_BY_ID = new Map(DISCUSSIONS.map((d) => [d.id, d]));

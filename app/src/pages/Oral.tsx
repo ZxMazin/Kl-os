@@ -56,6 +56,10 @@ export function OralIndex() {
         <p>{tr('Améliore ton accent : écoute le modèle, répète, et l’app te dit quels mots elle a compris. Puis discute à voix haute.', 'Verbessere deine Aussprache: Hör das Vorbild, sprich nach, und die App sagt dir, welche Wörter sie verstanden hat. Dann diskutiere laut.')}</p>
       </div>
       <SupportNotice />
+      <a className="card" href="#/discussion" style={{ display: 'block', borderColor: 'var(--primary)' }}>
+        <strong className="row" style={{ gap: 8 }}><Icon name="message" size={18} /> {tr('Nouveau : discuter avec l’IA', 'Neu: mit der KI sprechen')}</strong>
+        <div className="muted">{tr('Une vraie conversation au micro : l’IA te répond, te relance et fait le bilan de tes erreurs.', 'Ein echtes Gespräch am Mikrofon: Die KI antwortet, fragt nach und wertet deine Fehler aus.')}</div>
+      </a>
       <div className="section">
         <h2 className="row" style={{ gap: 8 }}><Icon name="mic" size={20} /> {tr('Prononciation', 'Aussprache')}</h2>
         <div className="grid grid-2">

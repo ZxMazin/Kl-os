@@ -91,6 +91,7 @@ Dans `api/config.php`, tu peux aussi fermer les inscriptions (`open_registration
 | **Trois langues** | Page de choix des langues (série, XP, leçons et révisions de chacune), bouton de langue en haut de l'écran. Une base locale par langue ; l'export / la synchronisation regroupent les trois. |
 | **Écrire** | Sujets de dissertation, commentaire, étapes de méthode, essais et écriture créative ; brouillon enregistré, compteur de mots, grille de critères, réponse modèle ; textes conservés dans « Mes textes ». |
 | **Correction par IA** | Optionnelle : note, points forts et remarques séparées en **langue / contenu / méthode**, chacune reliée à la fiche de cours correspondante, et version corrigée. Modèle économique par défaut ; 20 corrections par élève et par jour (réglable). |
+| **Discuter avec l'IA** | Conversation dans la langue travaillée (au micro ou au clavier) : l'IA joue un rôle (camarade, examinateur d'oral, personnage d'une œuvre — O'Brien, Holmes, the Giver…), répond, relance ; corrections après chaque réponse en option ; bilan langue / contenu / communication à la fin, erreurs ajoutées au carnet. Scénarios dans `discussions.json` de chaque langue. Toujours avec le modèle économique (Haiku). |
 | **Œuvres** | Fiche par livre : repères, résumé, personnages, thèmes, contexte, citations clés courtes, extraits (domaine public seulement), quiz, vocabulaire, sujets d'écriture, liens entre œuvres, et « Mes extraits » pour coller ses propres passages. |
 
 Limites connues : l'oral et les jeux n'existent qu'en allemand ; la reconnaissance vocale fonctionne dans Chrome, Edge et Safari (pas Firefox) ; les rappels
@@ -136,6 +137,10 @@ Sans clé, le bouton de correction est simplement masqué.
 | `equilibre` | Claude Sonnet | environ 5 centimes |
 | `premium` | Claude Opus | environ 10 centimes |
 
+La **discussion avec l'IA** utilise toujours le modèle économique (Haiku : une discussion entière coûte moins
+d'un centime), quel que soit `'model'` ; `'chat_model'` permet de changer ce choix et `'chat_daily_limit'` limite le
+nombre de messages par élève et par jour (150 par défaut).
+
 `'daily_limit'` fixe le nombre de corrections par élève et par jour (20 par défaut). Fixe aussi un plafond de
 dépenses mensuel dans la console Anthropic (*Limits*). Avec Sonnet et Opus, les appels utilisent le repli
 automatique côté serveur (`fallbacks: 'default'`) : si le modèle refuse ou est indisponible, la requête passe sur un
@@ -153,6 +158,7 @@ Tout est en JSON dans `app/src/content/` : l'allemand à la racine, l'anglais da
 | `speech.json` | leçons de prononciation et scénarios de discussion |
 | `books/<id>.json` | fiches de lecture |
 | `verbs.json` | verbes des drills |
+| `discussions.json` | scénarios de discussion avec l'IA : `role` (rôle joué par l'IA), `goal`, `opening` (première réplique), `level`, `book`, `fiches` |
 | `writing.json` | sujets d'écriture (`kind` : `creative`, `essay`, `dissertation`, `commentaire`, `step`…), critères, conseils, modèle |
 
 `npm test` vérifie que chaque exercice est bien formé, que sa réponse modèle est acceptée et que chaque leçon du

@@ -34,6 +34,7 @@ import { t } from './lib/i18n';
 import { Icon, Avatar } from './components/Icon';
 import { Hub } from './pages/Hub';
 import { SubmissionPage, WritingIndex, WritingPage } from './pages/Write';
+import { ChatIndex, ChatPage, ChatReview } from './pages/Chat';
 import { levelName, subject, subjectChosen } from './lib/subject';
 
 // Navigation selon la langue : l'oral et les jeux n'existent (pour l'instant) qu'en allemand.
@@ -293,6 +294,9 @@ function renderPage(r: string[], store: Store) {
       return r[1] ? <BookPage key={r[1]} id={r[1]} /> : <BooksIndex />;
     case 'ligue':
       return <LeaguePage store={store} />;
+    case 'discussion':
+      if (r[1] === 'bilan' && r[2]) return <ChatReview key={r[2]} id={r[2]} />;
+      return r[1] ? <ChatPage key={r[1]} id={r[1]} /> : <ChatIndex />;
     case 'ecrire':
       if (r[1] === 'texte' && r[2]) return <SubmissionPage key={r[2]} id={r[2]} />;
       return r[1] ? <WritingPage key={r[1]} id={r[1]} /> : <WritingIndex />;

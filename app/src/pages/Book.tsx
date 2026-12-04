@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BOOK_BY_ID, BOOKS, DECK_BY_ID, SCENARIOS, type Book } from '../lib/content';
+import { BOOK_BY_ID, BOOKS, DECK_BY_ID, SCENARIOS, type Book, DISCUSSIONS } from '../lib/content';
 import { RuleSheet, Rich } from '../components/Rich';
 import { speak, ttsAvailable } from '../lib/speech';
 import { addXp } from '../lib/db';
@@ -220,6 +220,7 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
           <div className="grid grid-3">
             {deck && <a className="card" href={`#/vocabulaire/revision/${b.deck}`}><strong className="row" style={{ gap: 8 }}><Icon name="cards" size={18} /> {t('Cartes', 'Karten')}</strong><div className="muted">{deck.title}</div></a>}
             <a className="card" href={`#/lectures/${b.id}/quiz`}><strong className="row" style={{ gap: 8 }}><Icon name="help" size={18} /> Quiz</strong><div className="muted">{b.quiz.length} {t('questions', 'Fragen')}</div></a>
+            {DISCUSSIONS.filter((x) => x.book === b.id).map((x) => <a key={x.id} className="card" href={`#/discussion/${x.id}`}><strong className="row" style={{ gap: 8 }}><Icon name="message" size={18} /> {t('Discuter avec l’IA', 'Mit der KI sprechen')}</strong><div className="muted">{x.title}</div></a>)}
             {scenario && <a className="card" href={`#/oral/d/${scenario.id}`}><strong className="row" style={{ gap: 8 }}><Icon name="message" size={18} /> {t('Discussion orale', 'Gespräch')}</strong><div className="muted">{scenario.questions.length} {t('questions', 'Fragen')}</div></a>}
           </div>
         </div>

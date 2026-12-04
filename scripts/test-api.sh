@@ -48,6 +48,8 @@ check "admin stats" '"users":2' "$(j GET admin/stats "$TA")"
 check "ia non configurée (santé)" '"ai":false' "$(j GET health)"
 check "ia non configurée" "pas configurée" "$(j POST ai/correct "$TL" '{"subject":"en","text":"This is a short text for testing purpose only."}')"
 check "ia sans jeton" 'Connecte-toi' "$(j POST ai/correct '' '{"subject":"en","text":"x"}')"
+check "discussion non configurée" "pas configurée" "$(j POST ai/chat "$TL" '{"subject":"de","messages":[{"role":"user","text":"Hallo"}]}')"
+check "discussion sans jeton" 'Connecte-toi' "$(j POST ai/chat '' '{"subject":"de"}')"
 check "annonce" '"ok":true' "$(j POST admin/announce "$TA" '{"title":"Bienvenue","body":"Test"}')"
 check "annonces lues" 'Bienvenue' "$(j GET announcements "$TL")"
 R=$(j POST admin/user "$TA" '{"id":2,"action":"reset_password"}')
