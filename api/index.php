@@ -139,6 +139,7 @@ function route(string $m, string $r): array {
             db()->prepare('DELETE FROM announcements WHERE id = ?')->execute([(int)(body()['id'] ?? 0)]);
             return ['ok' => true];
         case 'POST admin/test-mail': return admin_test_mail();
+        case 'POST admin/test-ai': return admin_test_ai();
         case 'GET admin/announcements':
             require_admin();
             $rows = db()->query('SELECT id, title, body, created_at FROM announcements ORDER BY created_at DESC LIMIT 50')->fetchAll();

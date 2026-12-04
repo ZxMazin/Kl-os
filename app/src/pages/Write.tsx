@@ -20,7 +20,8 @@ import { addXp, onDataChange } from '../lib/db';
 import { Rich } from '../components/Rich';
 import { Icon } from '../components/Icon';
 import { dateFmt } from '../lib/i18n';
-import { levelShort } from '../lib/subject';
+import { levelShort, subjectId } from '../lib/subject';
+import { wrongLanguage } from '../lib/langdetect';
 import type { Finish } from './Lesson';
 
 export const KIND_NAMES: Record<WritingTask['kind'], string> = {
@@ -173,6 +174,8 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
   if (!task || !effective) return <div className="empty">Sujet introuvable.</div>;
   const book = task.book ? BOOK_BY_ID.get(task.book) : undefined;
   const enough = words >= Math.max(15, Math.round((task.minWords ?? 0) * 0.6));
+  // un texte écrit dans une autre langue que celle de la section n'est ni corrigé ni validé
+  const langErr = wrongLanguage(text, subjectId());
 
   const persist = async (extra: Partial<Submission>) => {
     await saveSubmission({
@@ -281,12 +284,13 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
           <span>Brouillon enregistré sur cet appareil</span>
         </div>
         {phase === 'write' ? (
-          <button className="btn primary lg" disabled={!enough} onClick={toReview}>
+          <button className="btn primary lg" disabled={!enough || !!langErr} onClick={toReview}>
             J’ai terminé
           </button>
         ) : (
           <button className="btn small" onClick={() => setPhase('write')}>Modifier mon texte</button>
         )}
+        {langErr && <p className="badge bad" style={{ whiteSpace: 'normal', marginTop: 10 }}>{langErr}</p>}
         {!enough && phase === 'write' && <p className="muted" style={{ fontSize: '0.88rem' }}>Écris encore un peu avant de passer à la correction.</p>}
       </div>
 
@@ -320,11 +324,11 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
               <span>Vérifier aussi l’orthographe et la grammaire avec <strong>LanguageTool</strong> (service gratuit en ligne : ton texte lui est envoyé, sans ton nom).</span>
             </label>
             <div className="row" style={{ gap: 8, marginTop: 8 }}>
-              <button className={`btn ${aiOn ? '' : 'primary'}`} disabled={aiBusy} onClick={runMini}>
+              <button className={`btn ${aiOn ? '' : 'primary'}`} disabled={aiBusy || !!langErr} onClick={runMini}>
                 {ai?.engine === 'mini' ? 'Relancer la correction rapide' : 'Correction rapide'}
               </button>
               {aiOn && (
-                <button className="btn primary" disabled={aiBusy} onClick={runAi}>
+                <button className="btn primary" disabled={aiBusy || !!langErr} onClick={runAi}>
                   {aiBusy ? 'Correction en cours…' : 'Correction détaillée par l’IA'}
                 </button>
               )}
@@ -336,7 +340,7 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
           {ai && <AiFeedback c={ai} />}
 
           <div className="ex-actions">
-            <button className="btn primary lg" onClick={finish}>{onComplete ? 'Terminer la leçon' : 'Enregistrer'}</button>
+            <button className="btn primary lg" disabled={!!langErr} onClick={finish}>{onComplete ? 'Terminer la leçon' : 'Enregistrer'}</button>
           </div>
         </>
       )}
