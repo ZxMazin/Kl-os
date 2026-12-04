@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
+require __DIR__ . '/ai.php';
 
 // API Kléos — routes appelées par l'app : api/index.php?r=auth/login
 $cfg = config();
@@ -51,7 +52,7 @@ function route(string $m, string $r): array {
     switch ("$m $r") {
         case 'GET health':
             db();
-            return ['ok' => true, 'time' => time(), 'week' => week_id(), 'emailVerification' => verification_required(), 'mail' => mail_enabled(), 'twoFactor' => mail_enabled() && (bool)config()['two_factor']];
+            return ['ok' => true, 'time' => time(), 'week' => week_id(), 'emailVerification' => verification_required(), 'mail' => mail_enabled(), 'twoFactor' => mail_enabled() && (bool)config()['two_factor'], 'ai' => ai_enabled()];
 
         // ---------- Comptes ----------
         case 'POST auth/register': return register();
@@ -107,6 +108,7 @@ function route(string $m, string $r): array {
 
         // ---------- Classement ----------
         case 'GET leaderboard': return leaderboard();
+        case 'POST ai/correct': return ai_correct();
 
         // ---------- Annonces / notifications ----------
         case 'GET announcements':

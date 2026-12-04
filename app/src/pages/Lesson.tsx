@@ -23,6 +23,7 @@ import { DrillRun, NotFound } from './Grammar';
 import { GamePlay } from './Games';
 import { DiscussLesson, PronLesson } from './Oral';
 import { BookPage } from './Book';
+import { WritingPage } from './Write';
 import { answerXp } from '../lib/xp';
 import { t } from '../lib/i18n';
 
@@ -170,6 +171,12 @@ export function LessonRunner({ id, store }: { id: string; store: Store }) {
       return (
         <LessonFrame onClose={close} key={key}>
           <BookPage id={lesson.book!} onComplete={finish} />
+        </LessonFrame>
+      );
+    case 'write':
+      return (
+        <LessonFrame onClose={close} key={key}>
+          <WritingPage id={lesson.write!} onComplete={finish} />
         </LessonFrame>
       );
   }

@@ -23,6 +23,8 @@ import { AboutPage, Landing } from './pages/About';
 import { AdminPage } from './pages/Admin';
 import { PlacementOffer, PlacementTest } from './pages/Placement';
 import { applyPlacement } from './lib/lessons';
+import { CURRICULUM } from './lib/content';
+const CURRICULUM_FIRST = () => CURRICULUM[0]?.id ?? 'A1';
 import { CefrLadder, DailyCard, StatPills, TodayLinks, useSummary } from './components/Widgets';
 import { NotifPanel, useNotifs } from './components/Notifications';
 import { Session } from './components/Session';
@@ -30,13 +32,19 @@ import { bookQuizItems } from './lib/lessons';
 import type { Level } from './lib/types';
 import { t } from './lib/i18n';
 import { Icon, Avatar } from './components/Icon';
+import { Hub } from './pages/Hub';
+import { SubmissionPage, WritingIndex, WritingPage } from './pages/Write';
+import { levelName, subject, subjectChosen } from './lib/subject';
 
+// Navigation selon la langue : l'oral et les jeux n'existent (pour l'instant) qu'en allemand.
+const SUBJ = subject();
 const NAV = [
   { path: '', label: t('Apprendre', 'Lernen'), ico: 'home', tab: true },
   { path: 'pratique', label: t('Pratique', 'Üben'), ico: 'practice', tab: true },
-  { path: 'oral', label: t('Oral', 'Sprechen'), ico: 'mic', tab: true },
-  { path: 'jeux', label: t('Jeux', 'Spiele'), ico: 'games', tab: true },
-  { path: 'lectures', label: t('Lectures', 'Lektüre'), ico: 'book', tab: false },
+  { path: 'ecrire', label: t('Écrire', 'Schreiben'), ico: 'feather', tab: !SUBJ.oral },
+  ...(SUBJ.oral ? [{ path: 'oral', label: t('Oral', 'Sprechen'), ico: 'mic', tab: true }] : []),
+  ...(SUBJ.games ? [{ path: 'jeux', label: t('Jeux', 'Spiele'), ico: 'games', tab: true }] : []),
+  { path: 'lectures', label: SUBJ.id === 'de' ? t('Lectures', 'Lektüre') : 'Œuvres', ico: 'book', tab: !SUBJ.games },
   { path: 'ligue', label: t('Ligue', 'Liga'), ico: 'trophy', tab: true },
   { path: 'profil', label: 'Profil', ico: 'user', tab: false },
 ];
@@ -45,6 +53,7 @@ const NAV = [
 function sectionOf(r: string[]): string {
   const a = r[0] ?? '';
   if (['grammaire', 'vocabulaire', 'erreurs', 'test', 'drill'].includes(a)) return 'pratique';
+  if (a === 'oral' && !SUBJ.oral) return 'pratique';
   if (a === 'progres') return 'profil';
   return a;
 }
@@ -81,6 +90,12 @@ export default function App() {
       .catch(() => undefined)
       .finally(() => setPulled(true));
   }, [auth?.user.id]);
+
+  // Français (langue maternelle) : pas de test de départ, le parcours commence au premier palier
+  useEffect(() => {
+    if (store.loaded && pulled && !store.placement && !subject().placement)
+      applyPlacement({ level: CURRICULUM_FIRST(), ts: Date.now(), skipped: true });
+  }, [store.loaded, pulled, store.placement]);
 
   // Réglages : sons, rappels
   useEffect(() => setSfx(store.settings.sfx), [store.settings.sfx]);
@@ -129,7 +144,16 @@ export default function App() {
   // les administrateurs ne sont pas bloqués (pour pouvoir réparer l'envoi d'e-mails depuis l'admin)
   if (auth.user.emailVerified === false && auth.user.role !== 'admin') return <VerifyEmail />;
   // Nouveau profil : on propose d'abord le test de niveau
-  if (store.loaded && pulled && !store.placement && r[0] !== 'niveau' && Object.keys(store.lessons).length === 0 && store.answers.length === 0)
+  // Première visite : choisir la langue ; ensuite la page des langues reste accessible
+  if (!subjectChosen() || r[0] === 'langues')
+    return (
+      <div className="hub-wrap">
+        {subjectChosen() && <a className="back" href="#/" style={{ display: 'inline-block', margin: '16px 16px 0' }}>← {subject().name}</a>}
+        <Hub />
+      </div>
+    );
+  // Nouveau profil : test de départ (sauf en français, langue maternelle)
+  if (store.loaded && pulled && !store.placement && subject().placement && r[0] !== 'niveau' && Object.keys(store.lessons).length === 0 && store.answers.length === 0)
     return <PlacementOffer onSkip={() => applyPlacement({ level: 'A1', ts: Date.now(), skipped: true })} />;
 
   const section = sectionOf(r);
@@ -141,6 +165,9 @@ export default function App() {
       <nav className="sidebar" aria-label={t('Navigation principale', 'Hauptnavigation')}>
         <a className="brand" href="#/">
           <img src="./icon.svg" alt="" /> kléos
+        </a>
+        <a className="subject-chip" href="#/langues" title="Changer de langue" style={{ margin: '0 0 12px 8px', alignSelf: 'flex-start' }}>
+          <Icon name="globe" size={16} /> {SUBJ.name}
         </a>
         {NAV.map((n) => (
           <a key={n.path} href={`#/${n.path}`} className={`nav-link ${section === n.path ? 'active' : ''}`}>
@@ -164,6 +191,7 @@ export default function App() {
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <header className="topbar">
+          <a className="subject-chip" href="#/langues" title="Changer de langue"><Icon name="globe" size={15} /> {SUBJ.name}</a>
           <a href="#/profil" aria-label="Profil" className="avatar-link"><Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} /></a>
           <StatPills store={store} onBell={() => setBell((b) => !b)} unread={notifs.unread} />
         </header>
@@ -199,7 +227,7 @@ function RailCards({ store }: { store: Store }) {
     <>
       <div className="card">
         <div className="row between" style={{ marginBottom: 10 }}>
-          <h3 style={{ margin: 0 }}>Niveau {s.cefr.level}</h3>
+          <h3 style={{ margin: 0 }}>{subject().levelNames ? levelName(s.cefr.level) : `Niveau ${s.cefr.level}`}</h3>
           <span className="badge lvl">{s.cefr.pct} %</span>
         </div>
         <CefrLadder map={store.lessons} />
@@ -265,6 +293,9 @@ function renderPage(r: string[], store: Store) {
       return r[1] ? <BookPage key={r[1]} id={r[1]} /> : <BooksIndex />;
     case 'ligue':
       return <LeaguePage store={store} />;
+    case 'ecrire':
+      if (r[1] === 'texte' && r[2]) return <SubmissionPage key={r[2]} id={r[2]} />;
+      return r[1] ? <WritingPage key={r[1]} id={r[1]} /> : <WritingIndex />;
     case 'profil':
       return <ProfilePage store={store} />;
     case 'admin':

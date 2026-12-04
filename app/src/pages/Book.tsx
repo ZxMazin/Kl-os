@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BOOK_BY_ID, BOOKS, DECK_BY_ID, SCENARIOS, type Book } from '../lib/content';
 import { RuleSheet, Rich } from '../components/Rich';
 import { speak, ttsAvailable } from '../lib/speech';
@@ -6,15 +6,32 @@ import { addXp } from '../lib/db';
 import type { Finish } from './Lesson';
 import { t } from '../lib/i18n';
 import { Icon } from '../components/Icon';
+import { subject } from '../lib/subject';
+import { WRITING_BY_ID } from '../lib/content';
+import { getKv, setKv } from '../lib/db';
+import { aiAvailable, correctWithAi, type AiCorrection } from '../lib/writing';
+import { AiFeedback } from './Write';
 
-const TABS = [
+const DE_SUBJ = subject().id === 'de';
+const ALL_TABS = [
   ['overview', t('Repères', 'Überblick')],
-  ['chapters', t('Chapitres', 'Kapitel')],
+  ['chapters', DE_SUBJ ? t('Chapitres', 'Kapitel') : 'Résumé'],
   ['characters', t('Personnages', 'Figuren')],
-  ['motifs', t('Motifs', 'Motive')],
-  ['epoch', t('Époque', 'Epoche')],
-  ['write', t('Analyser', 'Analysieren')],
+  ['motifs', DE_SUBJ ? t('Motifs', 'Motive') : 'Thèmes'],
+  ['epoch', DE_SUBJ ? t('Époque', 'Epoche') : 'Contexte'],
+  ['quotes', 'Citations'],
+  ['extracts', 'Extraits'],
+  ['mine', 'Mes extraits'],
+  ['write', DE_SUBJ ? t('Analyser', 'Analysieren') : 'Écrire'],
 ] as const;
+type Tab = (typeof ALL_TABS)[number][0];
+function tabsFor(b: Book) {
+  return ALL_TABS.filter(([k]) => {
+    if (k === 'quotes') return !!b.quotes?.length;
+    if (k === 'extracts') return !!b.extracts?.length;
+    return true;
+  });
+}
 
 function Cover({ b, big }: { b: Book; big?: boolean }) {
   return (
@@ -31,7 +48,7 @@ export function BooksIndex() {
   return (
     <div>
       <div className="page-head">
-        <h1>{t('Lectures', 'Lektüre')}</h1>
+        <h1>{DE_SUBJ ? t('Lectures', 'Lektüre') : 'Œuvres'}</h1>
         <p>{t('Analyses des œuvres étudiées : résumé par chapitre, personnages, motifs, contexte, phrases utiles et quiz.', 'Analysen der Schullektüren: Inhalt nach Kapiteln, Figuren, Motive, Kontext, nützliche Sätze und Quiz.')}</p>
       </div>
       <div className="group-list">
@@ -54,14 +71,14 @@ export function BooksIndex() {
 
 export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }) {
   const b = BOOK_BY_ID.get(id);
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>('overview');
+  const [tab, setTab] = useState<Tab>('overview');
   const t0 = useRef(Date.now());
   if (!b) return <div className="empty">{t('Lecture introuvable.', 'Lektüre nicht gefunden.')}</div>;
   const deck = b.deck ? DECK_BY_ID.get(b.deck) : undefined;
   const scenario = b.scenario ? SCENARIOS.find((x) => x.id === b.scenario) : undefined;
   return (
     <div>
-      {!onComplete && <a className="back" href="#/lectures">← {t('Lectures', 'Lektüre')}</a>}
+      {!onComplete && <a className="back" href="#/lectures">← {DE_SUBJ ? t('Lectures', 'Lektüre') : 'Œuvres'}</a>}
       <div className="page-head book-head">
         <Cover b={b} big />
         <div>
@@ -71,13 +88,14 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
         </div>
       </div>
       <div className="tabs" style={{ overflowX: 'auto' }}>
-        {TABS.map(([k, l]) => (
+        {tabsFor(b).map(([k, l]) => (
           <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)} style={{ whiteSpace: 'nowrap' }}>{l}</button>
         ))}
       </div>
 
       {tab === 'overview' && (
         <div className="card">
+          {b.verify && <p className="badge focus" style={{ whiteSpace: 'normal', marginBottom: 10 }}>{b.verify}</p>}
           <RuleSheet blocks={b.intro} />
         </div>
       )}
@@ -123,6 +141,34 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
           <RuleSheet blocks={b.context} />
         </div>
       )}
+      {tab === 'quotes' && (
+        <div className="card">
+          <p className="muted">Citations courtes à connaître et à réutiliser dans tes analyses (pour les œuvres protégées par le droit d’auteur, seulement de brèves citations).</p>
+          {b.quotes!.map((q, i) => (
+            <div key={i}>
+              <blockquote className="quote">
+                « {q.text} »{q.ref && <cite>{q.ref}</cite>}
+              </blockquote>
+              {q.note && <div className="muted" style={{ margin: '-6px 0 12px 18px' }}><Rich text={q.note} /></div>}
+            </div>
+          ))}
+        </div>
+      )}
+      {tab === 'extracts' &&
+        b.extracts!.map((x) => (
+          <div className="card" key={x.title}>
+            <h2>{x.title}</h2>
+            <div className="support">{x.text}</div>
+            {x.source && <p className="muted" style={{ fontSize: '0.86rem' }}>{x.source}</p>}
+            {x.questions && x.questions.length > 0 && (
+              <>
+                <h3>Pistes d’analyse</h3>
+                <ol>{x.questions.map((q) => <li key={q} style={{ margin: '6px 0' }}><Rich text={q} /></li>)}</ol>
+              </>
+            )}
+          </div>
+        ))}
+      {tab === 'mine' && <MyExtracts book={b} />}
       {tab === 'write' && (
         <div className="card">
           <h2>{t('Phrases utiles pour l’analyse', 'Nützliche Sätze für die Analyse')}</h2>
@@ -135,10 +181,36 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
               </div>
             ))}
           </div>
-          <h2 style={{ marginTop: 20 }}>{t('Questions de discussion', 'Diskussionsfragen')}</h2>
+          <h2 style={{ marginTop: 20 }}>{DE_SUBJ ? t('Questions de discussion', 'Diskussionsfragen') : 'Sujets de réflexion'}</h2>
           <ul>
             {b.prompts.map((p) => <li key={p} style={{ margin: '6px 0' }}>{p}</li>)}
           </ul>
+          {b.writing && b.writing.some((w) => WRITING_BY_ID.has(w)) && (
+            <>
+              <h2 style={{ marginTop: 20 }}>Sujets d’écriture</h2>
+              <div className="group-list">
+                {b.writing.filter((w) => WRITING_BY_ID.has(w)).map((w) => (
+                  <a key={w} className="lesson-row" href={`#/ecrire/${w}`}>
+                    <span className="lesson-ic"><Icon name="feather" size={20} /></span>
+                    <span className="lesson-txt"><span className="lesson-title-row">{WRITING_BY_ID.get(w)!.title}</span></span>
+                    <span className="chev">›</span>
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+          {b.links && b.links.length > 0 && (
+            <>
+              <h2 style={{ marginTop: 20 }}>Liens avec les autres œuvres</h2>
+              <ul>
+                {b.links.map((l) => (
+                  <li key={l.book + l.text} style={{ margin: '6px 0' }}>
+                    {BOOK_BY_ID.has(l.book) ? <a href={`#/lectures/${l.book}`}><strong>{BOOK_BY_ID.get(l.book)!.title}</strong></a> : <strong>{l.book}</strong>} — <Rich text={l.text} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       )}
 
@@ -164,6 +236,95 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+interface MyExtract {
+  id: string;
+  title: string;
+  text: string;
+  notes: string;
+  ts: number;
+  ai?: AiCorrection;
+}
+
+/** Extraits collés par l'élève (ses propres passages du livre) : notes personnelles et analyse par l'IA. */
+function MyExtracts({ book }: { book: Book }) {
+  const key = `extracts:${book.id}`;
+  const [list, setList] = useState<MyExtract[]>([]);
+  const [edit, setEdit] = useState<MyExtract | null>(null);
+  const [aiOn, setAiOn] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    getKv<MyExtract[]>(key).then((l) => setList(l ?? []));
+    aiAvailable().then(setAiOn);
+  }, [key]);
+  const save = async (next: MyExtract[]) => {
+    setList(next);
+    await setKv(key, next);
+  };
+  if (edit)
+    return (
+      <div className="card">
+        <label className="muted">Titre<input type="text" value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} placeholder="ex. Chapitre 3, la scène du procès" /></label>
+        <label className="muted" style={{ display: 'block', marginTop: 10 }}>Extrait (colle ton passage)
+          <textarea className="write-area" style={{ minHeight: 160 }} value={edit.text} onChange={(e) => setEdit({ ...edit, text: e.target.value })} />
+        </label>
+        <label className="muted" style={{ display: 'block', marginTop: 10 }}>Mes notes : procédés, effets, interprétation
+          <textarea className="write-area" style={{ minHeight: 160 }} value={edit.notes} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} placeholder="Citation → procédé → effet → interprétation…" />
+        </label>
+        {err && <p className="badge bad" style={{ whiteSpace: 'normal' }}>{err}</p>}
+        <div className="row" style={{ marginTop: 12 }}>
+          <button className="btn primary" onClick={async () => { await save([{ ...edit, ts: Date.now() }, ...list.filter((x) => x.id !== edit.id)]); setEdit(null); }} disabled={!edit.text.trim()}>Enregistrer</button>
+          {aiOn && (
+            <button
+              className="btn"
+              disabled={busy || edit.notes.trim().split(/\s+/).length < 15}
+              title="Écris d’abord tes notes d’analyse (15 mots au moins)"
+              onClick={async () => {
+                setBusy(true);
+                setErr('');
+                try {
+                  const r = await correctWithAi(
+                    { kind: 'commentaire', prompt: `Analyse d'un extrait de « ${book.title} » (${book.author}). Évalue les notes d'analyse de l'élève : procédés repérés, effets, interprétation, et propose ce qui manque.`, support: edit.text, criteria: ['Les procédés sont correctement identifiés.', 'Chaque procédé est relié à un effet et à une interprétation.', 'Les citations sont précises.'] },
+                    edit.notes,
+                  );
+                  const next = { ...edit, ai: r.correction, ts: Date.now() };
+                  setEdit(next);
+                  await save([next, ...list.filter((x) => x.id !== edit.id)]);
+                } catch (e: any) {
+                  setErr(e?.message ?? 'Échec de la correction.');
+                } finally {
+                  setBusy(false);
+                }
+              }}
+            >
+              {busy ? 'Analyse…' : 'Faire corriger mon analyse'}
+            </button>
+          )}
+          <button className="btn ghost" onClick={() => setEdit(null)}>Annuler</button>
+        </div>
+        {edit.ai && <div style={{ marginTop: 14 }}><AiFeedback c={edit.ai} /></div>}
+      </div>
+    );
+  return (
+    <div className="card">
+      <p className="muted">Colle ici des passages de ton exemplaire pour les travailler : tes notes restent sur ton appareil (et dans ta sauvegarde). Ils ne sont jamais publiés.</p>
+      <button className="btn primary" onClick={() => setEdit({ id: Date.now().toString(36), title: '', text: '', notes: '', ts: Date.now() })}>Ajouter un extrait</button>
+      <div className="list" style={{ marginTop: 12 }}>
+        {list.map((x) => (
+          <div className="list-item" key={x.id}>
+            <div className="grow" onClick={() => setEdit(x)} style={{ cursor: 'pointer' }}>
+              <strong>{x.title || x.text.slice(0, 50) + '…'}</strong>
+              <div className="sub">{x.text.slice(0, 120)}…</div>
+            </div>
+            {x.ai && <span className="badge lvl">IA {x.ai.note}</span>}
+            <button className="btn small ghost danger" onClick={() => confirm('Supprimer cet extrait ?') && save(list.filter((y) => y.id !== x.id))}>✕</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

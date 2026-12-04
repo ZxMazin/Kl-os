@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api, loadAuth, saveAuth, type AuthState, type User } from './api';
 import { switchDatabase } from './db';
+import { dbSuffix } from './subject';
 
 type L = (a: AuthState | null) => void;
 const listeners = new Set<L>();
 let state: AuthState | null = loadAuth();
 
-export const dbNameFor = (a: AuthState | null) => (a ? `kleos-u${a.user.id}` : 'kleos');
+export const dbNameFor = (a: AuthState | null) => (a ? `kleos-u${a.user.id}` : 'kleos') + dbSuffix();
 // la base locale correspond au compte connecté dès le démarrage
 switchDatabase(dbNameFor(state));
 

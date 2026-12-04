@@ -2,6 +2,10 @@ import type { Exercise, VocabCard } from './types';
 import { shuffle } from './check';
 import { displayNoun } from './content';
 import { t } from './i18n';
+import { subjectId } from './subject';
+
+const SUBJ = subjectId();
+const TO_LANG: Record<string, string> = { de: 'allemand', en: 'anglais', fr: 'français' };
 
 export type VocabExKind = 'article' | 'plural' | 'meaning' | 'translate' | 'context' | 'forms';
 
@@ -11,7 +15,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function kindsFor(c: VocabCard): VocabExKind[] {
   const k: VocabExKind[] = ['meaning', 'translate'];
   if (c.article && c.pos === 'nom') k.push('article');
-  if (c.plural && c.plural !== '—' && c.plural !== '-') k.push('plural');
+  if (SUBJ === 'de' && c.plural && c.plural !== '—' && c.plural !== '-') k.push('plural');
   if (c.forms) k.push('forms');
   if (contextGap(c)) k.push('context');
   return k;
@@ -63,7 +67,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'mcq',
         level,
-        task: t('Que signifie ce mot ?', 'Was bedeutet dieses Wort? (Französisch)'),
+        task: SUBJ === 'fr' ? 'Quelle est la bonne définition ?' : t('Que signifie ce mot ?', 'Was bedeutet dieses Wort? (Französisch)'),
         q: displayNoun(c),
         options,
         a: options.indexOf(c.fr),
@@ -76,8 +80,8 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'gap',
         level,
-        task: c.article ? t('Traduis en allemand (avec l’article).', 'Übersetze ins Deutsche (mit Artikel).') : t('Traduis en allemand.', 'Übersetze ins Deutsche.'),
-        q: `${c.fr} → ___`,
+        task: SUBJ === 'fr' ? 'Quel est le mot défini ?' : c.article ? t('Traduis en allemand (avec l’article).', 'Übersetze ins Deutsche (mit Artikel).') : t(`Traduis en ${TO_LANG[SUBJ]}.`, 'Übersetze ins Deutsche.'),
+        q: SUBJ === 'fr' ? `${c.fr} → ___` : `${c.fr} → ___`,
         a: [[answer]],
         why: `${answer}${c.plural && c.plural !== '—' ? `, die ${c.plural}` : ''}.${c.ex ? ` — ${c.ex}` : ''}`,
       };

@@ -6,8 +6,11 @@ const KEY = 'kleos-lang';
 
 function readLang(): Lang {
   try {
-    const v = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null;
-    return v === 'fr' ? 'fr' : 'de';
+    if (typeof localStorage === 'undefined') return 'de';
+    // Anglais et Français : explications toujours en français
+    const subj = localStorage.getItem('kleos-subject');
+    if (subj === 'en' || subj === 'fr') return 'fr';
+    return localStorage.getItem(KEY) === 'fr' ? 'fr' : 'de';
   } catch {
     return 'de';
   }

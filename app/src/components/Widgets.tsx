@@ -9,6 +9,7 @@ import { BUILTIN_CARDS } from '../lib/content';
 import { LEVELS } from '../lib/types';
 import { t } from '../lib/i18n';
 import { Icon } from './Icon';
+import { levelShort } from '../lib/subject';
 
 export function CefrLadder({ map }: { map: LessonMap }) {
   const c = cefrProgress(map);
@@ -16,14 +17,14 @@ export function CefrLadder({ map }: { map: LessonMap }) {
     <div className="cefr" aria-label={`${t('Niveau', 'Niveau')} ${c.level}, ${c.pct} %`}>
       {CURRICULUM.map((s) => {
         const validated = c.validated && LEVELS.indexOf(s.id) <= LEVELS.indexOf(c.validated);
-        const now = s.id === c.level && !(c.level === 'C2' && c.pct === 100);
+        const now = s.id === c.level && c.pct < 100;
         return (
           <div
             key={s.id}
             className={`cefr-step ${validated ? 'done' : ''} ${now ? 'now' : ''}`}
             style={{ color: validated || now ? s.color : undefined, background: validated ? s.color : undefined }}
           >
-            {s.id}
+            {levelShort(s.id)}
             <small>{validated ? <Icon name="check" size={13} stroke={2.5} /> : now ? `${c.pct}%` : ''}</small>
             {now && <span className="fill" style={{ width: `${c.pct}%` }} />}
           </div>
@@ -55,7 +56,7 @@ export function StatPills({ store, onBell, unread }: { store: Store; onBell?: ()
   const s = useSummary(store);
   return (
     <div className="statbar">
-      <a className="stat-pill level" href="#/progres" title={t('Ton niveau dans le parcours', 'Dein Niveau im Lernpfad')}><Icon name="level" size={18} /> {s.cefr.level}</a>
+      <a className="stat-pill level" href="#/progres" title={t('Ton niveau dans le parcours', 'Dein Niveau im Lernpfad')}><Icon name="level" size={18} /> {levelShort(s.cefr.level)}</a>
       <a className="stat-pill streak" href="#/progres" title={t('Série de jours avec l’objectif atteint', 'Serie von Tagen mit erreichtem Ziel')} style={{ opacity: s.goalMet ? 1 : 0.75 }}>
         <Icon name="flame" size={18} /> {s.streak}
       </a>

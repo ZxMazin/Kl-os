@@ -80,6 +80,12 @@ function migrate(PDO $pdo): void {
             streak INT NOT NULL DEFAULT 0,
             updated_at $big NOT NULL DEFAULT 0
         )$eng",
+        "CREATE TABLE IF NOT EXISTS ai_usage (
+            user_id INT NOT NULL,
+            day VARCHAR(10) NOT NULL,
+            n INT NOT NULL DEFAULT 0,
+            PRIMARY KEY (user_id, day)
+        )$eng",
         "CREATE TABLE IF NOT EXISTS announcements (
             id $id,
             title VARCHAR(120) NOT NULL,

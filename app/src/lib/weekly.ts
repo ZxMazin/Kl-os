@@ -3,6 +3,8 @@ import { shuffle } from './check';
 import { ALL_GRAMMAR_EXERCISES, BUILTIN_CARDS, DECK_BY_ID, TOPIC_BY_ID } from './content';
 import { kindsFor, makeVocabExercise } from './vocabEx';
 import { rate, type Acc } from './stats';
+import { subjectId } from './subject';
+import { TOPICS } from './content';
 
 export interface TestItem {
   ex: Exercise;
@@ -15,7 +17,7 @@ export const TEST_SIZE = { grammar: 14, vocab: 6 };
 export const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Points faibles tirés de tes deux dernières évaluations : base du premier test. */
-export const FIRST_TEST_TOPICS = [
+const DE_FIRST_TEST_TOPICS = [
   'konnektoren',
   'hs-ns',
   'nominalisierung',
@@ -27,6 +29,9 @@ export const FIRST_TEST_TOPICS = [
   'adjektivdeklination',
   'nomen',
 ];
+
+/** Premier test : en allemand, les points faibles des évaluations ; ailleurs, les fiches marquées « focus ». */
+export const FIRST_TEST_TOPICS: string[] = subjectId() === 'de' ? DE_FIRST_TEST_TOPICS : TOPICS.filter((t) => t.focus).map((t) => t.id);
 
 // La transformation libre demande une auto-évaluation : on l'exclut du test.
 const testable = (e: Exercise) => e.type !== 'transform';

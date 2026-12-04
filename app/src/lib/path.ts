@@ -68,8 +68,9 @@ export function cefrProgress(map: LessonMap): CefrProgress {
     pct = Math.round((d / ls.length) * 100);
     break;
   }
-  if (validated === 'C2') {
-    level = 'C2';
+  const last = CURRICULUM[CURRICULUM.length - 1]?.id;
+  if (last && validated === last) {
+    level = last;
     pct = 100;
   }
   const done = ALL_LESSONS.filter((l) => map[l.id]?.done).length;
