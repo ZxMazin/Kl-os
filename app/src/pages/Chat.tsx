@@ -4,7 +4,8 @@ import { BOOK_BY_ID, DISCUSSIONS, DISCUSSION_BY_ID, TOPIC_BY_ID, type Discussion
 import { applyBilan, chatBilan, chatHistory, chatTurn, clearCurrent, loadCurrent, saveCurrent, saveFinished, type ChatSession } from '../lib/chat';
 import { aiAvailable } from '../lib/writing';
 import { listen, recognitionAvailable, speak, ttsAvailable, type Listening } from '../lib/speech';
-import { levelShort, subject } from '../lib/subject';
+import { levelShort, subject, subjectId } from '../lib/subject';
+import { wrongLanguage } from '../lib/langdetect';
 import { dateFmt } from '../lib/i18n';
 import { Icon } from '../components/Icon';
 import { Rich } from '../components/Rich';
@@ -159,6 +160,11 @@ export function ChatPage({ id }: { id: string }) {
   const send = async () => {
     const text = input.trim();
     if (!text || busy || s.ended) return;
+    const wrong = wrongLanguage(text, subjectId());
+    if (wrong) {
+      setErr(wrong);
+      return;
+    }
     lis.current?.stop();
     setErr('');
     setInput('');

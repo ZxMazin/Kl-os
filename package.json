@@ -7,7 +7,7 @@
     "dev": "vite",
     "api": "php -S 127.0.0.1:8000 -t .",
     "build": "tsc --noEmit && node scripts/clean.mjs && vite build",
-    "test": "vitest run && bash scripts/test-api.sh && bash scripts/test-mail.sh",
+    "test": "vitest run && bash scripts/test-api.sh && bash scripts/test-ai.sh && bash scripts/test-mail.sh",
     "check": "tsc --noEmit"
   },
   "dependencies": {

@@ -103,6 +103,7 @@ export function AdminPage() {
         </div>
       )}
       <MailTest defaultTo={auth.user.email ?? ''} onVerified={load} />
+      <AiTest />
       {stats && (
         <div className="grid grid-3">
           <div className="stat-tile"><span className="emoji"><Icon name="users" size={24} /></span><div><div className="v">{stats.users}</div><div className="l">{t('comptes', 'Konten')}</div></div></div>
@@ -281,6 +282,68 @@ function MailTest({ defaultTo, onVerified }: { defaultTo: string; onVerified: ()
             >
               {t('Marquer mon adresse comme vérifiée', 'Meine Adresse als bestätigt markieren')}
             </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface AiResult {
+  ok: boolean;
+  status?: number;
+  ms?: number;
+  model?: string;
+  reply?: string;
+  error?: string;
+  config: { keySet: boolean; keyLooksValid: boolean; keySource: string; keyEnd: string; curl: boolean; model: string; chatModel: string; php: string };
+  log: string[];
+}
+
+/** Diagnostic de l'IA : envoie une toute petite demande à l'API Claude et affiche la réponse ou l'erreur exacte. */
+function AiTest() {
+  const [res, setRes] = useState<AiResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true);
+    setErr(null);
+    setRes(null);
+    try {
+      setRes(await api<AiResult>('admin/test-ai', { method: 'POST', body: {} }));
+    } catch (e: any) {
+      setErr(e?.message ?? t('Erreur', 'Fehler'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="card" style={{ marginBottom: 14 }}>
+      <h2>{t('Test de l’IA', 'KI-Test')}</h2>
+      <p className="muted" style={{ fontWeight: 600 }}>{t('Envoie une toute petite demande à l’API Claude et affiche la réponse ou l’erreur exacte (la clé n’est jamais affichée).', 'Sendet eine kleine Anfrage an die Claude-API und zeigt die Antwort oder den genauen Fehler (der Schlüssel wird nie angezeigt).')}</p>
+      <button className="btn primary" disabled={busy} onClick={run}>{busy ? t('Test…', 'Test …') : t('Tester l’IA', 'KI testen')}</button>
+      {err && <div className="error-box" style={{ marginTop: 10 }}>{err}</div>}
+      {res && (
+        <div style={{ marginTop: 12 }}>
+          {res.ok ? (
+            <div className="info-box" style={{ background: 'var(--ok-soft)', color: 'var(--ok)' }}>
+              ✓ {t('L’IA répond', 'Die KI antwortet')} ({res.model}, {res.ms} ms) : « {res.reply} »
+            </div>
+          ) : (
+            <div className="error-box">✗ {res.error}</div>
+          )}
+          <p className="muted" style={{ fontSize: '0.85rem', fontWeight: 700, margin: '10px 0 4px' }}>
+            {t('Clé', 'Schlüssel')} {res.config.keySet ? `${t('présente', 'vorhanden')} (${res.config.keySource}, ${res.config.keyEnd})` : t('ABSENTE', 'FEHLT')}
+            {res.config.keySet && !res.config.keyLooksValid && t(' — ne commence pas par « sk-ant- » : vérifie le copier-coller', ' — beginnt nicht mit „sk-ant-“')}
+            {' · '}cURL {res.config.curl ? t('oui', 'ja') : t('NON', 'NEIN')} · {t('correction', 'Korrektur')} {res.config.model} · {t('discussion', 'Gespräch')} {res.config.chatModel} · PHP {res.config.php}
+          </p>
+          {res.log.length > 0 && (
+            <>
+              <p className="muted" style={{ fontSize: '0.85rem', fontWeight: 700, margin: '10px 0 4px' }}>{t('Dernières erreurs enregistrées', 'Letzte protokollierte Fehler')}</p>
+              <pre style={{ background: 'var(--bg-2)', border: '2px solid var(--border)', borderRadius: 12, padding: 12, fontSize: '0.78rem', overflowX: 'auto', whiteSpace: 'pre-wrap', maxHeight: 300 }}>
+                {res.log.join('\n')}
+              </pre>
+            </>
           )}
         </div>
       )}

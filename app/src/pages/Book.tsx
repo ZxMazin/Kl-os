@@ -6,7 +6,8 @@ import { addXp } from '../lib/db';
 import type { Finish } from './Lesson';
 import { t } from '../lib/i18n';
 import { Icon } from '../components/Icon';
-import { subject } from '../lib/subject';
+import { subject, subjectId } from '../lib/subject';
+import { wrongLanguage } from '../lib/langdetect';
 import { WRITING_BY_ID } from '../lib/content';
 import { getKv, setKv } from '../lib/db';
 import { aiAvailable, correctWithAi, type AiCorrection } from '../lib/writing';
@@ -266,6 +267,10 @@ function MyExtracts({ book }: { book: Book }) {
     setList(next);
     await setKv(key, next);
   };
+  // l'extrait est dans la langue de la section ; en allemand, les notes d'analyse peuvent être en français
+  const lang = subjectId();
+  const textErr = edit ? wrongLanguage(edit.text, lang) : null;
+  const notesErr = edit ? wrongLanguage(edit.notes, lang === 'de' ? ['de', 'fr'] : lang) : null;
   if (edit)
     return (
       <div className="card">
@@ -276,13 +281,14 @@ function MyExtracts({ book }: { book: Book }) {
         <label className="muted" style={{ display: 'block', marginTop: 10 }}>Mes notes : procédés, effets, interprétation
           <textarea className="write-area" style={{ minHeight: 160 }} value={edit.notes} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} placeholder="Citation → procédé → effet → interprétation…" />
         </label>
+        {(textErr || notesErr) && <p className="badge bad" style={{ whiteSpace: 'normal' }}>{textErr ?? notesErr}</p>}
         {err && <p className="badge bad" style={{ whiteSpace: 'normal' }}>{err}</p>}
         <div className="row" style={{ marginTop: 12 }}>
-          <button className="btn primary" onClick={async () => { await save([{ ...edit, ts: Date.now() }, ...list.filter((x) => x.id !== edit.id)]); setEdit(null); }} disabled={!edit.text.trim()}>Enregistrer</button>
+          <button className="btn primary" onClick={async () => { await save([{ ...edit, ts: Date.now() }, ...list.filter((x) => x.id !== edit.id)]); setEdit(null); }} disabled={!edit.text.trim() || !!textErr || !!notesErr}>Enregistrer</button>
           {aiOn && (
             <button
               className="btn"
-              disabled={busy || edit.notes.trim().split(/\s+/).length < 15}
+              disabled={busy || edit.notes.trim().split(/\s+/).length < 15 || !!textErr || !!notesErr}
               title="Écris d’abord tes notes d’analyse (15 mots au moins)"
               onClick={async () => {
                 setBusy(true);

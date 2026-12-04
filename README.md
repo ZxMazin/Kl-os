@@ -129,6 +129,17 @@ La clé de l'API Anthropic n'est **jamais dans le code** ni dans Git. Deux faço
 
 Sans clé, le bouton de correction est simplement masqué.
 
+**Si l'IA affiche une erreur** : **Admin → Test de l'IA** envoie une toute petite demande à l'API et affiche la
+réponse ou la cause exacte (clé refusée, plus de crédit sur le compte Anthropic, modèle inaccessible, surcharge…),
+sans jamais montrer la clé. Les erreurs sont aussi enregistrées dans `api/data/ai-errors.log` (jamais servi au
+navigateur), car Hostinger n'enregistre pas les erreurs PHP par défaut. Les élèves voient un message clair ; les
+administrateurs voient en plus le détail technique. En cas de surcharge passagère, l'appel est relancé tout seul.
+
+**Langue des textes.** Un texte écrit dans une autre langue que celle de la section (par exemple de l'allemand dans
+la section Anglais ou Français) est refusé, dans l'app comme par l'API : écriture, discussion avec l'IA, extraits
+et notes de lecture (en allemand, les notes d'analyse peuvent être en français). La détection compte les mots
+très fréquents de chaque langue (`api/langwords.json`) ; les textes très courts et les citations ne sont pas bloqués.
+
 **Coût.** Le modèle se choisit dans `config.php` avec `'model'` :
 
 | Réglage | Modèle | Coût par correction (ordre de grandeur) |

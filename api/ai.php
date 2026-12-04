@@ -65,8 +65,10 @@ function ai_correct(): array {
     $text = trim((string)($b['text'] ?? ''));
     if (mb_strlen($text) < 20) fail(400, msg('Texte trop court pour être corrigé.', 'Text zu kurz.'));
     if (mb_strlen($text) > AI_MAX_CHARS) fail(400, msg('Texte trop long (12 000 caractères au maximum).', 'Text zu lang (max. 12 000 Zeichen).'));
-    $clip = fn($v, int $n) => mb_substr(trim((string)$v), 0, $n);
+    $clip = fn($v, int $n) => is_scalar($v) ? mb_substr(trim((string)$v), 0, $n) : '';
     $kind = $clip($b['kind'] ?? 'answer', 30);
+    // le texte doit être dans la langue de la section (en allemand, les notes d'analyse peuvent être en français)
+    require_lang($text, $subject === 'de' && $kind === 'commentaire' ? ['de', 'fr'] : [$subject]);
     $prompt = $clip($b['prompt'] ?? '', 3000);
     $support = $clip($b['support'] ?? '', 6000);
     $criteria = array_slice(array_map(fn($c) => $clip($c, 300), (array)($b['criteria'] ?? [])), 0, 12);
@@ -109,48 +111,156 @@ function ai_correct(): array {
         'system' => $system,
         'messages' => [['role' => 'user', 'content' => $user]],
     ];
-    $headers = ['Content-Type: application/json', 'x-api-key: ' . ai_key(), 'anthropic-version: 2026-10-21'];
-    if ($conf['fallback']) {
-        // si le modèle refuse ou est indisponible, l'API relance la demande sur un modèle de secours
-        $payload['fallbacks'] = 'default';
-        $headers[] = 'anthropic-beta: server-side-fallback-2026-07-01';
-    }
-    $out = ai_call($payload, $headers);
+    // si le modèle refuse ou est indisponible, l'API relance la demande sur un modèle de secours
+    if ($conf['fallback']) $payload['fallbacks'] = 'default';
+    $out = ai_call($payload, ai_headers($conf['fallback']), $u['role'] === 'admin');
 
     $pdo->prepare('DELETE FROM ai_usage WHERE user_id = ? AND day = ?')->execute([$u['id'], $day]);
     $pdo->prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, ?)')->execute([$u['id'], $day, $used + 1]);
     return ['correction' => $out, 'remaining' => max(0, $conf['limit'] - $used - 1), 'tier' => $conf['tier']];
 }
 
-/** Appel à l'API Messages ; renvoie la réponse JSON (sortie structurée) décodée. */
-function ai_call(array $payload, array $headers): array {
-    $ch = curl_init('https://api.anthropic.com/v1/messages');
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 170,
-        CURLOPT_HTTPHEADER => $headers,
-        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
-    ]);
-    @set_time_limit(180);
-    $raw = curl_exec($ch);
-    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $err = curl_error($ch);
-    curl_close($ch);
-    if ($raw === false) { error_log('[kleos] IA : ' . $err); fail(502, msg('Le service IA ne répond pas. Réessaie plus tard.', 'Der Korrekturdienst antwortet nicht.')); }
-    $res = json_decode((string)$raw, true);
-    if ($status !== 200 || !is_array($res)) {
-        error_log('[kleos] IA ' . $status . ' : ' . substr((string)$raw, 0, 500));
-        fail(502, msg('Le service IA a échoué. Réessaie dans un moment.', 'Die Korrektur ist fehlgeschlagen.'));
+/** Journal des erreurs de l'IA dans api/data/ai-errors.log (jamais servi : voir .htaccess).
+ *  Hostinger désactive log_errors : sans ce fichier, la cause d'un échec serait invisible. */
+function ai_log(string $line): void {
+    error_log('[kleos] ' . $line);
+    $dir = __DIR__ . '/data';
+    if (!is_dir($dir)) @mkdir($dir, 0750, true);
+    $f = $dir . '/ai-errors.log';
+    if (is_file($f) && filesize($f) > 200_000) @rename($f, $f . '.old');
+    @file_put_contents($f, date('Y-m-d H:i:s') . ' ' . str_replace(["\r", "\n"], ' ', $line) . "\n", FILE_APPEND | LOCK_EX);
+}
+
+/** Dernières lignes du journal (pour l'admin). */
+function ai_log_tail(int $n = 15): array {
+    $f = __DIR__ . '/data/ai-errors.log';
+    if (!is_file($f)) return [];
+    $lines = file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+    return array_slice($lines, -$n);
+}
+
+/** Traduit une erreur de l'API Anthropic en message clair (l'admin voit en plus le détail technique). */
+function ai_error_message(int $status, string $type, string $detail, bool $admin): string {
+    $d = strtolower($detail);
+    if ($status === 401 || $type === 'authentication_error') {
+        $m = msg("La clé de l'API IA est refusée (invalide ou révoquée). L'administrateur doit vérifier ANTHROPIC_API_KEY ou 'api_key' dans api/config.php.", 'Der KI-Schlüssel wurde abgelehnt.');
+    } elseif (str_contains($d, 'credit balance') || str_contains($d, 'billing') || $type === 'billing_error') {
+        $m = msg("Le compte Anthropic n'a plus de crédit. L'administrateur doit en ajouter dans la console Anthropic (Plans & Billing).", 'Das KI-Konto hat kein Guthaben mehr.');
+    } elseif ($status === 403 || $type === 'permission_error') {
+        $m = msg("La clé de l'API IA n'a pas accès à ce modèle.", 'Der KI-Schlüssel hat keinen Zugriff auf dieses Modell.');
+    } elseif ($status === 404 || $type === 'not_found_error') {
+        $m = msg("Le modèle d'IA demandé n'existe pas pour cette clé.", 'Das KI-Modell wurde nicht gefunden.');
+    } elseif ($status === 429 || $type === 'rate_limit_error') {
+        $m = msg("Trop de demandes envoyées à l'IA en même temps. Réessaie dans une minute.", 'Zu viele Anfragen an die KI. Versuch es in einer Minute erneut.');
+    } elseif ($status === 529 || $status >= 500 || $type === 'overloaded_error' || $type === 'api_error') {
+        $m = msg("Le service IA est surchargé en ce moment. Réessaie dans un instant.", 'Der KI-Dienst ist überlastet. Versuch es gleich nochmal.');
+    } elseif ($status === 413 || $type === 'request_too_large') {
+        $m = msg('Texte trop long pour le service IA.', 'Text zu lang für den KI-Dienst.');
+    } else {
+        $m = msg("Le service IA a refusé la demande.", 'Die KI hat die Anfrage abgelehnt.');
     }
-    if (($res['stop_reason'] ?? '') === 'refusal') fail(422, msg("L'IA a refusé ce message.", 'Der Korrektor hat diesen Text abgelehnt.'));
-    if (($res['stop_reason'] ?? '') === 'max_tokens') fail(502, msg('Réponse trop longue, interrompue. Essaie avec un texte plus court.', 'Korrektur abgebrochen (zu lang).'));
+    if ($admin && $detail !== '') $m .= ' [' . $status . ($type ? " $type" : '') . ' : ' . mb_substr($detail, 0, 300) . ']';
+    return $m;
+}
+
+/** Envoie la requête (avec nouvelle tentative si le service est surchargé) ; renvoie [statut, corps brut, erreur cURL]. */
+function ai_http(array $payload, array $headers): array {
+    $body = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($body === false) fail(400, msg('Texte illisible (encodage).', 'Unlesbarer Text (Kodierung).'));
+    $url = rtrim((string)(config()['ai']['base_url'] ?? 'https://api.anthropic.com'), '/') . '/v1/messages';
+    @set_time_limit(300);
+    $tries = 0;
+    $t0 = microtime(true);
+    while (true) {
+        $tries++;
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 15,
+            CURLOPT_TIMEOUT => 150,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_POSTFIELDS => $body,
+        ]);
+        $raw = curl_exec($ch);
+        $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $err = curl_error($ch);
+        curl_close($ch);
+        // nouvel essai seulement si l'échec est rapide (surcharge passagère), jamais après une longue attente
+        $retry = ($raw === false || $status === 429 || $status === 529 || $status >= 500) && microtime(true) - $t0 < 40;
+        if (!$retry || $tries >= 3) return [$status, $raw === false ? null : (string)$raw, $err];
+        ai_log("tentative $tries échouée ($status $err), nouvel essai");
+        usleep($tries * 1_500_000);
+    }
+}
+
+/** Appel à l'API Messages ; renvoie la réponse JSON (sortie structurée) décodée. */
+function ai_call(array $payload, array $headers, bool $admin = false): array {
+    [$status, $raw, $err] = ai_http($payload, $headers);
+    if ($raw === null) {
+        ai_log("pas de réponse ({$payload['model']}) : $err");
+        fail(502, msg('Le service IA ne répond pas. Réessaie plus tard.', 'Der KI-Dienst antwortet nicht.') . ($admin && $err ? " [$err]" : ''));
+    }
+    $res = json_decode($raw, true);
+    if ($status !== 200 || !is_array($res)) {
+        $type = (string)($res['error']['type'] ?? '');
+        $detail = (string)($res['error']['message'] ?? mb_substr($raw, 0, 300));
+        ai_log("HTTP $status ({$payload['model']}) $type : " . mb_substr($detail, 0, 500));
+        fail($status === 429 ? 429 : 502, ai_error_message($status, $type, $detail, $admin));
+    }
+    $stop = (string)($res['stop_reason'] ?? '');
+    if ($stop === 'refusal') fail(422, msg("L'IA a refusé ce message.", 'Die KI hat diesen Text abgelehnt.'));
+    if ($stop === 'max_tokens') {
+        ai_log("réponse coupée (max_tokens, {$payload['model']})");
+        fail(502, msg('Réponse trop longue, interrompue. Essaie avec un texte plus court.', 'Antwort abgebrochen (zu lang).'));
+    }
     $json = '';
     foreach ($res['content'] ?? [] as $blk) if (($blk['type'] ?? '') === 'text') $json .= $blk['text'];
-    $out = json_decode($json, true);
-    if (!is_array($out)) fail(502, msg('Réponse de l’IA illisible. Réessaie.', 'Unlesbare Antwort.'));
-
+    $out = json_decode(trim($json), true);
+    if (!is_array($out) && preg_match('/\{.*\}/s', $json, $mm)) $out = json_decode($mm[0], true); // texte autour du JSON
+    if (!is_array($out)) {
+        ai_log("réponse illisible ($stop, {$payload['model']}) : " . mb_substr($json, 0, 300));
+        fail(502, msg('Réponse de l’IA illisible. Réessaie.', 'Unlesbare Antwort.'));
+    }
     return $out;
+}
+
+/** En-têtes communs des appels à l'API. */
+function ai_headers(bool $fallback): array {
+    $h = ['Content-Type: application/json', 'x-api-key: ' . ai_key(), 'anthropic-version: 2026-10-21'];
+    if ($fallback) $h[] = 'anthropic-beta: server-side-fallback-2026-07-01';
+    return $h;
+}
+
+// ---------- Langue du texte ----------
+// Même méthode que l'app (app/src/lib/langdetect.ts) : mots fréquents propres à chaque langue.
+function lang_scores(string $text): array {
+    static $lists = null;
+    if ($lists === null) {
+        $w = json_decode((string)@file_get_contents(__DIR__ . '/langwords.json'), true) ?: [];
+        $lists = [];
+        foreach (['de', 'en', 'fr'] as $l) $lists[$l] = array_flip($w[$l] ?? []);
+    }
+    $s = ['de' => 0.0, 'en' => 0.0, 'fr' => 0.0];
+    foreach (preg_split('/[^\p{L}]+/u', mb_strtolower($text), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+        foreach ($lists as $l => $set) if (isset($set[$word])) $s[$l] += 1;
+        if (preg_match('/[äöüß]/u', $word)) $s['de'] += 0.5;
+        elseif (preg_match('/[éèêëàâçùûîïôœ]/u', $word)) $s['fr'] += 0.5;
+    }
+    return $s;
+}
+
+/** Refuse un texte manifestement écrit dans une autre langue que celles permises. */
+function require_lang(string $text, array $allowed): void {
+    $s = lang_scores($text);
+    if (array_sum($s) < 4) return; // trop court pour juger
+    arsort($s);
+    $best = (string)array_key_first($s);
+    if (in_array($best, $allowed, true)) return;
+    foreach ($allowed as $l) if ($s[$l] >= $s[$best] * 0.5) return; // texte mélangé (citations)
+    $names = ['de' => msg('allemand', 'Deutsch'), 'en' => msg('anglais', 'Englisch'), 'fr' => msg('français', 'Französisch')];
+    $want = implode(msg(' ou ', ' oder '), array_map(fn($l) => $names[$l], $allowed));
+    fail(400, msg("Ce texte semble écrit en {$names[$best]}. Ici, il faut écrire en $want.", "Dieser Text scheint auf {$names[$best]} zu sein. Hier bitte auf $want schreiben."));
 }
 
 // ---------- Discussion avec l'IA (oral ou écrit) ----------
@@ -179,7 +289,7 @@ function ai_chat(): array {
     $b = body();
     $subject = (string)($b['subject'] ?? 'de');
     if (!isset(AI_CHAT_LANG[$subject])) fail(400, msg('Langue inconnue.', 'Unbekannte Sprache.'));
-    $clip = fn($v, int $n) => mb_substr(trim((string)$v), 0, $n);
+    $clip = fn($v, int $n) => is_scalar($v) ? mb_substr(trim((string)$v), 0, $n) : '';
     $mode = ($b['mode'] ?? 'turn') === 'bilan' ? 'bilan' : 'turn';
     $sc = (array)($b['scenario'] ?? []);
     $title = $clip($sc['title'] ?? '', 120);
@@ -195,6 +305,11 @@ function ai_chat(): array {
     }
     $nUser = count(array_filter($msgs, fn($m) => $m['role'] === 'user'));
     if ($nUser < 1) fail(400, msg('Aucun message.', 'Keine Nachricht.'));
+    if ($mode === 'turn') {
+        // la réponse de l'élève doit être dans la langue travaillée, et c'est à lui de parler
+        while ($msgs && end($msgs)['role'] === 'assistant') array_pop($msgs);
+        require_lang(end($msgs)['text'], [$subject]);
+    }
 
     $conf = ai_chat_conf();
     $day = date('Y-m-d');
@@ -206,8 +321,6 @@ function ai_chat(): array {
 
     $lang = AI_CHAT_LANG[$subject];
     $ctx = "Situation : $title\nTon rôle : $role\nObjectif pour l'élève : $goal\nNiveau de l'élève : $level (CECR).";
-    $headers = ['Content-Type: application/json', 'x-api-key: ' . ai_key(), 'anthropic-version: 2026-10-21'];
-    if ($conf['fallback']) $headers[] = 'anthropic-beta: server-side-fallback-2026-07-01';
 
     if ($mode === 'turn') {
         $corr = !empty($b['corrections']);
@@ -258,9 +371,48 @@ function ai_chat(): array {
         ];
     }
     if ($conf['fallback']) $payload['fallbacks'] = 'default';
-    $out = ai_call($payload, $headers);
+    $out = ai_call($payload, ai_headers($conf['fallback']), $u['role'] === 'admin');
 
     $pdo->prepare('DELETE FROM ai_chat_usage WHERE user_id = ? AND day = ?')->execute([$u['id'], $day]);
     $pdo->prepare('INSERT INTO ai_chat_usage (user_id, day, n) VALUES (?, ?, ?)')->execute([$u['id'], $day, $used + 1]);
     return $mode === 'turn' ? ['turn' => $out, 'remaining' => max(0, $conf['limit'] - $used - 1)] : ['correction' => $out];
+}
+
+// ---------- Test de l'IA (admin) ----------
+/** Envoie une toute petite demande à l'API et renvoie le résultat brut, pour diagnostiquer la configuration. */
+function admin_test_ai(): array {
+    require_admin();
+    $key = ai_key();
+    $conf = ai_conf();
+    $summary = [
+        'keySet' => $key !== '',
+        'keyLooksValid' => str_starts_with($key, 'sk-ant-'),
+        'keySource' => getenv('ANTHROPIC_API_KEY') ? 'env' : (isset($_SERVER['ANTHROPIC_API_KEY']) ? 'server' : ($key !== '' ? 'config.php' : '')),
+        'keyEnd' => $key !== '' ? '…' . substr($key, -4) : '',
+        'curl' => function_exists('curl_init'),
+        'model' => $conf['model'],
+        'chatModel' => ai_chat_conf()['model'],
+        'php' => PHP_VERSION,
+    ];
+    if (!$summary['keySet'] || !$summary['curl']) {
+        return ['ok' => false, 'config' => $summary, 'error' => !$summary['curl'] ? msg("L'extension PHP cURL est absente.", 'PHP-cURL fehlt.') : msg("Aucune clé d'API n'est configurée.", 'Kein API-Schlüssel konfiguriert.'), 'log' => ai_log_tail()];
+    }
+    $t0 = microtime(true);
+    [$status, $raw, $err] = ai_http([
+        'model' => $summary['chatModel'],
+        'max_tokens' => 400,
+        'output_config' => ['effort' => 'low'],
+        'messages' => [['role' => 'user', 'content' => 'Réponds seulement : OK']],
+    ], ai_headers(false));
+    $ms = (int)round((microtime(true) - $t0) * 1000);
+    $res = is_string($raw) ? json_decode($raw, true) : null;
+    if ($status === 200 && is_array($res)) {
+        $text = '';
+        foreach ($res['content'] ?? [] as $blk) if (($blk['type'] ?? '') === 'text') $text .= $blk['text'];
+        return ['ok' => true, 'config' => $summary, 'status' => $status, 'ms' => $ms, 'model' => $res['model'] ?? '', 'reply' => mb_substr($text, 0, 200), 'log' => ai_log_tail()];
+    }
+    $type = (string)($res['error']['type'] ?? '');
+    $detail = (string)($res['error']['message'] ?? ($raw === null ? $err : mb_substr((string)$raw, 0, 300)));
+    ai_log("test admin : HTTP $status $type : $detail");
+    return ['ok' => false, 'config' => $summary, 'status' => $status, 'ms' => $ms, 'error' => ai_error_message($status, $type, $detail, true), 'log' => ai_log_tail()];
 }
