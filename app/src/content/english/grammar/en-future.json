@@ -173,6 +173,130 @@
     ]
    ],
    "why": "Action en cours à un moment futur → future continuous."
+  },
+  {
+   "id": "enfu-x01",
+   "type": "gap",
+   "level": "B1",
+   "q": "I think it ___ (be) sunny tomorrow.",
+   "a": [
+    [
+     "will be",
+     "'ll be"
+    ]
+   ],
+   "why": "Prédiction / opinion (I think) → will."
+  },
+  {
+   "id": "enfu-x02",
+   "type": "gap",
+   "level": "B1",
+   "q": "We ___ (meet) at 6 tonight — it’s in my diary.",
+   "a": [
+    [
+     "are meeting",
+     "'re meeting"
+    ]
+   ],
+   "why": "Rendez-vous fixé → present continuous."
+  },
+  {
+   "id": "enfu-x03",
+   "type": "gap",
+   "level": "B1",
+   "q": "Careful! You ___ (fall)!",
+   "a": [
+    [
+     "are going to fall",
+     "'re going to fall"
+    ]
+   ],
+   "why": "Signe visible dans le présent → be going to."
+  },
+  {
+   "id": "enfu-x04",
+   "type": "gap",
+   "level": "B1",
+   "q": "The train ___ (leave) at 9.15 tomorrow.",
+   "a": [
+    [
+     "leaves"
+    ]
+   ],
+   "why": "Horaire officiel → present simple."
+  },
+  {
+   "id": "enfu-x05",
+   "type": "gap",
+   "level": "B1",
+   "q": "I’m thirsty. — I ___ (get) you a glass of water.",
+   "a": [
+    [
+     "will get",
+     "'ll get"
+    ]
+   ],
+   "why": "Décision prise sur le moment → will."
+  },
+  {
+   "id": "enfu-x06",
+   "type": "gap",
+   "level": "B1",
+   "q": "When she ___ (finish) her book, she will call you.",
+   "a": [
+    [
+     "finishes"
+    ]
+   ],
+   "why": "Après when (futur), on met le présent."
+  },
+  {
+   "id": "enfu-x07",
+   "type": "error",
+   "level": "B1",
+   "q": "I will call you when I will arrive.",
+   "a": [
+    "I will call you when I arrive.",
+    "I'll call you when I arrive."
+   ],
+   "why": "Après when / as soon as : présent, pas will."
+  },
+  {
+   "id": "enfu-x08",
+   "type": "error",
+   "level": "B1",
+   "q": "Tonight I go to the cinema with Tom.",
+   "a": [
+    "Tonight I'm going to the cinema with Tom.",
+    "Tonight I am going to the cinema with Tom."
+   ],
+   "why": "Projet organisé → present continuous."
+  },
+  {
+   "id": "enfu-x09",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Je vais l’aider (c’est décidé).\"",
+   "options": [
+    "I help him.",
+    "I'm going to help him.",
+    "I helping him."
+   ],
+   "a": 1,
+   "why": "Intention déjà décidée → be going to."
+  },
+  {
+   "id": "enfu-x10",
+   "type": "mcq",
+   "level": "B1",
+   "q": "I promise I ___ tell anyone.",
+   "options": [
+    "won't",
+    "am not going",
+    "don’t"
+   ],
+   "a": 0,
+   "why": "Promesse → will / won’t."
   }
  ]
 }

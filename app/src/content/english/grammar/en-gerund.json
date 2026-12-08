@@ -236,6 +236,124 @@
     ]
    ],
    "why": "make sb do (sans to)."
+  },
+  {
+   "id": "engi-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "I'm not used to ___ (live) in a big city.",
+   "a": [
+    [
+     "living"
+    ]
+   ],
+   "why": "be used to + V-ing (to est ici une préposition)."
+  },
+  {
+   "id": "engi-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "She stopped ___ (talk) when the teacher came in.",
+   "a": [
+    [
+     "talking"
+    ]
+   ],
+   "why": "stop + V-ing = arrêter de faire."
+  },
+  {
+   "id": "engi-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "I’d like ___ (visit) Scotland one day.",
+   "a": [
+    [
+     "to visit"
+    ]
+   ],
+   "why": "would like + to + infinitif."
+  },
+  {
+   "id": "engi-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "Would you mind ___ (open) the window?",
+   "a": [
+    [
+     "opening"
+    ]
+   ],
+   "why": "mind + V-ing."
+  },
+  {
+   "id": "engi-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "He keeps ___ (forget) his keys.",
+   "a": [
+    [
+     "forgetting"
+    ]
+   ],
+   "why": "keep + V-ing."
+  },
+  {
+   "id": "engi-x06",
+   "type": "gap",
+   "level": "B2",
+   "q": "Don’t forget ___ (post) the letter.",
+   "a": [
+    [
+     "to post"
+    ]
+   ],
+   "why": "forget + to = oublier de faire (action future)."
+  },
+  {
+   "id": "engi-x07",
+   "type": "gap",
+   "level": "B2",
+   "q": "I'm thinking of ___ (change) schools.",
+   "a": [
+    [
+     "changing"
+    ]
+   ],
+   "why": "Après une préposition (of) → V-ing."
+  },
+  {
+   "id": "engi-x08",
+   "type": "error",
+   "level": "B2",
+   "q": "She suggested to go to the cinema.",
+   "a": [
+    "She suggested going to the cinema."
+   ],
+   "why": "suggest + V-ing (ou suggest that…)."
+  },
+  {
+   "id": "engi-x09",
+   "type": "error",
+   "level": "B2",
+   "q": "It's worth to read this book.",
+   "a": [
+    "It's worth reading this book.",
+    "This book is worth reading."
+   ],
+   "why": "be worth + V-ing."
+  },
+  {
+   "id": "engi-x10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"J’ai oublié de fermer la porte.\"",
+   "options": [
+    "I forgot closing the door.",
+    "I forgot to close the door.",
+    "I forgot close the door."
+   ],
+   "a": 1,
+   "why": "forget + to = oublier de faire."
   }
  ]
 }

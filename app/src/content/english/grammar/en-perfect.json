@@ -260,6 +260,136 @@
     ]
    ],
    "why": "Present perfect continuous : activité prolongée, résultat visible."
+  },
+  {
+   "id": "enpf-x01",
+   "type": "gap",
+   "level": "B1",
+   "q": "I ___ never ___ (be) to New York.",
+   "a": [
+    [
+     "have",
+     "'ve"
+    ],
+    [
+     "been"
+    ]
+   ],
+   "why": "Expérience de vie sans date → present perfect : have been."
+  },
+  {
+   "id": "enpf-x02",
+   "type": "gap",
+   "level": "B1",
+   "q": "They ___ (move) to Geneva in 2019.",
+   "a": [
+    [
+     "moved"
+    ]
+   ],
+   "why": "Date précise (in 2019) → past simple."
+  },
+  {
+   "id": "enpf-x03",
+   "type": "gap",
+   "level": "B1",
+   "q": "She ___ just ___ (finish) her essay.",
+   "a": [
+    [
+     "has",
+     "'s"
+    ],
+    [
+     "finished"
+    ]
+   ],
+   "why": "just + action récente → present perfect."
+  },
+  {
+   "id": "enpf-x04",
+   "type": "gap",
+   "level": "B1",
+   "q": "We have known each other ___ ten years.",
+   "a": [
+    [
+     "for"
+    ]
+   ],
+   "why": "for + durée."
+  },
+  {
+   "id": "enpf-x05",
+   "type": "gap",
+   "level": "B1",
+   "q": "He has lived here ___ 2010.",
+   "a": [
+    [
+     "since"
+    ]
+   ],
+   "why": "since + point de départ."
+  },
+  {
+   "id": "enpf-x06",
+   "type": "gap",
+   "level": "B1",
+   "q": "___ you ___ (finish) your homework yet?",
+   "a": [
+    [
+     "Have"
+    ],
+    [
+     "finished"
+    ]
+   ],
+   "why": "yet dans une question → present perfect."
+  },
+  {
+   "id": "enpf-x07",
+   "type": "error",
+   "level": "B1",
+   "q": "I know her since we were children.",
+   "a": [
+    "I have known her since we were children.",
+    "I've known her since we were children."
+   ],
+   "why": "« depuis » → present perfect en anglais, pas le présent."
+  },
+  {
+   "id": "enpf-x08",
+   "type": "error",
+   "level": "B1",
+   "q": "She has finished the book last week.",
+   "a": [
+    "She finished the book last week."
+   ],
+   "why": "last week = moment passé précis → past simple."
+  },
+  {
+   "id": "enpf-x09",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"J’ai perdu mes clés (je ne peux pas rentrer).\"",
+   "options": [
+    "I lost my keys.",
+    "I have lost my keys.",
+    "I had lost my keys."
+   ],
+   "a": 1,
+   "why": "Conséquence dans le présent → present perfect."
+  },
+  {
+   "id": "enpf-x10",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Which is correct?",
+   "options": [
+    "I have seen that film in 2020.",
+    "I saw that film in 2020.",
+    "I have saw that film in 2020."
+   ],
+   "a": 1,
+   "why": "Date précise → past simple."
   }
  ]
 }

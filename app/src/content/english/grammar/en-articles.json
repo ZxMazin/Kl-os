@@ -174,6 +174,135 @@
     ]
    ],
    "why": "honest : h muet → an."
+  },
+  {
+   "id": "enar-x01",
+   "type": "gap",
+   "level": "B1",
+   "q": "She is ___ engineer.",
+   "a": [
+    [
+     "an"
+    ]
+   ],
+   "why": "Métier → article a/an ; an devant un son voyelle."
+  },
+  {
+   "id": "enar-x02",
+   "type": "gap",
+   "level": "B1",
+   "q": "___ sun rises in the east.",
+   "a": [
+    [
+     "The"
+    ]
+   ],
+   "why": "Objet unique → the."
+  },
+  {
+   "id": "enar-x03",
+   "type": "gap",
+   "level": "B1",
+   "q": "I play ___ guitar in a band.",
+   "a": [
+    [
+     "the"
+    ]
+   ],
+   "why": "play + the + instrument de musique."
+  },
+  {
+   "id": "enar-x04",
+   "type": "gap",
+   "level": "B1",
+   "q": "He bought ___ umbrella.",
+   "a": [
+    [
+     "an"
+    ]
+   ],
+   "why": "an devant un son voyelle : an umbrella."
+  },
+  {
+   "id": "enar-x05",
+   "type": "gap",
+   "level": "B1",
+   "q": "Mount Everest is ___ highest mountain in the world.",
+   "a": [
+    [
+     "the"
+    ]
+   ],
+   "why": "Superlatif → the."
+  },
+  {
+   "id": "enar-x06",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"J’aime les chats.\" (en général)",
+   "options": [
+    "I like the cats.",
+    "I like cats.",
+    "I like a cats."
+   ],
+   "a": 1,
+   "why": "Pluriel au sens général → pas d’article."
+  },
+  {
+   "id": "enar-x07",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Il est professeur.\"",
+   "options": [
+    "He is teacher.",
+    "He is a teacher.",
+    "He is the teacher."
+   ],
+   "a": 1,
+   "why": "Métier → a/an obligatoire en anglais."
+  },
+  {
+   "id": "enar-x08",
+   "type": "mcq",
+   "level": "B1",
+   "q": "We had ___ lunch at noon.",
+   "options": [
+    "a",
+    "the",
+    "Ø (pas d’article)"
+   ],
+   "a": 2,
+   "why": "Repas (breakfast, lunch, dinner) → pas d’article."
+  },
+  {
+   "id": "enar-x09",
+   "type": "error",
+   "level": "B1",
+   "q": "My sister wants to be a artist.",
+   "a": [
+    "My sister wants to be an artist."
+   ],
+   "why": "an devant un son voyelle."
+  },
+  {
+   "id": "enar-x10",
+   "type": "error",
+   "level": "B1",
+   "q": "I usually go to work by the bus.",
+   "a": [
+    "I usually go to work by bus."
+   ],
+   "why": "by + moyen de transport, sans article."
+  },
+  {
+   "id": "enar-x11",
+   "type": "error",
+   "level": "B1",
+   "q": "The life is beautiful.",
+   "a": [
+    "Life is beautiful."
+   ],
+   "why": "Nom abstrait au sens général → pas d’article."
   }
  ]
 }

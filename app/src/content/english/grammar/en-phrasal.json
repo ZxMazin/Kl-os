@@ -210,6 +210,127 @@
     ]
    ],
    "why": "put up with = supporter."
+  },
+  {
+   "id": "enph-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "Can you look ___ my cat while I’m away? (s’occuper de)",
+   "a": [
+    [
+     "after"
+    ]
+   ],
+   "why": "look after = s’occuper de."
+  },
+  {
+   "id": "enph-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "The meeting was called ___ because of the strike. (annulée)",
+   "a": [
+    [
+     "off"
+    ]
+   ],
+   "why": "call off = annuler."
+  },
+  {
+   "id": "enph-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "I ran ___ an old friend at the station. (croiser)",
+   "a": [
+    [
+     "into"
+    ]
+   ],
+   "why": "run into = tomber sur."
+  },
+  {
+   "id": "enph-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "She takes ___ her mother: they have the same smile. (ressembler)",
+   "a": [
+    [
+     "after"
+    ]
+   ],
+   "why": "take after = ressembler à (un parent)."
+  },
+  {
+   "id": "enph-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "We’ve run ___ of milk.",
+   "a": [
+    [
+     "out"
+    ]
+   ],
+   "why": "run out of = ne plus avoir de."
+  },
+  {
+   "id": "enph-x06",
+   "type": "gap",
+   "level": "B2",
+   "q": "Please fill ___ this form.",
+   "a": [
+    [
+     "in",
+     "out"
+    ]
+   ],
+   "why": "fill in (GB) / fill out (US) un formulaire."
+  },
+  {
+   "id": "enph-x07",
+   "type": "gap",
+   "level": "B2",
+   "q": "He was brought ___ by his grandparents. (élevé)",
+   "a": [
+    [
+     "up"
+    ]
+   ],
+   "why": "bring up = élever."
+  },
+  {
+   "id": "enph-x08",
+   "type": "error",
+   "level": "B2",
+   "q": "Can you pick up me at the station?",
+   "a": [
+    "Can you pick me up at the station?"
+   ],
+   "why": "Avec un pronom, le complément se place entre le verbe et la particule."
+  },
+  {
+   "id": "enph-x09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Elle a abandonné ses études.\"",
+   "options": [
+    "She dropped out of university.",
+    "She dropped off university.",
+    "She dropped in university."
+   ],
+   "a": 0,
+   "why": "drop out (of) = abandonner ses études."
+  },
+  {
+   "id": "enph-x10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "The plane took ___ at 6 a.m.",
+   "options": [
+    "up",
+    "off",
+    "out"
+   ],
+   "a": 1,
+   "why": "take off = décoller."
   }
  ]
 }

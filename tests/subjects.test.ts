@@ -19,7 +19,8 @@ async function load(subject: 'en' | 'fr') {
   const drills = await import('../app/src/lib/drills');
   const weekly = await import('../app/src/lib/weekly');
   const path = await import('../app/src/lib/path');
-  return { content, check, vocabEx, seeded: drills.seeded, weekly, path };
+  const placement = await import('../app/src/lib/placement');
+  return { content, check, vocabEx, seeded: drills.seeded, weekly, path, placement };
 }
 
 function modelAnswer(ex: Exercise): any {
@@ -146,6 +147,39 @@ for (const subject of ['en', 'fr'] as const) {
       const c = L.path.cefrProgress(all);
       expect(c.level).toBe(CURRICULUM[CURRICULUM.length - 1].id);
       expect(c.pct).toBe(100);
+    });
+
+    it('test de niveau : ne propose que des niveaux qui ont des questions', () => {
+      const P = L.placement;
+      const levels = P.placementLevels();
+      const inPath = L.content.CURRICULUM.map((s) => s.id);
+      for (const l of levels) {
+        expect(inPath, l).toContain(l);
+        expect(P.blockItems(l, new Set(), L.seeded(2)), l).toHaveLength(P.BLOCK);
+      }
+      // tout raté / tout réussi : on reste dans les niveaux disponibles (plus d'écran vide)
+      for (const score of [0, 5]) {
+        const results: any = {};
+        let level = P.startLevel(levels);
+        for (let k = 0; k < 10; k++) {
+          expect(levels, `niveau testé ${level}`).toContain(level);
+          results[level] = { ok: score, n: 5 };
+          const st = P.nextStep(results, level, levels);
+          if ('placed' in st) {
+            expect(levels).toContain(st.placed);
+            expect(st.placed).toBe(score ? levels[levels.length - 1] : levels[0]);
+            break;
+          }
+          level = st.next;
+        }
+      }
+    });
+
+    it('assez de questions par leçon de grammaire pour ne pas les apprendre par cœur', () => {
+      if (subject !== 'en') return;
+      for (const l of L.content.ALL_LESSONS)
+        if (l.kind === 'grammar')
+          expect(L.content.TOPIC_BY_ID.get(l.topic!)!.exercises.filter((e) => e.level === l.level).length, `${l.id} (${l.topic} ${l.level})`).toBeGreaterThanOrEqual(15);
     });
 
     it('premier test : les fiches prioritaires', () => {

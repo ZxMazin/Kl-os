@@ -185,6 +185,134 @@
     "Under no circumstances must you tell anyone."
    ],
    "why": "Inversion après une expression négative."
+  },
+  {
+   "id": "enwo-x01",
+   "type": "transform",
+   "level": "C1",
+   "task": "Commence par « Never ».",
+   "q": "I have never seen such a mess.",
+   "a": [
+    "Never have I seen such a mess."
+   ],
+   "why": "Adverbe négatif en tête → inversion auxiliaire + sujet."
+  },
+  {
+   "id": "enwo-x02",
+   "type": "transform",
+   "level": "C1",
+   "task": "Commence par « Not only ».",
+   "q": "He lied, and he also stole the money.",
+   "a": [
+    "Not only did he lie, but he also stole the money.",
+    "Not only did he lie but he also stole the money.",
+    "Not only did he lie, he also stole the money."
+   ],
+   "why": "Not only + inversion (did he lie), but … also."
+  },
+  {
+   "id": "enwo-x03",
+   "type": "transform",
+   "level": "C1",
+   "task": "Commence par « Only when ».",
+   "q": "Jonas understood the truth only when he saw the release.",
+   "a": [
+    "Only when he saw the release did Jonas understand the truth."
+   ],
+   "why": "Only when … + inversion dans la proposition principale."
+  },
+  {
+   "id": "enwo-x04",
+   "type": "transform",
+   "level": "C1",
+   "task": "Commence par « Hardly ».",
+   "q": "As soon as Winston had closed the diary, someone knocked.",
+   "a": [
+    "Hardly had Winston closed the diary when someone knocked."
+   ],
+   "why": "Hardly had + sujet + participe … when."
+  },
+  {
+   "id": "enwo-x05",
+   "type": "transform",
+   "level": "C1",
+   "task": "Mets l’accent sur « the ending » (phrase clivée : What …).",
+   "q": "I didn't like the ending.",
+   "a": [
+    "What I didn't like was the ending.",
+    "What I did not like was the ending."
+   ],
+   "why": "Phrase clivée : What + sujet + verbe + was + élément mis en relief."
+  },
+  {
+   "id": "enwo-x06",
+   "type": "error",
+   "level": "C1",
+   "q": "Little he knew that he was being watched.",
+   "a": [
+    "Little did he know that he was being watched."
+   ],
+   "why": "Little en tête → inversion : did he know."
+  },
+  {
+   "id": "enwo-x07",
+   "type": "error",
+   "level": "C1",
+   "q": "Rarely I have read such a powerful novel.",
+   "a": [
+    "Rarely have I read such a powerful novel."
+   ],
+   "why": "Rarely en tête → inversion : have I read."
+  },
+  {
+   "id": "enwo-x08",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Which sentence is correct?",
+   "options": [
+    "Seldom we go to the theatre.",
+    "Seldom do we go to the theatre.",
+    "Seldom go we to the theatre."
+   ],
+   "a": 1,
+   "why": "Seldom en tête → do + sujet + verbe."
+  },
+  {
+   "id": "enwo-x09",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Which sentence is correct?",
+   "options": [
+    "Under no circumstances you should open this door.",
+    "Under no circumstances should you open this door.",
+    "Under no circumstances should open you this door."
+   ],
+   "a": 1,
+   "why": "Expression négative en tête → inversion auxiliaire + sujet."
+  },
+  {
+   "id": "enwo-x10",
+   "type": "gap",
+   "level": "C1",
+   "q": "Not until the end ___ the reader understand the narrator’s lie.",
+   "a": [
+    [
+     "does"
+    ]
+   ],
+   "why": "Not until … → inversion avec does."
+  },
+  {
+   "id": "enwo-x11",
+   "type": "gap",
+   "level": "C1",
+   "q": "So tired ___ he that he fell asleep at once.",
+   "a": [
+    [
+     "was"
+    ]
+   ],
+   "why": "So + adjectif en tête → inversion : was he."
   }
  ]
 }

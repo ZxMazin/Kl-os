@@ -248,6 +248,168 @@
     "Can you sum up the story in five sentences?"
    ],
    "why": "résumer = summarise / sum up ; resume = reprendre."
+  },
+  {
+   "id": "enfa-x01",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Je vais à la librairie acheter un livre.\"",
+   "options": [
+    "I'm going to the library to buy a book.",
+    "I'm going to the bookshop to buy a book.",
+    "I'm going to the librairy to buy a book."
+   ],
+   "a": 1,
+   "why": "library = bibliothèque ; librairie = bookshop."
+  },
+  {
+   "id": "enfa-x02",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Il est très sympathique.\"",
+   "options": [
+    "He is very sympathetic.",
+    "He is very nice.",
+    "He is very sympathic."
+   ],
+   "a": 1,
+   "why": "sympathetic = compatissant ; sympathique = nice / friendly."
+  },
+  {
+   "id": "enfa-x03",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"J’ai assisté au concert.\"",
+   "options": [
+    "I assisted the concert.",
+    "I attended the concert.",
+    "I assisted at the concert."
+   ],
+   "a": 1,
+   "why": "assist = aider ; assister à = attend."
+  },
+  {
+   "id": "enfa-x04",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Éventuellement, on pourrait partir plus tôt.\"",
+   "options": [
+    "Eventually, we could leave earlier.",
+    "Possibly, we could leave earlier.",
+    "Finally, we could leave earlier."
+   ],
+   "a": 1,
+   "why": "eventually = finalement ; éventuellement = possibly / perhaps."
+  },
+  {
+   "id": "enfa-x05",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Il porte une veste.\"",
+   "options": [
+    "He wears a vest.",
+    "He wears a jacket.",
+    "He wears a veste."
+   ],
+   "a": 1,
+   "why": "vest = maillot de corps (GB) ; veste = jacket."
+  },
+  {
+   "id": "enfa-x06",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Mes parents sont très compréhensifs.\"",
+   "options": [
+    "My parents are very comprehensive.",
+    "My parents are very understanding.",
+    "My parents are very comprehending."
+   ],
+   "a": 1,
+   "why": "comprehensive = complet ; compréhensif = understanding."
+  },
+  {
+   "id": "enfa-x07",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Je passe un examen demain.\"",
+   "options": [
+    "I'm passing an exam tomorrow.",
+    "I'm taking an exam tomorrow.",
+    "I'm making an exam tomorrow."
+   ],
+   "a": 1,
+   "why": "pass an exam = réussir ; passer un examen = take / sit an exam."
+  },
+  {
+   "id": "enfa-x08",
+   "type": "gap",
+   "level": "B1",
+   "q": "We need to ___ the answers before Friday. (vérifier)",
+   "a": [
+    [
+     "check"
+    ]
+   ],
+   "why": "control = maîtriser, diriger ; vérifier = check."
+  },
+  {
+   "id": "enfa-x09",
+   "type": "gap",
+   "level": "B1",
+   "q": "It was a long ___ : I worked from 8 a.m. to 8 p.m. (journée)",
+   "a": [
+    [
+     "day"
+    ]
+   ],
+   "why": "journey = voyage, trajet ; journée = day."
+  },
+  {
+   "id": "enfa-x10",
+   "type": "gap",
+   "level": "B1",
+   "q": "Jonas is the main ___ of the novel. (personnage)",
+   "a": [
+    [
+     "character"
+    ]
+   ],
+   "why": "personnage = character ; « caractère » se dit plutôt personality / temper."
+  },
+  {
+   "id": "enfa-x11",
+   "type": "error",
+   "level": "B1",
+   "q": "I'm going to the library to buy a new novel.",
+   "a": [
+    "I'm going to the bookshop to buy a new novel.",
+    "I'm going to the bookstore to buy a new novel."
+   ],
+   "why": "On achète un livre dans une bookshop (librairie), on l’emprunte à la library."
+  },
+  {
+   "id": "enfa-x12",
+   "type": "error",
+   "level": "B1",
+   "q": "She is very sympathetic, everybody likes her company.",
+   "a": [
+    "She is very nice, everybody likes her company.",
+    "She is very friendly, everybody likes her company.",
+    "She is very kind, everybody likes her company."
+   ],
+   "why": "sympathique = nice / friendly."
+  },
+  {
+   "id": "enfa-x13",
+   "type": "error",
+   "level": "B1",
+   "q": "Actually, I live in Lausanne, but next year I will move.",
+   "a": [
+    "Currently, I live in Lausanne, but next year I will move.",
+    "At the moment, I live in Lausanne, but next year I will move.",
+    "At present, I live in Lausanne, but next year I will move."
+   ],
+   "why": "actually = en fait ; actuellement = currently / at the moment."
   }
  ]
 }

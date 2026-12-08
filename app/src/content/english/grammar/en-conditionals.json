@@ -294,6 +294,253 @@
     "If the community had kept its memories, it would be wiser."
    ],
    "why": "Mixed conditional : if + past perfect, would + base."
+  },
+  {
+   "id": "enco-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "If she ___ (study) harder, she would have passed.",
+   "a": [
+    [
+     "had studied",
+     "'d studied"
+    ]
+   ],
+   "why": "3e conditionnel : if + past perfect, would have + participe."
+  },
+  {
+   "id": "enco-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "If I ___ (have) more time, I would read more novels.",
+   "a": [
+    [
+     "had"
+    ]
+   ],
+   "why": "2e conditionnel : if + prétérit, would + base verbale."
+  },
+  {
+   "id": "enco-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "Unless you ___ (hurry), you’ll miss the train.",
+   "a": [
+    [
+     "hurry"
+    ]
+   ],
+   "why": "unless = if not ; présent après unless."
+  },
+  {
+   "id": "enco-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "If Trevor's mother hadn't been so brave, he ___ (not / become) a comedian.",
+   "a": [
+    [
+     "wouldn't have become",
+     "would not have become"
+    ]
+   ],
+   "why": "3e conditionnel : would have + participe passé."
+  },
+  {
+   "id": "enco-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "If I won the lottery, I ___ (travel) around the world.",
+   "a": [
+    [
+     "would travel",
+     "'d travel"
+    ]
+   ],
+   "why": "2e conditionnel : would + base verbale."
+  },
+  {
+   "id": "enco-x06",
+   "type": "gap",
+   "level": "B2",
+   "q": "If you ___ (not / water) plants, they die.",
+   "a": [
+    [
+     "don't water",
+     "do not water"
+    ]
+   ],
+   "why": "Conditionnel 0 (vérité générale) : présent / présent."
+  },
+  {
+   "id": "enco-x07",
+   "type": "error",
+   "level": "B2",
+   "q": "If I would be rich, I would buy a castle.",
+   "a": [
+    "If I were rich, I would buy a castle.",
+    "If I was rich, I would buy a castle."
+   ],
+   "why": "Jamais would dans la proposition en if."
+  },
+  {
+   "id": "enco-x08",
+   "type": "error",
+   "level": "B2",
+   "q": "If you will come, I will be happy.",
+   "a": [
+    "If you come, I will be happy.",
+    "If you come, I'll be happy."
+   ],
+   "why": "1er conditionnel : if + présent."
+  },
+  {
+   "id": "enco-x09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"S’il avait plu, nous serions restés.\"",
+   "options": [
+    "If it rained, we would stay.",
+    "If it had rained, we would have stayed.",
+    "If it would have rained, we stayed."
+   ],
+   "a": 1,
+   "why": "Irréel du passé → 3e conditionnel."
+  },
+  {
+   "id": "enco-x10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "I’ll lend you the book ___ you promise to give it back.",
+   "options": [
+    "unless",
+    "provided that",
+    "even"
+   ],
+   "a": 1,
+   "why": "provided that = à condition que."
+  },
+  {
+   "id": "enco-x11",
+   "type": "gap",
+   "level": "C1",
+   "q": "___ I known about the danger, I would never have gone.",
+   "a": [
+    [
+     "Had"
+    ]
+   ],
+   "why": "Inversion : Had + sujet + participe = If I had known."
+  },
+  {
+   "id": "enco-x12",
+   "type": "gap",
+   "level": "C1",
+   "q": "If I had listened to my parents, I ___ (be) a doctor now.",
+   "a": [
+    [
+     "would be",
+     "'d be"
+    ]
+   ],
+   "why": "Conditionnel mixte : passé irréel → conséquence présente."
+  },
+  {
+   "id": "enco-x13",
+   "type": "gap",
+   "level": "C1",
+   "q": "If she weren't so shy, she ___ (ask) him to dance yesterday.",
+   "a": [
+    [
+     "would have asked",
+     "'d have asked"
+    ]
+   ],
+   "why": "Mixte : trait permanent (présent) → conséquence passée."
+  },
+  {
+   "id": "enco-x14",
+   "type": "gap",
+   "level": "C1",
+   "q": "___ you need any help, don’t hesitate to call me.",
+   "a": [
+    [
+     "Should"
+    ]
+   ],
+   "why": "Should + sujet = If you (should) need… (registre soutenu)."
+  },
+  {
+   "id": "enco-x15",
+   "type": "gap",
+   "level": "C1",
+   "q": "I wish you ___ (stop) interrupting me!",
+   "a": [
+    [
+     "would stop",
+     "'d stop"
+    ]
+   ],
+   "why": "wish + would → agacement face au comportement de quelqu’un."
+  },
+  {
+   "id": "enco-x16",
+   "type": "gap",
+   "level": "C1",
+   "q": "If only I ___ (not / say) that to her!",
+   "a": [
+    [
+     "hadn't said",
+     "had not said"
+    ]
+   ],
+   "why": "Regret sur le passé → if only + past perfect."
+  },
+  {
+   "id": "enco-x17",
+   "type": "transform",
+   "level": "C1",
+   "task": "Réécris avec l’inversion (Had …).",
+   "q": "If Winston had trusted no one, he would have survived.",
+   "a": [
+    "Had Winston trusted no one, he would have survived."
+   ],
+   "why": "Had + sujet + participe remplace if … had."
+  },
+  {
+   "id": "enco-x18",
+   "type": "error",
+   "level": "C1",
+   "q": "If I would have more time, I would learn Japanese.",
+   "a": [
+    "If I had more time, I would learn Japanese."
+   ],
+   "why": "Pas de would après if : if + prétérit."
+  },
+  {
+   "id": "enco-x19",
+   "type": "mcq",
+   "level": "C1",
+   "q": "___ it not been for the Giver, Jonas would never have known love.",
+   "options": [
+    "Were",
+    "Had",
+    "If"
+   ],
+   "a": 1,
+   "why": "Had it not been for = sans."
+  },
+  {
+   "id": "enco-x20",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Suppose you ___ the truth, what would you do?",
+   "options": [
+    "knew",
+    "will know",
+    "had know"
+   ],
+   "a": 0,
+   "why": "suppose + prétérit (hypothèse irréelle) → would."
   }
  ]
 }
