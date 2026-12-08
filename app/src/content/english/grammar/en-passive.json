@@ -215,6 +215,255 @@
     "The suspect is believed to have escaped."
    ],
    "why": "escape est intransitif : to have escaped."
+  },
+  {
+   "id": "enpv-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "The letter ___ (send) yesterday.",
+   "a": [
+    [
+     "was sent"
+    ]
+   ],
+   "why": "Passif au past simple : was/were + participe."
+  },
+  {
+   "id": "enpv-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "A new library ___ (open) next year.",
+   "a": [
+    [
+     "will be opened",
+     "is going to be opened"
+    ]
+   ],
+   "why": "Passif au futur : will be + participe."
+  },
+  {
+   "id": "enpv-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "The suspect ___ (question) by the police at the moment.",
+   "a": [
+    [
+     "is being questioned"
+    ]
+   ],
+   "why": "Passif au present continuous : is being + participe."
+  },
+  {
+   "id": "enpv-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "The house ___ (already / sell) when we arrived.",
+   "a": [
+    [
+     "had already been sold"
+    ]
+   ],
+   "why": "Passif au past perfect : had been + participe."
+  },
+  {
+   "id": "enpv-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "Thousands of trees ___ (cut) down since 2000.",
+   "a": [
+    [
+     "have been cut"
+    ]
+   ],
+   "why": "Passif au present perfect : have been + participe."
+  },
+  {
+   "id": "enpv-x06",
+   "type": "gap",
+   "level": "B2",
+   "q": "This problem must ___ (solve) quickly.",
+   "a": [
+    [
+     "be solved"
+    ]
+   ],
+   "why": "Modal + be + participe."
+  },
+  {
+   "id": "enpv-x07",
+   "type": "error",
+   "level": "B2",
+   "q": "The window was broke by the children.",
+   "a": [
+    "The window was broken by the children."
+   ],
+   "why": "Participe passé de break : broken."
+  },
+  {
+   "id": "enpv-x08",
+   "type": "error",
+   "level": "B2",
+   "q": "The novel has been translate into 60 languages.",
+   "a": [
+    "The novel has been translated into 60 languages."
+   ],
+   "why": "been + participe passé : translated."
+  },
+  {
+   "id": "enpv-x09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"On construit une nouvelle école.\"",
+   "options": [
+    "A new school is building.",
+    "A new school is being built.",
+    "A new school is built being."
+   ],
+   "a": 1,
+   "why": "Action en cours au passif : is being built."
+  },
+  {
+   "id": "enpv-x10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which sentence is passive?",
+   "options": [
+    "Holmes solved the case.",
+    "The case was solved by Holmes.",
+    "Holmes was solving the case."
+   ],
+   "a": 1,
+   "why": "be + participe passé (+ by …) = passif."
+  },
+  {
+   "id": "enpv-x11",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au passif.",
+   "q": "Somebody stole my bike last night.",
+   "a": [
+    "My bike was stolen last night."
+   ],
+   "why": "On supprime « somebody » : agent inconnu."
+  },
+  {
+   "id": "enpv-x12",
+   "type": "gap",
+   "level": "C1",
+   "q": "It ___ (say) that the house is haunted.",
+   "a": [
+    [
+     "is said"
+    ]
+   ],
+   "why": "It is said that … = on dit que."
+  },
+  {
+   "id": "enpv-x13",
+   "type": "gap",
+   "level": "C1",
+   "q": "She is thought ___ (leave) the country last year.",
+   "a": [
+    [
+     "to have left"
+    ]
+   ],
+   "why": "Action passée → to have + participe."
+  },
+  {
+   "id": "enpv-x14",
+   "type": "gap",
+   "level": "C1",
+   "q": "I had my hair ___ (cut) yesterday.",
+   "a": [
+    [
+     "cut"
+    ]
+   ],
+   "why": "have something done : faire faire."
+  },
+  {
+   "id": "enpv-x15",
+   "type": "gap",
+   "level": "C1",
+   "q": "He hates ___ (tell) what to do.",
+   "a": [
+    [
+     "being told"
+    ]
+   ],
+   "why": "hate + V-ing au passif : being + participe."
+  },
+  {
+   "id": "enpv-x16",
+   "type": "gap",
+   "level": "C1",
+   "q": "The documents are believed ___ (destroy).",
+   "a": [
+    [
+     "to have been destroyed"
+    ]
+   ],
+   "why": "Passif + action antérieure : to have been + participe."
+  },
+  {
+   "id": "enpv-x17",
+   "type": "gap",
+   "level": "C1",
+   "q": "We need to get the car ___ (repair) before the trip.",
+   "a": [
+    [
+     "repaired"
+    ]
+   ],
+   "why": "get something done : faire faire."
+  },
+  {
+   "id": "enpv-x18",
+   "type": "error",
+   "level": "C1",
+   "q": "The criminal is said to escaped last night.",
+   "a": [
+    "The criminal is said to have escaped last night."
+   ],
+   "why": "Action passée → to have + participe."
+  },
+  {
+   "id": "enpv-x19",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"On dit qu’il est très riche.\"",
+   "options": [
+    "He is said being very rich.",
+    "He is said to be very rich.",
+    "He says to be very rich."
+   ],
+   "a": 1,
+   "why": "be said + to + infinitif."
+  },
+  {
+   "id": "enpv-x20",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Which sentence is correct?",
+   "options": [
+    "It was arrived at 9.",
+    "The guests were arrived at 9.",
+    "The guests arrived at 9."
+   ],
+   "a": 2,
+   "why": "arrive est intransitif : pas de passif."
+  },
+  {
+   "id": "enpv-x21",
+   "type": "transform",
+   "level": "C1",
+   "task": "Réécris en commençant par « Winston ».",
+   "q": "People believe that Winston committed thoughtcrime.",
+   "a": [
+    "Winston is believed to have committed thoughtcrime."
+   ],
+   "why": "Sujet + is believed + to have + participe."
   }
  ]
 }

@@ -269,6 +269,335 @@
     "He cannot have been at home."
    ],
    "why": "Certitude négative sur le passé : can’t have been."
+  },
+  {
+   "id": "enmo-x01",
+   "type": "mcq",
+   "level": "B2",
+   "q": "She isn’t answering her phone. She ___ be asleep.",
+   "options": [
+    "must",
+    "can",
+    "should to"
+   ],
+   "a": 0,
+   "why": "Déduction quasi certaine → must."
+  },
+  {
+   "id": "enmo-x02",
+   "type": "mcq",
+   "level": "B2",
+   "q": "You ___ have told me! I would have helped you.",
+   "options": [
+    "must",
+    "should",
+    "can"
+   ],
+   "a": 1,
+   "why": "Reproche sur le passé → should have + participe."
+  },
+  {
+   "id": "enmo-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "He ___ ___ ___ (miss) the train — he’s usually on time. (peut-être)",
+   "a": [
+    [
+     "might",
+     "may",
+     "could"
+    ],
+    [
+     "have"
+    ],
+    [
+     "missed"
+    ]
+   ],
+   "why": "Possibilité dans le passé → might / may / could have + participe."
+  },
+  {
+   "id": "enmo-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "You ___ ___ ___ (call) — I was worried! (reproche)",
+   "a": [
+    [
+     "should",
+     "ought to"
+    ],
+    [
+     "have"
+    ],
+    [
+     "called"
+    ]
+   ],
+   "why": "Reproche → should have + participe."
+  },
+  {
+   "id": "enmo-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "She can't ___ (finish) already — she only started ten minutes ago.",
+   "a": [
+    [
+     "have finished"
+    ]
+   ],
+   "why": "Impossibilité dans le passé → can’t have + participe."
+  },
+  {
+   "id": "enmo-x06",
+   "type": "gap",
+   "level": "B2",
+   "q": "You ___ wear a uniform at our school; it’s the rule.",
+   "a": [
+    [
+     "must",
+     "have to"
+    ]
+   ],
+   "why": "Obligation → must / have to."
+  },
+  {
+   "id": "enmo-x07",
+   "type": "gap",
+   "level": "B2",
+   "q": "We ___ hurry; we have plenty of time. (pas nécessaire)",
+   "a": [
+    [
+     "don't have to",
+     "needn't",
+     "don't need to",
+     "do not have to"
+    ]
+   ],
+   "why": "Absence d’obligation → don’t have to / needn’t (≠ mustn’t)."
+  },
+  {
+   "id": "enmo-x08",
+   "type": "error",
+   "level": "B2",
+   "q": "You mustn't to shout in the library.",
+   "a": [
+    "You mustn't shout in the library.",
+    "You must not shout in the library."
+   ],
+   "why": "Après un modal : base verbale sans to."
+  },
+  {
+   "id": "enmo-x09",
+   "type": "error",
+   "level": "B2",
+   "q": "He should has been more careful.",
+   "a": [
+    "He should have been more careful."
+   ],
+   "why": "Modal + have (jamais has) + participe."
+  },
+  {
+   "id": "enmo-x10",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Tu n’aurais pas dû lire sa lettre.\"",
+   "options": [
+    "You mustn't have read her letter.",
+    "You shouldn't have read her letter.",
+    "You couldn't read her letter."
+   ],
+   "a": 1,
+   "why": "Reproche → shouldn’t have + participe."
+  },
+  {
+   "id": "enmo-x11",
+   "type": "mcq",
+   "level": "B2",
+   "q": "The lights are off. They ___ be at home.",
+   "options": [
+    "can't",
+    "mustn't",
+    "needn't"
+   ],
+   "a": 0,
+   "why": "Déduction négative → can’t."
+  },
+  {
+   "id": "enmo-x12",
+   "type": "transform",
+   "level": "B2",
+   "task": "Réécris avec un modal de déduction (must have …).",
+   "q": "I'm sure he forgot the meeting.",
+   "a": [
+    "He must have forgotten the meeting."
+   ],
+   "why": "Certitude sur le passé → must have + participe."
+  },
+  {
+   "id": "enmo-x13",
+   "type": "gap",
+   "level": "C1",
+   "q": "He ___ ___ ___ (be) at the party: I saw him in Paris that night.",
+   "a": [
+    [
+     "can't",
+     "cannot",
+     "couldn't"
+    ],
+    [
+     "have"
+    ],
+    [
+     "been"
+    ]
+   ],
+   "why": "Impossibilité dans le passé → can’t / couldn’t have."
+  },
+  {
+   "id": "enmo-x14",
+   "type": "gap",
+   "level": "C1",
+   "q": "She ___ ___ ___ (take) the wrong road — that would explain why she’s late.",
+   "a": [
+    [
+     "may",
+     "might",
+     "could"
+    ],
+    [
+     "have"
+    ],
+    [
+     "taken"
+    ]
+   ],
+   "why": "Hypothèse sur le passé → may / might / could have."
+  },
+  {
+   "id": "enmo-x15",
+   "type": "gap",
+   "level": "C1",
+   "q": "You ___ ___ ___ (warn) us! Now we’ve missed the deadline. (reproche)",
+   "a": [
+    [
+     "could",
+     "might",
+     "should"
+    ],
+    [
+     "have"
+    ],
+    [
+     "warned"
+    ]
+   ],
+   "why": "Reproche → could / might / should have + participe."
+  },
+  {
+   "id": "enmo-x16",
+   "type": "gap",
+   "level": "C1",
+   "q": "We ___ ___ ___ (hurry): the film started late anyway. (inutile, mais on l’a fait)",
+   "a": [
+    [
+     "needn't"
+    ],
+    [
+     "have"
+    ],
+    [
+     "hurried"
+    ]
+   ],
+   "why": "needn’t have + participe = on l’a fait pour rien."
+  },
+  {
+   "id": "enmo-x17",
+   "type": "gap",
+   "level": "C1",
+   "q": "___ I ask you a personal question? (très poli)",
+   "a": [
+    [
+     "May",
+     "Might",
+     "Could"
+    ]
+   ],
+   "why": "Demande polie : may / might / could."
+  },
+  {
+   "id": "enmo-x18",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"Il se peut qu’il ait menti.\"",
+   "options": [
+    "He must lie.",
+    "He may have lied.",
+    "He should have lied."
+   ],
+   "a": 1,
+   "why": "Possibilité dans le passé → may have + participe."
+  },
+  {
+   "id": "enmo-x19",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"Tu ferais mieux de partir.\"",
+   "options": [
+    "You would rather leave.",
+    "You had better leave.",
+    "You had better to leave."
+   ],
+   "a": 1,
+   "why": "had better + base verbale (sans to)."
+  },
+  {
+   "id": "enmo-x20",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Which sentence expresses a logical deduction about the past?",
+   "options": [
+    "She must study.",
+    "She must have studied.",
+    "She had to study."
+   ],
+   "a": 1,
+   "why": "must have + participe = déduction sur le passé ; had to = obligation."
+  },
+  {
+   "id": "enmo-x21",
+   "type": "error",
+   "level": "C1",
+   "q": "You didn't need to brought an umbrella.",
+   "a": [
+    "You didn't need to bring an umbrella."
+   ],
+   "why": "need to + base verbale."
+  },
+  {
+   "id": "enmo-x22",
+   "type": "error",
+   "level": "C1",
+   "q": "She can have been there yesterday.",
+   "a": [
+    "She could have been there yesterday.",
+    "She may have been there yesterday.",
+    "She might have been there yesterday."
+   ],
+   "why": "Possibilité passée affirmative : could / may / might have (pas can have)."
+  },
+  {
+   "id": "enmo-x23",
+   "type": "transform",
+   "level": "C1",
+   "task": "Réécris avec « should have ».",
+   "q": "It was a mistake not to read the instructions.",
+   "a": [
+    "We should have read the instructions.",
+    "I should have read the instructions.",
+    "You should have read the instructions."
+   ],
+   "why": "Regret / reproche → should have + participe."
   }
  ]
 }

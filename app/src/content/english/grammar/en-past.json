@@ -227,6 +227,129 @@
     "After he had eaten his breakfast, he left the house."
    ],
    "why": "After + past perfect souligne l’antériorité."
+  },
+  {
+   "id": "enpa-x01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Last night I ___ (watch) a film about Sherlock Holmes.",
+   "a": [
+    [
+     "watched"
+    ]
+   ],
+   "why": "Last night = moment passé terminé → past simple."
+  },
+  {
+   "id": "enpa-x02",
+   "type": "gap",
+   "level": "B1",
+   "q": "We ___ (not / go) out because it was raining.",
+   "a": [
+    [
+     "didn't go",
+     "did not go"
+    ]
+   ],
+   "why": "Négation au past simple : didn’t + base verbale."
+  },
+  {
+   "id": "enpa-x03",
+   "type": "gap",
+   "level": "B1",
+   "q": "When I arrived, they ___ (have) dinner.",
+   "a": [
+    [
+     "were having"
+    ]
+   ],
+   "why": "Action en cours au moment où une autre survient → past continuous."
+  },
+  {
+   "id": "enpa-x04",
+   "type": "gap",
+   "level": "B1",
+   "q": "Jonas ___ (feel) the cold snow on his face.",
+   "a": [
+    [
+     "felt"
+    ]
+   ],
+   "why": "feel → felt (verbe irrégulier)."
+  },
+  {
+   "id": "enpa-x05",
+   "type": "gap",
+   "level": "B1",
+   "q": "___ you ___ (enjoy) the book?",
+   "a": [
+    [
+     "Did"
+    ],
+    [
+     "enjoy"
+    ]
+   ],
+   "why": "Question au past simple : did + sujet + base verbale."
+  },
+  {
+   "id": "enpa-x06",
+   "type": "gap",
+   "level": "B1",
+   "q": "While Winston ___ (write) in his diary, someone knocked.",
+   "a": [
+    [
+     "was writing"
+    ]
+   ],
+   "why": "while + action longue interrompue → past continuous."
+  },
+  {
+   "id": "enpa-x07",
+   "type": "error",
+   "level": "B1",
+   "q": "Yesterday I buyed a new novel.",
+   "a": [
+    "Yesterday I bought a new novel."
+   ],
+   "why": "buy → bought (irrégulier)."
+  },
+  {
+   "id": "enpa-x08",
+   "type": "error",
+   "level": "B1",
+   "q": "She didn't went to school on Monday.",
+   "a": [
+    "She didn't go to school on Monday.",
+    "She did not go to school on Monday."
+   ],
+   "why": "Après didn’t, la base verbale : go."
+  },
+  {
+   "id": "enpa-x09",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Il lisait quand le téléphone a sonné.\"",
+   "options": [
+    "He read when the phone rang.",
+    "He was reading when the phone rang.",
+    "He was reading when the phone was ringing."
+   ],
+   "a": 1,
+   "why": "Action en cours (was reading) interrompue par une action brève (rang)."
+  },
+  {
+   "id": "enpa-x10",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Holmes ___ the letter, then he smiled.",
+   "options": [
+    "was reading",
+    "read",
+    "reads"
+   ],
+   "a": 1,
+   "why": "Succession d’actions terminées → past simple."
   }
  ]
 }

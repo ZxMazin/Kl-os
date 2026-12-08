@@ -234,6 +234,131 @@
     ]
    ],
    "why": "Les marqueurs de fréquence appellent le simple ; les marqueurs du « maintenant », le continuous."
+  },
+  {
+   "id": "enp-x01",
+   "type": "gap",
+   "level": "B1",
+   "q": "Water ___ (boil) at 100 degrees Celsius.",
+   "a": [
+    [
+     "boils"
+    ]
+   ],
+   "why": "Vérité générale → present simple, 3e pers. : boils."
+  },
+  {
+   "id": "enp-x02",
+   "type": "gap",
+   "level": "B1",
+   "q": "Look! It ___ (snow)!",
+   "a": [
+    [
+     "is snowing",
+     "'s snowing"
+    ]
+   ],
+   "why": "« Look! » → action en train de se passer : present continuous."
+  },
+  {
+   "id": "enp-x03",
+   "type": "gap",
+   "level": "B1",
+   "q": "My brother ___ (not / like) coffee.",
+   "a": [
+    [
+     "doesn't like",
+     "does not like"
+    ]
+   ],
+   "why": "like = verbe d’état. Négation 3e pers. : doesn’t + base verbale."
+  },
+  {
+   "id": "enp-x04",
+   "type": "gap",
+   "level": "B1",
+   "q": "Listen! Someone ___ (knock) at the door.",
+   "a": [
+    [
+     "is knocking",
+     "'s knocking"
+    ]
+   ],
+   "why": "« Listen! » → action en cours : is knocking."
+  },
+  {
+   "id": "enp-x05",
+   "type": "gap",
+   "level": "B1",
+   "q": "Holmes always ___ (play) the violin when he thinks.",
+   "a": [
+    [
+     "plays"
+    ]
+   ],
+   "why": "always = habitude → present simple : plays."
+  },
+  {
+   "id": "enp-x06",
+   "type": "gap",
+   "level": "B1",
+   "q": "How often ___ you ___ (go) to the library?",
+   "a": [
+    [
+     "do"
+    ],
+    [
+     "go"
+    ]
+   ],
+   "why": "Question au present simple : do + sujet + base verbale."
+  },
+  {
+   "id": "enp-x07",
+   "type": "mcq",
+   "level": "B1",
+   "q": "\"Je suis en train de lire « 1984 ».\"",
+   "options": [
+    "I read \"1984\" at the moment.",
+    "I am reading \"1984\" at the moment.",
+    "I am read \"1984\" at the moment."
+   ],
+   "a": 1,
+   "why": "Action en cours (at the moment) → be + V-ing."
+  },
+  {
+   "id": "enp-x08",
+   "type": "mcq",
+   "level": "B1",
+   "q": "Which sentence is correct?",
+   "options": [
+    "She is believing in ghosts.",
+    "She believes in ghosts.",
+    "She believe in ghosts."
+   ],
+   "a": 1,
+   "why": "believe est un verbe d’état : present simple, avec -s à la 3e personne."
+  },
+  {
+   "id": "enp-x09",
+   "type": "error",
+   "level": "B1",
+   "q": "Jonas don't understand his feelings.",
+   "a": [
+    "Jonas doesn't understand his feelings.",
+    "Jonas does not understand his feelings."
+   ],
+   "why": "3e personne du singulier → doesn’t."
+  },
+  {
+   "id": "enp-x10",
+   "type": "error",
+   "level": "B1",
+   "q": "Look, the children play in the garden now.",
+   "a": [
+    "Look, the children are playing in the garden now."
+   ],
+   "why": "« Look… now » → action en cours : are playing."
   }
  ]
 }

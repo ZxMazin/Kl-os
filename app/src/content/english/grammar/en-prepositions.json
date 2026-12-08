@@ -172,6 +172,126 @@
     ]
    ],
    "why": "proud of."
+  },
+  {
+   "id": "enpr-x01",
+   "type": "gap",
+   "level": "B1",
+   "q": "My birthday is ___ June.",
+   "a": [
+    [
+     "in"
+    ]
+   ],
+   "why": "in + mois / année / saison."
+  },
+  {
+   "id": "enpr-x02",
+   "type": "gap",
+   "level": "B1",
+   "q": "I was born ___ 12 May 2009.",
+   "a": [
+    [
+     "on"
+    ]
+   ],
+   "why": "on + date précise / jour."
+  },
+  {
+   "id": "enpr-x03",
+   "type": "gap",
+   "level": "B1",
+   "q": "We usually go skiing ___ Christmas.",
+   "a": [
+    [
+     "at"
+    ]
+   ],
+   "why": "at + fête (at Christmas, at Easter)."
+  },
+  {
+   "id": "enpr-x04",
+   "type": "gap",
+   "level": "B1",
+   "q": "She lives ___ Baker Street.",
+   "a": [
+    [
+     "in",
+     "on"
+    ]
+   ],
+   "why": "in (britannique) ou on (américain) + nom de rue."
+  },
+  {
+   "id": "enpr-x05",
+   "type": "gap",
+   "level": "B1",
+   "q": "I’m afraid ___ spiders.",
+   "a": [
+    [
+     "of"
+    ]
+   ],
+   "why": "afraid of."
+  },
+  {
+   "id": "enpr-x06",
+   "type": "gap",
+   "level": "B1",
+   "q": "She is married ___ a doctor.",
+   "a": [
+    [
+     "to"
+    ]
+   ],
+   "why": "married to (pas « with »)."
+  },
+  {
+   "id": "enpr-x07",
+   "type": "error",
+   "level": "B1",
+   "q": "I am good in English.",
+   "a": [
+    "I am good at English.",
+    "I'm good at English."
+   ],
+   "why": "good at + matière / activité."
+  },
+  {
+   "id": "enpr-x08",
+   "type": "error",
+   "level": "B1",
+   "q": "We arrived to London at midnight.",
+   "a": [
+    "We arrived in London at midnight."
+   ],
+   "why": "arrive in + ville/pays, arrive at + lieu précis ; jamais « arrive to »."
+  },
+  {
+   "id": "enpr-x09",
+   "type": "mcq",
+   "level": "B1",
+   "q": "I’m waiting ___ the bus.",
+   "options": [
+    "on",
+    "for",
+    "after"
+   ],
+   "a": 1,
+   "why": "wait for."
+  },
+  {
+   "id": "enpr-x10",
+   "type": "mcq",
+   "level": "B1",
+   "q": "It’s typical ___ him to be late.",
+   "options": [
+    "for",
+    "of",
+    "to"
+   ],
+   "a": 1,
+   "why": "typical of."
   }
  ]
 }

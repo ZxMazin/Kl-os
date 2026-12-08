@@ -318,6 +318,109 @@
     ]
    ],
    "why": "Dans un essay, préfère les connecteurs soutenus."
+  },
+  {
+   "id": "enlw-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "___ being tired, she finished her essay.",
+   "a": [
+    [
+     "Despite",
+     "In spite of"
+    ]
+   ],
+   "why": "despite / in spite of + V-ing ou nom."
+  },
+  {
+   "id": "enlw-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "I’ll take an umbrella in ___ it rains.",
+   "a": [
+    [
+     "case"
+    ]
+   ],
+   "why": "in case = au cas où."
+  },
+  {
+   "id": "enlw-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "He didn't study; ___, he failed the exam.",
+   "a": [
+    [
+     "therefore",
+     "consequently",
+     "as a result"
+    ]
+   ],
+   "why": "Conséquence → therefore / consequently / as a result."
+  },
+  {
+   "id": "enlw-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "___ his parents, Jonas is curious about the world. (contrairement à)",
+   "a": [
+    [
+     "Unlike"
+    ]
+   ],
+   "why": "unlike = contrairement à."
+  },
+  {
+   "id": "enlw-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "She speaks English ___ well ___ French. (aussi bien que)",
+   "a": [
+    [
+     "as"
+    ],
+    [
+     "as"
+    ]
+   ],
+   "why": "as … as = aussi … que."
+  },
+  {
+   "id": "enlw-x06",
+   "type": "error",
+   "level": "B2",
+   "q": "Although he was tired, but he went out.",
+   "a": [
+    "Although he was tired, he went out.",
+    "He was tired, but he went out."
+   ],
+   "why": "although et but ne s’emploient pas ensemble."
+  },
+  {
+   "id": "enlw-x07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "I wanted to go out. ___, it was too late.",
+   "options": [
+    "However",
+    "Because",
+    "Despite"
+   ],
+   "a": 0,
+   "why": "However, + phrase = cependant."
+  },
+  {
+   "id": "enlw-x08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "___ to his mother, Trevor learned to survive.",
+   "options": [
+    "Thanks",
+    "Because",
+    "Despite"
+   ],
+   "a": 0,
+   "why": "thanks to = grâce à."
   }
  ]
 }

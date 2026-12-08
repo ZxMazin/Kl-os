@@ -1,16 +1,16 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { go, type Store } from '../lib/hooks';
-import { BLOCK, BLOCK_PASS, START_LEVEL, blockItems, nextStep, type Results } from '../lib/placement';
+import { BLOCK, BLOCK_PASS, blockItems, nextStep, placementLevels, startLevel, type Results } from '../lib/placement';
 import { applyPlacement } from '../lib/lessons';
 import { recordAnswer } from '../lib/db';
 import { sfx } from '../lib/sfx';
 import { CURRICULUM } from '../lib/content';
 import type { Exercise, Level } from '../lib/types';
-import { LEVELS } from '../lib/types';
 import { ExerciseView } from '../components/ExerciseView';
 import { LessonFrame } from '../components/LessonFrame';
 import { dateFmt, t } from '../lib/i18n';
 import { Icon } from '../components/Icon';
+import { subjectId } from '../lib/subject';
 
 const DESC: Record<Level, string> = {
   A1: t('Tu découvres l’allemand : on commence par les bases.', 'Du entdeckst Deutsch: Wir beginnen mit den Grundlagen.'),
@@ -29,7 +29,12 @@ export function PlacementOffer({ onSkip }: { onSkip: () => void }) {
         <div style={{ color: 'var(--primary)' }}><Icon name="target" size={60} stroke={1.4} /></div>
         <h1 style={{ color: 'var(--primary)' }}>{t('Quel est ton niveau ?', 'Welches Niveau hast du?')}</h1>
         <p className="muted" style={{ fontWeight: 700 }}>
-          {t('Un test adaptatif de 10 à 20 questions (5 à 8 minutes) mesure ton niveau de A1 à C2 et ouvre le parcours directement au bon endroit.', 'Ein adaptiver Test mit 10 bis 20 Fragen (5 bis 8 Minuten) misst dein Niveau von A1 bis C2 und öffnet den Lernpfad direkt an der richtigen Stelle.')}
+          {(() => {
+            const ls = placementLevels();
+            const a = ls[0];
+            const b = ls[ls.length - 1];
+            return t(`Un test adaptatif de 10 à 20 questions (5 à 8 minutes) mesure ton niveau de ${a} à ${b} et ouvre le parcours directement au bon endroit.`, `Ein adaptiver Test mit 10 bis 20 Fragen (5 bis 8 Minuten) misst dein Niveau von ${a} bis ${b} und öffnet den Lernpfad direkt an der richtigen Stelle.`);
+          })()}
         </p>
         <div className="stack" style={{ marginTop: 22 }}>
           <button className="btn primary lg block" onClick={() => go('/niveau')}>{t('Faire le test de niveau', 'Einstufungstest machen')}</button>
@@ -41,6 +46,8 @@ export function PlacementOffer({ onSkip }: { onSkip: () => void }) {
 }
 
 export function PlacementTest({ store }: { store: Store }) {
+  const levels = useMemo(() => placementLevels(), []);
+  const START_LEVEL = useMemo(() => startLevel(levels), [levels]);
   const [phase, setPhase] = useState<'intro' | 'run' | 'done'>('intro');
   const [level, setLevel] = useState<Level>(START_LEVEL);
   const [items, setItems] = useState<Exercise[]>([]);
@@ -59,6 +66,15 @@ export function PlacementTest({ store }: { store: Store }) {
     setItems(b);
     setI(0);
     setBlockOk(0);
+    return b.length > 0;
+  };
+
+  const finish = async (lv: Level, res: Results) => {
+    setPlaced(lv);
+    // on n'abaisse jamais un parcours déjà plus avancé
+    await applyPlacement({ level: lv, ts: Date.now(), results: res });
+    sfx.win();
+    setPhase('done');
   };
 
   const answer = async (correct: boolean, given: string) => {
@@ -73,15 +89,11 @@ export function PlacementTest({ store }: { store: Store }) {
     }
     const res = { ...results, [level]: { ok, n: items.length } };
     setResults(res);
-    const step = nextStep(res, level);
-    if ('next' in step) startBlock(step.next);
-    else {
-      setPlaced(step.placed);
-      // on n'abaisse jamais un parcours déjà plus avancé
-      await applyPlacement({ level: step.placed, ts: Date.now(), results: res });
-      sfx.win();
-      setPhase('done');
-    }
+    const step = nextStep(res, level, levels);
+    if ('next' in step) {
+      // sécurité : plus de questions disponibles à ce niveau → on s'arrête au niveau actuel
+      if (!startBlock(step.next)) await finish(level, res);
+    } else await finish(step.placed, res);
   };
 
   const close = () => go('/');
@@ -107,20 +119,20 @@ export function PlacementTest({ store }: { store: Store }) {
     );
 
   if (phase === 'done' && placed) {
-    const sec = CURRICULUM.find((s) => s.id === placed)!;
+    const sec = CURRICULUM.find((s) => s.id === placed) ?? CURRICULUM[0];
     return (
       <div className="lesson-screen">
         <div className="lesson-body" style={{ paddingBottom: 140 }}>
           <div className="result">
             <div className="big"><Icon name="level" size={56} stroke={1.4} /></div>
             <p className="muted" style={{ fontWeight: 800, margin: 0 }}>{t('Ton parcours commence au niveau', 'Dein Lernpfad beginnt bei Niveau')}</p>
-            <div style={{ fontSize: '4.5rem', fontWeight: 900, color: sec.color, lineHeight: 1.1 }}>{placed}</div>
-            <h2 style={{ marginTop: 6 }}>{sec.title}</h2>
-            <p style={{ fontWeight: 700 }}>{DESC[placed]}</p>
+            <div style={{ fontSize: '4.5rem', fontWeight: 900, color: sec?.color, lineHeight: 1.1 }}>{placed}</div>
+            <h2 style={{ marginTop: 6 }}>{sec?.title}</h2>
+            {subjectId() === 'de' && <p style={{ fontWeight: 700 }}>{DESC[placed]}</p>}
             <div className="cefr" style={{ margin: '20px 0' }}>
-              {LEVELS.map((l) => {
+              {levels.map((l) => {
                 const r = results[l];
-                const s = CURRICULUM.find((x) => x.id === l)!;
+                const s = CURRICULUM.find((x) => x.id === l) ?? sec;
                 const passed = r && r.ok >= BLOCK_PASS;
                 return (
                   <div key={l} className={`cefr-step ${passed ? 'done' : ''} ${l === placed ? 'now' : ''}`} style={{ color: passed || l === placed ? s.color : undefined, background: passed ? s.color : undefined }}>
@@ -131,7 +143,7 @@ export function PlacementTest({ store }: { store: Store }) {
               })}
             </div>
             <p className="muted" style={{ fontSize: '0.9rem', fontWeight: 700 }}>
-              {LEVELS.indexOf(placed) > 0 ? t(`Les niveaux avant ${placed} sont validés dans le parcours. `, `Die Niveaus vor ${placed} sind im Lernpfad abgeschlossen. `) : ''}
+              {levels.indexOf(placed) > 0 ? t(`Les niveaux avant ${placed} sont validés dans le parcours. `, `Die Niveaus vor ${placed} sind im Lernpfad abgeschlossen. `) : ''}
               {t('Résultat sur', 'Ergebnis aus')} {answered} {t('questions. Tu peux refaire le test dans ton profil.', 'Fragen. Du kannst den Test in deinem Profil wiederholen.')}
             </p>
           </div>
@@ -147,7 +159,12 @@ export function PlacementTest({ store }: { store: Store }) {
   const testedCount = Object.keys(results).length;
   // estimation : au plus ~4 blocs
   const progress = Math.min(0.95, answered / (BLOCK * Math.max(3, testedCount + 2)));
-  if (!ex) return null;
+  if (!ex)
+    return (
+      <LessonFrame onClose={close}>
+        <p style={{ textAlign: 'center', fontWeight: 700, paddingTop: 40 }}>{t('Chargement…', 'Laden…')}</p>
+      </LessonFrame>
+    );
   return (
     <LessonFrame onClose={() => confirm(t('Quitter le test de niveau ? Il faudra le recommencer.', 'Einstufungstest beenden? Du musst ihn dann neu beginnen.')) && close()} progress={progress}>
       <div className="row between" style={{ marginBottom: 8 }}>

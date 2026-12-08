@@ -221,6 +221,129 @@
     "Jonas lives in a community where everything is controlled."
    ],
    "why": "Relative de lieu avec where."
+  },
+  {
+   "id": "enrl-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "That's the man ___ car was stolen.",
+   "a": [
+    [
+     "whose"
+    ]
+   ],
+   "why": "whose = dont (possession)."
+  },
+  {
+   "id": "enrl-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "London, ___ is the capital of the UK, is huge.",
+   "a": [
+    [
+     "which"
+    ]
+   ],
+   "why": "Relative non déterminative (virgules) pour une chose → which (pas that)."
+  },
+  {
+   "id": "enrl-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "I’ll never forget the day ___ we met.",
+   "a": [
+    [
+     "when",
+     "that",
+     "on which"
+    ]
+   ],
+   "why": "Temps → when."
+  },
+  {
+   "id": "enrl-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "The reason ___ he left is still a mystery.",
+   "a": [
+    [
+     "why",
+     "that"
+    ]
+   ],
+   "why": "the reason why."
+  },
+  {
+   "id": "enrl-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "Holmes, ___ everyone admires, is very arrogant.",
+   "a": [
+    [
+     "who",
+     "whom"
+    ]
+   ],
+   "why": "Personne, non déterminative → who / whom."
+  },
+  {
+   "id": "enrl-x06",
+   "type": "error",
+   "level": "B2",
+   "q": "The book who I read was boring.",
+   "a": [
+    "The book which I read was boring.",
+    "The book that I read was boring.",
+    "The book I read was boring."
+   ],
+   "why": "Chose → which / that (ou rien), jamais who."
+  },
+  {
+   "id": "enrl-x07",
+   "type": "error",
+   "level": "B2",
+   "q": "Orwell, that wrote 1984, was born in India.",
+   "a": [
+    "Orwell, who wrote 1984, was born in India."
+   ],
+   "why": "Entre virgules : pas de that."
+  },
+  {
+   "id": "enrl-x08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which sentence needs commas (non-defining clause)?",
+   "options": [
+    "The boy who lives here is my cousin.",
+    "My mother who lives in Bern is a nurse.",
+    "The book that you lent me is great."
+   ],
+   "a": 1,
+   "why": "On n’a qu’une mère : l’info est accessoire → virgules."
+  },
+  {
+   "id": "enrl-x09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "This is the film ___ I told you about.",
+   "options": [
+    "what",
+    "that",
+    "whose"
+   ],
+   "a": 1,
+   "why": "Relative déterminative pour une chose → that / which (jamais what)."
+  },
+  {
+   "id": "enrl-x10",
+   "type": "transform",
+   "level": "B2",
+   "task": "Relie les deux phrases avec un pronom relatif.",
+   "q": "I have a friend. His father is a pilot.",
+   "a": [
+    "I have a friend whose father is a pilot."
+   ],
+   "why": "Possession → whose."
   }
  ]
 }

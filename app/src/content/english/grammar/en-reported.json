@@ -191,6 +191,130 @@
     ]
    ],
    "why": "Les repères changent quand on rapporte plus tard ou ailleurs."
+  },
+  {
+   "id": "enrs-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"I am working.\" → He said he ___ working.",
+   "a": [
+    [
+     "was"
+    ]
+   ],
+   "why": "am → was (concordance des temps)."
+  },
+  {
+   "id": "enrs-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"We have finished.\" → They said they ___ finished.",
+   "a": [
+    [
+     "had"
+    ]
+   ],
+   "why": "present perfect → past perfect."
+  },
+  {
+   "id": "enrs-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"Where do you live?\" → She asked me where I ___.",
+   "a": [
+    [
+     "lived"
+    ]
+   ],
+   "why": "Question indirecte : ordre sujet + verbe, temps reculé."
+  },
+  {
+   "id": "enrs-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"Are you hungry?\" → He asked if I ___ hungry.",
+   "a": [
+    [
+     "was"
+    ]
+   ],
+   "why": "Question fermée → if / whether + sujet + verbe."
+  },
+  {
+   "id": "enrs-x05",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"Don’t touch it!\" → She told me ___ ___ touch it.",
+   "a": [
+    [
+     "not"
+    ],
+    [
+     "to"
+    ]
+   ],
+   "why": "Ordre négatif → tell somebody not to + base verbale."
+  },
+  {
+   "id": "enrs-x06",
+   "type": "gap",
+   "level": "B2",
+   "q": "\"I’ll come tomorrow.\" → He said he would come the ___ day.",
+   "a": [
+    [
+     "next",
+     "following"
+    ]
+   ],
+   "why": "tomorrow → the next / the following day."
+  },
+  {
+   "id": "enrs-x07",
+   "type": "error",
+   "level": "B2",
+   "q": "He asked me where was the station.",
+   "a": [
+    "He asked me where the station was."
+   ],
+   "why": "Question indirecte : pas d’inversion."
+  },
+  {
+   "id": "enrs-x08",
+   "type": "error",
+   "level": "B2",
+   "q": "She told that she was tired.",
+   "a": [
+    "She said that she was tired.",
+    "She told me that she was tired."
+   ],
+   "why": "tell + personne ; say sans personne."
+  },
+  {
+   "id": "enrs-x09",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Can you help me?\" → He asked me ___ help him.",
+   "options": [
+    "if I could",
+    "could I",
+    "that I can"
+   ],
+   "a": 0,
+   "why": "Question fermée → if + sujet + verbe ; can → could."
+  },
+  {
+   "id": "enrs-x10",
+   "type": "transform",
+   "level": "B2",
+   "task": "Mets au discours indirect (He said that …).",
+   "q": "\"I saw the film last week,\" he said.",
+   "a": [
+    "He said that he had seen the film the week before.",
+    "He said he had seen the film the week before.",
+    "He said that he had seen the film the previous week.",
+    "He said he had seen the film the previous week."
+   ],
+   "why": "past simple → past perfect ; last week → the week before."
   }
  ]
 }

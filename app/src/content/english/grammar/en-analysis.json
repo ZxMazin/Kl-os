@@ -307,6 +307,235 @@
    ],
    "a": 0,
    "why": "reveal = révéler."
+  },
+  {
+   "id": "enan-x01",
+   "type": "gap",
+   "level": "B2",
+   "q": "The author ___ (use) a metaphor to describe the city.",
+   "a": [
+    [
+     "uses"
+    ]
+   ],
+   "why": "On analyse un texte au présent."
+  },
+  {
+   "id": "enan-x02",
+   "type": "gap",
+   "level": "B2",
+   "q": "This image ___ (suggest) that Jonas is lonely.",
+   "a": [
+    [
+     "suggests"
+    ]
+   ],
+   "why": "Présent d’analyse, 3e pers. : suggests."
+  },
+  {
+   "id": "enan-x03",
+   "type": "gap",
+   "level": "B2",
+   "q": "The story is told ___ the point of view of a child.",
+   "a": [
+    [
+     "from"
+    ]
+   ],
+   "why": "from the point of view of."
+  },
+  {
+   "id": "enan-x04",
+   "type": "gap",
+   "level": "B2",
+   "q": "The repetition ___ (create) a sense of tension.",
+   "a": [
+    [
+     "creates"
+    ]
+   ],
+   "why": "Présent d’analyse : creates."
+  },
+  {
+   "id": "enan-x05",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which sentence analyses the effect of a technique?",
+   "options": [
+    "The text has a metaphor.",
+    "The metaphor of the cage highlights Winston's lack of freedom.",
+    "There is a cage in the text."
+   ],
+   "a": 1,
+   "why": "Analyser = nommer le procédé ET son effet."
+  },
+  {
+   "id": "enan-x06",
+   "type": "mcq",
+   "level": "B2",
+   "q": "\"Le narrateur est omniscient.\"",
+   "options": [
+    "The narrator is omniscient.",
+    "The narrator knows everything of all.",
+    "The narrator is all-knowing person."
+   ],
+   "a": 0,
+   "why": "omniscient narrator = narrateur omniscient."
+  },
+  {
+   "id": "enan-x07",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which word introduces an example?",
+   "options": [
+    "However",
+    "For instance",
+    "Therefore"
+   ],
+   "a": 1,
+   "why": "for instance = par exemple."
+  },
+  {
+   "id": "enan-x08",
+   "type": "mcq",
+   "level": "B2",
+   "q": "Which phrase is the most appropriate to start a conclusion?",
+   "options": [
+    "To sum up,",
+    "Firstly,",
+    "For example,"
+   ],
+   "a": 0,
+   "why": "To sum up / In conclusion introduisent la conclusion."
+  },
+  {
+   "id": "enan-x09",
+   "type": "error",
+   "level": "B2",
+   "q": "In this passage, the author describe the city.",
+   "a": [
+    "In this passage, the author describes the city."
+   ],
+   "why": "3e personne du singulier : describes."
+  },
+  {
+   "id": "enan-x10",
+   "type": "gap",
+   "level": "C1",
+   "q": "Orwell ___ (portray) the Party as an all-powerful machine.",
+   "a": [
+    [
+     "portrays"
+    ]
+   ],
+   "why": "Présent d’analyse : portrays."
+  },
+  {
+   "id": "enan-x11",
+   "type": "gap",
+   "level": "C1",
+   "q": "The juxtaposition of light and darkness ___ (reinforce) the contrast between hope and despair.",
+   "a": [
+    [
+     "reinforces"
+    ]
+   ],
+   "why": "Sujet singulier (the juxtaposition) → reinforces."
+  },
+  {
+   "id": "enan-x12",
+   "type": "gap",
+   "level": "C1",
+   "q": "The short sentences ___ (convey) Winston’s panic.",
+   "a": [
+    [
+     "convey"
+    ]
+   ],
+   "why": "Sujet pluriel (the sentences) → convey, sans -s."
+  },
+  {
+   "id": "enan-x13",
+   "type": "gap",
+   "level": "C1",
+   "q": "___ the one hand, the community is safe; on the other hand, it is oppressive.",
+   "a": [
+    [
+     "On"
+    ]
+   ],
+   "why": "On the one hand … on the other hand."
+  },
+  {
+   "id": "enan-x14",
+   "type": "gap",
+   "level": "C1",
+   "q": "This passage can be read ___ a criticism of totalitarianism.",
+   "a": [
+    [
+     "as"
+    ]
+   ],
+   "why": "be read as = être lu comme."
+  },
+  {
+   "id": "enan-x15",
+   "type": "mcq",
+   "level": "C1",
+   "q": "\"L’auteur dénonce la censure.\"",
+   "options": [
+    "The author denounces censorship.",
+    "The author denounces the censure.",
+    "The author is denouncing to censorship."
+   ],
+   "a": 0,
+   "why": "censorship = censure ; censure (EN) = blâme officiel."
+  },
+  {
+   "id": "enan-x16",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Which sentence uses a quotation effectively?",
+   "options": [
+    "\"War is peace\" is a quote.",
+    "The paradox \"War is peace\" exposes how the Party empties words of meaning.",
+    "Orwell writes: \"War is peace\". That is the slogan."
+   ],
+   "a": 1,
+   "why": "La citation doit être intégrée à la phrase et commentée."
+  },
+  {
+   "id": "enan-x17",
+   "type": "mcq",
+   "level": "C1",
+   "q": "Which transition best introduces a contrasting interpretation?",
+   "options": [
+    "Furthermore,",
+    "Conversely,",
+    "Similarly,"
+   ],
+   "a": 1,
+   "why": "conversely = à l’inverse."
+  },
+  {
+   "id": "enan-x18",
+   "type": "error",
+   "level": "C1",
+   "q": "The author shows us how is Winston afraid.",
+   "a": [
+    "The author shows us how afraid Winston is."
+   ],
+   "why": "Interrogative indirecte : how + adjectif + sujet + verbe."
+  },
+  {
+   "id": "enan-x19",
+   "type": "error",
+   "level": "C1",
+   "q": "In this extract, the narrator described his childhood.",
+   "a": [
+    "In this extract, the narrator describes his childhood."
+   ],
+   "why": "Analyse littéraire → présent."
   }
  ]
 }
