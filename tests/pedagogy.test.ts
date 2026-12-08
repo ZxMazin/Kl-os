@@ -39,3 +39,18 @@ describe('révision entrelacée du carnet', () => {
     }
   });
 });
+
+import { nextStep } from '../app/src/lib/placement';
+import type { Level } from '../app/src/lib/types';
+
+describe('test de niveau d’une matière B1 → C1 (anglais, français)', () => {
+  const L: Level[] = ['B1', 'B2', 'C1'];
+  it('ne descend jamais sous B1 (sinon bloc vide et écran noir)', () => {
+    expect(nextStep({ B1: { ok: 1, n: 5 } }, 'B1', L)).toEqual({ placed: 'B1' });
+  });
+  it('monte jusqu’à C1 et s’y arrête', () => {
+    expect(nextStep({ B1: { ok: 5, n: 5 } }, 'B1', L)).toEqual({ next: 'B2' });
+    expect(nextStep({ B1: { ok: 5, n: 5 }, B2: { ok: 4, n: 5 } }, 'B2', L)).toEqual({ next: 'C1' });
+    expect(nextStep({ B1: { ok: 5, n: 5 }, B2: { ok: 4, n: 5 }, C1: { ok: 5, n: 5 } }, 'C1', L)).toEqual({ placed: 'C1' });
+  });
+});

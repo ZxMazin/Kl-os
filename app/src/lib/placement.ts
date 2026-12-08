@@ -20,19 +20,20 @@ export interface Placement {
 export type Results = Partial<Record<Level, { ok: number; n: number }>>;
 
 /** Après un bloc : niveau suivant à tester, ou niveau de départ trouvé. */
-export function nextStep(results: Results, tested: Level): { next: Level } | { placed: Level } {
+/** `levels` : niveaux qui existent dans la matière (l'anglais et le français vont de B1 à C1). */
+export function nextStep(results: Results, tested: Level, levels: Level[] = LEVELS): { next: Level } | { placed: Level } {
   const r = results[tested]!;
-  const i = LEVELS.indexOf(tested);
+  const i = levels.indexOf(tested);
   const passed = r.ok >= BLOCK_PASS;
   if (passed) {
-    if (i === LEVELS.length - 1) return { placed: 'C2' };
-    const up = LEVELS[i + 1];
+    if (i === levels.length - 1) return { placed: tested };
+    const up = levels[i + 1];
     // le niveau au-dessus a déjà été raté : on commence là
     if (results[up]) return { placed: up };
     return { next: up };
   }
-  if (i === 0) return { placed: 'A1' };
-  const down = LEVELS[i - 1];
+  if (i <= 0) return { placed: levels[0] ?? tested };
+  const down = levels[i - 1];
   if (results[down]) return { placed: tested }; // le niveau en dessous est réussi
   return { next: down };
 }
