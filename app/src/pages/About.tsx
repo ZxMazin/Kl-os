@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ALL_GRAMMAR_EXERCISES, ALL_LESSONS, BUILTIN_CARDS, CURRICULUM, TOPICS } from '../lib/content';
 import { lang, setLang, t } from '../lib/i18n';
+import { subjectId } from '../lib/subject';
 import { Icon } from '../components/Icon';
 
 const FEATURES = [
@@ -146,7 +147,8 @@ export function Landing({ onStart }: { onStart: (mode: 'login' | 'register') => 
       <header className="landing-top">
         <span className="brand" style={{ padding: 0, fontSize: '1.4rem' }}><img src="./icon.svg" alt="" /> kléos</span>
         <span className="row" style={{ gap: 8 }}>
-          <button className="btn small ghost" onClick={() => setLang(lang() === 'de' ? 'fr' : 'de')} title={t('Deutsche Version', 'Version française')}>{lang() === 'de' ? 'FR' : 'DE'}</button>
+          {subjectId() === 'de' && <button className="btn small ghost" onClick={() => setLang(lang() === 'de' ? 'fr' : 'de')} title={t('Deutsche Version', 'Version française')}>{lang() === 'de' ? 'FR' : 'DE'}</button>}
+          {subjectId() === 'en' && <button className="btn small ghost" onClick={() => setLang(lang() === 'en' ? 'fr' : 'en')}>{lang() === 'en' ? 'FR' : 'EN'}</button>}
           <button className="btn small" onClick={() => onStart('login')}>{t('Se connecter', 'Anmelden')}</button>
         </span>
       </header>

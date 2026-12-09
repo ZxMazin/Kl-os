@@ -131,7 +131,7 @@ export function TopicPage({ id, store }: { id: string; store: Store }) {
                   {tier && <span className={`badge ${tier.best >= PASS ? 'ok' : ''}`}>{tr('meilleur', 'Bestwert')}: {Math.round(tier.best * 100)} %</span>}
                 </div>
                 <div className="muted" style={{ fontSize: '0.88rem', margin: '4px 0 10px' }}>
-                  {n} {tr('exercices', 'Übungen')}{!open && prev ? tr(` · s’ouvre à 80 % en ${prev}`, ` · öffnet sich bei 80 % in ${prev}`) : ''}
+                  {n} {tr('exercices', 'Übungen')}{!open && prev ? tr(` · s’ouvre à 80 % en ${prev}`, ` · öffnet sich bei 80 % in ${prev}`, ` · opens at 80% in ${prev}`) : ''}
                 </div>
                 {open ? (
                   <a className={`btn ${tier && tier.best >= PASS ? '' : 'primary'} block`} href={`#/grammaire/${t.id}/${l}`}>
@@ -188,7 +188,7 @@ export function GrammarPractice({ id, level }: { id: string; level: Level }) {
         summaryExtra={(r) =>
           r.ok / r.total >= PASS ? (
             <p style={{ marginTop: 12 }}>
-              <strong>{tr('Palier réussi.', 'Stufe geschafft.')}</strong> {next ? tr(`Le palier ${next} est ouvert.`, `Stufe ${next} ist offen.`) : tr('Tu as terminé tous les paliers de cette fiche.', 'Du hast alle Stufen dieser Regel abgeschlossen.')}
+              <strong>{tr('Palier réussi.', 'Stufe geschafft.')}</strong> {next ? tr(`Le palier ${next} est ouvert.`, `Stufe ${next} ist offen.`, `Stage ${next} is open.`) : tr('Tu as terminé tous les paliers de cette fiche.', 'Du hast alle Stufen dieser Regel abgeschlossen.')}
             </p>
           ) : (
             <p style={{ marginTop: 12 }}>
@@ -335,7 +335,7 @@ export function DrillRun({ id, seconds, embedded, onComplete }: { id: string; se
                       xp: stats.ok * 5 + Math.min(stats.ok, 30),
                       ms: seconds * 1000,
                       passed: stats.ok >= 8 && stats.ok / Math.max(1, stats.total) >= 0.7,
-                      detail: tr(`${stats.ok} bonnes réponses — il en faut 8 (70 % de réussite) pour valider.`, `${stats.ok} richtige Antworten — du brauchst 8 (70 % richtig), um zu bestehen.`),
+                      detail: tr(`${stats.ok} bonnes réponses — il en faut 8 (70 % de réussite) pour valider.`, `${stats.ok} richtige Antworten — du brauchst 8 (70 % richtig), um zu bestehen.`, `${stats.ok} correct answers — you need 8 (70% success) to pass.`),
                     })
                   }
                 >

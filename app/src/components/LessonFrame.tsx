@@ -48,7 +48,7 @@ export function ResultScreen({ o, title, onContinue, onRetry, levelUp }: { o: Le
       <div className="lesson-body" style={{ paddingBottom: 140 }}>
         <div className="result">
           <div className="big"><Icon name={levelUp ? 'trophy' : o.passed ? (pct === 100 ? 'star' : 'party') : 'progress'} size={56} stroke={1.5} /></div>
-          <h1>{levelUp ? t(`Niveau ${levelUp} validé !`, `Niveau ${levelUp} geschafft!`) : o.passed ? (pct === 100 ? t('Parfait !', 'Perfekt!') : t('Leçon terminée !', 'Lektion abgeschlossen!')) : t('Encore un effort', 'Noch ein bisschen')}</h1>
+          <h1>{levelUp ? t(`Niveau ${levelUp} validé !`, `Niveau ${levelUp} geschafft!`, `Level ${levelUp} complete!`) : o.passed ? (pct === 100 ? t('Parfait !', 'Perfekt!') : t('Leçon terminée !', 'Lektion abgeschlossen!')) : t('Encore un effort', 'Noch ein bisschen')}</h1>
           <p className="muted" style={{ fontWeight: 700 }}>
             {title ? `${title} · ` : ''}
             {o.passed ? t('La suite du parcours est débloquée.', 'Der nächste Teil des Lernpfads ist freigeschaltet.') : t('Il faut 80 % pour valider. Réessaie : les erreurs sont dans ton carnet.', 'Du brauchst 80 %, um zu bestehen. Versuch es nochmal: Deine Fehler stehen im Fehlerheft.')}

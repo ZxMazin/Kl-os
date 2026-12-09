@@ -9,7 +9,7 @@ import { shuffle } from '../lib/check';
 import { Session, type SessionItem } from '../components/Session';
 import { rate, topicScores } from '../lib/stats';
 import { NotFound } from './Grammar';
-import { t } from '../lib/i18n';
+import { t, tEn } from '../lib/i18n';
 import { subject as subjectConf } from '../lib/subject';
 const SUBJ_V = subjectConf();
 const IS_DE = SUBJ_V.id === 'de';
@@ -39,7 +39,7 @@ const POS_LABEL: Record<string, string> = {
 
 function filterTitle(filter?: string) {
   if (!filter || filter === 'tout') return t('Tous les paquets', 'Alle Stapel');
-  if (filter.startsWith('liste:')) return t(`Liste « ${filter.slice(6)} »`, `Liste „${filter.slice(6)}“`);
+  if (filter.startsWith('liste:')) return t(`Liste « ${filter.slice(6)} »`, `Liste „${filter.slice(6)}“`, `List “${filter.slice(6)}”`);
   return DECK_BY_ID.get(filter)?.title ?? filter;
 }
 
@@ -223,7 +223,7 @@ export function VocabReview({ filter, store }: { filter?: string; store: Store }
     })();
   }, [store.loaded, filter, store.cards, store.srs, store.settings.newCardsPerDay, queue]);
 
-  if (!queue) return <div className="empty">Chargement…</div>;
+  if (!queue) return <div className="empty">{t('Chargement…', 'Laden…')}</div>;
   const c = queue[0];
 
   const grade = async (g: Grade) => {
@@ -259,11 +259,11 @@ export function VocabReview({ filter, store }: { filter?: string; store: Store }
       <a className="back" href="#/vocabulaire">{t('← Vocabulaire', '← Wortschatz')}</a>
       <div className="page-head">
         <h1>{t('Cartes', 'Karten')} · {filterTitle(filter)}</h1>
-        <p>{dir === 'fr-de' ? (IS_DE ? t('Trouve le mot allemand avec son article et son pluriel.', 'Finde das deutsche Wort mit Artikel und Plural.') : SUBJ_V.id === 'fr' ? 'Trouve le mot à partir de sa définition.' : 'Trouve le mot anglais.') : (SUBJ_V.id === 'fr' ? 'Retrouve la définition.' : t('Trouve le sens en français.', 'Finde die Bedeutung auf Französisch.'))}</p>
+        <p>{dir === 'fr-de' ? (IS_DE ? t('Trouve le mot allemand avec son article et son pluriel.', 'Finde das deutsche Wort mit Artikel und Plural.') : SUBJ_V.id === 'fr' ? tEn('Trouve le mot à partir de sa définition.', 'Find the word from its definition.') : tEn('Trouve le mot anglais.', 'Find the English word.')) : (SUBJ_V.id === 'fr' ? tEn('Retrouve la définition.', 'Find the definition.') : t('Trouve le sens en français.', 'Finde die Bedeutung auf Französisch.'))}</p>
       </div>
       {!c ? (
         <div className="card empty">
-          <p><strong>{t('Terminé pour aujourd’hui.', 'Fertig für heute.')}</strong> {done ? t(`${done} cartes revues.`, `${done} Karten wiederholt.`) : t('Aucune carte à revoir.', 'Keine Karten fällig.')}</p>
+          <p><strong>{t('Terminé pour aujourd’hui.', 'Fertig für heute.')}</strong> {done ? t(`${done} cartes revues.`, `${done} Karten wiederholt.`, `${done} cards reviewed.`) : t('Aucune carte à revoir.', 'Keine Karten fällig.')}</p>
           <div className="row" style={{ justifyContent: 'center' }}>
             <a className="btn primary" href={`#/vocabulaire/exercices/${filter ?? 'tout'}`}>{t('Faire des exercices', 'Übungen machen')}</a>
             <a className="btn" href="#/vocabulaire">{t('Retour', 'Zurück')}</a>
@@ -318,7 +318,7 @@ export function VocabPractice({ filter, store }: { filter?: string; store: Store
       label: DECK_BY_ID.get(card.deck)?.title ?? card.list,
     }));
   }, [store.loaded, filter, seed]);
-  if (!store.loaded) return <div className="empty">Chargement…</div>;
+  if (!store.loaded) return <div className="empty">{t('Chargement…', 'Laden…')}</div>;
   return (
     <div>
       <a className="back" href="#/vocabulaire">{t('← Vocabulaire', '← Wortschatz')}</a>
@@ -520,7 +520,7 @@ export function MyWords({ store }: { store: Store }) {
                     <div className="sub">{c.fr} · <em>{c.list}</em></div>
                   </div>
                   <button className="btn small" onClick={() => edit(c)}>{t('Modifier', 'Bearbeiten')}</button>
-                  <button className="btn small danger" onClick={() => confirm(t(`Supprimer « ${c.de} » ?`, `„${c.de}“ löschen?`)) && deleteCard(c.id)}><Icon name="x" size={16} /></button>
+                  <button className="btn small danger" onClick={() => confirm(t(`Supprimer « ${c.de} » ?`, `„${c.de}“ löschen?`, `Delete “${c.de}”?`)) && deleteCard(c.id)}><Icon name="x" size={16} /></button>
                 </div>
               ))}
             </div>

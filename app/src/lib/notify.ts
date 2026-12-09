@@ -95,7 +95,7 @@ export async function maybeRemind(s: Settings, goalMet: boolean, streakDays: num
   if (last === todayKey()) return;
   await setKv('lastReminder', todayKey());
   await systemNotify(
-    streakDays > 0 ? t(`Ta série de ${streakDays} jour${streakDays > 1 ? 's' : ''} est en jeu`, `Deine Serie von ${streakDays} Tag${streakDays > 1 ? 'en' : ''} steht auf dem Spiel`) : t('C’est l’heure de l’allemand !', 'Zeit für Deutsch!'),
+    streakDays > 0 ? t(`Ta série de ${streakDays} jour${streakDays > 1 ? 's' : ''} est en jeu`, `Deine Serie von ${streakDays} Tag${streakDays > 1 ? 'en' : ''} steht auf dem Spiel`, `Your ${streakDays}-day streak is at stake`) : t('C’est l’heure de l’allemand !', 'Zeit für Deutsch!'),
     t('Une leçon de quelques minutes suffit pour atteindre ton objectif du jour.', 'Eine kurze Lektion reicht, um dein Tagesziel zu erreichen.'),
     '#/',
   );

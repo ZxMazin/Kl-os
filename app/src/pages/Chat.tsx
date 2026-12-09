@@ -6,7 +6,7 @@ import { aiAvailable } from '../lib/writing';
 import { listen, recognitionAvailable, speak, ttsAvailable, type Listening } from '../lib/speech';
 import { levelShort, subject, subjectId } from '../lib/subject';
 import { wrongLanguage } from '../lib/langdetect';
-import { dateFmt } from '../lib/i18n';
+import { dateFmt, tEn } from '../lib/i18n';
 import { Icon } from '../components/Icon';
 import { Rich } from '../components/Rich';
 import { AiFeedback } from './Write';
@@ -18,7 +18,7 @@ function NoAi() {
   return (
     <div className="card">
       <p style={{ margin: 0 }}>
-        La discussion avec l’IA n’est pas activée sur ce serveur : il faut une clé d’API (voir <code>api/config.php</code>, réglage de l’administrateur).
+        {tEn('La discussion avec l’IA n’est pas activée sur ce serveur : il faut une clé d’API (voir api/config.php, réglage de l’administrateur).', 'AI chat isn’t enabled on this server: it needs an API key (see api/config.php, an administrator setting).')}
       </p>
     </div>
   );
@@ -34,10 +34,12 @@ export function ChatIndex() {
   return (
     <div>
       <div className="page-head">
-        <h1>Discuter avec l’IA</h1>
+        <h1>{tEn('Discuter avec l’IA', 'Chat with the AI')}</h1>
         <p>
-          Une vraie conversation en {subject().name.toLowerCase()} : l’IA joue un rôle (camarade, examinateur, personnage d’une œuvre), te répond et te relance.
-          Parle au micro ou écris. À la fin, un bilan sépare la langue, le contenu et la communication, et tes erreurs vont dans ton carnet.
+          {tEn(
+            `Une vraie conversation en ${subject().name.toLowerCase()} : l’IA joue un rôle (camarade, examinateur, personnage d’une œuvre), te répond et te relance. Parle au micro ou écris. À la fin, un bilan sépare la langue, le contenu et la communication, et tes erreurs vont dans ton carnet.`,
+            'A real conversation in English: the AI plays a role (classmate, examiner, character from a book), answers you and keeps the conversation going. Speak into the mic or type. At the end, the feedback separates language, content and communication, and your mistakes go into your notebook.',
+          )}
         </p>
       </div>
       {ai === false && <NoAi />}
@@ -55,14 +57,14 @@ export function ChatIndex() {
       </div>
       {hist.length > 0 && (
         <div className="section">
-          <h2>Mes discussions</h2>
+          <h2>{tEn('Mes discussions', 'My conversations')}</h2>
           <div className="group-list">
             {hist.slice(0, 20).map((s) => (
               <a key={s.id} className="lesson-row" href={`#/discussion/bilan/${s.id}`}>
                 <span className="lesson-ic"><Icon name="message" size={20} /></span>
                 <span className="lesson-txt">
                   <span className="lesson-title-row">{s.title}</span>
-                  <span className="lesson-sub">{dateFmt(s.ts)} · {s.messages.filter((m) => m.role === 'user').length} réponses</span>
+                  <span className="lesson-sub">{dateFmt(s.ts)} · {s.messages.filter((m) => m.role === 'user').length} {tEn('réponses', 'replies')}</span>
                 </span>
                 {s.bilan && <span className="badge lvl">{s.bilan.note}</span>}
                 <span className="chev">›</span>
@@ -82,10 +84,10 @@ export function ChatReview({ id }: { id: string }) {
     chatHistory().then((h) => setS(h.find((x) => x.id === id) ?? null));
   }, [id]);
   if (s === undefined) return null;
-  if (!s) return <div className="empty">Discussion introuvable.</div>;
+  if (!s) return <div className="empty">{tEn('Discussion introuvable.', 'Conversation not found.')}</div>;
   return (
     <div>
-      <a className="back" href="#/discussion">← Discussions</a>
+      <a className="back" href="#/discussion">← {tEn('Discussions', 'Conversations')}</a>
       <div className="page-head"><h1>{s.title}</h1><p className="muted">{dateFmt(s.ts)}</p></div>
       <Transcript messages={s.messages} />
       {s.bilan && <AiFeedback c={s.bilan} />}
@@ -101,7 +103,7 @@ function Transcript({ messages, speakIt }: { messages: ChatSession['messages']; 
           <div className="chat-bubble">
             {m.text}
             {m.role === 'assistant' && speakIt && (
-              <button className="chat-say" aria-label="Réécouter" title="Réécouter" onClick={() => speakIt(m.text)}><Icon name="speaker" size={16} /></button>
+              <button className="chat-say" aria-label={tEn('Réécouter', 'Listen again')} title={tEn('Réécouter', 'Listen again')} onClick={() => speakIt(m.text)}><Icon name="speaker" size={16} /></button>
             )}
           </div>
           {m.corrections && m.corrections.length > 0 && (
@@ -146,7 +148,7 @@ export function ChatPage({ id }: { id: string }) {
     end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [s?.messages.length, busy]);
 
-  if (!d) return <div className="empty">Discussion introuvable.</div>;
+  if (!d) return <div className="empty">{tEn('Discussion introuvable.', 'Conversation not found.')}</div>;
   if (!s) return null;
   const book = d.book ? BOOK_BY_ID.get(d.book) : undefined;
   const userTurns = s.messages.filter((m) => m.role === 'user').length;
@@ -179,7 +181,7 @@ export function ChatPage({ id }: { id: string }) {
       await update({ ...withUser, messages: msgs, ended: r.turn.fin });
       say(r.turn.reponse);
     } catch (e: any) {
-      setErr(e?.message ?? 'L’IA ne répond pas.');
+      setErr(e?.message ?? tEn('L’IA ne répond pas.', 'The AI isn’t responding.'));
       setInput(text);
       await update(s);
     } finally {
@@ -215,14 +217,14 @@ export function ChatPage({ id }: { id: string }) {
       setAdded(await applyBilan(d, done, r.correction));
       window.speechSynthesis?.cancel();
     } catch (e: any) {
-      setErr(e?.message ?? 'Le bilan a échoué.');
+      setErr(e?.message ?? tEn('Le bilan a échoué.', 'The feedback failed.'));
     } finally {
       setBusy(false);
     }
   };
 
   const restart = async () => {
-    if (userTurns > 0 && !s.bilan && !confirm('Recommencer la discussion ? La conversation en cours sera effacée.')) return;
+    if (userTurns > 0 && !s.bilan && !confirm(tEn('Recommencer la discussion ? La conversation en cours sera effacée.', 'Start the conversation again? The current conversation will be deleted.'))) return;
     await clearCurrent(d.id);
     setAdded(null);
     setS(fresh(d));
@@ -230,18 +232,18 @@ export function ChatPage({ id }: { id: string }) {
 
   return (
     <div>
-      <a className="back" href="#/discussion">← Discussions</a>
+      <a className="back" href="#/discussion">← {tEn('Discussions', 'Conversations')}</a>
       <div className="page-head">
         <div className="row" style={{ gap: 8, marginBottom: 6 }}>
           <span className="badge lvl">{levelShort(d.level)}</span>
           {book && <a className="badge" href={`#/lectures/${book.id}`}>{book.title}</a>}
         </div>
         <h1>{d.title}</h1>
-        <p><strong>Objectif :</strong> {d.goal}</p>
+        <p><strong>{tEn('Objectif :', 'Goal:')}</strong> {d.goal}</p>
         {d.hint && <p className="muted" style={{ marginTop: 0 }}><Rich text={d.hint} /></p>}
         {d.fiches && (
           <div className="row" style={{ gap: 6 }}>
-            {d.fiches.filter((f) => TOPIC_BY_ID.has(f)).map((f) => <a key={f} className="chip" href={`#/grammaire/${f}`}>Fiche : {TOPIC_BY_ID.get(f)!.title}</a>)}
+            {d.fiches.filter((f) => TOPIC_BY_ID.has(f)).map((f) => <a key={f} className="chip" href={`#/grammaire/${f}`}>{tEn('Fiche', 'Sheet')}: {TOPIC_BY_ID.get(f)!.title}</a>)}
           </div>
         )}
       </div>
@@ -254,15 +256,15 @@ export function ChatPage({ id }: { id: string }) {
             <div className="row chat-opts">
               <label className="row" style={{ gap: 6 }}>
                 <input type="checkbox" checked={corr} onChange={(e) => { setCorr(e.target.checked); localStorage.setItem('kleos-chat-corr', e.target.checked ? '1' : '0'); }} />
-                Corrections après chaque réponse
+                {tEn('Corrections après chaque réponse', 'Corrections after each reply')}
               </label>
               {ttsAvailable() && (
                 <label className="row" style={{ gap: 6 }}>
                   <input type="checkbox" checked={voice} onChange={(e) => { setVoice(e.target.checked); localStorage.setItem('kleos-chat-voice', e.target.checked ? '1' : '0'); if (!e.target.checked) window.speechSynthesis?.cancel(); }} />
-                  Lire les réponses à voix haute
+                  {tEn('Lire les réponses à voix haute', 'Read replies aloud')}
                 </label>
               )}
-              <button className="btn small ghost" onClick={restart}>Recommencer</button>
+              <button className="btn small ghost" onClick={restart}>{tEn('Recommencer', 'Start again')}</button>
             </div>
             <Transcript messages={s.messages} speakIt={ttsAvailable() ? (t) => speak(t) : undefined} />
             {busy && <div className="chat-msg ai"><div className="chat-bubble muted">…</div></div>}
@@ -278,37 +280,37 @@ export function ChatPage({ id }: { id: string }) {
                       send();
                     }
                   }}
-                  placeholder={mic ? 'Je t’écoute… parle, puis appuie à nouveau sur le micro.' : 'Écris ta réponse, ou appuie sur le micro pour parler.'}
+                  placeholder={mic ? tEn('Je t’écoute… parle, puis appuie à nouveau sur le micro.', 'I’m listening… speak, then tap the mic again.') : tEn('Écris ta réponse, ou appuie sur le micro pour parler.', 'Type your reply, or tap the mic to speak.')}
                   rows={2}
-                  aria-label="Ta réponse"
+                  aria-label={tEn('Ta réponse', 'Your reply')}
                 />
                 {recognitionAvailable() && (
-                  <button className={`btn chat-mic ${mic ? 'on' : ''}`} onClick={toggleMic} aria-label={mic ? 'Arrêter le micro' : 'Parler'} title={mic ? 'Arrêter' : 'Parler'}>
+                  <button className={`btn chat-mic ${mic ? 'on' : ''}`} onClick={toggleMic} aria-label={mic ? tEn('Arrêter le micro', 'Stop the mic') : tEn('Parler', 'Speak')} title={mic ? tEn('Arrêter', 'Stop') : tEn('Parler', 'Speak')}>
                     <Icon name={mic ? 'stop' : 'mic'} size={20} />
                   </button>
                 )}
-                <button className="btn primary" disabled={!input.trim() || busy} onClick={send}>Envoyer</button>
+                <button className="btn primary" disabled={!input.trim() || busy} onClick={send}>{tEn('Envoyer', 'Send')}</button>
               </div>
             )}
-            {!recognitionAvailable() && !s.bilan && <p className="muted" style={{ fontSize: '0.86rem' }}>La reconnaissance vocale n’est pas disponible dans ce navigateur (essaie Chrome, Edge ou Safari) : tu peux écrire tes réponses.</p>}
+            {!recognitionAvailable() && !s.bilan && <p className="muted" style={{ fontSize: '0.86rem' }}>{tEn('La reconnaissance vocale n’est pas disponible dans ce navigateur (essaie Chrome, Edge ou Safari) : tu peux écrire tes réponses.', 'Speech recognition isn’t available in this browser (try Chrome, Edge or Safari): you can type your replies.')}</p>}
             {err && <p className="badge bad" style={{ whiteSpace: 'normal', marginTop: 10 }}>{err}</p>}
           </div>
 
           {!s.bilan && (
             <div className="ex-actions">
               <button className="btn primary lg" disabled={busy || userTurns < MIN_TURNS} onClick={finish}>
-                {busy && (s.ended || userTurns >= MIN_TURNS) ? 'Bilan en cours…' : 'Terminer et voir le bilan'}
+                {busy && (s.ended || userTurns >= MIN_TURNS) ? tEn('Bilan en cours…', 'Preparing feedback…') : tEn('Terminer et voir le bilan', 'Finish and see the feedback')}
               </button>
-              {userTurns < MIN_TURNS && <span className="muted">Encore {MIN_TURNS - userTurns} réponse{MIN_TURNS - userTurns > 1 ? 's' : ''} avant le bilan.</span>}
+              {userTurns < MIN_TURNS && <span className="muted">{tEn(`Encore ${MIN_TURNS - userTurns} réponse${MIN_TURNS - userTurns > 1 ? 's' : ''} avant le bilan.`, `${MIN_TURNS - userTurns} more repl${MIN_TURNS - userTurns > 1 ? 'ies' : 'y'} before the feedback.`)}</span>}
             </div>
           )}
           {s.bilan && (
             <>
-              {added !== null && added > 0 && <p className="badge ok" style={{ whiteSpace: 'normal' }}>{added} erreur{added > 1 ? 's' : ''} ajoutée{added > 1 ? 's' : ''} à ton carnet d’erreurs.</p>}
+              {added !== null && added > 0 && <p className="badge ok" style={{ whiteSpace: 'normal' }}>{tEn(`${added} erreur${added > 1 ? 's' : ''} ajoutée${added > 1 ? 's' : ''} à ton carnet d’erreurs.`, `${added} mistake${added > 1 ? 's' : ''} added to your notebook.`)}</p>}
               <AiFeedback c={s.bilan} />
               <div className="ex-actions">
-                <button className="btn primary" onClick={restart}>Nouvelle discussion</button>
-                <a className="btn" href="#/discussion">Autres sujets</a>
+                <button className="btn primary" onClick={restart}>{tEn('Nouvelle discussion', 'New conversation')}</button>
+                <a className="btn" href="#/discussion">{tEn('Autres sujets', 'Other topics')}</a>
               </div>
             </>
           )}

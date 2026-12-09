@@ -35,7 +35,7 @@ export function review(s: SrsState, g: Grade, now = Date.now()): SrsState {
 export function previewInterval(s: SrsState, g: Grade): string {
   const r = review(s, g, Date.now());
   if (g === 0) return '10 min';
-  return r.interval === 1 ? t('1 j', '1 T.') : t(`${r.interval} j`, `${r.interval} T.`);
+  return r.interval === 1 ? t('1 j', '1 T.') : t(`${r.interval} j`, `${r.interval} T.`, `${r.interval} d`);
 }
 
 export function startOfDay(ts: number): number {

@@ -30,7 +30,7 @@ import { NotifPanel, useNotifs } from './components/Notifications';
 import { Session } from './components/Session';
 import { bookQuizItems } from './lib/lessons';
 import type { Level } from './lib/types';
-import { t } from './lib/i18n';
+import { lang, t, tEn } from './lib/i18n';
 import { Icon, Avatar } from './components/Icon';
 import { Hub } from './pages/Hub';
 import { SubmissionPage, WritingIndex, WritingPage } from './pages/Write';
@@ -45,9 +45,9 @@ const NAV = [
   { path: 'ecrire', label: t('Écrire', 'Schreiben'), ico: 'feather', tab: !SUBJ.oral },
   ...(SUBJ.oral ? [{ path: 'oral', label: t('Oral', 'Sprechen'), ico: 'mic', tab: true }] : []),
   ...(SUBJ.games ? [{ path: 'jeux', label: t('Jeux', 'Spiele'), ico: 'games', tab: true }] : []),
-  { path: 'lectures', label: SUBJ.id === 'de' ? t('Lectures', 'Lektüre') : 'Œuvres', ico: 'book', tab: !SUBJ.games },
+  { path: 'lectures', label: SUBJ.id === 'de' ? t('Lectures', 'Lektüre') : tEn('Œuvres', 'Books'), ico: 'book', tab: !SUBJ.games },
   { path: 'ligue', label: t('Ligue', 'Liga'), ico: 'trophy', tab: true },
-  { path: 'profil', label: 'Profil', ico: 'user', tab: false },
+  { path: 'profil', label: t('Profil', 'Profil', 'Profile'), ico: 'user', tab: false },
 ];
 
 /** Section active de la navigation pour une route. */
@@ -167,8 +167,8 @@ export default function App() {
         <a className="brand" href="#/">
           <img src="./icon.svg" alt="" /> kléos
         </a>
-        <a className="subject-chip" href="#/langues" title="Changer de langue" style={{ margin: '0 0 12px 8px', alignSelf: 'flex-start' }}>
-          <Icon name="globe" size={16} /> {SUBJ.name}
+        <a className="subject-chip" href="#/langues" title={t('Changer de langue', 'Sprache wechseln')} style={{ margin: '0 0 12px 8px', alignSelf: 'flex-start' }}>
+          <Icon name="globe" size={16} /> {lang() === 'en' ? SUBJ.native : SUBJ.name}
         </a>
         {NAV.map((n) => (
           <a key={n.path} href={`#/${n.path}`} className={`nav-link ${section === n.path ? 'active' : ''}`}>
@@ -192,8 +192,8 @@ export default function App() {
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <header className="topbar">
-          <a className="subject-chip" href="#/langues" title="Changer de langue"><Icon name="globe" size={15} /> {SUBJ.name}</a>
-          <a href="#/profil" aria-label="Profil" className="avatar-link"><Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} /></a>
+          <a className="subject-chip" href="#/langues" title={t('Changer de langue', 'Sprache wechseln')}><Icon name="globe" size={15} /> {lang() === 'en' ? SUBJ.native : SUBJ.name}</a>
+          <a href="#/profil" aria-label={t('Profil', 'Profil', 'Profile')} className="avatar-link"><Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} /></a>
           <StatPills store={store} onBell={() => setBell((b) => !b)} unread={notifs.unread} />
         </header>
         <main className="main">{page}</main>
@@ -202,7 +202,7 @@ export default function App() {
       <aside className="rail">
         <div className="row between" style={{ marginBottom: 14 }}>
           <StatPills store={store} onBell={() => setBell((b) => !b)} unread={notifs.unread} />
-          <a href="#/profil" aria-label="Profil" className="avatar-link"><Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} /></a>
+          <a href="#/profil" aria-label={t('Profil', 'Profil', 'Profile')} className="avatar-link"><Avatar name={auth?.user.displayName ?? '?'} avatar={auth?.user.avatar} /></a>
         </div>
         <RailCards store={store} />
       </aside>
@@ -228,7 +228,7 @@ function RailCards({ store }: { store: Store }) {
     <>
       <div className="card">
         <div className="row between" style={{ marginBottom: 10 }}>
-          <h3 style={{ margin: 0 }}>{subject().levelNames ? levelName(s.cefr.level) : `Niveau ${s.cefr.level}`}</h3>
+          <h3 style={{ margin: 0 }}>{subject().levelNames ? levelName(s.cefr.level) : `${t('Niveau', 'Niveau', 'Level')} ${s.cefr.level}`}</h3>
           <span className="badge lvl">{s.cefr.pct} %</span>
         </div>
         <CefrLadder map={store.lessons} />

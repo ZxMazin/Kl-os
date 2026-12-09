@@ -1,7 +1,7 @@
 import type { Exercise, VocabCard } from './types';
 import { shuffle } from './check';
 import { displayNoun } from './content';
-import { t } from './i18n';
+import { t, tEn } from './i18n';
 import { subjectId } from './subject';
 
 const SUBJ = subjectId();
@@ -67,7 +67,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'mcq',
         level,
-        task: SUBJ === 'fr' ? 'Quelle est la bonne définition ?' : t('Que signifie ce mot ?', 'Was bedeutet dieses Wort? (Französisch)'),
+        task: SUBJ === 'fr' ? tEn('Quelle est la bonne définition ?', 'Which is the right definition?') : t('Que signifie ce mot ?', 'Was bedeutet dieses Wort? (Französisch)'),
         q: displayNoun(c),
         options,
         a: options.indexOf(c.fr),
@@ -80,7 +80,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'gap',
         level,
-        task: SUBJ === 'fr' ? 'Quel est le mot défini ?' : c.article ? t('Traduis en allemand (avec l’article).', 'Übersetze ins Deutsche (mit Artikel).') : t(`Traduis en ${TO_LANG[SUBJ]}.`, 'Übersetze ins Deutsche.'),
+        task: SUBJ === 'fr' ? tEn('Quel est le mot défini ?', 'Which word is defined?') : c.article ? t('Traduis en allemand (avec l’article).', 'Übersetze ins Deutsche (mit Artikel).') : t(`Traduis en ${TO_LANG[SUBJ]}.`, 'Übersetze ins Deutsche.', `Translate into ${SUBJ === 'de' ? 'German' : 'English'}.`),
         q: SUBJ === 'fr' ? `${c.fr} → ___` : `${c.fr} → ___`,
         a: [[answer]],
         why: `${answer}${c.plural && c.plural !== '—' ? `, die ${c.plural}` : ''}.${c.ex ? ` — ${c.ex}` : ''}`,
@@ -92,7 +92,7 @@ export function makeVocabExercise(c: VocabCard, kind: VocabExKind, pool: VocabCa
         id,
         type: 'gap',
         level,
-        task: t(`Complète avec le mot qui signifie « ${c.fr} ».`, `Ergänze mit dem Wort für « ${c.fr} ».`),
+        task: t(`Complète avec le mot qui signifie « ${c.fr} ».`, `Ergänze mit dem Wort für « ${c.fr} ».`, `Fill in the word that means “${c.fr}”.`),
         q: g.q,
         a: [[g.a]],
         why: c.ex,

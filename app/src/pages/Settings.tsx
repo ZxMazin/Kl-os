@@ -3,7 +3,8 @@ import type { Store } from '../lib/hooks';
 import { exportAll, importAll, resetAll, saveSettings, todayKey } from '../lib/db';
 import { notifPermission, notifSupported, requestNotifPermission, syncReminderConfig, systemNotify } from '../lib/notify';
 import { useInstall } from '../lib/install';
-import { lang, setLang, t } from '../lib/i18n';
+import { lang, setLang, tFr as t } from '../lib/i18n';
+import { subjectId } from '../lib/subject';
 
 export function InstallCard() {
   const inst = useInstall();
@@ -72,14 +73,24 @@ export function SettingsPage({ store }: { store: Store }) {
         <h1>{t('Réglages', 'Einstellungen')}</h1>
         <p>{t('Langue, objectifs, notifications, application et sauvegarde.', 'Sprache, Ziele, Benachrichtigungen, App und Sicherung.')}</p>
       </div>
-      <div className="card">
-        <h2>{t('Langue', 'Sprache')}</h2>
-        <p className="muted">{t('Langue de l’interface, des explications et des corrections. Les traductions du vocabulaire restent en français.', 'Sprache der Oberfläche, der Erklärungen und der Korrekturen. Die Übersetzungen im Wortschatz bleiben auf Französisch.')}</p>
-        <div className="row">
-          <button className={`btn ${lang() === 'de' ? 'primary' : ''}`} aria-pressed={lang() === 'de'} onClick={() => lang() !== 'de' && setLang('de')}>Deutsch</button>
-          <button className={`btn ${lang() === 'fr' ? 'primary' : ''}`} aria-pressed={lang() === 'fr'} onClick={() => lang() !== 'fr' && setLang('fr')}>Français</button>
+      {subjectId() !== 'fr' && (
+        <div className="card">
+          <h2>{t('Langue de l’interface', 'Sprache')}</h2>
+          <p className="muted">
+            {subjectId() === 'de'
+              ? t('Par défaut, l’interface, les explications et les corrections sont en allemand. Les réglages restent en français, les traductions du vocabulaire aussi.')
+              : t('Par défaut, l’interface est en anglais. Les explications de grammaire, les réglages et les traductions du vocabulaire restent en français.')}
+          </p>
+          <div className="row">
+            {subjectId() === 'de' ? (
+              <button className={`btn ${lang() === 'de' ? 'primary' : ''}`} aria-pressed={lang() === 'de'} onClick={() => lang() !== 'de' && setLang('de')}>Deutsch</button>
+            ) : (
+              <button className={`btn ${lang() === 'en' ? 'primary' : ''}`} aria-pressed={lang() === 'en'} onClick={() => lang() !== 'en' && setLang('en')}>English</button>
+            )}
+            <button className={`btn ${lang() === 'fr' ? 'primary' : ''}`} aria-pressed={lang() === 'fr'} onClick={() => lang() !== 'fr' && setLang('fr')}>Français</button>
+          </div>
         </div>
-      </div>
+      )}
       <div className="card">
         <h2>{t('Objectifs', 'Ziele')}</h2>
         <div className="form-grid">

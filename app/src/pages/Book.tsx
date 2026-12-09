@@ -4,7 +4,7 @@ import { RuleSheet, Rich } from '../components/Rich';
 import { speak, ttsAvailable } from '../lib/speech';
 import { addXp } from '../lib/db';
 import type { Finish } from './Lesson';
-import { t } from '../lib/i18n';
+import { t, tEn } from '../lib/i18n';
 import { Icon } from '../components/Icon';
 import { subject, subjectId } from '../lib/subject';
 import { wrongLanguage } from '../lib/langdetect';
@@ -16,14 +16,14 @@ import { AiFeedback } from './Write';
 const DE_SUBJ = subject().id === 'de';
 const ALL_TABS = [
   ['overview', t('Repères', 'Überblick')],
-  ['chapters', DE_SUBJ ? t('Chapitres', 'Kapitel') : 'Résumé'],
+  ['chapters', DE_SUBJ ? t('Chapitres', 'Kapitel') : tEn('Résumé', 'Summary')],
   ['characters', t('Personnages', 'Figuren')],
-  ['motifs', DE_SUBJ ? t('Motifs', 'Motive') : 'Thèmes'],
-  ['epoch', DE_SUBJ ? t('Époque', 'Epoche') : 'Contexte'],
-  ['quotes', 'Citations'],
-  ['extracts', 'Extraits'],
-  ['mine', 'Mes extraits'],
-  ['write', DE_SUBJ ? t('Analyser', 'Analysieren') : 'Écrire'],
+  ['motifs', DE_SUBJ ? t('Motifs', 'Motive') : tEn('Thèmes', 'Themes')],
+  ['epoch', DE_SUBJ ? t('Époque', 'Epoche') : tEn('Contexte', 'Context')],
+  ['quotes', tEn('Citations', 'Quotations')],
+  ['extracts', tEn('Extraits', 'Extracts')],
+  ['mine', tEn('Mes extraits', 'My extracts')],
+  ['write', DE_SUBJ ? t('Analyser', 'Analysieren') : tEn('Écrire', 'Write')],
 ] as const;
 type Tab = (typeof ALL_TABS)[number][0];
 function tabsFor(b: Book) {
@@ -49,7 +49,7 @@ export function BooksIndex() {
   return (
     <div>
       <div className="page-head">
-        <h1>{DE_SUBJ ? t('Lectures', 'Lektüre') : 'Œuvres'}</h1>
+        <h1>{DE_SUBJ ? t('Lectures', 'Lektüre') : tEn('Œuvres', 'Books')}</h1>
         <p>{t('Analyses des œuvres étudiées : résumé par chapitre, personnages, motifs, contexte, phrases utiles et quiz.', 'Analysen der Schullektüren: Inhalt nach Kapiteln, Figuren, Motive, Kontext, nützliche Sätze und Quiz.')}</p>
       </div>
       <div className="group-list">
@@ -79,7 +79,7 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
   const scenario = b.scenario ? SCENARIOS.find((x) => x.id === b.scenario) : undefined;
   return (
     <div>
-      {!onComplete && <a className="back" href="#/lectures">← {DE_SUBJ ? t('Lectures', 'Lektüre') : 'Œuvres'}</a>}
+      {!onComplete && <a className="back" href="#/lectures">← {DE_SUBJ ? t('Lectures', 'Lektüre') : tEn('Œuvres', 'Books')}</a>}
       <div className="page-head book-head">
         <Cover b={b} big />
         <div>
@@ -144,7 +144,7 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
       )}
       {tab === 'quotes' && (
         <div className="card">
-          <p className="muted">Citations courtes à connaître et à réutiliser dans tes analyses (pour les œuvres protégées par le droit d’auteur, seulement de brèves citations).</p>
+          <p className="muted">{tEn('Citations courtes à connaître et à réutiliser dans tes analyses (pour les œuvres protégées par le droit d’auteur, seulement de brèves citations).', 'Short quotations to know and reuse in your analyses (for works under copyright, only brief quotations).')}</p>
           {b.quotes!.map((q, i) => (
             <div key={i}>
               <blockquote className="quote">
@@ -163,7 +163,7 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
             {x.source && <p className="muted" style={{ fontSize: '0.86rem' }}>{x.source}</p>}
             {x.questions && x.questions.length > 0 && (
               <>
-                <h3>Pistes d’analyse</h3>
+                <h3>{tEn('Pistes d’analyse', 'Ideas for analysis')}</h3>
                 <ol>{x.questions.map((q) => <li key={q} style={{ margin: '6px 0' }}><Rich text={q} /></li>)}</ol>
               </>
             )}
@@ -182,13 +182,13 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
               </div>
             ))}
           </div>
-          <h2 style={{ marginTop: 20 }}>{DE_SUBJ ? t('Questions de discussion', 'Diskussionsfragen') : 'Sujets de réflexion'}</h2>
+          <h2 style={{ marginTop: 20 }}>{DE_SUBJ ? t('Questions de discussion', 'Diskussionsfragen') : tEn('Sujets de réflexion', 'Questions to think about')}</h2>
           <ul>
             {b.prompts.map((p) => <li key={p} style={{ margin: '6px 0' }}>{p}</li>)}
           </ul>
           {b.writing && b.writing.some((w) => WRITING_BY_ID.has(w)) && (
             <>
-              <h2 style={{ marginTop: 20 }}>Sujets d’écriture</h2>
+              <h2 style={{ marginTop: 20 }}>{tEn('Sujets d’écriture', 'Writing tasks')}</h2>
               <div className="group-list">
                 {b.writing.filter((w) => WRITING_BY_ID.has(w)).map((w) => (
                   <a key={w} className="lesson-row" href={`#/ecrire/${w}`}>
@@ -202,7 +202,7 @@ export function BookPage({ id, onComplete }: { id: string; onComplete?: Finish }
           )}
           {b.links && b.links.length > 0 && (
             <>
-              <h2 style={{ marginTop: 20 }}>Liens avec les autres œuvres</h2>
+              <h2 style={{ marginTop: 20 }}>{tEn('Liens avec les autres œuvres', 'Links with other works')}</h2>
               <ul>
                 {b.links.map((l) => (
                   <li key={l.book + l.text} style={{ margin: '6px 0' }}>
@@ -274,22 +274,22 @@ function MyExtracts({ book }: { book: Book }) {
   if (edit)
     return (
       <div className="card">
-        <label className="muted">Titre<input type="text" value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} placeholder="ex. Chapitre 3, la scène du procès" /></label>
-        <label className="muted" style={{ display: 'block', marginTop: 10 }}>Extrait (colle ton passage)
+        <label className="muted">{tEn('Titre', 'Title')}<input type="text" value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} placeholder={tEn('ex. Chapitre 3, la scène du procès', 'e.g. Chapter 3, the trial scene')} /></label>
+        <label className="muted" style={{ display: 'block', marginTop: 10 }}>{tEn('Extrait (colle ton passage)', 'Extract (paste your passage)')}
           <textarea className="write-area" style={{ minHeight: 160 }} value={edit.text} onChange={(e) => setEdit({ ...edit, text: e.target.value })} />
         </label>
-        <label className="muted" style={{ display: 'block', marginTop: 10 }}>Mes notes : procédés, effets, interprétation
-          <textarea className="write-area" style={{ minHeight: 160 }} value={edit.notes} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} placeholder="Citation → procédé → effet → interprétation…" />
+        <label className="muted" style={{ display: 'block', marginTop: 10 }}>{tEn('Mes notes : procédés, effets, interprétation', 'My notes: techniques, effects, interpretation')}
+          <textarea className="write-area" style={{ minHeight: 160 }} value={edit.notes} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} placeholder={tEn('Citation → procédé → effet → interprétation…', 'Quotation → technique → effect → interpretation…')} />
         </label>
         {(textErr || notesErr) && <p className="badge bad" style={{ whiteSpace: 'normal' }}>{textErr ?? notesErr}</p>}
         {err && <p className="badge bad" style={{ whiteSpace: 'normal' }}>{err}</p>}
         <div className="row" style={{ marginTop: 12 }}>
-          <button className="btn primary" onClick={async () => { await save([{ ...edit, ts: Date.now() }, ...list.filter((x) => x.id !== edit.id)]); setEdit(null); }} disabled={!edit.text.trim() || !!textErr || !!notesErr}>Enregistrer</button>
+          <button className="btn primary" onClick={async () => { await save([{ ...edit, ts: Date.now() }, ...list.filter((x) => x.id !== edit.id)]); setEdit(null); }} disabled={!edit.text.trim() || !!textErr || !!notesErr}>{tEn('Enregistrer', 'Save')}</button>
           {aiOn && (
             <button
               className="btn"
               disabled={busy || edit.notes.trim().split(/\s+/).length < 15 || !!textErr || !!notesErr}
-              title="Écris d’abord tes notes d’analyse (15 mots au moins)"
+              title={tEn('Écris d’abord tes notes d’analyse (15 mots au moins)', 'First write your analysis notes (at least 15 words)')}
               onClick={async () => {
                 setBusy(true);
                 setErr('');
@@ -302,24 +302,24 @@ function MyExtracts({ book }: { book: Book }) {
                   setEdit(next);
                   await save([next, ...list.filter((x) => x.id !== edit.id)]);
                 } catch (e: any) {
-                  setErr(e?.message ?? 'Échec de la correction.');
+                  setErr(e?.message ?? tEn('Échec de la correction.', 'The correction failed.'));
                 } finally {
                   setBusy(false);
                 }
               }}
             >
-              {busy ? 'Analyse…' : 'Faire corriger mon analyse'}
+              {busy ? tEn('Analyse…', 'Analysing…') : tEn('Faire corriger mon analyse', 'Get my analysis corrected')}
             </button>
           )}
-          <button className="btn ghost" onClick={() => setEdit(null)}>Annuler</button>
+          <button className="btn ghost" onClick={() => setEdit(null)}>{tEn('Annuler', 'Cancel')}</button>
         </div>
         {edit.ai && <div style={{ marginTop: 14 }}><AiFeedback c={edit.ai} /></div>}
       </div>
     );
   return (
     <div className="card">
-      <p className="muted">Colle ici des passages de ton exemplaire pour les travailler : tes notes restent sur ton appareil (et dans ta sauvegarde). Ils ne sont jamais publiés.</p>
-      <button className="btn primary" onClick={() => setEdit({ id: Date.now().toString(36), title: '', text: '', notes: '', ts: Date.now() })}>Ajouter un extrait</button>
+      <p className="muted">{tEn('Colle ici des passages de ton exemplaire pour les travailler : tes notes restent sur ton appareil (et dans ta sauvegarde). Ils ne sont jamais publiés.', 'Paste passages from your copy here to work on them: your notes stay on your device (and in your backup). They are never published.')}</p>
+      <button className="btn primary" onClick={() => setEdit({ id: Date.now().toString(36), title: '', text: '', notes: '', ts: Date.now() })}>{tEn('Ajouter un extrait', 'Add an extract')}</button>
       <div className="list" style={{ marginTop: 12 }}>
         {list.map((x) => (
           <div className="list-item" key={x.id}>
@@ -327,8 +327,8 @@ function MyExtracts({ book }: { book: Book }) {
               <strong>{x.title || x.text.slice(0, 50) + '…'}</strong>
               <div className="sub">{x.text.slice(0, 120)}…</div>
             </div>
-            {x.ai && <span className="badge lvl">IA {x.ai.note}</span>}
-            <button className="btn small ghost danger" onClick={() => confirm('Supprimer cet extrait ?') && save(list.filter((y) => y.id !== x.id))}>✕</button>
+            {x.ai && <span className="badge lvl">{tEn('IA', 'AI')} {x.ai.note}</span>}
+            <button className="btn small ghost danger" onClick={() => confirm(tEn('Supprimer cet extrait ?', 'Delete this extract?')) && save(list.filter((y) => y.id !== x.id))}>✕</button>
           </div>
         ))}
       </div>

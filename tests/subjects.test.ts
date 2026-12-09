@@ -20,7 +20,8 @@ async function load(subject: 'en' | 'fr') {
   const weekly = await import('../app/src/lib/weekly');
   const path = await import('../app/src/lib/path');
   const placement = await import('../app/src/lib/placement');
-  return { content, check, vocabEx, seeded: drills.seeded, weekly, path, placement };
+  const i18n = await import('../app/src/lib/i18n');
+  return { content, check, vocabEx, seeded: drills.seeded, weekly, path, placement, i18n };
 }
 
 function modelAnswer(ex: Exercise): any {
@@ -147,6 +148,17 @@ for (const subject of ['en', 'fr'] as const) {
       const c = L.path.cefrProgress(all);
       expect(c.level).toBe(CURRICULUM[CURRICULUM.length - 1].id);
       expect(c.pct).toBe(100);
+    });
+
+    it('interface dans la langue du cours', () => {
+      const { lang, t } = L.i18n;
+      expect(lang()).toBe(subject);
+      if (subject === 'en') {
+        expect(t('Continuer', 'Weiter')).toBe('Continue');
+        expect(t(`3 cartes`, `3 Karten`, `3 cards`)).toBe('3 cards');
+        expect(L.content.CURRICULUM[0].title).toBe('Consolidate');
+        expect(L.content.MODULES.every((m) => !/[éèàç]/.test(m.title)), 'modules').toBe(true);
+      } else expect(t('Continuer', 'Weiter')).toBe('Continuer');
     });
 
     it('test de niveau : ne propose que des niveaux qui ont des questions', () => {

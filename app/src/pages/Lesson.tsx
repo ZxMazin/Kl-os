@@ -209,7 +209,7 @@ export function JumpTest({ level, store }: { level: Level; store: Store }) {
     return (
       <ResultScreen
         o={out}
-        title={out.passed ? t(`Bienvenue au niveau ${level}`, `Willkommen auf Niveau ${level}`) : t(`Test d’accès au niveau ${level}`, `Zugangstest für Niveau ${level}`)}
+        title={out.passed ? t(`Bienvenue au niveau ${level}`, `Willkommen auf Niveau ${level}`, `Welcome to level ${level}`) : t(`Test d’accès au niveau ${level}`, `Zugangstest für Niveau ${level}`, `Access test for level ${level}`)}
         onContinue={() => go('/')}
         onRetry={() => {
           setOut(null);
@@ -221,12 +221,12 @@ export function JumpTest({ level, store }: { level: Level; store: Store }) {
     <Session
       key={attempt}
       items={items}
-      lesson={{ title: t(`Test d’accès au niveau ${level} — 80 % pour passer`, `Zugangstest für Niveau ${level} — 80 % zum Bestehen`), onClose: () => go('/') }}
+      lesson={{ title: t(`Test d’accès au niveau ${level} — 80 % pour passer`, `Zugangstest für Niveau ${level} — 80 % zum Bestehen`, `Access test for level ${level} — 80% to pass`), onClose: () => go('/') }}
       onFinish={async (r) => {
         const score = r.ok / r.total;
         const passed = score >= 0.8;
         if (passed) await applySkip(level);
-        setOut({ score, xp: sessionXp(r) + (passed ? 50 : 0), ms: r.ms, passed, detail: passed ? t(`Toutes les leçons avant ${level} sont validées.`, `Alle Lektionen vor ${level} sind abgeschlossen.`) : undefined });
+        setOut({ score, xp: sessionXp(r) + (passed ? 50 : 0), ms: r.ms, passed, detail: passed ? t(`Toutes les leçons avant ${level} sont validées.`, `Alle Lektionen vor ${level} sind abgeschlossen.`, `All lessons before ${level} are complete.`) : undefined });
       }}
     />
   );
