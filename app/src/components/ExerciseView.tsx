@@ -230,23 +230,26 @@ function GapBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'gap
 
 function McqBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'mcq' }>>) {
   const [chosen, setChosen] = useState<number | null>(null);
+  // ordre d'affichage mélangé à chaque question : sinon la bonne réponse est souvent à la même place
+  const order = useMemo(() => shuffle(ex.options.map((_, i) => i)), [ex]);
   useEffect(() => {
     if (res) return;
     const on = (e: KeyboardEvent) => {
       const n = Number(e.key) - 1;
-      if (n >= 0 && n < ex.options.length) {
-        setChosen(n);
-        onSubmit({ kind: 'choice', index: n });
+      if (n >= 0 && n < order.length) {
+        setChosen(order[n]);
+        onSubmit({ kind: 'choice', index: order[n] });
       }
     };
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
-  }, [res, ex, onSubmit]);
+  }, [res, ex, onSubmit, order]);
   return (
     <div>
       <div className="ex-q"><Rich text={ex.q} /></div>
       <div className="options">
-        {ex.options.map((o, i) => {
+        {order.map((i, pos) => {
+          const o = ex.options[i];
           let cls = 'btn option';
           if (res) {
             if (i === ex.a) cls += ' ok';
@@ -263,7 +266,7 @@ function McqBody({ ex, res, onSubmit }: BodyProps<Extract<Exercise, { type: 'mcq
                 onSubmit({ kind: 'choice', index: i });
               }}
             >
-              <span className="key">{i + 1}</span> {o}
+              <span className="key">{pos + 1}</span> {o}
             </button>
           );
         })}
