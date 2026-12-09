@@ -344,12 +344,12 @@
    "level": "B1",
    "q": "Holmes ___ the letter, then he smiled.",
    "options": [
-    "was reading",
-    "read",
-    "reads"
+    "was opening",
+    "opened",
+    "opens"
    ],
    "a": 1,
-   "why": "Succession d’actions terminées → past simple."
+   "why": "Deux actions terminées qui se suivent (il ouvre la lettre, puis il sourit) → past simple : opened. Le past continuous (was opening) décrirait une action en cours, interrompue."
   }
  ]
 }
