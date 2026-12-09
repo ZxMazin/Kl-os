@@ -131,6 +131,8 @@ strong { font-weight: 650; }
   .tabbar a:hover { text-decoration: none; }
   .tabbar a.active { color: var(--primary); }
   .tabbar .ico { font-size: 1.35rem; line-height: 1.3; filter: grayscale(0.2); }
+  /* pendant la saisie (clavier ou sélecteur ouvert), la barre d'onglets est cachée */
+  .kb-open .tabbar { display: none; }
   h1 { font-size: 1.6rem; }
 }
 

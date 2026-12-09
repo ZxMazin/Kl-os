@@ -100,6 +100,47 @@ export default function App() {
 
   // Réglages : sons, rappels
   useEffect(() => setSfx(store.settings.sfx), [store.settings.sfx]);
+  // iPhone (app installée) : après le clavier ou un sélecteur, la barre d'onglets fixée en bas
+  // restait coincée au milieu de l'écran. On la cache pendant la saisie et on force iOS à se recaler ensuite.
+  useEffect(() => {
+    const root = document.documentElement;
+    const isField = (el: EventTarget | null) => el instanceof HTMLElement && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const recalc = () => {
+      root.classList.remove('kb-open');
+      // un défilement nul suffit à faire recalculer la position des éléments fixes
+      window.scrollTo(window.scrollX, window.scrollY);
+      window.dispatchEvent(new Event('resize'));
+    };
+    const onIn = (e: FocusEvent) => {
+      if (!isField(e.target)) return;
+      clearTimeout(timer);
+      root.classList.add('kb-open');
+    };
+    const onOut = (e: FocusEvent) => {
+      if (!isField(e.target)) return;
+      clearTimeout(timer);
+      // le focus passe peut-être à un autre champ : on attend un instant
+      timer = setTimeout(() => {
+        if (!isField(document.activeElement)) recalc();
+      }, 150);
+    };
+    const vv = window.visualViewport;
+    const onVv = () => {
+      if (!vv) return;
+      // clavier refermé alors qu'un champ garde le focus (iOS « Terminé ») : on recale aussi
+      if (vv.height > window.innerHeight - 80 && !isField(document.activeElement)) root.classList.remove('kb-open');
+    };
+    document.addEventListener('focusin', onIn);
+    document.addEventListener('focusout', onOut);
+    vv?.addEventListener('resize', onVv);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('focusin', onIn);
+      document.removeEventListener('focusout', onOut);
+      vv?.removeEventListener('resize', onVv);
+    };
+  }, []);
   useEffect(() => {
     if (store.loaded) syncReminderConfig(store.settings);
   }, [store.loaded, store.settings]);
