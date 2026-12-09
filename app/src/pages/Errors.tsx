@@ -116,7 +116,7 @@ function ErrorRow({ e }: { e: ErrorEntry }) {
         ) : (
           <>
             <div className="badge">{'●'.repeat(e.streak)}{'○'.repeat(ERROR_TARGET - e.streak)}</div>
-            <div className="sub">{days <= 0 ? t('à revoir', 'fällig') : t(`dans ${days} j`, `in ${days} T.`)}</div>
+            <div className="sub">{days <= 0 ? t('à revoir', 'fällig') : t(`dans ${days} j`, `in ${days} T.`, `in ${days} d`)}</div>
           </>
         )}
         <button className="btn small ghost danger" title={t('Retirer du carnet', 'Aus dem Heft entfernen')} onClick={() => deleteError(e.exId)}><Icon name="x" size={16} /></button>

@@ -81,7 +81,7 @@ export function VocabPreview({ cards, title, onDone }: { cards: VocabCard[]; tit
     <div className="theory">
       <span className="badge lvl"><Icon name="cards" size={14} /> {t('Nouveaux mots', 'Neue Wörter')}</span>
       <h1 className="lesson-title" style={{ marginBottom: 6 }}>{title}</h1>
-      <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>{t(`Lis ces ${cards.length} mots (touche le haut-parleur pour les écouter), puis entraîne-toi.`, `Lies diese ${cards.length} Wörter (tippe auf den Lautsprecher, um sie zu hören) und übe dann.`)}</p>
+      <p className="muted" style={{ fontWeight: 700, marginTop: 0 }}>{t(`Lis ces ${cards.length} mots (touche le haut-parleur pour les écouter), puis entraîne-toi.`, `Lies diese ${cards.length} Wörter (tippe auf den Lautsprecher, um sie zu hören) und übe dann.`, `Read these ${cards.length} words (tap the speaker to hear them), then practise.`)}</p>
       <div className="card raised">
         <div className="list">
           {cards.map((c) => (
@@ -143,6 +143,7 @@ export function PreTest({ items, onDone }: { items: Exercise[]; onDone: () => vo
           {t(
             `${items.length} question${items.length > 1 ? 's' : ''} avant la règle. Tu ne connais pas encore la réponse ? Normal : essaie quand même. Chercher avant d’apprendre aide à mieux retenir. Ça ne compte pas dans ta note.`,
             `${items.length} Frage${items.length > 1 ? 'n' : ''} vor der Regel. Du kennst die Antwort noch nicht? Kein Problem: Versuch es trotzdem. Wer zuerst rät, merkt sich die Regel besser. Es zählt nicht für die Note.`,
+            `${items.length} question${items.length > 1 ? 's' : ''} before the rule. Don’t know the answer yet? That’s normal: have a go anyway. Trying before learning helps you remember better. It doesn’t count towards your mark.`,
           )}
         </p>
         <div className="check-actions ex-actions theory-actions">

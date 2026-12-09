@@ -11,7 +11,7 @@ import type {
   VocabExerciseSet,
 } from './types';
 import { LEVELS } from './types';
-import { isDe, t as tr } from './i18n';
+import { enText, isDe, t as tr } from './i18n';
 import { localizeExercise, localizeList, localizeSets, localizeTopic, type TopicDe } from './localize';
 import { subject, subjectId, type SubjectId } from './subject';
 import modulesDe from '../content/de/modules.json';
@@ -52,11 +52,12 @@ const grammarDe = import.meta.glob('../content/de/grammar/*.json', { eager: true
 const DE = isDe() && SUBJ === 'de';
 const deFor = (id: string) => (DE ? grammarDe[`../content/de/grammar/${id}.json`] : undefined);
 
-export const MODULES = DE ? localizeList(modulesData as GrammarModule[], modulesDe as any) : (modulesData as GrammarModule[]);
+export const MODULES = DE ? localizeList(modulesData as GrammarModule[], modulesDe as any) : (modulesData as GrammarModule[]).map((m) => ({ ...m, title: enText(m.title), description: enText(m.description) }));
 
 const MODULE_ORDER = MODULES.map((m) => m.id);
 export const TOPICS: GrammarTopic[] = (Object.values(grammarFiles) as GrammarTopic[])
   .map((t) => localizeTopic(t, deFor(t.id)))
+  .map((t) => (DE ? t : { ...t, title: enText(t.title), summary: enText(t.summary) }))
   .sort(
     (a, b) =>
       MODULE_ORDER.indexOf(a.module) - MODULE_ORDER.indexOf(b.module) ||
@@ -69,7 +70,7 @@ export function topicLevels(t: GrammarTopic): Level[] {
   return LEVELS.filter((l) => t.exercises.some((e) => e.level === l));
 }
 
-export const DECKS = DE ? localizeList(decksData as VocabDeck[], decksDe as any) : (decksData as VocabDeck[]);
+export const DECKS = DE ? localizeList(decksData as VocabDeck[], decksDe as any) : (decksData as VocabDeck[]).map((d) => ({ ...d, title: enText(d.title), description: enText(d.description) }));
 export const DECK_BY_ID = new Map(DECKS.map((d) => [d.id, d]));
 
 interface RawCard {
@@ -121,7 +122,7 @@ export const BUILTIN_CARDS: VocabCard[] = DECKS.flatMap((d) => {
   return file ? (file[1] as RawCard[]).map((r) => rawToCard(r, d.id)) : [];
 });
 
-export const VOCAB_SETS = DE ? localizeSets(setsData as VocabExerciseSet[], setsDe as any) : (setsData as VocabExerciseSet[]);
+export const VOCAB_SETS = DE ? localizeSets(setsData as VocabExerciseSet[], setsDe as any) : (setsData as VocabExerciseSet[]).map((x) => ({ ...x, title: enText(x.title), summary: enText(x.summary) }));
 
 /** Tous les exercices de grammaire, avec leur fiche. */
 export const ALL_GRAMMAR_EXERCISES: { ex: Exercise; topic: GrammarTopic }[] = TOPICS.flatMap((t) =>
@@ -208,7 +209,14 @@ function localizeCurriculum(c: Section[], o: CurriculumDe): Section[] {
     })),
   }));
 }
-export const CURRICULUM: Section[] = DE ? localizeCurriculum(curriculumData as Section[], curriculumDe as CurriculumDe) : (curriculumData as Section[]);
+export const CURRICULUM: Section[] = DE
+  ? localizeCurriculum(curriculumData as Section[], curriculumDe as CurriculumDe)
+  : (curriculumData as Section[]).map((s) => ({
+      ...s,
+      title: enText(s.title),
+      subtitle: enText(s.subtitle),
+      units: s.units.map((u) => ({ ...u, title: enText(u.title), desc: enText(u.desc), lessons: u.lessons.map((l) => ({ ...l, title: enText(l.title) })) })),
+    }));
 export const ALL_LESSONS: (Lesson & { unit: Unit; sec: Section })[] = CURRICULUM.flatMap((s) =>
   s.units.flatMap((u) => u.lessons.map((l) => ({ ...l, unit: u, sec: s }))),
 );
@@ -319,6 +327,7 @@ export const BOOKS: Book[] = Object.values(BOOK_FILES)
     if ((b.lang ?? 'fr') === 'fr') return DE && BOOK_DE[b.id] ? localizeBook(b, BOOK_DE[b.id]) : b;
     return !DE && frOverlay[b.id] ? localizeBook(b, frOverlay[b.id]) : b;
   })
+  .map((b) => (SUBJ === 'en' ? { ...b, genre: enText(b.genre), epoch: enText(b.epoch) } : b))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 export const BOOK_BY_ID = new Map(BOOKS.map((b) => [b.id, b]));
 
@@ -345,7 +354,7 @@ export interface WritingTask {
   /** fiches de cours liées (ids de grammar/) */
   fiches?: string[];
 }
-export const WRITING: WritingTask[] = fileAt('writing.json', [] as WritingTask[]);
+export const WRITING: WritingTask[] = fileAt('writing.json', [] as WritingTask[]).map((w) => ({ ...w, title: enText(w.title) }));
 export const WRITING_BY_ID = new Map(WRITING.map((w) => [w.id, w]));
 
 /** Discussion avec l'IA : l'IA joue un rôle (partenaire, examinateur, personnage) dans la langue travaillée. */
@@ -364,5 +373,5 @@ export interface Discussion {
   book?: string;
   fiches?: string[];
 }
-export const DISCUSSIONS: Discussion[] = fileAt('discussions.json', [] as Discussion[]);
+export const DISCUSSIONS: Discussion[] = fileAt('discussions.json', [] as Discussion[]).map((d) => ({ ...d, title: enText(d.title), goal: enText(d.goal) }));
 export const DISCUSSION_BY_ID = new Map(DISCUSSIONS.map((d) => [d.id, d]));

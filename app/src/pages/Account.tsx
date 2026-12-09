@@ -232,7 +232,7 @@ function TwoFactorForm({ challenge, onBack, onDone }: { challenge: TwoFactorChal
             })
           }
         >
-          {wait > 0 ? t(`Renvoyer (${wait} s)`, `Erneut senden (${wait} s)`) : t('Renvoyer le code', 'Code erneut senden')}
+          {wait > 0 ? t(`Renvoyer (${wait} s)`, `Erneut senden (${wait} s)`, `Resend (${wait} s)`) : t('Renvoyer le code', 'Code erneut senden')}
         </button>
         <button type="button" className="btn ghost small" onClick={onBack}>{t('Retour', 'Zurück')}</button>
       </div>
@@ -385,7 +385,7 @@ export function VerifyEmail() {
               <button className="btn primary block lg" disabled={busy || code.replace(/\D/g, '').length !== 6}>{t('Vérifier', 'Bestätigen')}</button>
               <div className="row" style={{ justifyContent: 'center' }}>
                 <button type="button" className="btn ghost small" disabled={busy || wait > 0} onClick={() => run(async () => { await resendCode(); setWait(60); setMsg(t('Nouveau code envoyé.', 'Neuer Code gesendet.')); })}>
-                  {wait > 0 ? t(`Renvoyer (${wait} s)`, `Erneut senden (${wait} s)`) : t('Renvoyer le code', 'Code erneut senden')}
+                  {wait > 0 ? t(`Renvoyer (${wait} s)`, `Erneut senden (${wait} s)`, `Resend (${wait} s)`) : t('Renvoyer le code', 'Code erneut senden')}
                 </button>
                 <button type="button" className="btn ghost small" onClick={() => setEditing(true)}>{t('Changer d’adresse', 'Adresse ändern')}</button>
               </div>
@@ -595,7 +595,7 @@ export function LeaguePage({ store }: { store: Store }) {
           const prev = await getKv<number>(key);
           if (prev && r.me.rank > prev) {
             const above = r.items[r.me.rank - 2];
-            await logNotif({ id: `overtaken-${isoWeekId()}-${r.me.rank}`, icon: 'swords', title: t('Tu as été dépassé·e !', 'Du wurdest überholt!'), body: t(`${above ? above.name : 'Quelqu’un'} est passé devant toi. Tu es ${r.me.rank}e cette semaine.`, `${above ? above.name : 'Jemand'} hat dich überholt. Du bist diese Woche auf Platz ${r.me.rank}.`), href: '#/ligue', ts: Date.now() });
+            await logNotif({ id: `overtaken-${isoWeekId()}-${r.me.rank}`, icon: 'swords', title: t('Tu as été dépassé·e !', 'Du wurdest überholt!'), body: t(`${above ? above.name : 'Quelqu’un'} est passé devant toi. Tu es ${r.me.rank}e cette semaine.`, `${above ? above.name : 'Jemand'} hat dich überholt. Du bist diese Woche auf Platz ${r.me.rank}.`, `${above ? above.name : 'Someone'} has overtaken you. You’re number ${r.me.rank} this week.`), href: '#/ligue', ts: Date.now() });
           }
           await setKv(key, r.me.rank);
         }
@@ -659,7 +659,7 @@ export function LeaguePage({ store }: { store: Store }) {
               <span className="xp">{data.me.xp} XP</span>
             </div>
           )}
-          <p className="muted" style={{ textAlign: 'center', margin: '10px 0 0', fontSize: '0.85rem', fontWeight: 700 }}>{data.total} {t(data.total > 1 ? 'participants' : 'participant', data.total > 1 ? 'Teilnehmende' : 'Teilnehmer:in')}</p>
+          <p className="muted" style={{ textAlign: 'center', margin: '10px 0 0', fontSize: '0.85rem', fontWeight: 700 }}>{data.total} {t(data.total > 1 ? 'participants' : 'participant', data.total > 1 ? 'Teilnehmende' : 'Teilnehmer:in', data.total > 1 ? 'participants' : 'participant')}</p>
         </div>
       )}
     </div>

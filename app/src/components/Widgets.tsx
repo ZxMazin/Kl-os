@@ -73,7 +73,7 @@ export function StatPills({ store, onBell, unread }: { store: Store; onBell?: ()
 export function DailyCard({ store }: { store: Store }) {
   const s = useSummary(store);
   const quests = [
-    { label: t(`Étudier ${s.goal} minutes`, `${s.goal} Minuten lernen`), v: s.minutes, max: s.goal, icon: 'timer' },
+    { label: t(`Étudier ${s.goal} minutes`, `${s.goal} Minuten lernen`, `Study ${s.goal} minutes`), v: s.minutes, max: s.goal, icon: 'timer' },
     { label: t('Gagner 50 XP', '50 XP sammeln'), v: s.xpToday, max: 50, icon: 'zap' },
     { label: t('Réviser 10 cartes', '10 Karten wiederholen'), v: store.answers.filter((a) => a.source === 'srs' && a.ts >= new Date().setHours(0, 0, 0, 0)).length, max: 10, icon: 'cards' },
   ];

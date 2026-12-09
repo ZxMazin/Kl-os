@@ -92,7 +92,7 @@ export function TestPage({ store }: { store: Store }) {
               </p>
               <p className="muted">
                 {t('Les questions sont tirées en priorité dans les fiches où ton score est le plus bas.', 'Die Fragen kommen vor allem aus den Themen, in denen dein Wert am tiefsten ist.')}
-                {daysLeft > 0 ? t(` Prochain test conseillé dans ${daysLeft} jour${daysLeft > 1 ? 's' : ''} — tu peux quand même le faire maintenant.`, ` Nächster Test empfohlen in ${daysLeft} Tag${daysLeft > 1 ? 'en' : ''} — du kannst ihn aber auch jetzt schon machen.`) : ''}
+                {daysLeft > 0 ? t(` Prochain test conseillé dans ${daysLeft} jour${daysLeft > 1 ? 's' : ''} — tu peux quand même le faire maintenant.`, ` Nächster Test empfohlen in ${daysLeft} Tag${daysLeft > 1 ? 'en' : ''} — du kannst ihn aber auch jetzt schon machen.`, ` Next test recommended in ${daysLeft} day${daysLeft > 1 ? 's' : ''} — but you can take it now anyway.`) : ''}
               </p>
             </>
           )}

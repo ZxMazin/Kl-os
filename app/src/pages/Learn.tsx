@@ -76,7 +76,7 @@ export function Learn({ store }: { store: Store }) {
         {!curLesson && (
           <div className="card" style={{ textAlign: 'center', marginTop: 30, width: '100%' }}>
             <Icon name="level" size={44} stroke={1.5} />
-            <h2>{t(`Parcours terminé — ${levelName(c.level)} !`, `Lernpfad abgeschlossen — Niveau ${c.level}!`)}</h2>
+            <h2>{t(`Parcours terminé — ${levelName(c.level)} !`, `Lernpfad abgeschlossen — Niveau ${c.level}!`, `Path complete — ${levelName(c.level)}!`)}</h2>
             <p className="muted">{t('Continue avec les révisions, les jeux et l’oral pour garder ton niveau.', 'Mach weiter mit Wiederholungen, Spielen und Sprechübungen, um dein Niveau zu halten.')}</p>
           </div>
         )}

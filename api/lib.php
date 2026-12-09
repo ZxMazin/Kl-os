@@ -150,6 +150,7 @@ function lang(): string {
     if ($l === null) {
         $h = strtolower((string)($_SERVER['HTTP_X_KLEOS_LANG'] ?? ''));
         if ($h === 'fr' || $h === 'de') $l = $h;
+        elseif ($h === 'en') $l = 'fr'; // interface anglaise : messages du serveur en français
         else $l = str_starts_with(strtolower((string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '')), 'fr') ? 'fr' : 'de';
     }
     return $l;

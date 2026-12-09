@@ -33,12 +33,12 @@ export function PlacementOffer({ onSkip }: { onSkip: () => void }) {
             const ls = placementLevels();
             const a = ls[0];
             const b = ls[ls.length - 1];
-            return t(`Un test adaptatif de 10 à 20 questions (5 à 8 minutes) mesure ton niveau de ${a} à ${b} et ouvre le parcours directement au bon endroit.`, `Ein adaptiver Test mit 10 bis 20 Fragen (5 bis 8 Minuten) misst dein Niveau von ${a} bis ${b} und öffnet den Lernpfad direkt an der richtigen Stelle.`);
+            return t(`Un test adaptatif de 10 à 20 questions (5 à 8 minutes) mesure ton niveau de ${a} à ${b} et ouvre le parcours directement au bon endroit.`, `Ein adaptiver Test mit 10 bis 20 Fragen (5 bis 8 Minuten) misst dein Niveau von ${a} bis ${b} und öffnet den Lernpfad direkt an der richtigen Stelle.`, `An adaptive test of 10 to 20 questions (5 to 8 minutes) measures your level from ${a} to ${b} and opens the path at the right place.`);
           })()}
         </p>
         <div className="stack" style={{ marginTop: 22 }}>
           <button className="btn primary lg block" onClick={() => go('/niveau')}>{t('Faire le test de niveau', 'Einstufungstest machen')}</button>
-          <button className="btn lg block" onClick={onSkip}>{t('Je débute : commencer au niveau A1', 'Ich bin Anfänger: bei A1 beginnen')}</button>
+          <button className="btn lg block" onClick={onSkip}>{t(`Je débute : commencer au niveau ${placementLevels()[0]}`, `Ich bin Anfänger: bei ${placementLevels()[0]} beginnen`, `I’m a beginner: start at ${placementLevels()[0]}`)}</button>
         </div>
       </div>
     </div>
@@ -143,7 +143,7 @@ export function PlacementTest({ store }: { store: Store }) {
               })}
             </div>
             <p className="muted" style={{ fontSize: '0.9rem', fontWeight: 700 }}>
-              {levels.indexOf(placed) > 0 ? t(`Les niveaux avant ${placed} sont validés dans le parcours. `, `Die Niveaus vor ${placed} sind im Lernpfad abgeschlossen. `) : ''}
+              {levels.indexOf(placed) > 0 ? t(`Les niveaux avant ${placed} sont validés dans le parcours. `, `Die Niveaus vor ${placed} sind im Lernpfad abgeschlossen. `, `The levels before ${placed} are complete on the path. `) : ''}
               {t('Résultat sur', 'Ergebnis aus')} {answered} {t('questions. Tu peux refaire le test dans ton profil.', 'Fragen. Du kannst den Test in deinem Profil wiederholen.')}
             </p>
           </div>

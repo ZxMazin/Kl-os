@@ -19,30 +19,30 @@ import {
 import { addXp, onDataChange } from '../lib/db';
 import { Rich } from '../components/Rich';
 import { Icon } from '../components/Icon';
-import { dateFmt } from '../lib/i18n';
+import { dateFmt, tEn } from '../lib/i18n';
 import { levelShort, subjectId } from '../lib/subject';
 import { wrongLanguage } from '../lib/langdetect';
 import type { Finish } from './Lesson';
 
 export const KIND_NAMES: Record<WritingTask['kind'], string> = {
-  step: 'Exercices de méthode',
-  answer: 'Réponses rédigées',
-  creative: 'Écriture créative',
-  mystery: 'Enquêtes',
-  roleplay: 'Dialogues et role-play',
-  essay: 'Essais et débats',
-  commentaire: 'Commentaire composé',
-  dissertation: 'Dissertation',
+  step: tEn('Exercices de méthode', 'Method exercises'),
+  answer: tEn('Réponses rédigées', 'Written answers'),
+  creative: tEn('Écriture créative', 'Creative writing'),
+  mystery: tEn('Enquêtes', 'Mysteries'),
+  roleplay: tEn('Dialogues et role-play', 'Dialogues and role-play'),
+  essay: tEn('Essais et débats', 'Essays and debates'),
+  commentaire: tEn('Commentaire composé', 'Literary commentary'),
+  dissertation: tEn('Dissertation', 'Argumentative essay'),
 };
 const KIND_ORDER = Object.keys(KIND_NAMES) as WritingTask['kind'][];
 
 /** Sujet « texte libre » : l'élève colle ou écrit ce qu'il veut faire corriger. */
 const FREE: WritingTask = {
   id: 'libre',
-  title: 'Texte libre',
+  title: tEn('Texte libre', 'Free text'),
   kind: 'answer',
-  prompt: 'Écris ou colle ton texte (rédaction, réponse d’examen, extrait de dissertation…). Indique la consigne si tu en as une.',
-  criteria: ['La consigne est respectée.', 'Les phrases sont complètes et correctes.', 'Les idées sont organisées en paragraphes.', 'Le vocabulaire est précis et varié.'],
+  prompt: tEn('Écris ou colle ton texte (rédaction, réponse d’examen, extrait de dissertation…). Indique la consigne si tu en as une.', 'Write or paste your text (an essay, an exam answer, part of an argumentative essay…). Add the task if you have one.'),
+  criteria: tEn('fr', 'en') === 'en' ? ['The task is fulfilled.', 'Sentences are complete and correct.', 'Ideas are organised into paragraphs.', 'Vocabulary is precise and varied.'] : ['La consigne est respectée.', 'Les phrases sont complètes et correctes.', 'Les idées sont organisées en paragraphes.', 'Le vocabulaire est précis et varié.'],
 };
 
 export function WritingIndex() {
@@ -56,14 +56,14 @@ export function WritingIndex() {
   return (
     <div>
       <div className="page-head">
-        <h1>Écrire</h1>
-        <p>Réponses rédigées, textes créatifs, essais, dissertations et commentaires. Une grille t’aide à t’auto-évaluer ; la correction par IA sépare la langue, le contenu et la méthode.</p>
+        <h1>{tEn('Écrire', 'Write')}</h1>
+        <p>{tEn('Réponses rédigées, textes créatifs, essais, dissertations et commentaires. Une grille t’aide à t’auto-évaluer ; la correction par IA sépare la langue, le contenu et la méthode.', 'Written answers, creative texts, essays and commentaries. A checklist helps you assess yourself; the AI correction separates language, content and method.')}</p>
       </div>
       <a className="callout" href="#/ecrire/libre">
         <span className="callout-ic"><Icon name="feather" size={24} /></span>
         <span style={{ flex: 1 }}>
-          <strong>Faire corriger mon propre texte</strong>
-          <span className="muted"> Colle une rédaction, une réponse ou un paragraphe de dissertation.</span>
+          <strong>{tEn('Faire corriger mon propre texte', 'Get my own text corrected')}</strong>
+          <span className="muted"> {tEn('Colle une rédaction, une réponse ou un paragraphe de dissertation.', 'Paste an essay, an answer or a paragraph.')}</span>
         </span>
         <span className="chev">›</span>
       </a>
@@ -80,8 +80,8 @@ export function WritingIndex() {
                     <span className="lesson-title-row">{w.title}</span>
                     <span className="lesson-sub">
                       {w.book ? `${BOOK_BY_ID.get(w.book)?.title ?? w.book} · ` : ''}
-                      {w.minWords ? `${w.minWords} mots min. · ` : ''}
-                      {done.length ? `${done.length} version${done.length > 1 ? 's' : ''}` : 'à faire'}
+                      {w.minWords ? tEn(`${w.minWords} mots min. · `, `${w.minWords} words min. · `) : ''}
+                      {done.length ? `${done.length} version${done.length > 1 ? 's' : ''}` : tEn('à faire', 'to do')}
                     </span>
                   </span>
                   {w.level && <span className="badge lvl">{levelShort(w.level)}</span>}
@@ -94,16 +94,16 @@ export function WritingIndex() {
       ))}
       {subs.length > 0 && (
         <div className="section">
-          <h2>Mes textes</h2>
+          <h2>{tEn('Mes textes', 'My texts')}</h2>
           <div className="group-list">
             {subs.slice(0, 30).map((s) => (
               <a key={s.id} className="lesson-row" href={`#/ecrire/texte/${s.id}`}>
                 <span className="lesson-ic"><Icon name="test" size={20} /></span>
                 <span className="lesson-txt">
                   <span className="lesson-title-row">{s.title}</span>
-                  <span className="lesson-sub">{dateFmt(s.ts)} · {s.words} mots{s.self !== undefined ? ` · grille ${Math.round(s.self * 100)} %` : ''}</span>
+                  <span className="lesson-sub">{dateFmt(s.ts)} · {s.words} {tEn('mots', 'words')}{s.self !== undefined ? tEn(` · grille ${Math.round(s.self * 100)} %`, ` · checklist ${Math.round(s.self * 100)}%`) : ''}</span>
                 </span>
-                {s.ai && <span className="badge lvl">{s.ai.engine === 'mini' ? 'Auto' : 'IA'} {s.ai.note}</span>}
+                {s.ai && <span className="badge lvl">{s.ai.engine === 'mini' ? 'Auto' : tEn('IA', 'AI')} {s.ai.note}</span>}
                 <span className="chev">›</span>
               </a>
             ))}
@@ -121,19 +121,19 @@ export function SubmissionPage({ id }: { id: string }) {
     submissions().then((all) => setS(all.find((x) => x.id === id) ?? null));
   }, [id]);
   if (s === undefined) return null;
-  if (!s) return <div className="empty">Texte introuvable.</div>;
+  if (!s) return <div className="empty">{tEn('Texte introuvable.', 'Text not found.')}</div>;
   return (
     <div>
-      <a className="back" href="#/ecrire">← Écrire</a>
+      <a className="back" href="#/ecrire">← {tEn('Écrire', 'Write')}</a>
       <div className="page-head">
         <h1>{s.title}</h1>
-        <p>{dateFmt(s.ts)} · {s.words} mots</p>
+        <p>{dateFmt(s.ts)} · {s.words} {tEn('mots', 'words')}</p>
       </div>
       <div className="card"><div className="support" style={{ borderLeftColor: 'var(--muted)' }}>{s.text}</div></div>
       {s.ai && <AiFeedback c={s.ai} />}
       <div className="row" style={{ marginTop: 14 }}>
-        {s.task && <a className="btn primary" href={`#/ecrire/${s.task}`}>Retravailler ce sujet</a>}
-        <button className="btn danger" onClick={async () => { if (confirm('Supprimer ce texte ?')) { await deleteSubmission(s.id); location.hash = '#/ecrire'; } }}>Supprimer</button>
+        {s.task && <a className="btn primary" href={`#/ecrire/${s.task}`}>{tEn('Retravailler ce sujet', 'Work on this task again')}</a>}
+        <button className="btn danger" onClick={async () => { if (confirm(tEn('Supprimer ce texte ?', 'Delete this text?'))) { await deleteSubmission(s.id); location.hash = '#/ecrire'; } }}>{tEn('Supprimer', 'Delete')}</button>
       </div>
     </div>
   );
@@ -171,7 +171,7 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
 
   const words = countWords(text);
   const effective = useMemo(() => (task && id === 'libre' && prompt.trim() ? { ...task, prompt: prompt.trim() } : task), [task, prompt, id]);
-  if (!task || !effective) return <div className="empty">Sujet introuvable.</div>;
+  if (!task || !effective) return <div className="empty">{tEn('Sujet introuvable.', 'Task not found.')}</div>;
   const book = task.book ? BOOK_BY_ID.get(task.book) : undefined;
   const enough = words >= Math.max(15, Math.round((task.minWords ?? 0) * 0.6));
   // un texte écrit dans une autre langue que celle de la section n'est ni corrigé ni validé
@@ -181,7 +181,7 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
     await saveSubmission({
       id: subId.current,
       task: id === 'libre' ? undefined : id,
-      title: id === 'libre' ? (prompt.trim().slice(0, 60) || 'Texte libre') : task.title,
+      title: id === 'libre' ? (prompt.trim().slice(0, 60) || tEn('Texte libre', 'Free text')) : task.title,
       kind: task.kind,
       text,
       ts: Date.now(),
@@ -207,7 +207,7 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
       setAi(r.correction);
       await persist({ ai: r.correction });
     } catch (e: any) {
-      setAiErr(e?.message ?? 'La correction a échoué.');
+      setAiErr(e?.message ?? tEn('La correction a échoué.', 'The correction failed.'));
     } finally {
       setAiBusy(false);
     }
@@ -234,13 +234,13 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
     await persist({ self });
     await saveDraft(id, '');
     await addXp(20, `write:${id}`);
-    onComplete?.({ score: ai ? Math.min(1, Math.max(self, (ai.note - 1) / 5)) : self, xp: 20, ms: Date.now() - t0.current, passed, detail: ai ? `${ai.engine === 'mini' ? 'Note indicative' : 'Note de l’IA'} : ${ai.note} / 6 · grille ${Math.round(self * 100)} %` : `Grille d’auto-évaluation : ${Math.round(self * 100)} %` });
+    onComplete?.({ score: ai ? Math.min(1, Math.max(self, (ai.note - 1) / 5)) : self, xp: 20, ms: Date.now() - t0.current, passed, detail: ai ? tEn(`${ai.engine === 'mini' ? 'Note indicative' : 'Note de l’IA'} : ${ai.note} / 6 · grille ${Math.round(self * 100)} %`, `${ai.engine === 'mini' ? 'Indicative mark' : 'AI mark'}: ${ai.note} / 6 · checklist ${Math.round(self * 100)}%`) : tEn(`Grille d’auto-évaluation : ${Math.round(self * 100)} %`, `Self-assessment checklist: ${Math.round(self * 100)}%`) });
     if (!onComplete) location.hash = `#/ecrire/texte/${subId.current}`;
   };
 
   return (
     <div>
-      {!onComplete && <a className="back" href="#/ecrire">← Écrire</a>}
+      {!onComplete && <a className="back" href="#/ecrire">← {tEn('Écrire', 'Write')}</a>}
       <div className="page-head">
         <div className="row" style={{ gap: 8, marginBottom: 6 }}>
           <span className="badge">{KIND_NAMES[task.kind]}</span>
@@ -253,18 +253,18 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
       <div className="card">
         <Rich text={task.prompt} />
         {id === 'libre' && (
-          <input type="text" style={{ width: '100%', marginTop: 10 }} placeholder="Consigne (facultatif) — ex. « Commentez le poème… »" value={prompt} onChange={(e) => setPrompt(e.target.value)} />
+          <input type="text" style={{ width: '100%', marginTop: 10 }} placeholder={tEn('Consigne (facultatif) — ex. « Commentez le poème… »', 'Task (optional) — e.g. “Analyse the poem…”')} value={prompt} onChange={(e) => setPrompt(e.target.value)} />
         )}
         {task.support && <div className="support" style={{ marginTop: 12 }}>{task.support}</div>}
         {task.tips && task.tips.length > 0 && (
           <details style={{ marginTop: 12 }}>
-            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>Conseils de méthode</summary>
+            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>{tEn('Conseils de méthode', 'Method tips')}</summary>
             <ul>{task.tips.map((x) => <li key={x}><Rich text={x} /></li>)}</ul>
           </details>
         )}
         {task.fiches && task.fiches.length > 0 && (
           <div className="row" style={{ marginTop: 10, gap: 6 }}>
-            {task.fiches.filter((f) => TOPIC_BY_ID.has(f)).map((f) => <a key={f} className="chip" href={`#/grammaire/${f}`}>Fiche : {TOPIC_BY_ID.get(f)!.title}</a>)}
+            {task.fiches.filter((f) => TOPIC_BY_ID.has(f)).map((f) => <a key={f} className="chip" href={`#/grammaire/${f}`}>{tEn('Fiche', 'Sheet')}: {TOPIC_BY_ID.get(f)!.title}</a>)}
           </div>
         )}
       </div>
@@ -275,30 +275,30 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
           value={text}
           onChange={(e) => setText(e.target.value)}
           readOnly={phase === 'review'}
-          placeholder="Écris ici… (ton brouillon est enregistré automatiquement)"
+          placeholder={tEn('Écris ici… (ton brouillon est enregistré automatiquement)', 'Write here… (your draft is saved automatically)')}
           spellCheck={false}
-          aria-label="Ton texte"
+          aria-label={tEn('Ton texte', 'Your text')}
         />
         <div className="write-meta">
-          <span>{words} mot{words > 1 ? 's' : ''}{task.minWords ? ` / ${task.minWords} conseillés` : ''}</span>
-          <span>Brouillon enregistré sur cet appareil</span>
+          <span>{words} {tEn('mot', 'word')}{words > 1 ? 's' : ''}{task.minWords ? tEn(` / ${task.minWords} conseillés`, ` / ${task.minWords} recommended`) : ''}</span>
+          <span>{tEn('Brouillon enregistré sur cet appareil', 'Draft saved on this device')}</span>
         </div>
         {phase === 'write' ? (
           <button className="btn primary lg" disabled={!enough || !!langErr} onClick={toReview}>
-            J’ai terminé
+            {tEn('J’ai terminé', 'I’ve finished')}
           </button>
         ) : (
-          <button className="btn small" onClick={() => setPhase('write')}>Modifier mon texte</button>
+          <button className="btn small" onClick={() => setPhase('write')}>{tEn('Modifier mon texte', 'Edit my text')}</button>
         )}
         {langErr && <p className="badge bad" style={{ whiteSpace: 'normal', marginTop: 10 }}>{langErr}</p>}
-        {!enough && phase === 'write' && <p className="muted" style={{ fontSize: '0.88rem' }}>Écris encore un peu avant de passer à la correction.</p>}
+        {!enough && phase === 'write' && <p className="muted" style={{ fontSize: '0.88rem' }}>{tEn('Écris encore un peu avant de passer à la correction.', 'Write a bit more before moving on to the correction.')}</p>}
       </div>
 
       {phase === 'review' && (
         <>
           <div className="card">
-            <h2>1. Relis-toi avec la grille</h2>
-            <p className="muted">Coche ce qui est vraiment réussi dans ton texte (sois honnête : c’est pour toi).</p>
+            <h2>{tEn('1. Relis-toi avec la grille', '1. Check your text against the checklist')}</h2>
+            <p className="muted">{tEn('Coche ce qui est vraiment réussi dans ton texte (sois honnête : c’est pour toi).', 'Tick what really works in your text (be honest: it’s for you).')}</p>
             {task.criteria.map((c, i) => (
               <label key={c} className="crit">
                 <input type="checkbox" checked={!!checks[i]} onChange={(e) => setChecks(checks.map((x, j) => (j === i ? e.target.checked : x)))} />
@@ -307,40 +307,42 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
             ))}
             {task.model && (
               <div style={{ marginTop: 12 }}>
-                <button className="btn small" onClick={() => setShowModel((v) => !v)}>{showModel ? 'Cacher' : 'Voir'} l’exemple</button>
+                <button className="btn small" onClick={() => setShowModel((v) => !v)}>{showModel ? tEn('Cacher l’exemple', 'Hide the example') : tEn('Voir l’exemple', 'See the example')}</button>
                 {showModel && <div className="support" style={{ marginTop: 10 }}>{task.model}</div>}
               </div>
             )}
           </div>
 
           <div className="card">
-            <h2>2. Correction automatique</h2>
+            <h2>{tEn('2. Correction automatique', '2. Automatic correction')}</h2>
             <p className="muted">
-              <strong>Correction rapide</strong> (gratuite, sans IA, fonctionne hors ligne) : elle repère les erreurs fréquentes et vérifie la structure
-              (paragraphes, connecteurs, problématique, citations, répétitions…). Elle ne comprend pas le sens : sa note est indicative.
+              {tEn(
+                'Correction rapide (gratuite, sans IA, fonctionne hors ligne) : elle repère les erreurs fréquentes et vérifie la structure (paragraphes, connecteurs, problématique, citations, répétitions…). Elle ne comprend pas le sens : sa note est indicative.',
+                'Quick check (free, no AI, works offline): it spots common mistakes and checks the structure (paragraphs, linking words, research question, quotations, repetition…). It doesn’t understand meaning: its mark is only indicative.',
+              )}
             </p>
             <label className="crit" style={{ marginTop: 0 }}>
               <input type="checkbox" checked={lt} onChange={(e) => { setLt(e.target.checked); localStorage.setItem('kleos-lt', e.target.checked ? '1' : '0'); }} />
-              <span>Vérifier aussi l’orthographe et la grammaire avec <strong>LanguageTool</strong> (service gratuit en ligne : ton texte lui est envoyé, sans ton nom).</span>
+              <span>{tEn('Vérifier aussi l’orthographe et la grammaire avec LanguageTool (service gratuit en ligne : ton texte lui est envoyé, sans ton nom).', 'Also check spelling and grammar with LanguageTool (a free online service: your text is sent to it, without your name).')}</span>
             </label>
             <div className="row" style={{ gap: 8, marginTop: 8 }}>
               <button className={`btn ${aiOn ? '' : 'primary'}`} disabled={aiBusy || !!langErr} onClick={runMini}>
-                {ai?.engine === 'mini' ? 'Relancer la correction rapide' : 'Correction rapide'}
+                {ai?.engine === 'mini' ? tEn('Relancer la correction rapide', 'Run the quick check again') : tEn('Correction rapide', 'Quick check')}
               </button>
               {aiOn && (
                 <button className="btn primary" disabled={aiBusy || !!langErr} onClick={runAi}>
-                  {aiBusy ? 'Correction en cours…' : 'Correction détaillée par l’IA'}
+                  {aiBusy ? tEn('Correction en cours…', 'Correcting…') : tEn('Correction détaillée par l’IA', 'Detailed AI correction')}
                 </button>
               )}
             </div>
-            {aiOn && <p className="muted" style={{ fontSize: '0.88rem', marginTop: 8 }}>La correction par l’IA (Claude, d’Anthropic) comprend le sens de ton texte : elle juge aussi les idées et propose une version corrigée.</p>}
+            {aiOn && <p className="muted" style={{ fontSize: '0.88rem', marginTop: 8 }}>{tEn('La correction par l’IA (Claude, d’Anthropic) comprend le sens de ton texte : elle juge aussi les idées et propose une version corrigée.', 'The AI correction (Claude, by Anthropic) understands what your text means: it also assesses your ideas and suggests a corrected version.')}</p>}
             {miniWarn && <p className="badge warn" style={{ whiteSpace: 'normal', marginTop: 10 }}>{miniWarn}</p>}
             {aiErr && <p className="badge bad" style={{ whiteSpace: 'normal', marginTop: 10 }}>{aiErr}</p>}
           </div>
           {ai && <AiFeedback c={ai} />}
 
           <div className="ex-actions">
-            <button className="btn primary lg" disabled={!!langErr} onClick={finish}>{onComplete ? 'Terminer la leçon' : 'Enregistrer'}</button>
+            <button className="btn primary lg" disabled={!!langErr} onClick={finish}>{onComplete ? tEn('Terminer la leçon', 'Finish the lesson') : tEn('Enregistrer', 'Save')}</button>
           </div>
         </>
       )}
@@ -350,7 +352,7 @@ export function WritingPage({ id, onComplete }: { id: string; onComplete?: Finis
 
 function FicheLink({ id }: { id: string }) {
   const t = id ? TOPIC_BY_ID.get(id) : undefined;
-  return t ? <a className="chip" href={`#/grammaire/${t.id}`} style={{ marginTop: 4 }}>Fiche : {t.title}</a> : null;
+  return t ? <a className="chip" href={`#/grammaire/${t.id}`} style={{ marginTop: 4 }}>{tEn('Fiche', 'Sheet')}: {t.title}</a> : null;
 }
 
 export function AiFeedback({ c }: { c: AiCorrection }) {
@@ -359,21 +361,21 @@ export function AiFeedback({ c }: { c: AiCorrection }) {
     <div className="stack">
       <div className="card">
         <div className="row between">
-          <h2 style={{ margin: 0 }}>{c.engine === 'mini' ? 'Bilan automatique' : 'Bilan'}</h2>
-          <span className="grade" title={c.engine === 'mini' ? 'Note indicative' : undefined}>{c.engine === 'mini' ? '≈ ' : ''}{c.note}<small className="muted" style={{ fontSize: '1rem' }}> / 6</small></span>
+          <h2 style={{ margin: 0 }}>{c.engine === 'mini' ? tEn('Bilan automatique', 'Automatic feedback') : tEn('Bilan', 'Feedback')}</h2>
+          <span className="grade" title={c.engine === 'mini' ? tEn('Note indicative', 'Indicative mark') : undefined}>{c.engine === 'mini' ? '≈ ' : ''}{c.note}<small className="muted" style={{ fontSize: '1rem' }}> / 6</small></span>
         </div>
         <p><Rich text={c.bilan} /></p>
         {c.points_forts.length > 0 && (
           <>
-            <strong>Points forts</strong>
+            <strong>{tEn('Points forts', 'Strengths')}</strong>
             <ul>{c.points_forts.map((p) => <li key={p}>{p}</li>)}</ul>
           </>
         )}
       </div>
       <div className="grid grid-3">
         <div className="card ai-col">
-          <h3><Icon name="type" size={18} /> Langue ({c.langue.length})</h3>
-          {c.langue.length === 0 && <p className="muted">Aucune erreur de langue relevée.</p>}
+          <h3><Icon name="type" size={18} /> {tEn('Langue', 'Language')} ({c.langue.length})</h3>
+          {c.langue.length === 0 && <p className="muted">{tEn('Aucune erreur de langue relevée.', 'No language mistakes found.')}</p>}
           {c.langue.map((l, i) => (
             <div key={i} className="ai-item">
               <div><del>{l.extrait}</del> → <ins>{l.correction}</ins></div>
@@ -383,7 +385,7 @@ export function AiFeedback({ c }: { c: AiCorrection }) {
           ))}
         </div>
         <div className="card ai-col">
-          <h3><Icon name="idea" size={18} /> Contenu</h3>
+          <h3><Icon name="idea" size={18} /> {tEn('Contenu', 'Content')}</h3>
           {c.contenu.map((p, i) => (
             <div key={i} className="ai-item">
               <strong>{p.point}</strong>
@@ -393,7 +395,7 @@ export function AiFeedback({ c }: { c: AiCorrection }) {
           ))}
         </div>
         <div className="card ai-col">
-          <h3><Icon name="blocks" size={18} /> Méthode</h3>
+          <h3><Icon name="blocks" size={18} /> {tEn('Méthode', 'Method')}</h3>
           {c.methode.map((p, i) => (
             <div key={i} className="ai-item">
               <strong>{p.point}</strong>
@@ -405,7 +407,7 @@ export function AiFeedback({ c }: { c: AiCorrection }) {
       </div>
       {c.version_corrigee && (
         <div className="card">
-          <button className="btn small" onClick={() => setShowFixed((v) => !v)}>{showFixed ? 'Cacher' : 'Voir'} mon texte corrigé ({c.engine === 'mini' ? 'corrections sûres seulement' : 'langue seulement'})</button>
+          <button className="btn small" onClick={() => setShowFixed((v) => !v)}>{showFixed ? tEn('Cacher', 'Hide') : tEn('Voir', 'See')} {tEn('mon texte corrigé', 'my corrected text')} ({c.engine === 'mini' ? tEn('corrections sûres seulement', 'safe corrections only') : tEn('langue seulement', 'language only')})</button>
           {showFixed && <div className="support" style={{ marginTop: 10 }}>{c.version_corrigee}</div>}
         </div>
       )}
