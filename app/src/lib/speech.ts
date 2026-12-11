@@ -50,54 +50,150 @@ export function recognitionAvailable(): boolean {
   return typeof window !== 'undefined' && !!RecognitionCtor();
 }
 
+/** iPhone / iPad (y compris iPad qui se présente comme un Mac). */
+export function isIOS(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+/** App installée sur l'écran d'accueil. */
+export function isStandalone(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (navigator as any).standalone === true || window.matchMedia?.('(display-mode: standalone)').matches === true;
+}
+
+/** Conseil affiché quand le micro n'a rien donné : la dictée du clavier marche partout sur iPhone. */
+export function dictationHint(): string {
+  return isIOS()
+    ? tr(
+        'Astuce iPhone : touche la zone de texte, puis le micro 🎤 du clavier pour dicter. La dictée du clavier fonctionne aussi dans l’app installée.',
+        'Tipp fürs iPhone: Tippe ins Textfeld und dann auf das Mikrofon 🎤 der Tastatur, um zu diktieren. Das Diktieren funktioniert auch in der installierten App.',
+        'iPhone tip: tap the text box, then the 🎤 mic on the keyboard to dictate. Keyboard dictation also works in the installed app.',
+      )
+    : tr('Vérifie que le micro est autorisé pour ce site, puis parle un peu plus fort et plus près.', 'Prüfe, ob das Mikrofon für diese Seite erlaubt ist, und sprich etwas lauter und näher.', 'Check that the microphone is allowed for this site, then speak a little louder and closer.');
+}
+
 export interface Listening {
   stop: () => void;
   result: Promise<string>;
 }
 
-/** Écoute l'élève en allemand ; renvoie la meilleure transcription. */
-export function listen(onInterim?: (t: string) => void, maxMs = 30000): Listening {
+/**
+ * Écoute l'élève dans la langue du cours ; renvoie la meilleure transcription.
+ * Sur iPhone, l'écoute « continue » de Safari est peu fiable (rien n'est reconnu, ou la session se coupe) :
+ * on écoute phrase par phrase et on relance automatiquement tant que rien n'a été entendu
+ * (ou jusqu'à « stop » si keepGoing, pour les longues réponses).
+ */
+export function listen(onInterim?: (t: string) => void, maxMs = 30000, keepGoing = false): Listening {
   const C = RecognitionCtor();
-  if (!C) return { stop() {}, result: Promise.reject(new Error(tr('La reconnaissance vocale n’est pas disponible dans ce navigateur.', 'Die Spracherkennung ist in diesem Browser nicht verfügbar.'))) };
-  const r = new C();
-  r.lang = subject().locale;
-  r.interimResults = true;
-  r.continuous = true;
-  r.maxAlternatives = 1;
+  if (!C) return { stop() {}, result: Promise.reject(new Error(tr('La reconnaissance vocale n’est pas disponible dans ce navigateur.', 'Die Spracherkennung ist in diesem Browser nicht verfügbar.', 'Speech recognition isn’t available in this browser.'))) };
+  // une voix en train de parler occupe l'audio sur iPhone : le micro n'entendrait rien
+  try {
+    window.speechSynthesis?.cancel();
+  } catch {
+    /* */
+  }
+  const ios = isIOS();
+  let stopped = false;
+  let done = false;
   let finalText = '';
   let interim = '';
-  const result = new Promise<string>((resolve, reject) => {
+  let current: Rec | null = null;
+  let restarts = 0;
+  const full = () => (finalText + interim).replace(/\s+/g, ' ').trim();
+
+  let resolveP!: (s: string) => void;
+  let rejectP!: (e: Error) => void;
+  const result = new Promise<string>((res, rej) => {
+    resolveP = res;
+    rejectP = rej;
+  });
+  const finish = (err?: Error) => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    if (err && !full()) rejectP(err);
+    else resolveP(full());
+  };
+
+  const startOne = () => {
+    const r = new C();
+    current = r;
+    r.lang = subject().locale;
+    r.interimResults = true;
+    r.continuous = !ios;
+    r.maxAlternatives = 1;
+    // texte reconnu pendant cette session seulement (Safari renvoie parfois toute la liste à chaque fois)
+    let sessionFinal = '';
     r.onresult = (e: any) => {
-      interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
+      let fin = '';
+      let inter = '';
+      for (let i = 0; i < e.results.length; i++) {
         const t = e.results[i][0].transcript;
-        if (e.results[i].isFinal) finalText += t + ' ';
-        else interim += t;
+        if (e.results[i].isFinal) fin += t + ' ';
+        else inter += t;
       }
-      onInterim?.((finalText + interim).trim());
+      sessionFinal = fin;
+      interim = inter;
+      onInterim?.((finalText + sessionFinal + interim).replace(/\s+/g, ' ').trim());
     };
     r.onerror = (e: any) => {
-      if (e.error === 'no-speech' || e.error === 'aborted') resolve((finalText + interim).trim());
-      else if (e.error === 'not-allowed' || e.error === 'service-not-allowed')
-        reject(new Error(tr('Accès au micro refusé. Autorise le micro pour ce site dans les réglages du navigateur.', 'Mikrofonzugriff verweigert. Erlaube das Mikrofon für diese Seite in den Browser-Einstellungen.')));
-      else reject(new Error(tr(`Erreur de reconnaissance (${e.error}).`, `Fehler bei der Spracherkennung (${e.error}).`)));
+      if (e.error === 'no-speech' || e.error === 'aborted') return; // onend suit
+      stopped = true;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed')
+        finish(
+          new Error(
+            ios && isStandalone()
+              ? tr(
+                  'L’iPhone bloque la reconnaissance vocale pour cette app. Vérifie Réglages → Confidentialité → Micro et Reconnaissance vocale, ou utilise la dictée du clavier (🎤).',
+                  'Das iPhone blockiert die Spracherkennung für diese App. Prüfe Einstellungen → Datenschutz → Mikrofon und Spracherkennung, oder nutze das Diktieren der Tastatur (🎤).',
+                  'The iPhone is blocking speech recognition for this app. Check Settings → Privacy → Microphone and Speech Recognition, or use keyboard dictation (🎤).',
+                )
+              : tr('Accès au micro refusé. Autorise le micro pour ce site dans les réglages du navigateur.', 'Mikrofonzugriff verweigert. Erlaube das Mikrofon für diese Seite in den Browser-Einstellungen.', 'Microphone access denied. Allow the microphone for this site in your browser settings.'),
+          ),
+        );
+      else finish(new Error(tr(`Erreur de reconnaissance (${e.error}).`, `Fehler bei der Spracherkennung (${e.error}).`, `Speech recognition error (${e.error}).`)));
     };
-    r.onend = () => resolve((finalText + interim).trim());
-  });
-  try {
+    r.onend = () => {
+      // ce qui était encore « provisoire » à la fin de la session compte comme dit
+      finalText += sessionFinal + (interim ? interim + ' ' : '');
+      interim = '';
+      if (!stopped && !done && restarts < 40 && (keepGoing || !full())) {
+        restarts++;
+        try {
+          startOne();
+          return;
+        } catch {
+          /* on termine */
+        }
+      }
+      finish();
+    };
     r.start();
-  } catch {
-    /* déjà démarré */
+  };
+
+  try {
+    startOne();
+  } catch (e) {
+    finish(e as Error);
   }
-  const t = setTimeout(() => r.stop(), maxMs);
+  const timer = setTimeout(() => {
+    stopped = true;
+    try {
+      current?.stop();
+    } catch {
+      finish();
+    }
+  }, maxMs);
   return {
     stop: () => {
-      clearTimeout(t);
+      stopped = true;
       try {
-        r.stop();
+        current?.stop();
       } catch {
-        /* */
+        finish();
       }
+      // filet de sécurité si Safari n'envoie jamais « end »
+      setTimeout(() => finish(), 1500);
     },
     result,
   };

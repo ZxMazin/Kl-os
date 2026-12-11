@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BOOK_BY_ID, DISCUSSIONS, DISCUSSION_BY_ID, TOPIC_BY_ID, type Discussion } from '../lib/content';
 import { applyBilan, chatBilan, chatHistory, chatTurn, clearCurrent, loadCurrent, saveCurrent, saveFinished, type ChatSession } from '../lib/chat';
 import { aiAvailable } from '../lib/writing';
-import { listen, recognitionAvailable, speak, ttsAvailable, type Listening } from '../lib/speech';
+import { dictationHint, isIOS, listen, recognitionAvailable, speak, ttsAvailable, type Listening } from '../lib/speech';
 import { levelShort, subject, subjectId } from '../lib/subject';
 import { wrongLanguage } from '../lib/langdetect';
 import { dateFmt, tEn } from '../lib/i18n';
@@ -198,10 +198,10 @@ export function ChatPage({ id }: { id: string }) {
     setErr('');
     const before = input.trim();
     setMic(true);
-    lis.current = listen((t) => setInput((before ? before + ' ' : '') + t), 60000);
+    lis.current = listen((t) => setInput((before ? before + ' ' : '') + t), 60000, true);
     lis.current.result
-      .then((t) => t && setInput((before ? before + ' ' : '') + t))
-      .catch((e) => setErr(e.message))
+      .then((t) => (t ? setInput((before ? before + ' ' : '') + t) : setErr(`${tEn('Je n’ai rien entendu.', 'I didn’t hear anything.')} ${dictationHint()}`)))
+      .catch((e) => setErr(`${e.message} ${isIOS() ? dictationHint() : ''}`.trim()))
       .finally(() => setMic(false));
   };
 

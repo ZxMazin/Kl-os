@@ -3,7 +3,9 @@ import { PRONUNCIATION, SCENARIOS } from '../lib/content';
 import {
   analyzeAnswer,
   compareSpeech,
+  dictationHint,
   germanVoice,
+  isIOS,
   listen,
   recognitionAvailable,
   record,
@@ -20,6 +22,7 @@ import { RuleSheet } from '../components/Rich';
 import type { Finish } from './Lesson';
 import { t as tr } from '../lib/i18n';
 import { Icon } from '../components/Icon';
+import { subject } from '../lib/subject';
 
 function SupportNotice() {
   const [voice, setVoice] = useState<string | null>(null);
@@ -107,7 +110,7 @@ function Speakers({ text }: { text: string }) {
 }
 
 /** Micro : reconnaissance vocale + enregistrement (pour se réécouter). */
-function useMic() {
+function useMic(keepGoing = false) {
   const [on, setOn] = useState(false);
   const [interim, setInterim] = useState('');
   const [audio, setAudio] = useState<string | null>(null);
@@ -119,7 +122,9 @@ function useMic() {
     setInterim('');
     setAudio(null);
     window.speechSynthesis?.cancel();
-    if (recordingAvailable()) {
+    // Sur iPhone, un seul des deux peut utiliser le micro : l'enregistrement le prenait
+    // et la reconnaissance n'entendait plus rien. On n'enregistre que sans reconnaissance.
+    if (recordingAvailable() && !(isIOS() && recognitionAvailable())) {
       try {
         rec.current = await record();
       } catch {
@@ -132,10 +137,16 @@ function useMic() {
     }
     setOn(true);
     if (recognitionAvailable()) {
-      lis.current = listen(setInterim);
+      lis.current = listen(setInterim, keepGoing ? 90000 : 30000, keepGoing);
       lis.current.result
-        .then((t) => onResult(t))
-        .catch((e) => setError(e.message))
+        .then((t) => {
+          if (!t.trim()) {
+            setError(`${tr('Je n’ai rien entendu.', 'Ich habe nichts gehört.')} ${dictationHint()}`);
+            return;
+          }
+          onResult(t);
+        })
+        .catch((e) => setError(`${e.message} ${isIOS() ? dictationHint() : ''}`.trim()))
         .finally(async () => {
           setOn(false);
           if (rec.current) setAudio(await rec.current.stop());
@@ -161,6 +172,7 @@ export function PronLesson({ id, onComplete }: { id: string; onComplete?: Finish
   const [scores, setScores] = useState<number[]>([]);
   const [res, setRes] = useState<ReturnType<typeof compareSpeech> | null>(null);
   const [said, setSaid] = useState('');
+  const [dict, setDict] = useState('');
   const mic = useMic();
   const t0 = useRef(Date.now());
   if (!p) return <div className="empty">{tr('Leçon introuvable.', 'Lektion nicht gefunden.')}</div>;
@@ -245,6 +257,34 @@ export function PronLesson({ id, onComplete }: { id: string; onComplete?: Finish
           {mic.on ? mic.interim || tr('Je t’écoute… parle puis touche ■', 'Ich höre zu … sprich und tippe dann auf ■') : said ? tr(`J’ai compris : « ${said} »`, `Verstanden: „${said}“`) : canRecognize ? tr('Touche le micro et lis la phrase.', 'Tippe auf das Mikrofon und lies den Satz vor.') : tr('Enregistre-toi puis compare avec le modèle.', 'Nimm dich auf und vergleiche mit dem Vorbild.')}
         </div>
         {mic.error && <div className="error-box" style={{ marginTop: 10 }}>{mic.error}</div>}
+        {mic.error && !res && (
+          <form
+            className="row"
+            style={{ justifyContent: 'center', gap: 8, marginTop: 10 }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!dict.trim()) return;
+              setSaid(dict.trim());
+              const r = compareSpeech(item.de, dict);
+              setRes(r);
+              setDict('');
+              r.score >= 0.8 ? sfx.ok() : sfx.bad();
+            }}
+          >
+            <input
+              type="text"
+              lang={subject().locale}
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              value={dict}
+              onChange={(e) => setDict(e.target.value)}
+              placeholder={tr('Dicte ici avec le micro du clavier 🎤', 'Hier mit dem Tastatur-Mikrofon 🎤 diktieren')}
+              style={{ flex: 1, minWidth: 200, maxWidth: 360 }}
+            />
+            <button className="btn primary" type="submit" disabled={!dict.trim()}>{tr('Comparer', 'Vergleichen')}</button>
+          </form>
+        )}
         {mic.audio && (
           <div style={{ marginTop: 12 }}>
             <div className="muted" style={{ fontWeight: 800, fontSize: '0.85rem' }}>{tr('Ta voix :', 'Deine Stimme:')}</div>
@@ -288,7 +328,7 @@ export function DiscussLesson({ id, onComplete }: { id: string; onComplete?: Fin
   const [showFr, setShowFr] = useState(false);
   const [analysis, setAnalysis] = useState<ReturnType<typeof analyzeAnswer> | null>(null);
   const [scores, setScores] = useState<number[]>([]);
-  const mic = useMic();
+  const mic = useMic(true);
   const t0 = useRef(Date.now());
   useEffect(() => {
     if (s && qi >= 0 && qi < s.questions.length) speak(s.questions[qi].q);
