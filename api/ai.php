@@ -36,7 +36,7 @@ const AI_SUBJECTS = [
     'fr' => ['Français', "français, langue maternelle (gymnase suisse, 4e année : dissertation, commentaire composé)"],
 ];
 
-function ai_schema(): array {
+function ai_schema(bool $withFixed = true): array {
     $item = ['type' => 'object', 'additionalProperties' => false,
         'properties' => ['extrait' => ['type' => 'string'], 'correction' => ['type' => 'string'], 'explication' => ['type' => 'string'], 'fiche' => ['type' => 'string']],
         'required' => ['extrait', 'correction', 'explication', 'fiche']];
@@ -51,9 +51,20 @@ function ai_schema(): array {
             'langue' => ['type' => 'array', 'items' => $item],
             'contenu' => ['type' => 'array', 'items' => $point],
             'methode' => ['type' => 'array', 'items' => $point],
-            'version_corrigee' => ['type' => 'string'],
-        ],
-        'required' => ['note', 'bilan', 'points_forts', 'langue', 'contenu', 'methode', 'version_corrigee']];
+        ] + ($withFixed ? ['version_corrigee' => ['type' => 'string']] : []),
+        'required' => array_merge(['note', 'bilan', 'points_forts', 'langue', 'contenu', 'methode'], $withFixed ? ['version_corrigee'] : [])];
+}
+
+/** Texte corrigé reconstruit à partir des erreurs relevées (évite de faire réécrire tout le texte par l'IA : 2 × plus rapide). */
+function ai_apply_fixes(string $text, array $langue): string {
+    foreach ($langue as $l) {
+        $from = (string)($l['extrait'] ?? '');
+        $to = (string)($l['correction'] ?? '');
+        if ($from === '' || $from === $to) continue;
+        $pos = mb_strpos($text, $from);
+        if ($pos !== false) $text = mb_substr($text, 0, $pos) . $to . mb_substr($text, $pos + mb_strlen($from));
+    }
+    return $text;
 }
 
 function ai_correct(): array {
@@ -95,8 +106,9 @@ function ai_correct(): array {
         . "- « methode » : structure, respect du genre et de la consigne (introduction, problématique, transitions, citation → procédé → effet → interprétation, etc.).\n"
         . "Le champ « fiche » doit contenir l'identifiant exact d'une fiche de cours de la liste ci-dessous si une fiche correspond, sinon une chaîne vide.\n"
         . "« note » : note suisse de 1 à 6 (demi-points autorisés, 4 = suffisant), en tenant compte du niveau attendu.\n"
-        . "« version_corrigee » : le texte de l'élève avec les seules corrections de langue (sans réécrire ses idées).\n"
-        . "Limite-toi aux 15 erreurs de langue les plus importantes si le texte en contient beaucoup.\n"
+        . "« extrait » doit être copié EXACTEMENT du texte (court : quelques mots), pour qu'on puisse le remplacer par la correction.\n"
+        . "Sois concis : explications d'une phrase, au plus 4 points de contenu et 4 de méthode.\n"
+        . "Limite-toi aux 12 erreurs de langue les plus importantes si le texte en contient beaucoup.\n"
         . "Fiches de cours disponibles :\n" . ($fiches ? implode("\n", $fiches) : '(aucune)');
     $user = "Matière : $name\nType de travail : $kind\n"
         . ($prompt ? "Consigne :\n$prompt\n" : '')
@@ -107,13 +119,20 @@ function ai_correct(): array {
     $payload = [
         'model' => $conf['model'],
         'max_tokens' => 10000, // plafond : réflexion + correction JSON
-        'output_config' => ['effort' => $conf['effort'], 'format' => ['type' => 'json_schema', 'schema' => ai_schema()]],
+        // effort bas et pas de texte réécrit : la réponse arrive bien plus vite
+        // (sinon l'hébergeur peut couper la requête avant la fin et la correction échoue)
+        'output_config' => ['effort' => 'low', 'format' => ['type' => 'json_schema', 'schema' => ai_schema(false)]],
         'system' => $system,
         'messages' => [['role' => 'user', 'content' => $user]],
     ];
     // si le modèle refuse ou est indisponible, l'API relance la demande sur un modèle de secours
     if ($conf['fallback']) $payload['fallbacks'] = 'default';
+    $t0 = microtime(true);
     $out = ai_call($payload, ai_headers($conf['fallback']), $u['role'] === 'admin');
+    $sec = (int)round(microtime(true) - $t0);
+    if ($sec > 25) ai_log("correction lente : {$sec} s ({$conf['model']}, " . mb_strlen($text) . ' caractères)');
+    $out['langue'] = is_array($out['langue'] ?? null) ? $out['langue'] : [];
+    $out['version_corrigee'] = ai_apply_fixes($text, $out['langue']);
 
     $pdo->prepare('DELETE FROM ai_usage WHERE user_id = ? AND day = ?')->execute([$u['id'], $day]);
     $pdo->prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, ?)')->execute([$u['id'], $day, $used + 1]);

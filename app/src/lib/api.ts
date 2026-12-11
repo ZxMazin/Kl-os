@@ -71,7 +71,16 @@ export async function api<T = any>(route: string, opts: { method?: string; body?
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
-    // Réponse non JSON : l'API n'est pas installée (ex. serveur de développement sans PHP)
+    // Réponse non JSON : délai dépassé chez l'hébergeur (page d'erreur 502/503/504…), ou API absente
+    if (res.status >= 500 || res.status === 408)
+      throw new ApiError(
+        res.status,
+        t(
+          `Le serveur a coupé la demande (erreur ${res.status}) : elle a sans doute pris trop de temps. Réessaie dans un instant.`,
+          `Der Server hat die Anfrage abgebrochen (Fehler ${res.status}): Sie hat wohl zu lange gedauert. Versuch es gleich nochmal.`,
+          `The server cut the request off (error ${res.status}): it probably took too long. Try again in a moment.`,
+        ),
+      );
     throw new ApiError(res.status || 503, t('Le serveur de comptes n’est pas disponible ici.', 'Der Kontoserver ist hier nicht verfügbar.'));
   }
   if (!res.ok) throw new ApiError(res.status, data?.error ?? t('Erreur du serveur.', 'Serverfehler.'));
