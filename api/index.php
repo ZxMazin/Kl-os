@@ -38,6 +38,17 @@ if ($route === 'auth/verify-link') {
     exit;
 }
 
+// Erreur fatale (ex. temps d'exécution dépassé) : renvoyer quand même du JSON lisible par l'app
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if (!$e || !in_array($e['type'], [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true) || headers_sent()) return;
+    if (str_starts_with((string)($_GET['r'] ?? ''), 'ai/') && function_exists('ai_log')) ai_log('erreur fatale : ' . mb_substr((string)$e['message'], 0, 300));
+    $slow = str_contains((string)$e['message'], 'Maximum execution time');
+    send(500, ['error' => $slow
+        ? msg("Le serveur a mis trop de temps (limite de l'hébergeur). Réessaie, ou avec un texte plus court.", 'Der Server hat zu lange gebraucht. Versuch es nochmal oder mit einem kürzeren Text.')
+        : msg('Erreur du serveur.', 'Serverfehler.')]);
+});
+
 try {
     $out = route($method, $route);
     send(200, $out);

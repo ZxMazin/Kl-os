@@ -24,6 +24,7 @@ DE='Ich denke, dass die Partei die Menschen kontrolliert, weil sie keine Freihei
 FR='Je pense que le Parti contrôle les gens parce qu’ils n’ont pas de liberté et qu’ils sont toujours surveillés.'
 check "santé ia" '"ai":true' "$(j GET health)"
 check "correction" '"note":4.5' "$(j POST ai/correct "$TL" "{\"subject\":\"en\",\"text\":\"$EN\"}")"
+check "texte corrigé reconstruit" '"version_corrigee":"I think' "$(j POST ai/correct "$TL" "{\"subject\":\"en\",\"text\":\"$EN\"}")"
 check "allemand en anglais" 'semble écrit en allemand' "$(j POST ai/correct "$TL" "{\"subject\":\"en\",\"text\":\"$DE\"}")"
 check "allemand en français" 'semble écrit en allemand' "$(j POST ai/correct "$TL" "{\"subject\":\"fr\",\"text\":\"$DE\"}")"
 check "français en allemand" 'semble écrit en français' "$(j POST ai/correct "$TL" "{\"subject\":\"de\",\"text\":\"$FR\"}")"
